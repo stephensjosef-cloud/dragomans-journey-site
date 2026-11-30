@@ -2072,6 +2072,27 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - **Not looked at: everything visual.** Pages changed: mainframe.html, local.html, case-reels.html (plus descriptions on captions, scaler, studio and work). Share cards changed: og/captions.png, og/case-reels.png, og/studio.png.
 - **Josef, by hand:** wait for Claude's look, then say push it in the Dragoman's Journey chat.
 
+### Nov 29, WORDS-1b
+
+**Why:** Josef ruled on Nov 29: "Posted without her yes IS a mad corny AI line. Thats a too in the weeds thing to put up on a scorecard like that." A scorecard shows results a reader cares about. The promise that a person approves everything stays where it's said in plain sentences; it comes off the scorecards.
+
+- **Commits:** on `trip/T-51` after `59a6aa3`. `79b8ce7` the work ("T-51: WORDS-1b, scorecard rows off": sources, rebuilt root pages, test_new.py's expected rows). Then "T-51 receipt: WORDS-1b" (this text). main still `acae980`.
+- **Gates 0a and 0b PASS.** 0a: origin/trip/T-51 `59a6aa3`, origin/main `acae980`. 0b: scratch worktree of origin/trip/T-51 built in full; `out-themed/` equals its root, 75 of 75.
+- **Removed (INTENT RULE), where and why:**
+  - local.html, Results reels card: the row "Posted without her yes" / "0", rendered and in the tab's embedded "rc" rows. Written by T-22's K5 block in `voice2.py`; a new T-51 block (W1b-1) after it takes the row out of both, each removal checking first that it hasn't run. Why: Josef's ruling above.
+  - case-reels.html, the stats row: the box "0 / Posted without her yes", from its template `_build/case-reels.html`. No box added; the CSS is unchanged (the row is flex and wraps). Why: the same.
+  - sample-report.html, "What it did": the row "Invoices sent without her yes" / "0", from `tools/samples.py` (the REPORT rows). Why: the same.
+  - Kept, untouched: "Nothing posts until she says yes" (case-reels), "nothing posts without your yes" (local), "none go out until she says yes" (sample-blueprint).
+- **Added:** nothing on any page.
+- **C1 PASS.** Full build (tool pages including samples.py, steps 2 to 6d), `out-themed/` copied to the root, second full build for the sitemap, copied again. `og/` unchanged, 20 of 20, so no share card's h1 or description changed. After the work commit, another full build gave root equals `out-themed/` 75 of 75.
+- **C2 PASS.** Against the 0b baseline, changed root files: local.html, case-reels.html, sample-report.html, sitemap.xml (one lastmod line: sample-report, 2026-11-24 to 2026-11-29). The Studio pages are byte for byte the same (the Studio JSON didn't change, so their stamp didn't either).
+- **C3 PASS.** Visible text (scripts and styles stripped) against the baseline: on each of the three pages, exactly the removed label and its "0". Root pages, scripts included: "Posted without her yes" 0, "Invoices sent without her yes" 0. Kept sentences found: "Nothing posts until she says yes" 1 on case-reels, "nothing posts without your yes" 1 on local, "none go out until she says yes" 1 on sample-blueprint.
+- **test_new.py (not run):** `K5_ROWS` drops ("Posted without her yes", "0"); the T-22 K5 label now says four rows. `K2` drops ("0", "Posted without her yes"); the T-22 K2 label now says three numbers. Both are also used by T-22's rebuild-from-T-21 checks for case-reels and local and by T-23 K5b; since those compare against today's pages, they now expect the rows gone too. No test expected "Invoices sent without her yes". Likely to fail for other reasons: T-33 checks read through `t33_undo.json`, which still holds the local row.
+- **Undo files holding a removed row (not regenerated):** `t33_undo.json` ("Posted without her yes", 4 lines). t34, t35 and t46 hold none; no undo file holds "Invoices sent without her yes".
+- **Differed from this plan:** (1) The build run now includes `tools/samples.py`, which WORDS-1's run left out; it writes sample-report.html and sample-blueprint.html. (2) The local removal is a new `voice2.py` block rather than an edit to T-22's K5 rows, so T-22's record stays as it was. (3) One read-only command at the start of the test edits was chained with `&&` and `;`. (4) The work commit was made with the Los Angeles time zone, so its date matches the sitemap's lastmod.
+- **Not looked at: everything visual.** Pages changed: local.html, case-reels.html, sample-report.html.
+- **Josef, by hand:** wait for Claude's look, then say push it in the Dragoman's Journey chat.
+
 ## T-50 · FIX-H1: the 54 bugs from H-01 · DONE (build)
 
 **Why:** the free tools are a stranger's first test of whether Josef's work holds up. The H-01 hunt (Nov 24, 2026, `_build/review/H-01.md`) found 54 bugs in the seven free tools, each with a repro that fails. Each one is fixed at its cause, so the tool tells the truth for every input; a tool never says something its result doesn't back up. The repros stay in `_build/review/H-01/` as regression tests.
