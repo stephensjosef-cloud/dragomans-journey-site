@@ -2035,6 +2035,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-55 · CARDS-1: the Home route cards lose their price lines · READY
+
+**Why:** Josef, Nov 30: on the Home page, "The Blueprint: two weeks, $1,500, fixed..." sits right above "Take the Local Route →", so pressing the button "almost agrees to pay me 1500, feels exclusionary". The button only opens the Local page, which already shows the price at the real buy button. Josef ruled: take the price block off both route cards on Home, and where the price stays, keep the line that the $1,500 comes off the final price. Principle for judgment calls: Home invites people in; each route page is where the price and the decision live. Remove words, add none.
+
+**Done when:** neither route card on the Home page has a "BEGINS WITH" block or a price; each card ends with its pitch, then its button at the bottom of the card; local.html and start.html still carry every "comes off" line they had, word for word; no page but index.html changes; T-55's receipt is filled in; trip/T-55 is pushed. main does not move.
+
+**Receipt:**
+
+---
+
 ## T-54 · BOARDTEST-1: the build log's test stops counting T-43's rewordings · DONE (build)
 
 **Why:** tools/test_board.py has failed on main since T-43. It finds T-42's 16 approved lines by comparing today's shipped.json against shipped.json before T-42, so T-43's 8 approved rewordings (6 of older lines) count as new: it finds 22, not 16. And the reworded 2026-10-27 kids line gets checked against its own old wording and fails as a repeat. PULL-1 (T-53) stops at its gate 0c until this passes. Principle for judgment calls: the test checks what T-42 stated, at T-42's own words, and checks T-43's rewordings separately; the filter itself does not change.
