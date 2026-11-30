@@ -14,11 +14,20 @@
 3. The voice checker's list rule, on its script in _build/voicecheck.html: two plain lists
    not marked, three clauses and three adjectives marked; the sample text marks as it did
    before T-42 except where the list rule changes it; and the headline words W1 to W3.
+4. Taking a line down (T-53), in a scratch copy of the repository (never the working tree):
+   R1 board.py remove of an entry that isn't there exits 1 and changes no file; R2 build,
+   remove the newest entry, add it back: shipped.json and every Studio page are byte for byte
+   the build's; R3 between the two, the line is gone from shipped.json and the root
+   studio.html and every other entry is still there; R4 a failure forced inside build()
+   during remove puts every file back. P1 to P5: board_guard.py --pulled, with a temp pulled
+   file outside the repository holding made-up lines only, and nothing from it printed.
 Prints one line per case and exits 1 if any differs from what T-42 states.
 """
+import html
 import json
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -37,13 +46,15 @@ def line(ok, text):
         bad.append(text)
 
 
-def guard(tmp, date, project, text, today, shipped=None):
-    args = [sys.executable, str(TOOLS / "board_guard.py"), "--deny", str(tmp / "deny.txt"),
+def guard(tmp, date, project, text, today, shipped=None, pulled=None, tools=TOOLS):
+    args = [sys.executable, str(tools / "board_guard.py"), "--deny", str(tmp / "deny.txt"),
             "--date", date, "--project", project, "--line", text, "--today", today]
     if shipped:
         args += ["--shipped", str(shipped)]
+    if pulled:
+        args += ["--pulled", str(pulled)]
     r = subprocess.run(args, capture_output=True, text=True, encoding="utf-8")
-    return r.returncode, r.stdout.strip().replace("\n", " ")
+    return r.returncode, (r.stdout + r.stderr).strip().replace("\n", " ")
 
 
 def guard_cases():
@@ -103,6 +114,114 @@ def rewording_cases():
             shipped.write_text(json.dumps(rest, ensure_ascii=False, indent=2), encoding="utf-8")
             code, out = guard(tmp, e["date"], e["project"], e["line"], e["date"], shipped)
             line(code == 0 and out == "PASS", f'guard PASS expected (reworded): {e["date"]} {e["project"]}: {e["line"]}  ->  {out}')
+
+
+def scratch_repo(dest):
+    """A copy of the working tree (no .git) to run board.py in; the working tree is never written."""
+    shutil.copytree(HERE.parent, dest, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+    return dest / "_build"
+
+
+def snapshot(build_dir):
+    """shipped.json and every studio*.html in _build/ and the repo root, by bytes."""
+    root = build_dir.parent
+    files = [build_dir / "shipped.json"] + sorted(build_dir.glob("studio*.html")) + sorted(root.glob("studio*.html"))
+    return {str(f.relative_to(root)): f.read_bytes() for f in files}
+
+
+def board(build_dir, *args):
+    r = subprocess.run([sys.executable, str(build_dir / "tools" / "board.py"), *args], cwd=build_dir,
+                       capture_output=True, text=True, encoding="utf-8",
+                       env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
+    return r.returncode, (r.stdout + r.stderr).strip()
+
+
+def differs(a, b):
+    return sorted(set(a) ^ set(b)) + sorted(k for k in set(a) & set(b) if a[k] != b[k])
+
+
+def remove_cases(b):
+    # R1: an entry that isn't there.
+    was = snapshot(b)
+    code, out = board(b, "remove", "--date", "2026-11-22", "--project", "tools", "--line", "This line was never in the build log.")
+    d = differs(was, snapshot(b))
+    line(code == 1 and "board.py: not in shipped.json" in out and not d,
+         f"R1 remove an entry that isn't there: exit {code}, files changed {d or 'none'}  ->  {out.splitlines()[-1] if out else ''}")
+    # R2 and R3: build (the same-day baseline), remove the newest entry, add it back.
+    code, out = board(b, "build")
+    if code:
+        line(False, f"R2 baseline build failed: {out}")
+        return
+    base = snapshot(b)
+    newest = json.loads((b / "shipped.json").read_text(encoding="utf-8"))["entries"][0]
+    page = lambda: (b.parent / "studio.html").read_text(encoding="utf-8")
+    shown = lambda s: s.count(newest["line"]) + (s.count(html.escape(newest["line"], quote=False))
+                                                 if html.escape(newest["line"], quote=False) != newest["line"] else 0)
+    on_page = shown(page())
+    three = ["--date", newest["date"], "--project", newest["project"], "--line", newest["line"]]
+    code, out = board(b, "remove", *three)
+    after = json.loads((b / "shipped.json").read_text(encoding="utf-8"))["entries"]
+    others = json.loads(base["_build/shipped.json"].decode("utf-8"))["entries"][1:]
+    in_json = sum(1 for e in after if e["line"] == newest["line"])
+    r3 = (code == 0 and "board.py: removed" in out and on_page >= 1 and in_json == 0 and shown(page()) == 0
+          and after == others,
+          f'R3 after remove: "{newest["line"]}" in shipped.json {in_json} times, in studio.html {shown(page())} '
+          f"(was {on_page}); other entries kept {after == others} ({len(after)} of {len(others)})  ->  exit {code}")
+    code2, out2 = board(b, "add", *three)
+    d = differs(base, snapshot(b))
+    line(code == 0 and code2 == 0 and not d,
+         f"R2 build, remove the newest entry, add it back: {len(base)} files byte for byte the baseline, differ {d or 'none'}")
+    line(*r3)                   # measured between the remove and the add back, printed in order
+    # R4: a failure forced inside build(), after it has written the _build/ Studio pages.
+    src = (b / "tools" / "board.py").read_text(encoding="utf-8")
+    anchor = "    studio.main(str(HERE))"
+    if src.count(anchor) != 1:
+        line(False, "R4 can't find where to force the failure in board.py's build()")
+        return
+    (b / "tools" / "board.py").write_text(src.replace(anchor, anchor + "\n    raise RuntimeError('T-53 forced failure')"), encoding="utf-8")
+    was = snapshot(b)
+    code, out = board(b, "remove", *three)
+    d = differs(was, snapshot(b))
+    line(code != 0 and "forced failure" in out and not d,
+         f"R4 a forced failure inside build() during remove: exit {code}, files changed {d or 'none'}")
+    (b / "tools" / "board.py").write_text(src, encoding="utf-8")
+
+
+def pulled_cases(scratch_build):
+    with tempfile.TemporaryDirectory() as t:
+        tmp = pathlib.Path(t)
+        (tmp / "deny.txt").write_text("glorbish\n", encoding="utf-8")         # a made-up word
+        pulled = tmp / "pulled.txt"
+        gone = "The cooking app now prints a shopping list for each recipe."   # made up
+        pulled.write_text("# lines taken down\n\n2026-11-22|kids|" + gone + "\n", encoding="utf-8")
+        today = "2026-11-22"
+        code, out = guard(tmp, today, "kids", "The cooking app now sorts recipes by how long they take.", today, pulled=pulled)
+        line(code == 1 and "matches a line that was pulled" in out and gone not in out,
+             f"P1 same date and project as a pulled entry: FAIL expected  ->  {out}")
+        code, out = guard(tmp, "2026-11-19", "tools", "The cooking app now prints a shopping list for every recipe.", today, pulled=pulled)
+        line(code == 1 and "matches a line that was pulled" in out and gone not in out,
+             f"P2 80% or more of a pulled line's words, another date: FAIL expected  ->  {out}")
+        code, out = guard(tmp, "2026-11-19", "tools", "The shot list maker now numbers every scene for you.", today, pulled=pulled)
+        line(code == 0 and out == "PASS", f"P3 a line unrelated to the pulled one: PASS expected  ->  {out}")
+        secret = "2026-11-22|kids|The zorvaplinth line came down from the build log."   # made up
+        inside = scratch_build / "pulled-inside.txt"          # inside the scratch copy's repository
+        inside.write_text(secret + "\n", encoding="utf-8")
+        code, out = guard(tmp, "2026-11-19", "tools", "The shot list maker now numbers every scene for you.", today,
+                          pulled=inside, tools=scratch_build / "tools")
+        line(code == 1 and "inside this repository" in out and "zorvaplinth" not in out and secret not in out,
+             f"P4 a pulled file inside the repository: FAIL expected, nothing from it printed  ->  {out}")
+        bad_line = "zorvaplinth with no date and no bars"     # made up
+        pulled.write_text("2026-11-22|kids|" + gone + "\n" + bad_line + "\n", encoding="utf-8")
+        code, out = guard(tmp, "2026-11-19", "tools", "The shot list maker now numbers every scene for you.", today, pulled=pulled)
+        line(code == 1 and "the --pulled file has a line it can't read" in out and "zorvaplinth" not in out and gone not in out,
+             f"P5 a malformed pulled line: FAIL expected, nothing from it printed  ->  {out}")
+
+
+def take_down_cases():
+    with tempfile.TemporaryDirectory() as t:
+        b = scratch_repo(pathlib.Path(t) / "repo")
+        remove_cases(b)
+        pulled_cases(b)
 
 
 HARNESS = r"""
@@ -191,5 +310,6 @@ if __name__ == "__main__":
     guard_cases()
     rewording_cases()
     list_rule()
+    take_down_cases()
     print(f"{'ALL AS STATED' if not bad else str(len(bad)) + ' DIFFER'}")
     sys.exit(1 if bad else 0)

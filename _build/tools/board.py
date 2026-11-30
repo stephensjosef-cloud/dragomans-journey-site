@@ -2,6 +2,7 @@
 """The build log, one line at a time (T-42, Nov 22, 2026).
 
     python3 tools/board.py add --date YYYY-MM-DD --project <id> --line '<text>'
+    python3 tools/board.py remove --date YYYY-MM-DD --project <id> --line '<text>'
     python3 tools/board.py build
 
 Run from _build/. Python 3's standard library only: no Pillow, no Playwright, no Node,
@@ -11,6 +12,12 @@ tools/board_guard.py first; a site session can use it too.
 add    puts one entry into shipped.json in date order (at the top of its date, so the
        file stays newest first), refuses one whose date, project and line are already
        there, then runs build. If anything fails, every file it wrote is put back.
+remove takes one entry out of shipped.json (T-53, "pull it"): the one whose date, project
+       and line (stripped) all match exactly, then runs build. With no match it exits 1
+       with "board.py: not in shipped.json" and writes no file. If anything fails, every
+       file it wrote is put back, by the same keep-and-restore as add. A line taken down
+       for good belongs in the nightly job's pulled file too, outside this repository
+       (tools/board_guard.py --pulled), so it can't come back the next night.
 build  rebuilds studio.html and every studio-<id>.html and writes them into _build/
        (what tools/studio.py writes) and the repo root, byte for byte what the full
        pipeline in _build/README.md would put there. It touches no other file.
@@ -30,6 +37,7 @@ appears or goes (a product's gate or join list changed) needs the full build, it
 sitemap line and its share card: build stops and says so.
 """
 import argparse
+import contextlib
 import datetime
 import json
 import os
@@ -79,6 +87,24 @@ def passes_leave_studio_alone():
 
 def studio_files(folder):
     return sorted(p.name for p in pathlib.Path(folder).glob("studio*.html"))
+
+
+def kept_paths():
+    """Every file add, remove and build may write: shipped.json and each Studio page in _build/ and the root."""
+    return [SHIPPED] + [HERE / f for f in studio_files(HERE)] + [ROOT / f for f in studio_files(ROOT)]
+
+
+@contextlib.contextmanager
+def put_back_on_failure():
+    """Keep every file's bytes; if anything inside fails, put every one back and re-raise."""
+    keep = {p: p.read_bytes() for p in kept_paths()}
+    try:
+        yield
+    except BaseException:
+        for p, b in keep.items():
+            p.write_bytes(b)
+        print("board.py: failed; shipped.json and the Studio pages are as they were", file=sys.stderr)
+        raise
 
 
 def build():
@@ -137,30 +163,43 @@ def add(date, project, line):
     line = line.strip()
     if not line or "—" in line:
         raise SystemExit("board.py: the line is empty or has an em dash")
-    keep = {p: p.read_bytes() for p in [SHIPPED] + [HERE / f for f in studio_files(HERE)] + [ROOT / f for f in studio_files(ROOT)]}
     insert(data, {"date": date, "project": project, "line": line})
-    try:
+    with put_back_on_failure():
         write_shipped(data)
         build()
-    except BaseException:
-        for p, b in keep.items():
-            p.write_bytes(b)
-        print("board.py: failed; shipped.json and the Studio pages are as they were", file=sys.stderr)
-        raise
     print(f"board.py: added {date} {project}: {line}")
 
 
+def remove(date, project, line):
+    st, data = studio.load()
+    line = line.strip()
+    hits = [k for k, e in enumerate(data["entries"])
+            if e["date"] == date and e["project"] == project and e["line"].strip() == line]
+    if not hits:
+        raise SystemExit("board.py: not in shipped.json")
+    if len(hits) > 1:
+        raise SystemExit("board.py: more than one entry in shipped.json matches; nothing changed")
+    gone = data["entries"].pop(hits[0])
+    with put_back_on_failure():
+        write_shipped(data)
+        build()
+    print(f"board.py: removed {gone['date']} {gone['project']}: {gone['line']}")
+
+
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Add a line to the build log and rebuild the Studio pages.")
+    ap = argparse.ArgumentParser(description="Add a line to the build log, or take one down, and rebuild the Studio pages.")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    a = sub.add_parser("add")
-    a.add_argument("--date", required=True)
-    a.add_argument("--project", required=True)
-    a.add_argument("--line", required=True)
+    for name in ("add", "remove"):
+        a = sub.add_parser(name)
+        a.add_argument("--date", required=True)
+        a.add_argument("--project", required=True)
+        a.add_argument("--line", required=True)
     sub.add_parser("build")
     args = ap.parse_args(argv)
     if args.cmd == "add":
         add(args.date, args.project, args.line)
+    elif args.cmd == "remove":
+        remove(args.date, args.project, args.line)
     else:
         build()
 

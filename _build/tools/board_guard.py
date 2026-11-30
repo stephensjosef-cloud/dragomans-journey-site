@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The build log's filter (T-42, Nov 22, 2026).
 
-    python3 tools/board_guard.py --deny <path> --date YYYY-MM-DD --project <id> --line '<text>'
+    python3 tools/board_guard.py --deny <path> [--pulled <path>] --date YYYY-MM-DD --project <id> --line '<text>'
 
 Run from _build/, before tools/board.py adds a line. A line the nightly build log job
 writes goes live with no one reading it first, so this refuses anything that could
@@ -25,7 +25,13 @@ It refuses:
   lines and lines starting with # skipped). The file must be outside this repository,
   and nothing from it is ever printed;
 - a line whose words repeat an existing line's at 80% or more (Dice overlap of the
-  two lines' sets of words).
+  two lines' sets of words);
+- with --pulled (T-53), a line that matches one that was pulled: its date and project
+  both match a pulled entry, or its words overlap a pulled line's at 80% or more, as
+  above. The file holds one pulled entry per line, YYYY-MM-DD|<project>|<line> (blank
+  lines and lines starting with # skipped; an empty file is fine). Like --deny, it must
+  be outside this repository, a file that can't be read or a line that can't be read
+  fails, and nothing from it is ever printed. Without --pulled, nothing here changes.
 
 --today and --shipped are for tests: the day to count from, and the build log to
 check against.
@@ -100,7 +106,43 @@ def deny_rx(path):
     return re.compile(r"(?<!\w)(?:" + alts + r")(?!\w)", re.I), None
 
 
-def check(date, project, line, deny, today=None, shipped=None):
+def outside_repo(path):
+    p = pathlib.Path(path).resolve()
+    try:
+        p.relative_to(REPO)
+        return None
+    except ValueError:
+        return p
+
+
+def pulled_entries(path):
+    """The pulled entries as (date, project, line), or None and the one reason. Never prints the file."""
+    p = outside_repo(path)
+    if p is None:
+        return None, "the --pulled file is inside this repository; it must live outside it"
+    try:
+        text = p.read_text(encoding="utf-8")
+    except (OSError, UnicodeError):
+        return None, "the --pulled file can't be read"
+    got = []
+    for raw in text.splitlines():
+        s = raw.strip()
+        if not s or s.startswith("#"):
+            continue
+        parts = [x.strip() for x in s.split("|", 2)]
+        ok = len(parts) == 3 and all(parts)
+        if ok:
+            try:
+                ok = datetime.date.fromisoformat(parts[0]).isoformat() == parts[0]
+            except ValueError:
+                ok = False
+        if not ok:
+            return None, "the --pulled file has a line it can't read"
+        got.append(tuple(parts))
+    return got, None
+
+
+def check(date, project, line, deny, today=None, shipped=None, pulled=None):
     """Every reason the line can't go in; an empty list means PASS."""
     why = []
     st, log = studio.load()
@@ -165,12 +207,19 @@ def check(date, project, line, deny, today=None, shipped=None):
         if dice(line, e["line"]) >= OVERLAP:
             why.append(f'it repeats an existing line ({e["date"]}: "{e["line"]}")')
             break
+    if pulled is not None:
+        got, problem = pulled_entries(pulled)
+        if problem:
+            why.append(problem)
+        elif any((d == date and pr == project) or dice(line, pl) >= OVERLAP for d, pr, pl in got):
+            why.append("matches a line that was pulled")
     return why
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Check one build log line before it goes in.")
     ap.add_argument("--deny", required=True)
+    ap.add_argument("--pulled", help="the lines taken down with board.py remove, kept outside this repository")
     ap.add_argument("--date", required=True)
     ap.add_argument("--project", required=True)
     ap.add_argument("--line", required=True)
@@ -178,7 +227,7 @@ def main(argv=None):
     ap.add_argument("--shipped", help="for tests: the build log to check against")
     args = ap.parse_args(argv)
     today = datetime.date.fromisoformat(args.today) if args.today else None
-    why = check(args.date, args.project, args.line.strip(), args.deny, today, args.shipped)
+    why = check(args.date, args.project, args.line.strip(), args.deny, today, args.shipped, args.pulled)
     if why:
         print("FAIL")
         for w in why:
