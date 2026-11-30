@@ -2035,13 +2035,27 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-52 · PILL-1: the scaler's share card gets its Free tool pill · READY
+## T-52 · PILL-1: the scaler's share card gets its Free tool pill · DONE (build)
 
 **Why:** scaler.html calls itself a "Free tool" at the top of its page, but its share card has no "Free tool" pill while every other free tool's card does. A link someone shares should say the same thing the page says. The principle for judgment calls: the pill follows what the page itself claims, and nothing else on the site moves.
 
 **Done when:** og/scaler.png carries the ink "Free tool" pill; no other share card, page or file at the repo root changes; tools/og.py's rule is fixed at its source so the next og.py run keeps it; T-52's receipt is filled in; trip/T-52 is pushed. main does not move.
 
-**Receipt:**
+**Receipt:** Nov 30, 2026 (Pacific). DONE (build), on branch `trip/T-52`, not on main. No Worker or Cloudflare work.
+
+- **Branch and commits:** `trip/T-52` from origin/main `2557cba`. `cdefd60` queue item. `48bbf1b` the work ("T-52: PILL-1, scaler card pill": tools/og.py, _build/assets/og/scaler.png, og/scaler.png). Then "T-52 receipt" (this text). main still `2557cba`.
+- **Gates 0a to 0c PASS.** 0a: origin/main `2557cba`; no origin/trip/T-52. 0b: trip/T-52 cut from origin/main, queue item committed. 0c: scratch worktree of origin/main built in full (tool pages including samples.py, steps 2 to 6d); `out-themed/` equals that root on 72 of 75 files; the 3 Studio pages differ only by build day (the stamp line, `data-built`, and the week strip, which gains this week's empty bar on Nov 30); `out/og/` equals `og/`, 20 of 20.
+- **The rule change:** `_build/tools/og.py`, `free_pages()`. The card regex now takes the whole opening tag and parses its `data-` attributes, so a card matches with or without `data-also`. Today's rule is unchanged: every page linked from a card whose `data-k` contains "free" is free. Added: from a card whose `data-also` contains "free" (and whose `data-k` doesn't), a linked page counts only if its own built copy in `out/` carries `<span class="kick">Free tool</span>` (new constant `FREE_KICK`). Comment names T-52 and why. Docstring's "Free tool tag:" line updated to match. On work.html today that card links local.html (no kicker, not free) and scaler.html (kicker, free).
+- **Cards:** all 20 PNGs in `_build/assets/og/` copied outside the repo before the og.py run; after it, every card but scaler.png put back from that copy. Only scaler.png is new (102,738 to 106,709 bytes).
+- **C1 PASS.** og.py printout FREE set: captions, checkup, comp3, receipt, scaler, shotlist, voicecheck (the old six plus scaler). local, work and every other page: not FREE.
+- **C2 PASS.** Against the 0c baseline, changed root files: og/scaler.png only. Under `_build/`: tools/og.py, assets/og/scaler.png, trip/QUEUE.md. sitemap.xml unchanged. The build rewrites the 3 Studio pages (root and `_build/`) with today's build day; those were restored from git, since that change is the day, not this item.
+- **C3 PASS.** og/scaler.png is 1200 by 630 and byte for byte `_build/assets/og/scaler.png`. og.py's scaler line matches the 0c run's line except for FREE: 150px, 'Any recipe. Any crowd.' / 'A free recipe scaler for classrooms, kitchens and events: paste any ingredient list, set grown-ups and kids.' (108). Every other card's line is identical to the 0c run's.
+- **C4 PASS.** After the work commit, a second full build: root equals `out-themed/` on 72 of 75, the 3 Studio pages differing only by build day as in 0c; `og/` equals `out/og/`, 20 of 20.
+- **test_new.py:** no edit. No assert expects scaler.png unchanged or the scaler not free: the share-card listings in older sections read every card through `un40_file()` (origin/main's bytes from before T-40), and T-35's card check names only index.png and voicecheck.png. Not run.
+- **INTENT RULE:** added one existing two-word pill, "Free tool", on og/scaler.png: a person who sees the shared link, to know before tapping that it's a free tool, as the page's own top says. No other words added or removed anywhere.
+- **Differed from this plan:** (1) The Studio pages' build-day lines were restored from git after each build so the branch carries only the card change. (2) A few read-only commands at the start, and the queue commit with a log read, were chained with `&&` before the run settled.
+- **Not looked at: everything visual.** Card changed: og/scaler.png.
+- **Josef, by hand:** wait for Claude's look, then say push it in the Dragoman's Journey chat.
 
 ---
 
