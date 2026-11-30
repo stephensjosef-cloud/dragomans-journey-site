@@ -2035,6 +2035,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-52 · PILL-1: the scaler's share card gets its Free tool pill · READY
+
+**Why:** scaler.html calls itself a "Free tool" at the top of its page, but its share card has no "Free tool" pill while every other free tool's card does. A link someone shares should say the same thing the page says. The principle for judgment calls: the pill follows what the page itself claims, and nothing else on the site moves.
+
+**Done when:** og/scaler.png carries the ink "Free tool" pill; no other share card, page or file at the repo root changes; tools/og.py's rule is fixed at its source so the next og.py run keeps it; T-52's receipt is filled in; trip/T-52 is pushed. main does not move.
+
+**Receipt:**
+
+---
+
 ## T-51 · WORDS-1: Josef's four word picks · DONE (build)
 
 **Why:** Josef ruled on Nov 29, 2026 ("picks"): four lines on the live site said things the page or the record contradicts (Mainframe's Exhibit D title, the "since March" in the Mainframe bio, and "Forty reels, one engine." on Local and the reels case study), and six search descriptions ran past what Google shows. Every word is Josef's, approved line by line. A reader should never catch the site arguing with itself.
