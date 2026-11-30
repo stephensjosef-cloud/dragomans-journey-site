@@ -38,8 +38,7 @@ sub('index.html', r'\s*<p style="[^"]*">Where are you coming from\?</p>', '', re
 sub('index.html', r'\s*<!-- elevation profile -->\s*<div aria-hidden="true".*?COBOL · BANKS, INSURERS, AGENCIES</span>\s*</div>\s*</div>', '', ref='L2')
 text('index.html', '>ROUTE 01 · THE LOCAL ROUTE<', '>THE LOCAL ROUTE<', ref='L3')
 text('index.html', '>ROUTE 02 · THE MAINFRAME ROUTE<', '>THE MAINFRAME ROUTE<', ref='L3')
-text('index.html', 'The Survey · one group of programs · fixed fee · counts toward the next step',
-     'The Survey · one group of programs · from $8,000 · counts toward the next step', ref='L4/F4')
+# L4/F4 retired by T-55 (Nov 30, 2026): the Survey line is off the Home card; the price lives on mainframe.html.
 sub('index.html', r'\s*<!-- same method, different altitude -->\s*<section aria-labelledby="alt-h".*?</section>', '', ref='L5')
 sub('index.html', r'<script>\s*\(function \(\) \{\s*var V = .*?</script>\s*', '', ref='L5 script')
 sub('index.html', r'<span style="[^"]*">(?:i|ii|iii|iv)\.</span>', '', n=4, ref='L6')

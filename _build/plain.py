@@ -26,12 +26,12 @@ EDITS = [
     ('CORE SYSTEMS · BANKS, INSURERS, AGENCIES', 'COBOL · BANKS, INSURERS, AGENCIES'),
     ("For small businesses and nonprofits in Sonoma County. Bring the phone videos, the binder of lessons or the chore that eats your Tuesdays. I'll turn it into reels, apps and workflows that run, with the logs to prove it.",
      "For small businesses and nonprofits in Sonoma County. Hand me the videos you never get to, the lessons in a binder or the chore that eats your week. I'll turn it into something that runs on its own, and show you that it works."),
-    ('The Blueprint · $1,500 · two weeks · credited in full', 'The Blueprint · $1,500 · two weeks · counts toward the build'),
+    # T-55 (Nov 30, 2026): the Local card's "Begins with" line is off the canvas, so its edit is gone.
     ('Proof the new system', 'Proof your new system'),
     ('behaves like the old one.', 'does what the old one did.'),
     ("For banks, insurers and agencies moving COBOL with AI. A harness that runs the old and new systems over your own files and compares what they write, plus a dossier your auditors can rerun before anything touches production.",
      "For banks, insurers and agencies moving off COBOL with AI. I build a tool that runs your old system and your new one on the same real data and flags every difference, plus a report your auditors can check for themselves, all before anything goes live."),
-    ('The Survey · one program family · fixed fee · credited in full', 'The Survey · one group of programs · fixed fee · counts toward the next step'),
+    # T-55: the Mainframe card's "Begins with" line is off the canvas too.
     ('Same guide,', 'Side by'),
     ('>different terrain<', '>side<'),
     ('>THE PIECE<', '>&nbsp;<'),

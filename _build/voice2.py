@@ -78,10 +78,7 @@ item('index.html',
 # Each new line won a blind reader test against the line it replaces.
 # Only lines that a pass before this one writes live here; lines that sit
 # in a template or a tools/*.py file are changed there.
-text('index.html',
-     "The Blueprint · $1,500 · two weeks · counts toward the build",
-     "The Blueprint: two weeks, $1,500, fixed. If you go ahead, the $1,500 comes off the price.",
-     ref='W1')
+# W1 retired by T-55 (Nov 30, 2026): the Blueprint line is off the Home card; the price lives on local.html.
 text('index.html',
      "you watch it work before you decide on the build",
      "you watch it work before you decide to go ahead",

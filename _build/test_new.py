@@ -2076,11 +2076,14 @@ def s_t_17():
     check('T-17: "How I work" is four items, each a bold line over its second line, in order',
           pairs == [(V_NEW[f'V{i} bold'], V_NEW[f'V{i} line']) for i in (3, 4, 5, 6)], str(pairs))
     for keep in ('See it working in a week', 'Proof your new system',   # T-46 2a: was 'AI that works the first day'
-                  'The Blueprint: two weeks, $1,500, fixed. If you go ahead, the $1,500 comes off the price.',   # T-19 W1
-                 'The Survey · one group of programs · from $8,000 · counts toward the next step', 'Take the Local Route →',
+                 'Take the Local Route →',
                  'Take the Mainframe Route →', 'How I work, on either side',
                  'For banks, insurers and agencies moving off COBOL with AI.'):
         check(f'T-17: home keeps "{keep[:40]}"', un21(src).count(keep) == 1)   # T-21: read without its line-breaking spans
+    # T-55 (Nov 30, 2026): the two "Begins with" lines are off the route cards; each route page keeps its price.
+    for gone in ('The Blueprint: two weeks, $1,500, fixed. If you go ahead, the $1,500 comes off the price.',   # T-19 W1
+                 'The Survey · one group of programs · from $8,000 · counts toward the next step', 'BEGINS WITH'):
+        check(f'T-55: home no longer has "{gone[:40]}"', un21(src).count(gone) == 0, str(un21(src).count(gone)))
     for w in (320, 390, 1440):
         q = newpage(w); q.goto(BASE + 'index.html'); q.wait_for_timeout(400)
         sw = q.evaluate('document.documentElement.scrollWidth')
@@ -2094,9 +2097,10 @@ def s_t_17():
                   cards[0][1] == cards[1][1] and cards[0][2] == cards[1][2] and cards[0][0] < cards[1][0], str(cards))
             check('T-17: the four "How I work" items sit in one row, same top and height, at 1440',
                   len({l[1] for l in lis}) == 1 and len({l[2] for l in lis}) == 1, str(lis))
-            begins = q.locator('.route').evaluate_all('e => e.map(a => Math.round([...a.querySelectorAll("span")].find(s => s.textContent.trim() === "BEGINS WITH").getBoundingClientRect().y))')
+            # T-55: the "Begins with" lines are gone, so the two route buttons are what line up now.
+            begins = q.locator('.route .t46-go').evaluate_all('e => e.map(a => Math.round(a.getBoundingClientRect().y))')
             # The Mainframe card has a 1 px border and the Local card has none, so allow 1 px.
-            check('T-17: both "Begins with" lines sit at the same height at 1440 (within the 1 px border)', len(begins) == 2 and abs(begins[0] - begins[1]) <= 1, str(begins))
+            check('T-17: both route buttons\' tops sit within 1 px of each other at 1440 (T-55)', len(begins) == 2 and abs(begins[0] - begins[1]) <= 1, str(begins))
         else:
             check(f'T-17: route cards stack in one column at {w}', cards[0][0] == cards[1][0] and cards[0][1] < cards[1][1], str(cards))
         q.screenshot(path=f'{SHOTS}/t17-home-{w}.png', full_page=True)
@@ -2592,8 +2596,12 @@ def s_t_19():
     # (origin/main at 78bf1e6, the base T-24 was cut from). The T-24 block checks A1.
     T24_DONE = {'W29'}
     git23 = lambda f: _sp18.run(['git', 'show', '78bf1e632a752b8ea9ef89536e342bcf9ed90758:' + f], cwd=here, capture_output=True).stdout.decode('utf-8').replace('\r', '')
+    # T-55 takes W1's line off the home card; for that line, the page before T-55 is read from git
+    # (origin/main at af5670e, the base T-55 was cut from). The T-17 block checks it is gone.
+    T55_DONE = {'W1'}
+    git54 = lambda f: _sp18.run(['git', 'show', 'af5670e3e9aa6f5dcefe457f74f563af958ae947:' + f], cwd=here, capture_output=True).stdout.decode('utf-8').replace('\r', '')
     for wid, n, old, new, _o, _n in W19:
-        t = words19(git21(n + '.html') if wid in T22_DONE else git23(n + '.html') if wid in T24_DONE else src19[n])
+        t = words19(git21(n + '.html') if wid in T22_DONE else git23(n + '.html') if wid in T24_DONE else git54(n + '.html') if wid in T55_DONE else src19[n])
         check(f'T-19 {wid}: {n} has the new line exactly once', t.count(new) == 1, str(t.count(new)))
         if old in new:
             check(f'T-19 {wid}: on {n} the old words are only inside the new line', t.count(old) == 1, str(t.count(old)))
