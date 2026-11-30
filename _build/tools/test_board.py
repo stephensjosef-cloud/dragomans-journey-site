@@ -3,11 +3,15 @@
 
     python3 tools/test_board.py          (from _build/; needs git and node)
 
-1. tools/board_guard.py on the cases T-42 names: each of the 16 approved catch-up lines
-   PASS (on its own date, against shipped.json as it was before T-42 added them), and
-   every bad case FAIL. The deny file is written to a temp folder outside the repository;
-   its one word is made up.
-2. The voice checker's list rule, on its script in _build/voicecheck.html: two plain lists
+1. tools/board_guard.py on the cases T-42 names: each of the 16 approved catch-up lines,
+   read from T-42's own commit in their T-42 words, PASS (on its own date, against
+   shipped.json as it was before T-42 added them), and every bad case FAIL. The deny file
+   is written to a temp folder outside the repository; its one word is made up.
+2. The rewordings (T-54): T-43 reworded 8 approved lines on Nov 23 (6 from before T-42,
+   2 of T-42's 16), so today's shipped.json no longer holds T-42's words for them. They are
+   found as the entries in today's shipped.json that aren't in T-42's: there must be 8, and
+   each must PASS on its own date against today's shipped.json with only itself taken out.
+3. The voice checker's list rule, on its script in _build/voicecheck.html: two plain lists
    not marked, three clauses and three adjectives marked; the sample text marks as it did
    before T-42 except where the list rule changes it; and the headline words W1 to W3.
 Prints one line per case and exits 1 if any differs from what T-42 states.
@@ -22,6 +26,8 @@ import tempfile
 TOOLS = pathlib.Path(__file__).resolve().parent
 HERE = TOOLS.parent
 BASE = "273fa0d76862a4685194b9d91e5446b6266eec42"      # origin/main when T-42 was cut
+T42 = "2a274924ee7c4ef874c139609b1141f2ea8d755a"       # T-42's own commit: its 16 lines in their T-42 words
+T43 = "32a3365a4a59ca0b292585f0001343851ee21d5a"       # T-43's commit: reworded 8 approved lines on Nov 23
 bad = []
 
 
@@ -47,7 +53,8 @@ def guard_cases():
         before = tmp / "shipped-before.json"
         before.write_bytes(subprocess.run(["git", "show", f"{BASE}:_build/shipped.json"], cwd=HERE,
                                           capture_output=True, check=True).stdout)
-        now = json.loads((HERE / "shipped.json").read_text(encoding="utf-8"))["entries"]
+        now = json.loads(subprocess.run(["git", "show", f"{T42}:_build/shipped.json"], cwd=HERE,
+                                        capture_output=True, check=True).stdout.decode("utf-8"))["entries"]
         old = {(e["date"], e["project"], e["line"]) for e in json.loads(before.read_text(encoding="utf-8"))["entries"]}
         approved = [e for e in now if (e["date"], e["project"], e["line"]) not in old]
         line(len(approved) == 16, f"guard: 16 approved lines found in shipped.json ({len(approved)})")
@@ -75,6 +82,27 @@ def guard_cases():
                             "--project", "kids", "--line", "The cooking app now prints a week of lunches.", "--today", today],
                            capture_output=True, text=True, encoding="utf-8")
         line(r.returncode == 1 and "inside this repository" in r.stdout, "guard FAIL expected: a --deny file inside the repository")
+
+
+def rewording_cases():
+    # T-43 (T43 above) reworded 8 approved lines on Nov 23: 6 from before T-42 and 2 of T-42's 16.
+    # They are the entries in today's shipped.json that aren't in T-42's. Each one is checked on its
+    # own date against today's shipped.json with only that entry taken out.
+    with tempfile.TemporaryDirectory() as t:
+        tmp = pathlib.Path(t)
+        (tmp / "deny.txt").write_text("Marguerite\n", encoding="utf-8")       # a made-up name
+        at42 = json.loads(subprocess.run(["git", "show", f"{T42}:_build/shipped.json"], cwd=HERE,
+                                         capture_output=True, check=True).stdout.decode("utf-8"))["entries"]
+        was = {(e["date"], e["project"], e["line"]) for e in at42}
+        today = json.loads((HERE / "shipped.json").read_text(encoding="utf-8"))
+        reworded = [e for e in today["entries"] if (e["date"], e["project"], e["line"]) not in was]
+        line(len(reworded) == 8, f"guard: 8 lines reworded since T-42 found in shipped.json ({len(reworded)})")
+        for e in reworded:
+            rest = dict(today, entries=[x for x in today["entries"] if x is not e])
+            shipped = tmp / "shipped-without-one.json"
+            shipped.write_text(json.dumps(rest, ensure_ascii=False, indent=2), encoding="utf-8")
+            code, out = guard(tmp, e["date"], e["project"], e["line"], e["date"], shipped)
+            line(code == 0 and out == "PASS", f'guard PASS expected (reworded): {e["date"]} {e["project"]}: {e["line"]}  ->  {out}')
 
 
 HARNESS = r"""
@@ -161,6 +189,7 @@ def list_rule():
 if __name__ == "__main__":
     os.chdir(HERE)
     guard_cases()
+    rewording_cases()
     list_rule()
     print(f"{'ALL AS STATED' if not bad else str(len(bad)) + ' DIFFER'}")
     sys.exit(1 if bad else 0)
