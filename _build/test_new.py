@@ -1503,7 +1503,7 @@ def s_studio_log():
     # T-16 N3: the hero keeps only its first sentence; the meta description stays as it was, and
     # still names the album only while the album card shows (fix approved Nov 11, 2026).
     INTRO = "Everything I'm building right now, and the date each piece was finished."   # T-19 W27
-    HIDDEN_LEDE = "Everything I'm building right now, and the date each piece shipped. Apps, free tools and shirts, made with AI and a lot of real-phone testing. Get on a list and you hear first."
+    HIDDEN_LEDE = "Everything I'm building and the date each piece shipped: apps, free tools and shirts, made with AI and tested on real phones. Get on the list to hear first."   # T-51
     SHOWN_LEDE = "Everything I'm building right now, and the date each piece shipped. Apps, free tools, shirts and an album, made with AI and a lot of real-phone testing. Get on a list and you hear first."
     album_hidden = any(x['id'] == 'album' for x in gated_p)
     hero_p = q.locator('header p').last.inner_text().strip()
@@ -3609,10 +3609,13 @@ def s_t_22():
     SRC22 = {n: un23(un24(un25(un26(un30(urlopen(BASE + n).read().decode('utf-8').replace('\r\n', '\n'), n), n), n)), n) for n in ALL_HTML}   # T-26: the gallery out first   # T-23: its changes out (its block checks them); T-24: A1 to A7 read back as T-23's; T-25: its layout swaps out   # T-30: local's descriptions back
     OLD22 = {n: t21_file(n).decode('utf-8').replace('\r\n', '\n') for n in ALL_HTML}
 
-    K1_H1 = 'Forty reels, one engine.'
+    K1_H1 = 'One engine, built for forty reels.'   # T-51
     K1 = ("Every cooking class used to cost the program's creator an evening of editing. "
           "Now her phone clips go through an engine and come back as a finished reel in about four minutes.")
-    K1_TITLE = "Case study: forty reels, one engine · Dragoman's Journey"
+    # T-51: the page's lede keeps K1; its meta and og descriptions are Josef's shorter line.
+    K1_DESC = ("Every cooking class used to cost its creator an evening of editing. "
+               "Now her phone clips come back as a finished reel in about four minutes.")
+    K1_TITLE = "Case study: one engine, built for forty reels · Dragoman's Journey"   # T-51
     K2 = [('An evening', 'Editing each reel, before'), ('~4 min', 'Each reel now'), ('40', 'Reels in the series'), ('0', 'Posted without her yes')]
     K3_H = 'How it works'
     K3 = ("She films the class on her phone. The clips and the recipe card go through the engine. It finds the action, "
@@ -3620,7 +3623,7 @@ def s_t_22():
           "every reel after. Nothing posts until she says yes.")
     K4_LINE = "A 40-reel series for a children's nonprofit, cut by one engine."
     K4_ROWS = [('Editing each reel, before', 'An evening'), ('Now', '~4 min'), ('Reels in the series', '40'), ('Posted without their yes', '0')]
-    K5_TITLE = 'Forty reels, one engine.'
+    K5_TITLE = 'One engine, built for forty reels.'   # T-51
     K5_NOTE = 'Every note she gives becomes a rule the engine checks on every reel after, so nobody catches the same thing twice.'
     K5_SRC_NEW = ['Before the engine, she cut each class by hand. That took an evening.',
                   "The engine's own log for the August 2026 shoot: about four minutes from clips in to finished reel.",
@@ -3658,8 +3661,8 @@ def s_t_22():
     meta = lambda s, rx: (_re.search(rx, s) or [None, None])[1]
     check('T-22 K1: case-reels title follows the new h1 in the page\'s title pattern', meta(cr, r'<title>([^<]*)</title>') == K1_TITLE, str(meta(cr, r'<title>([^<]*)</title>')))
     check('T-22 K1: case-reels og:title is the title', _html.unescape(meta(cr, r'<meta property="og:title" content="([^"]*)"') or '') == K1_TITLE)
-    check('T-22 K1: case-reels meta description is the new line, both sentences', _html.unescape(meta(cr, r'<meta name="description" content="([^"]*)"') or '') == K1)
-    check('T-22 K1: case-reels og:description is the new line, both sentences', _html.unescape(meta(cr, r'<meta property="og:description" content="([^"]*)"') or '') == K1)
+    check('T-22 K1: case-reels meta description is the new line, both sentences', _html.unescape(meta(cr, r'<meta name="description" content="([^"]*)"') or '') == K1_DESC)   # T-51
+    check('T-22 K1: case-reels og:description is the new line, both sentences', _html.unescape(meta(cr, r'<meta property="og:description" content="([^"]*)"') or '') == K1_DESC)   # T-51
     check('T-22 K1: case-reels h1 is the new headline', [_re.sub(r'<[^>]+>', '', x) for x in _re.findall(r'<h1[^>]*>(.*?)</h1>', cr, _re.S)] == [K1_H1])
     check('T-22 K1: case-reels og:image is its own card', meta(cr, r'<meta property="og:image" content="([^"]*)"') == 'https://dragomansjourney.com/og/case-reels.png')
     card = urlopen(BASE + 'og/case-reels.png').read()
@@ -6195,7 +6198,7 @@ def _t33_checks(TB):
           len(ob) == 3 and nb[:3] == [ob[0], [ob[1][0].replace(T33_R8_OLD[2], T33_R8[2]), ob[1][1]], ob[2]], str(nb[:3])[:300])
     check('T-33 R8: "It won\'t take a broken entry, like a recipe with no photo," is still in the app offer',
           "It won't take a broken entry, like a recipe with no photo," in nb[1][0])
-    check('T-33: "Forty reels, one engine." is still on local.html', 'Forty reels, one engine.' in D['local.html'][1]['text'])
+    check('T-33: "One engine, built for forty reels." is still on local.html', 'One engine, built for forty reels.' in D['local.html'][1]['text'])   # T-51
 
     # ---- R4 (the proof card), R9 (four offers), R20 (local's tools), at 320, 390, 1024 and 1440.
     for w in (320, 390, 1024, 1440):

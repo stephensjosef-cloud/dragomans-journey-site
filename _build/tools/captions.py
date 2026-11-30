@@ -270,7 +270,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){MEM
 
 write(sys.argv[1], "captions.html",
       title="Caption Fitter",
-      description="A free check for reel captions: balanced line breaks, no stranded words, clear of each app's buttons, enough time to read, and a see-through PNG to drop on your video.",
+      description="A free check for reel captions: balanced line breaks, no stranded words, clear of each app's buttons, and a see-through PNG to drop on your video.",   # T-51 (Nov 29, 2026, Josef's pick): 160 characters or fewer
       kicker="Free tool",
       h1="Can people read the words on your video?",
       lede="Type the words that go on your video. See them on a phone, and find out if people can read them before they're gone.",

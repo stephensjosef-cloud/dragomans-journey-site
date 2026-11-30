@@ -417,6 +417,14 @@ t48('local.html', 'Each month you get one page showing what it did and anything 
 t48('local.html', '>One page you can read in a minute. It shows',
     '>With support, one page you can read in a minute. It shows', ref='R2b-3')
 
+# ---------------- T-51 (Nov 30, 2026, WORDS-1): Josef's four word picks from Nov 29 ----------------
+# Words exactly as approved. K5 above writes the Results reels card's title; these replace it, in the rendered
+# card and in the tab's embedded data, so a tap shows the same words. Each edit checks first that its new words
+# aren't already on the page (t48 above). The Exhibit D title and the Mainframe description change in plain.py
+# (W1-1, W1-3), the Mainframe bio in canvas/Mainframe.dc.html (W1-2), the case study in its template.
+t48('local.html', '>Forty reels, one engine.</h3>', '>One engine, built for forty reels.</h3>', ref='W1-4')
+t48('local.html', '"title": "Forty reels, one engine."', '"title": "One engine, built for forty reels."', ref='W1-5')
+
 # ---------------- write ----------------
 if problems:
     print('VOICE: %d edit(s) missed, nothing written:' % len(problems))

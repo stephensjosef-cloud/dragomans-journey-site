@@ -247,7 +247,8 @@ EDITS = [
      'One translation read the text with the wrong character set. Special characters in names and account numbers turned into junk, and nothing complained. The other translation flagged the character set as a question instead of guessing.'),
     ('The packed and binary fields were untouched, so the damage landed in exactly the fields nobody checks with arithmetic.',
      'The number fields were fine, so the damage landed in exactly the fields nobody checks with math.'),
-    ('One line in the ENVIRONMENT DIVISION.', 'One wrong line at the top of the program.'),
+    # T-51 W1-1 (Nov 29, 2026, Josef's pick): the Exhibit D title, as its tab label says it.
+    ('One line in the ENVIRONMENT DIVISION.', 'The wrong file setting.'),
     ('An early version of the fixture declared the input file LINE SEQUENTIAL. Both AIs honored the declaration, read packed bytes as text, and every field after the account type landed at the wrong offset. Correcting that one line moved both from unusable to substantially correct.',
      'An early version of my test program described the input file the wrong way. Both AIs believed it, read numbers as text, and every field after the account type landed in the wrong place. Fixing that one line took both from unusable to mostly correct.'),
     ('Both tools believed a declaration that was wrong. How accurate a migration comes out depends on the artifacts you hand the tool, which is why the Survey starts there.',
@@ -371,7 +372,8 @@ EDITS = [
      # T-48 D2 (Nov 24, 2026): small businesses only; nonprofits have their own short section on Local.
      'AI, made easy. Josef Stephens builds AI tools for Sonoma County small businesses, and proves COBOL migrations work for banks.'),
     ('An equivalence harness that runs the original and the migrated COBOL system over the same files and compares every byte they write, with evidence your auditors can rerun.',
-     'Moving off COBOL with AI? I build a tool that runs your old and new systems on the same real data, flags every difference, and gives your auditors proof they can check.'),
+     # T-51 W1-3 (Nov 29, 2026, Josef's pick): 160 characters or fewer, so search shows all of it.
+     'Moving off COBOL with AI? I build a tool that runs your old and new systems on the same real data and flags every difference, with proof auditors can check.'),
 
     # ---------------- Decoder page ----------------
     # The decoder's intro was rewritten here until T-18 (Nov 13, 2026), which put

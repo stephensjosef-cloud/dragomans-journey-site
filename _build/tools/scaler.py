@@ -244,7 +244,7 @@ render();
 
 write(sys.argv[1], "scaler.html",
       title="Recipe Scaler",
-      description="A free recipe scaler for classrooms, kitchens and events: paste any ingredient list, set grown-ups and kids, and get amounts you can actually measure, plus when to split into batches.",
+      description="A free recipe scaler for classrooms, kitchens and events: paste any ingredient list, set grown-ups and kids, and get amounts you can actually measure.",   # T-51 (Nov 29, 2026, Josef's pick): 160 characters or fewer
       kicker="Free tool",
       h1="Any recipe.<br>Any crowd.",
       lede="Paste a recipe and say who's eating. You get amounts you can actually measure.",

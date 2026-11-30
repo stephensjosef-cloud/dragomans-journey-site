@@ -6,7 +6,7 @@
     "h1": "Follow along<br>while I piece it together",
     "intro": "Everything I'm building right now, and the date each piece was finished.",
     "lede": "Everything I'm building right now, and the date each piece shipped. Apps, free tools, shirts and an album, made with AI and a lot of real-phone testing. Get on a list and you hear first.",
-    "lede_album_gated": "Everything I'm building right now, and the date each piece shipped. Apps, free tools and shirts, made with AI and a lot of real-phone testing. Get on a list and you hear first."
+    "lede_album_gated": "Everything I'm building and the date each piece shipped: apps, free tools and shirts, made with AI and tested on real phones. Get on the list to hear first."
   },
   "products": [
     {"id": "birdleague", "name": "Bird League", "status": "In testing on iPhone and Android", "kind": "My own app",
