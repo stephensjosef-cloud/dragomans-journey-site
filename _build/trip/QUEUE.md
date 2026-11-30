@@ -2035,13 +2035,42 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-51 · WORDS-1: Josef's four word picks · READY
+## T-51 · WORDS-1: Josef's four word picks · DONE (build)
 
 **Why:** Josef ruled on Nov 29, 2026 ("picks"): four lines on the live site said things the page or the record contradicts (Mainframe's Exhibit D title, the "since March" in the Mainframe bio, and "Forty reels, one engine." on Local and the reels case study), and six search descriptions ran past what Google shows. Every word is Josef's, approved line by line. A reader should never catch the site arguing with itself.
 
 **Done when:** the built pages at the repo root read exactly as Josef's WORDS-1 prompt says; the full build passes; every meta description is 160 characters or fewer; the only changed root files are mainframe.html, local.html, case-reels.html, captions.html, scaler.html, studio.html, work.html, llms.txt, sitemap.xml (lastmod lines) and the six share cards for those pages; this receipt is filled in; `trip/T-51` is pushed. main does not move.
 
-**Receipt:**
+**Receipt:** Nov 29, 2026 (Pacific). DONE (build), on branch `trip/T-51`, not on main. No Worker or Cloudflare work.
+
+- **Branch and commits:** `trip/T-51` from origin/main `acae980`. `2ca8684` queue item. `9b9f944` the work (sources, rebuilt root pages, three share cards, test_new.py's expected words). Then "T-51 receipt" (this text). main still `acae980`.
+- **Gates 0a to 0c PASS.** 0a: origin/main `acae980`. 0b: scratch worktree of origin/main built through step 6d; `out-themed/` equals that root on 72 of 75 files; the 3 Studio pages differ only in their build-day stamp (2026-11-29 against 2026-11-24); `out/og/` equals `og/`, 20 of 20. 0c: no origin/trip/T-51, so the branch was made from origin/main and the queue item committed.
+- **Where each line changed** (the last place that writes it):
+  - W1-1, Exhibit D title: `plain.py` (the edit that wrote "One wrong line at the top of the program."), comment names T-51. It is written into the page's tab data, the only place the title appears; the rendered panel opens on Exhibit A.
+  - W1-2, the Mainframe bio: `canvas/Mainframe.dc.html`, its only source (T-39 and T-41 edited the canvas the same way). No comment there, since it would land in the page.
+  - W1-3, Mainframe description: `plain.py` (the edit that wrote the old one), comment names T-51. `final.py` reads it into the page's structured data too, so it appears 3 times on the page.
+  - W1-4 and W1-5, Local's Results reels card title, rendered and in the tab data under "rc": new T-51 block in `voice2.py` after T-49, each edit checking first that it hasn't run.
+  - case-reels.html: h1, `<title>`, og:title, description and og:description in its template `_build/case-reels.html`. Its visible lede keeps the old two sentences.
+  - captions.html and scaler.html: `tools/captions.py` and `tools/scaler.py` (meta and og description come from one value).
+  - studio.html: `studio.json` "lede_album_gated", which only feeds the meta and og description (the hero shows "intro"), so nothing needed splitting.
+  - work.html: its template's `<meta name="description">`. Its og:description has other words and stays.
+- **Removed and added (INTENT RULE):**
+  - Removed, mainframe.html Exhibit D panel title: "One wrong line at the top of the program." The line wasn't at the top; its own tab label calls it the file setting. Added "The wrong file setting.": a mainframe reader who taps Exhibit D, to name the mistake the way the tab does.
+  - Removed, mainframe.html About: "and since March I've done it in public". The record argues with the date. Added "and I do it in public": the same reader sizing up who checks the work, with no date to catch.
+  - Removed, local.html Results reels card title, and case-reels.html h1, `<title>` and og:title: "Forty reels, one engine." The forty reels are planned, not made. Added "One engine, built for forty reels." and "Case study: one engine, built for forty reels · Dragoman's Journey": a small business owner reading the reels result or opening the case study, and a tab or shared link, to say what exists now.
+  - Removed, six meta descriptions over 160 characters (captions 167, case-reels 174, mainframe 168, scaler 183, studio 176, work 217). Added Josef's six lines: a stranger reading a search result or a shared link, to get the whole sentence before it is cut. Also og:description where it carried the same words (captions, case-reels, mainframe, scaler, studio). No page has twitter:description.
+  - Nothing else added or removed on any page.
+- **Share cards:** redrawn for captions (subhead now ends "clear of each app's buttons."), case-reels (new headline, subhead "Every cooking class used to cost its creator an evening of editing.") and studio (subhead "Everything I'm building and the date each piece shipped: apps, free tools and shirts."). Old cards kept aside outside the repo before the run. Mainframe, scaler and work keep their cards: og.py draws the same words for them (mainframe: "Moving off COBOL with AI?"; scaler: cut at the comma before "and get amounts"; work: its og:description), checked side by side.
+- **C1 PASS.** Full build (tool pages, steps 2 to 6d), `out-themed/` copied to the root (it carries `out/og/` as `og/`), og.py run, full rebuild, copied again: root equals `out-themed/` 75 of 75, `og/` equals `out/og/` 20 of 20. After the work commit, another full build gave the same 75 of 75.
+- **C2 PASS.** Meta descriptions, characters after decoding: briefing 138, call 131, captions 146, case-reels 139, checkup 144, comp3 156, index 125, local 157, mainframe 156, receipt 152, sample-blueprint 76, sample-report 75, scaler 150, shotlist 135, start 136, studio-birdleague 124, studio-deepcuts 46, studio 156, voicecheck 96, work 152. 404.html has none.
+- **C3 PASS.** Against the 0b baseline, changed root files: mainframe, local, case-reels, captions, scaler, studio, work `.html`, llms.txt, sitemap.xml (lastmod lines only: those seven pages and the two Studio product pages, now 2026-11-29), og/captions.png, og/case-reels.png, og/studio.png, plus studio-birdleague.html and studio-deepcuts.html by their build-day stamp line alone (the stamp carries a hash of the Studio JSON, which changed).
+- **C4 PASS.** Visible text (scripts and styles stripped) against the baseline: mainframe, the bio sentence only; local, the reels card title only; case-reels, the `<title>` and h1 only; captions, scaler, studio, work, studio-birdleague and studio-deepcuts unchanged. Raw diffs: the rest is the descriptions, Exhibit D's tab data, the reels tab data and the Studio stamp. Root pages and llms.txt, scripts included: "One wrong line at the top" 0, "since March" 0, "Forty reels" 0, "forty reels, one engine" 0.
+- **C5 PASS.** No em dash in any new line. Each new line found word for word: Exhibit D title 1 on mainframe; bio 1; "One engine, built for forty reels." 2 on local (card and tab data), 1 on case-reels; case study title 2; descriptions captions 2, case-reels 2, mainframe 3, scaler 2, studio 2, work 1.
+- **test_new.py (not run):** expected words updated: `HIDDEN_LEDE` (studio description); `K1_H1`, `K1_TITLE`, `K5_TITLE`; new `K1_DESC` for case-reels' meta and og description checks (`K1` keeps the old two sentences, which are still the page's visible lede); the T-33 check "One engine, built for forty reels." is still on local.html. `SHOWN_LEDE` (album shown) is unchanged, as is studio.json's "lede". Likely to fail for other reasons: T-22 "every other share card in og/ is byte for byte as at T-21" (captions and studio cards redrawn).
+- **Undo files holding an old line (not regenerated):** `t33_undo.json` ("Forty reels, one engine.", 4 lines), `t46_undo.json` ("One wrong line at the top of the program.", 4 lines). t34 and t35 hold none.
+- **Differed from this plan:** (1) Three cards redrawn, not six, because this machine's Pillow and FreeType space the letters differently from the machine that drew today's cards; a run here changed 17 of 20 cards whose words are the same. (2) Studio's "lede" (used only once the album card shows) still has the old 196-character line; if the album gate clears, the description goes back over 160 until Josef picks a line for it. (3) The work commit was made with the Los Angeles time zone, so its date (2026-11-29) matches the sitemap's lastmod and a rebuild after it changes nothing. (4) A few read-only commands at the start were chained with `&&` or `;` before the run settled.
+- **Not looked at: everything visual.** Pages changed: mainframe.html, local.html, case-reels.html (plus descriptions on captions, scaler, studio and work). Share cards changed: og/captions.png, og/case-reels.png, og/studio.png.
+- **Josef, by hand:** wait for Claude's look, then say push it in the Dragoman's Journey chat.
 
 ## T-50 · FIX-H1: the 54 bugs from H-01 · DONE (build)
 
