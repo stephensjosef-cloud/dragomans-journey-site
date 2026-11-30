@@ -28,7 +28,9 @@ characters. If no sentence ends that early, the page's og:description is tried
 the same way. If that fails too, the meta description is cut at the last comma,
 colon or semicolon under 110 and ends with a period. A first sentence that just
 repeats the headline is skipped.
-Free tool tag: every page linked from a card tagged "free" on work.html.
+Free tool tag: every page linked from a card tagged "free" (data-k) on work.html,
+plus a page linked from a card with "free" in data-also whose own built copy
+carries the "Free tool" kicker (T-52: today the recipe scaler).
 Every text color pair is checked against WCAG AA at the smallest size it is
 drawn (4.5:1 under 24px, 3:1 at 24px and up); the run stops if one falls short.
 """
@@ -119,12 +121,23 @@ def subhead(desc, og_desc, headline):
     return text[:marks[-1]].rstrip() + "."
 
 
+FREE_KICK = '<span class="kick">Free tool</span>'   # the kicker tools/chrome.py writes on a free tool
+
+
 def free_pages(out):
     t = (out / "work.html").read_text(encoding="utf-8")
     found = set()
-    for card in re.findall(r'<article class="card[^"]*" data-k="([^"]*)">(.*?)</article>', t, re.S):
-        if "free" in card[0].split():
-            found.update(re.findall(r'href="([a-z0-9-]+)\.html', card[1]))
+    for attrs, body in re.findall(r'<article class="card[^"]*"([^>]*)>(.*?)</article>', t, re.S):
+        a = dict(re.findall(r'\s(data-[a-z]+)="([^"]*)"', attrs))
+        k, also = a.get("data-k", "").split(), a.get("data-also", "").split()
+        links = re.findall(r'href="([a-z0-9-]+)\.html', body)
+        if "free" in k:
+            found.update(links)
+        elif "free" in also:
+            # T-52: a data-also card can link a non-tool page, like Local; the page's own kicker decides.
+            found.update(p for p in links
+                         if (out / f"{p}.html").exists()
+                         and FREE_KICK in (out / f"{p}.html").read_text(encoding="utf-8"))
     return found
 
 
