@@ -70,7 +70,7 @@ BLUEPRINT = "".join([
 REPORT = "".join([
     panel("THE ORDER TOOL · FIRST MONTH", "What it did", rows([
         ("Orders read", "212"), ("Sundays the bake sheet was ready by 6 PM", "4 of 4"),
-        ("Invoices drafted", "44"), ("Invoices sent without her yes", "0"),
+        ("Invoices drafted", "44"),   # T-51 WORDS-1b: "Invoices sent without her yes" off the scorecard
         ("Missed orders (2 the month before)", "1"),
         ("Brought in: orders that used to slip through", "4, about $310"),
     ])),

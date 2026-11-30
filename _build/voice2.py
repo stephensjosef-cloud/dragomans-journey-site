@@ -425,6 +425,20 @@ t48('local.html', '>One page you can read in a minute. It shows',
 t48('local.html', '>Forty reels, one engine.</h3>', '>One engine, built for forty reels.</h3>', ref='W1-4')
 t48('local.html', '"title": "Forty reels, one engine."', '"title": "One engine, built for forty reels."', ref='W1-5')
 
+# ---------------- T-51 (Nov 30, 2026, WORDS-1b): the "without her yes" row off the reels scorecard ----------------
+# Josef, Nov 29: a scorecard shows results a reader cares about; the promise that she approves every reel stays
+# in plain sentences ("nothing posts without your yes"). K5 above writes the row; this takes it out of the rendered
+# card and the tab's embedded data, so a tap shows the same four rows. Each removal checks first that it hasn't run.
+def t51_drop(page, old, ref):
+    if pages[page].count(old) == 0:
+        problems.append('%s %s: already applied  (%s)' % (ref, page, old[:80]))
+        return
+    text(page, old, '', ref)
+
+
+t51_drop('local.html', RC_ROW % ('Posted without her yes', '0'), ref='W1b-1')
+t51_drop('local.html', ', {"k": "Posted without her yes", "v": "0"}', ref='W1b-1')
+
 # ---------------- write ----------------
 if problems:
     print('VOICE: %d edit(s) missed, nothing written:' % len(problems))

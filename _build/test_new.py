@@ -934,7 +934,7 @@ TEXT_JS = '''(() => { const c = document.body.cloneNode(true); c.querySelectorAl
   return c.textContent.replace(/[\\s\\u00a0]+/g, ' ').trim() })()'''
 
 K5_ROWS = [('Editing each reel, before', 'An evening'), ('Engine time each reel', '~4 min'), ('Reels in the series', '40'),
-           ('Her notes it now checks on every reel', '3 of 3'), ('Posted without her yes', '0')]
+           ('Her notes it now checks on every reel', '3 of 3')]   # T-51 WORDS-1b: "Posted without her yes" row off
 stamp25 = lambda s: _re.sub(r'<!-- studio\.py \d{4}-\d\d-\d\d [0-9a-f]+ -->', '', _re.sub(r'data-built="\d{4}-\d\d-\d\d"', 'data-built=""', s))
 STAMP26 = r'<!-- studio\.py \d{4}-\d\d-\d\d [0-9a-f]+ -->'
 rb26 = lambda f: open(os.path.join(here, '..', f), 'rb').read().replace(b'\r\n', b'\n')   # a Windows checkout may hold CRLF
@@ -3616,7 +3616,7 @@ def s_t_22():
     K1_DESC = ("Every cooking class used to cost its creator an evening of editing. "
                "Now her phone clips come back as a finished reel in about four minutes.")
     K1_TITLE = "Case study: one engine, built for forty reels · Dragoman's Journey"   # T-51
-    K2 = [('An evening', 'Editing each reel, before'), ('~4 min', 'Each reel now'), ('40', 'Reels in the series'), ('0', 'Posted without her yes')]
+    K2 = [('An evening', 'Editing each reel, before'), ('~4 min', 'Each reel now'), ('40', 'Reels in the series')]   # T-51 WORDS-1b: "0 / Posted without her yes" box off
     K3_H = 'How it works'
     K3 = ("She films the class on her phone. The clips and the recipe card go through the engine. It finds the action, "
           "cuts the dead time and captions every step in her style. Every note she has given becomes a rule it checks on "
@@ -3679,7 +3679,7 @@ def s_t_22():
     # K2 and K3 on case-reels, read from the page.
     q = newpage(1440); q.goto(BASE + 'case-reels.html'); settle(q)
     stats = q.evaluate("[...document.querySelectorAll('.stats .stat')].map(s => [s.querySelector('b').textContent, s.querySelector('span').textContent])")
-    check('T-22 K2: case-reels has these four numbers, in this order, value then label', [tuple(x) for x in stats] == K2, str(stats))
+    check('T-22 K2: case-reels has these three numbers (T-51 WORDS-1b), in this order, value then label', [tuple(x) for x in stats] == K2, str(stats))
     h2s = q.evaluate("[...document.querySelectorAll('main h2')].map(h => h.textContent.trim())")
     check('T-22 K3: case-reels\' body is one section, then the closing call', h2s == [K3_H, 'Got a phone full of footage?'], str(h2s))
     sec = [back23(x) for x in q.evaluate("[...document.querySelector('section[aria-labelledby=c1] > div').children].map(e => e.tagName + ':' + e.textContent.replace(/\\s+/g, ' ').trim())")]   # T-23 K3b read as K3
@@ -3734,7 +3734,7 @@ def s_t_22():
         rc = rc22(q)
         check(f'T-22 K5: the Reels tab\'s title is the new one ({when})', rc['title'] == K5_TITLE, rc['title'])
         check(f'T-22 K5: the Reels tab\'s date label stays AUG 2026 ({when})', rc['date'] == 'AUG 2026', rc['date'])
-        check(f'T-22 K5: the Reels tab has these five rows, in this order, label then value ({when})', [(r[0], r[1]) for r in rc['rows']] == K5_ROWS, str(rc['rows']))
+        check(f'T-22 K5: the Reels tab has these four rows (T-51 WORDS-1b), in this order, label then value ({when})', [(r[0], r[1]) for r in rc['rows']] == K5_ROWS, str(rc['rows']))
         check(f'T-22 K5: every orange number in the Reels tab has a tap-to-see source ({when})', len(rc['rows']) == 5 and all(r[2] and r[3].strip() for r in rc['rows']), str(rc['rows']))
         check(f'T-22 K5: the Reels tab\'s sources are the three new ones word for word, then the kept ones for "3 of 3" and "0" ({when})',
               [r[3] for r in rc['rows']] == WANT_SRC, str([r[3] for r in rc['rows']]))
