@@ -2057,6 +2057,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-53 · PULL-1: the build log can take a line down · READY
+
+**Why:** Josef ruled on Nov 22 that the Studio build log publishes on its own, behind tight filters, and that "pull it" takes a line down. A nightly job will add lines with no one reading them first, so taking one down has to be one safe command, and a pulled line must never come back the next night. The pulled lines can be the very ones that shouldn't be public, so they live outside this public repo, like the deny list. Principle for judgment calls: fail closed, and never print or store a pulled or denied word inside the repo.
+
+**Done when:** `tools/board.py remove` takes one exact line off and rebuilds the Studio pages (or changes nothing and says why); `tools/board_guard.py --pulled <file>` refuses a line that matches a pulled one; tools/test_board.py covers both and passes; no page, shipped.json or share card changes; T-53's receipt is filled in; trip/T-53 is pushed. main does not move.
+
+**Receipt:**
+
+---
+
 ## T-52 · PILL-1: the scaler's share card gets its Free tool pill · DONE (build)
 
 **Why:** scaler.html calls itself a "Free tool" at the top of its page, but its share card has no "Free tool" pill while every other free tool's card does. A link someone shares should say the same thing the page says. The principle for judgment calls: the pill follows what the page itself claims, and nothing else on the site moves.
