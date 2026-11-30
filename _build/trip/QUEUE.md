@@ -2035,6 +2035,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-54 · BOARDTEST-1: the build log's test stops counting T-43's rewordings · READY
+
+**Why:** tools/test_board.py has failed on main since T-43. It finds T-42's 16 approved lines by comparing today's shipped.json against shipped.json before T-42, so T-43's 8 approved rewordings (6 of older lines) count as new: it finds 22, not 16. And the reworded 2026-10-27 kids line gets checked against its own old wording and fails as a repeat. PULL-1 (T-53) stops at its gate 0c until this passes. Principle for judgment calls: the test checks what T-42 stated, at T-42's own words, and checks T-43's rewordings separately; the filter itself does not change.
+
+**Done when:** python3 tools/test_board.py passes on trip/T-54 with every old case kept and 8 new ones; only _build/tools/test_board.py and _build/trip/QUEUE.md change; T-54's receipt is filled in; trip/T-54 is pushed. main does not move.
+
+**Receipt:**
+
+---
+
 ## T-52 · PILL-1: the scaler's share card gets its Free tool pill · DONE (build)
 
 **Why:** scaler.html calls itself a "Free tool" at the top of its page, but its share card has no "Free tool" pill while every other free tool's card does. A link someone shares should say the same thing the page says. The principle for judgment calls: the pill follows what the page itself claims, and nothing else on the site moves.
