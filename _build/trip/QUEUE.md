@@ -2035,13 +2035,25 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-54 · BOARDTEST-1: the build log's test stops counting T-43's rewordings · READY
+## T-54 · BOARDTEST-1: the build log's test stops counting T-43's rewordings · DONE (build)
 
 **Why:** tools/test_board.py has failed on main since T-43. It finds T-42's 16 approved lines by comparing today's shipped.json against shipped.json before T-42, so T-43's 8 approved rewordings (6 of older lines) count as new: it finds 22, not 16. And the reworded 2026-10-27 kids line gets checked against its own old wording and fails as a repeat. PULL-1 (T-53) stops at its gate 0c until this passes. Principle for judgment calls: the test checks what T-42 stated, at T-42's own words, and checks T-43's rewordings separately; the filter itself does not change.
 
 **Done when:** python3 tools/test_board.py passes on trip/T-54 with every old case kept and 8 new ones; only _build/tools/test_board.py and _build/trip/QUEUE.md change; T-54's receipt is filled in; trip/T-54 is pushed. main does not move.
 
-**Receipt:**
+**Receipt:** Nov 30, 2026 (Pacific). DONE (build), on branch `trip/T-54`, not on main. No Worker or Cloudflare work.
+
+- **Branch and commits:** `trip/T-54` from origin/main `c48a1ad`. `8b5448e` queue item. `beb3b91` the work ("T-54: BOARDTEST-1, build log test counts from T-42's own commit": _build/tools/test_board.py). Then "T-54 receipt" (this text). main still `c48a1ad`.
+- **Gates 0a to 0c PASS.** 0a: origin/main `c48a1ad`; no origin/trip/T-54. 0b: trip/T-54 cut from origin/main, queue item committed. 0c: 45 cases, 43 ok, 2 WRONG, exactly the two named: the 16-count line (found 22) and the 2026-10-27 kids PASS line (failed as a repeat of its own old wording).
+- **What changed in test_board.py:** new constants `T42` (2a27492, "T-42's own commit: its 16 lines in their T-42 words") and `T43` (32a3365) beside `BASE`. `guard_cases()` builds `approved` from T-42's shipped.json (git show) minus BASE's, not the working tree; every other line of it is as before, so the 16 are still checked on their own dates against shipped.json before T-42. New `rewording_cases()`, run after `guard_cases()`: finds the entries in today's shipped.json that aren't in T-42's, one case that there are exactly 8, then one case per line that it PASSes on its own date against a temp copy of today's shipped.json with only that entry taken out, same made-up deny word. Docstring: item 1 names T-42's own commit, new item 2 says what the rewording check does and why; old item 2 is now 3.
+- **C1 PASS (changed from 54 to 48 cases on Josef's word, Nov 30).** ALL AS STATED, 48 cases, every one ok. The plan's 54 counted 6 lines twice: of 0c's 22 "approved" lines, 6 were T-43's rewordings of lines from before T-42, and step 1 moves them out of the 16 loop into the new check (45 - 6 + 9 = 48). Against 0c, 36 case texts are the same; 9 differ: the count line (now 16 of 16) and the 8 rewordings, which now read "guard PASS expected (reworded)". The 2 T-42 lines T-43 reworded (2026-11-07 and 2026-11-09 kids) print in their T-42 words in the 16 loop and in their T-43 words in the new check. All 22 lines from 0c are still checked and pass.
+- **C2 PASS.** After the test run, git status showed only test_board.py modified, plus an untracked `_build/tools/__pycache__/` the run made, moved aside outside the repository. No change to shipped.json, studio.json, any studio*.html, any root file or og/.
+- **C3 PASS.** Against origin/main the only changed files are `_build/tools/test_board.py` and `_build/trip/QUEUE.md`.
+- **C4 PASS.** In the two changed files: no deny word but the test's own made-up one, no name but Josef's, no em dash.
+- **Words:** added no words a site reader sees (INTENT RULE).
+- **Look:** nothing visual changed (LOOK RULE).
+- **Differed from this plan:** (1) C1's count, 54 to 48, on Josef's word after the first run stopped at C1 (report in the project files under dragomans-journey/review/T-54). (2) `T43` is named in comments; the rewording check finds the 8 lines from T-42's file, as step 2 says, so it doesn't read T-43's commit. (3) One read-only command at the start (git status, remote, log) was chained with `&&`; every other command ran on its own.
+- **Josef, by hand:** nothing. Claude grades it, then push it in the Dragoman's Journey chat, then rerun PULL-1 as written.
 
 ---
 
