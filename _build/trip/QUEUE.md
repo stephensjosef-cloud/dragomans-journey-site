@@ -2035,6 +2035,14 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-51 · WORDS-1: Josef's four word picks · READY
+
+**Why:** Josef ruled on Nov 29, 2026 ("picks"): four lines on the live site said things the page or the record contradicts (Mainframe's Exhibit D title, the "since March" in the Mainframe bio, and "Forty reels, one engine." on Local and the reels case study), and six search descriptions ran past what Google shows. Every word is Josef's, approved line by line. A reader should never catch the site arguing with itself.
+
+**Done when:** the built pages at the repo root read exactly as Josef's WORDS-1 prompt says; the full build passes; every meta description is 160 characters or fewer; the only changed root files are mainframe.html, local.html, case-reels.html, captions.html, scaler.html, studio.html, work.html, llms.txt, sitemap.xml (lastmod lines) and the six share cards for those pages; this receipt is filled in; `trip/T-51` is pushed. main does not move.
+
+**Receipt:**
+
 ## T-50 · FIX-H1: the 54 bugs from H-01 · DONE (build)
 
 **Why:** the free tools are a stranger's first test of whether Josef's work holds up. The H-01 hunt (Nov 24, 2026, `_build/review/H-01.md`) found 54 bugs in the seven free tools, each with a repro that fails. Each one is fixed at its cause, so the tool tells the truth for every input; a tool never says something its result doesn't back up. The repros stay in `_build/review/H-01/` as regression tests.
