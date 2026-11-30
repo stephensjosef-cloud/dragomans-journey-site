@@ -2057,13 +2057,29 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-53 · PULL-1: the build log can take a line down · READY
+## T-53 · PULL-1: the build log can take a line down · DONE (build)
 
 **Why:** Josef ruled on Nov 22 that the Studio build log publishes on its own, behind tight filters, and that "pull it" takes a line down. A nightly job will add lines with no one reading them first, so taking one down has to be one safe command, and a pulled line must never come back the next night. The pulled lines can be the very ones that shouldn't be public, so they live outside this public repo, like the deny list. Principle for judgment calls: fail closed, and never print or store a pulled or denied word inside the repo.
 
 **Done when:** `tools/board.py remove` takes one exact line off and rebuilds the Studio pages (or changes nothing and says why); `tools/board_guard.py --pulled <file>` refuses a line that matches a pulled one; tools/test_board.py covers both and passes; no page, shipped.json or share card changes; T-53's receipt is filled in; trip/T-53 is pushed. main does not move.
 
-**Receipt:**
+**Receipt:** Nov 30, 2026 (Pacific). DONE (build), on branch `trip/T-53`, not on main. No Worker or Cloudflare work.
+
+- **Branch and commits:** `trip/T-53` from origin/main `5b59365` (T-54 receipt). `2f5f41b` queue item. `d92584f` the work ("T-53: PULL-1, board remove and pulled filter": tools/board.py, tools/board_guard.py, tools/test_board.py). Then "T-53 receipt" (this text). main still `5b59365`.
+- **First run:** stopped at gate 0c earlier on Nov 30, when tools/test_board.py failed on main (it counted T-43's rewordings as new lines). Nothing was pushed then. T-54 fixed the test; this is the rerun, cut fresh from origin/main.
+- **Gates 0a to 0c PASS.** 0a: origin/main `5b59365`, which contains `c48a1ad`; no origin/trip/T-53. 0b: trip/T-53 cut from origin/main, queue item added above T-52 and committed. 0c: tools/test_board.py on the untouched branch: ALL AS STATED, 48 cases.
+- **tools/board.py:** new subcommand `remove --date --project --line`. It finds the one entry whose date, project and stripped line all match exactly. No match: exit 1, "board.py: not in shipped.json", no file written. More than one match: exit 1, nothing written (see below). One match: takes it out, writes shipped.json with write_shipped(), runs build(), prints "board.py: removed <date> <project>: <line>". The keep-and-restore is now one helper, `put_back_on_failure()` (with `kept_paths()`), used by both add and remove. add and build behave as before. Docstring usage and command list updated.
+- **tools/board_guard.py:** new optional `--pulled <path>`. The file must be outside this repository; unreadable means FAIL; one `YYYY-MM-DD|<project>|<line>` per line, blank and # lines skipped, an empty file passes; a malformed line means FAIL with "the --pulled file has a line it can't read". A candidate whose date and project both match a pulled entry, or whose words overlap a pulled line's at 80% Dice, gets the one reason "matches a line that was pulled". Nothing from the file is ever printed. Without --pulled the guard runs exactly as before. Docstring updated.
+- **tools/test_board.py:** new section 4, R1 to R4 (board.py remove, in a scratch copy of the repository without .git) and P1 to P5 (--pulled, temp files outside the repository, made-up words only). The guard helper also takes --pulled and reads stderr.
+- **C1 PASS.** ALL AS STATED, 57 cases: the 48 from 0c plus R1 to R4 and P1 to P5. R2: 7 files (shipped.json and the Studio pages in _build/ and the root) byte for byte the same-day baseline after remove and add back. R3: the newest line 0 times in shipped.json and the root studio.html (1 before), the other 29 entries kept. R4: forced failure after build() wrote the _build/ pages, exit 1, every file as before.
+- **C2 PASS.** After the test runs, git status shows only the three tool files changed; no shipped.json, studio*.html, root file or og/ change. An untracked `_build/tools/__pycache__/` from the test runs was moved aside, not deleted.
+- **C3 PASS.** Against origin/main, changed files: _build/tools/board.py, _build/tools/board_guard.py, _build/tools/test_board.py, _build/trip/QUEUE.md. Nothing else.
+- **C4 PASS.** The 237 added lines: no em or en dash, no name, no deny or pulled word but the test's own made-up ones.
+- **Also checked by hand, outside the repository:** an empty --pulled file passes; a missing file or a folder given as --pulled fails with "can't be read".
+- **INTENT RULE:** added no words a site reader sees.
+- **LOOK RULE:** nothing visual changed. No root page or share card changed.
+- **Differed from this plan:** (1) remove refuses, with nothing written, when more than one entry matches after stripping, failing closed instead of guessing which to take. (2) The guard test helper now returns stdout and stderr together, so the R and P cases can check that nothing from a pulled file is printed anywhere; the old cases' results are unchanged. (3) P4 needs a pulled file inside a repository, so it runs the scratch copy's board_guard.py against a made-up file inside that copy, never inside this repository. (4) R3 is measured between the remove and the add back but printed after R2, so the cases print in order. (5) The first run, which stopped at 0c, chained a few commands with && and its queue commit with them; this run ran each command on its own.
+- **Josef, by hand:** nothing; Claude grades it, then push it in the Dragoman's Journey chat.
 
 ---
 
