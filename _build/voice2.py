@@ -554,6 +554,44 @@ t48('mainframe.html', (T57_ROW % ('briefing.html#ask=briefing', 'Request a brief
     (T57_ROW % ('briefing.html#ask=briefing', 'Request a briefing'))[1:]
     + '\n      <p style="margin: 0; padding: 14px 4px; font-size: 16px; color: #3A4252">The code and every miss, public since Aug 2026.</p>', ref='pull-5')
 
+# ---------------- T-58 (Dec 1, 2026, POLISH-1): Mainframe's notes start at 1 again ----------------
+# T-57 (F3) took note 1 out and started the list at 2, so a reader saw notes 2 to 6 and a missing 1. The list starts
+# at 1 now, and every note marker in the text moves down one to match (2 becomes 1, and so on). Each marker links
+# to its own note (#note-N on the note's <li>). Numbering and links only: no words change. It checks first that it
+# hasn't run, then each piece has to hit exactly as counted.
+def t58_notes(page, ref):
+    t = pages[page]
+    if 'id="note-1"' in t:
+        problems.append('%s %s: already applied  (note ids)' % (ref, page))
+        return
+    ol = '<ol start="2" style="flex: 999 1 640px;'
+    if t.count(ol) != 1:
+        problems.append('%s %s: %d matches, expected 1  (%s)' % (ref, page, t.count(ol), ol))
+        return
+    a = t.index(ol)
+    b = t.index('</ol>', a)
+    lis = t[a:b].count('\n      <li>')
+    body = t[a:b].replace('<ol start="2" style=', '<ol style=', 1)
+    n = [0]
+
+    def li(m):
+        n[0] += 1
+        return '\n      <li id="note-%d">' % n[0]
+    body = re.sub(r'\n      <li>', li, body)
+    sup = re.compile(r'(<sup style="[^"]*">)([2-9])(</sup>)')
+    head = t[:a]
+    found = sup.findall(head)
+    if lis != 5 or len(found) != 6 or sorted({int(x[1]) for x in found}) != [2, 3, 4, 5, 6]:
+        problems.append('%s %s: expected 5 notes and 6 markers (2 to 6), found %d notes and %s'
+                        % (ref, page, lis, [x[1] for x in found]))
+        return
+    head = sup.sub(lambda m: '%s<a href="#note-%d" style="color: inherit">%d</a>%s'
+                   % (m.group(1), int(m.group(2)) - 1, int(m.group(2)) - 1, m.group(3)), head)
+    pages[page] = head + body + t[b:]
+
+
+t58_notes('mainframe.html', ref='N1')
+
 # ---------------- write ----------------
 if problems:
     print('VOICE: %d edit(s) missed, nothing written:' % len(problems))

@@ -409,9 +409,16 @@ T46_CSS = ('<style>.t46-skip{position:absolute;left:12px;top:-200px;z-index:1000
            '.t46-skip:focus{top:12px}'
            '@media (max-width:699px){.djm.open .djm-links>a[style*="padding"]{justify-content:center!important;margin-top:8px}}'
            '</style>\n')
+# T-58 (POLISH-1, Dec 1, 2026): when the two route cards stack (one column), a card is as tall as its words, so each
+# button follows its pitch by the card's own 20px gap, as the Mainframe card's always did (T-57 left about 125px empty
+# under the Local card's pitch at phone widths). The grid makes two columns exactly when the section's content box is
+# 900px or wider (2 x 440 + 20), so a container query on that box switches at the same width, scrollbar or not.
+# Side by side, the cards keep their 520px floor and stretch to one height, so both buttons' tops stay level (T-55).
+T58_INDEX_CSS = ('section[aria-label="Routes"]{container-type:inline-size}'
+                 '@container (max-width:899.98px){.route{min-height:0!important}}')
 T46_INDEX_CSS = ('<style>.t46-cta{display:none}@media (max-width:759px){.t46-cta{display:flex}}'
                  '.route{position:relative}.t46-go::after{content:"";position:absolute;inset:0}'
-                 '.route .t46-go{text-align:center;justify-content:center}</style>\n')
+                 '.route .t46-go{text-align:center;justify-content:center}' + T58_INDEX_CSS + '</style>\n')
 T46_SKIP = '<a class="t46-skip" href="#main">Skip to content</a>\n'
 DARK_A = 'color:#C9D2CB;text-decoration:none'
 DARK_CALL = ('display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid #4C5F56;'

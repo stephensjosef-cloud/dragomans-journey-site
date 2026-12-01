@@ -5687,7 +5687,10 @@ T32_INK = 'rgb(23, 33, 43)'
 T32_ACCENT = ('rgb(232, 89, 43)', 'rgb(28, 95, 168)')   # the orange (kept, Josef Nov 19) and the Mainframe pages' blue
 T32_MF = ('mainframe.html', 'comp3.html', 'briefing.html')
 # The ring: page -> the words of the one element it sits around (T-32's Receipt lists the same).
-T32_RINGS = {'local.html': 'Start a Blueprint', 'checkup.html': 'Free 15-minute call'}
+# T-58 (POLISH-1): Local has no ring any more (a ringed $1,500 button first on the page read as pushy).
+T32_RINGS = {'checkup.html': 'Free 15-minute call'}
+# Pages Josef ruled ring-free though they have an accent button in the first screen (T-58): the first-button rule skips them.
+T58_NO_RING = ('local.html',)
 # The route: page -> the element each dashed line is drawn on.
 T32_ROUTES = {'local.html': ['#route ol', '.t32-rt'], 'mainframe.html': ['.t20-steps'], 'start.html': ['.t32-rt', '.t32-rl']}
 T32_AXE_VER = '4.10.3'
@@ -5910,7 +5913,7 @@ def _t32_checks(TB):
                     check(f'T-32: at {w}, {n}: the ring stays inside the page', r['box'][0] >= 0 and r['box'][2] <= w, str(r['box']))
             else:
                 check(f'T-32: at {w}, {n}: no ring', not L['rings'], str(L['rings']))
-            if h == 844:   # the rule, on a phone's first screen: the first accent-filled button fully in view gets the ring
+            if h == 844 and n not in T58_NO_RING:   # the rule, on a phone's first screen: the first accent-filled button fully in view gets the ring
                 check(f'T-32: {n}: the ringed element is its first accent-filled button in its first screen at 390 (none: no ring)', L['first'] == want, str([L['first'], want]))
             check(f'T-32: at {w}, {n}: every footer and closing call box that was dark is ink, and status pills are ink',
                   all(nw == T32_INK for ow, nw in zip(old['footers'] + old['calls'], L['footers'] + L['calls']) if t32_dark(ow))
