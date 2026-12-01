@@ -336,6 +336,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-57 · CONSOLIDATE-2: R-03's plan, as Josef ruled it · READY
+
+**Why:** the site grew page by page and a first-time visitor on a phone gets lost. Josef wants it impeccable, compelling and safe-feeling, and ruled R-03's plan (Dec 1, "yes to everything" on Claude's picks). Principle for judgment calls: fewer doors, each one clear; a stranger on a phone must always know where they are and what to tap next. Never trade trust for urgency.
+
+**Done when:** every ruled item below is built through the pipeline on trip/T-57; the four merged addresses still answer (each with a stub that forwards to its new spot); every check C1 to C10 passes; T-57's receipt is filled in; trip/T-57 is pushed. main does not move.
+
+**Receipt:**
+
+---
+
 ## T-56 · QUEUE-SLIM-1: the queue keeps open and recent items; history moves to archive files · DONE (build)
 
 **Why:** _build/trip/QUEUE.md is 568 KB (2,622 lines) and every site job opens it to add its item and fill its receipt, so each job pays to load finished history it never needs. Keep what a job needs (the rules, every item with an open gate, the three newest finished items), move the rest out word for word, and add a size check so it can't grow back. Principle for judgment calls: moving is never deleting, and no word of a moved item changes.
