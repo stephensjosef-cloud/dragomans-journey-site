@@ -336,6 +336,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-59 · NAV-1: one menu on every page, plus Josef's five fixes · READY
+
+**Why:** the live site has six different menus across its 18 pages (items appear and vanish by page, and the seven free tools have no place of their own), so a visitor never sees the same menu twice. Josef (Dec 1): "i dont want to lose any features, but what it really needs is a better navigational/menu system." Principle for judgment calls: one menu a stranger learns once and trusts everywhere; every place a visitor can reach today stays reachable; nothing is cut.
+
+**Done when:** every live page (not the four forwarding stubs) carries the same menu from one shared source; Josef's five fixes are built; checks C1 to C11 pass; T-59's receipt is filled in; trip/T-59 is pushed. main does not move.
+
+**Receipt:**
+
+---
+
 ## T-58 · POLISH-1: four small fixes from the T-57 walk · DONE (build)
 
 **Why:** Claude's walk of T-57 (Dec 1) found three things T-57 left behind and one older one that both reviewers saw. Principle for judgment calls: the page should look finished and calm; nothing on it should pressure a first-time visitor or look out of place. Change layout and numbering only; add no words.
