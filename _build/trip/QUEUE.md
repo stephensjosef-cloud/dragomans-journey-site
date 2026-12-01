@@ -336,13 +336,30 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-56 · QUEUE-SLIM-1: the queue keeps open and recent items; history moves to archive files · READY
+## T-56 · QUEUE-SLIM-1: the queue keeps open and recent items; history moves to archive files · DONE (build)
 
 **Why:** _build/trip/QUEUE.md is 568 KB (2,622 lines) and every site job opens it to add its item and fill its receipt, so each job pays to load finished history it never needs. Keep what a job needs (the rules, every item with an open gate, the three newest finished items), move the rest out word for word, and add a size check so it can't grow back. Principle for judgment calls: moving is never deleting, and no word of a moved item changes.
 
 **Done when:** QUEUE.md is under 120,000 bytes; every moved item sits word for word in _build/trip/QUEUE-archive-N.md, and QUEUE.md's new Archive section names which items each part holds; a proof script rebuilds the old QUEUE.md's items byte for byte, in their old order, from QUEUE.md plus the archive parts; _build/tools/test_queue.py passes and guards the size from now on; T-56's receipt is filled in; trip/T-56 is pushed. main does not move.
 
 **Receipt:**
+
+- **Date:** Nov 30, 2026 (Pacific). Branch `trip/T-56`, cut from origin/main at `7b6f74c` (T-55 receipt). Commits: `fd3a0e1` (T-56: QUEUE-SLIM-1, queue history moved word for word to archive files) and the T-56 receipt commit after it. main did not move.
+- **QUEUE.md:** 568,134 bytes and 2,622 lines before. 87,158 bytes and 472 lines at `fd3a0e1`; 90,781 bytes and 489 lines with this receipt.
+- **Archive parts** (each starts with the two-line move header and a blank line):
+  - `QUEUE-archive-1.md`: 140,073 bytes. T-01, T-02, T-11, T-08, T-09, T-16, T-17, T-18, T-19, T-20, T-21.
+  - `QUEUE-archive-2.md`: 146,515 bytes. T-22, T-23, T-24, T-25, T-26, T-27, T-29, T-30, T-31, T-32, T-33, T-34.
+  - `QUEUE-archive-3.md`: 138,063 bytes. T-35, T-36, T-37, T-38, T-39, T-40, T-41, T-42, T-43, T-44, T-45, T-52, T-51.
+  - `QUEUE-archive-4.md`: 59,041 bytes. T-50, T-49, T-48, T-47, T-46.
+- **Kept in QUEUE.md:** every GATED item (T-12, T-14, T-10, T-03, T-04, T-15, T-28, T-13, T-05, T-06, T-07) and the three newest finished ones (T-53, T-54, T-55), in their old order, plus this item above T-55. T-15's receipt, which README.md points at, stays here.
+- **C1 proof:** PASS. The new QUEUE.md without T-56, the Archive section and rule 8, plus each archive part without its first three lines, put back in the old order behind the old preamble, equals the old file byte for byte. Old SHA-256 `b3bd91ef86e566a7fd826f66f6a8c3bf8908fc425936f76e0d92eb551b5ed65a`, rebuilt SHA-256 `b3bd91ef86e566a7fd826f66f6a8c3bf8908fc425936f76e0d92eb551b5ed65a`. The preamble diff shows added lines only: house rule 8, a blank line, `## Archive`, a blank line and the four part lines. Nothing removed or changed.
+- **C2:** all 55 old `## T-` heading lines appear exactly once across QUEUE.md and the four parts; QUEUE.md also holds T-56.
+- **C3:** against origin/main the only changed files are `_build/trip/QUEUE.md`, `_build/trip/QUEUE-archive-1.md` to `-4.md` and `_build/tools/test_queue.py`. No root file, page, og/ or sitemap changed.
+- **C4:** `python3 tools/test_queue.py` PASS (run again after this receipt). `python3 tools/test_board.py` 57 of 57, ALL AS STATED. A copy outside the repo also showed test_queue.py exits 1 on each broken case: file too big, a part not listed, a T-number listed under the wrong part, a missing header, a heading in two files, a GATED item archived.
+- **C5:** no em dash and no name in the lines this job wrote (QUEUE.md's added lines, the archive headers, test_queue.py).
+- **Words:** added no words a site reader sees. **Look:** nothing visual changed.
+- **Differed from this plan:** (1) The old file holds 55 items, not 59: T-01 to T-55, each once, with no item past T-55. Its total (568,134 bytes) and preamble (2,263 bytes) match the plan, so the count in the plan was off, not main. C2's total is 55 for the same reason. (2) The new file came to 87,158 bytes before this receipt, below the plan's estimate of about 92,000. (3) Each shell command started with `cd` into the repository joined by `&&`, and one read-only check at the start chained git status, git branch and git log with `&&`. (4) To match the house format, small slices of the old file were printed: its first 2,400 bytes (the preamble and the start of T-01) and the ends of T-55, T-54 and T-07, never the whole file. (5) test_board.py's run left a `__pycache__` folder in `_build/tools/`; it was moved aside outside the repository. (6) test_queue.py finds the queue from its own location, so it also runs from the repository root.
+- **Josef, by hand:** nothing; Claude grades it, then push it in the Dragoman's Journey chat.
 
 ---
 
