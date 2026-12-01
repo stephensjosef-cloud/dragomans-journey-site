@@ -18,14 +18,18 @@ remove takes one entry out of shipped.json (T-53, "pull it"): the one whose date
        file it wrote is put back, by the same keep-and-restore as add. A line taken down
        for good belongs in the nightly job's pulled file too, outside this repository
        (tools/board_guard.py --pulled), so it can't come back the next night.
-build  rebuilds studio.html and every studio-<id>.html and writes them into _build/
-       (what tools/studio.py writes) and the repo root, byte for byte what the full
-       pipeline in _build/README.md would put there. It touches no other file.
+build  rebuilds studio.html and writes it into _build/ (what tools/studio.py writes)
+       and the repo root, byte for byte what the full pipeline in _build/README.md
+       would put there. It touches no other file. Since T-57 (Dec 1, 2026) no product
+       has a page of its own; the old studio-<id>.html addresses are stubs that forward
+       to Studio's cards (tools/moved.py), and build leaves them where they are.
+       Local's "things shipped since" line counts the same log, so it moves with the
+       next full build, not with this one.
 
 How: the full build runs dump.js (Node) and build.py for every page, then the passes.
 A Studio page doesn't need the first two: tools/studio.py writes it whole. So this runs
 studio.py, then on each Studio page only, the same code the passes run, in their order:
-  enhance.py  studio_steps(): the client name, the closing call box (studio.html), the
+  enhance.py  studio_steps(): the client name (T-57 took the closing call box off), the
               phone menu, the orange button contrast, the public email; its checks
   plain.py    apply(): every plain-words edit, in order
   intent.py, voice2.py   nothing (no edit names a Studio page; checked on every run)
@@ -86,7 +90,8 @@ def passes_leave_studio_alone():
 
 
 def studio_files(folder):
-    return sorted(p.name for p in pathlib.Path(folder).glob("studio*.html"))
+    import moved                       # T-57: the old product pages' stubs are not Studio pages
+    return sorted(p.name for p in pathlib.Path(folder).glob("studio*.html") if p.name not in moved.MOVED)
 
 
 def kept_paths():
@@ -114,7 +119,7 @@ def build():
     if sorted(pages) != studio_files(HERE) or sorted(pages) != studio_files(ROOT):
         raise SystemExit("board.py: the Studio pages changed (now " + ", ".join(pages) + "); a new or closed "
                          "product page needs the full build, its sitemap line and share card (_build/README.md)")
-    studio.main(str(HERE))                    # writes _build/studio.html and each studio-<id>.html
+    studio.main(str(HERE))                    # writes _build/studio.html
     token = final.CF_BEACON_TOKEN
     if token and not re.fullmatch(r"[A-Za-z0-9]+", token):
         raise SystemExit("board.py: CF_BEACON_TOKEN in final.py must be the token only")

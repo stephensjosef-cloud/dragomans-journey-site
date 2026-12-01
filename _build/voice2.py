@@ -436,6 +436,124 @@ def t51_drop(page, old, ref):
 t51_drop('local.html', RC_ROW % ('Posted without her yes', '0'), ref='W1b-1')
 t51_drop('local.html', ', {"k": "Posted without her yes", "v": "0"}', ref='W1b-1')
 
+# ---------------- T-57 (Dec 1, 2026, CONSOLIDATE-2): R-03's plan, as Josef ruled it ----------------
+# The words are R-03's (origin/review/R-03, _build/review/R-03.md, section 3d), word for word, except H1, which is
+# Josef's own wording (Dec 1). Each edit's id is R-03's. The honest pull lines are R-03 3f's moves 1, 2, 3 and 5.
+# Each edit checks first that it hasn't run (t48 and t51_drop above), then has to hit exactly once. The menu (M1 to
+# M4) and the home page's phone buttons (H2) are in final.py's T-46 step; the home photo in enhance.py; comp3 (C1)
+# and briefing (B1) in their templates; Work, Studio and the samples in their templates and tools.
+def t57_cut(page, start, end, ref):
+    """Take out everything from start up to (not including) end; each must be on the page once."""
+    t = pages[page]
+    if t.count(start) != 1 or t.count(end) != 1 or t.index(start) > t.index(end):
+        problems.append('%s %s: cut markers not found once, in order  (%s)' % (ref, page, start[:60]))
+        return
+    a = t.index(start)
+    pages[page] = t[:a] + t[t.index(end):]
+
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'tools'))
+import studio as t57_studio                 # move 1's number and date: the same count studio.html shows today
+
+# Home. H1 (Josef's wording), H3, H4, H5.
+t48('index.html',
+    "Hey, I'm Josef, your dragoman. That's the old word for the guide travelers trusted in a strange land. There's a lot of hype around AI. I'll show you, in plain words, what it can do for your business.",
+    "Hey, I'm Josef, your dragoman, the old word for a guide travelers trusted in a strange land. I build AI tools for small businesses around Sonoma County, and for banks moving off COBOL.",
+    ref='H1')
+t48('index.html', '>The first step is small and the price is fixed.<',
+    '>The first step is small and the price is agreed before it starts.<', ref='H3')
+t51_drop('index.html', ' Videos nobody edits, follow-ups nobody sends, the spreadsheet everyone avoids, the app you keep meaning to make.', ref='H4')
+t57_cut('index.html', '\n      <div style="display: flex; flex-direction: column; gap: 10px; max-width: 620px">\n        <span style="font-family: \'Newsreader\', Georgia, serif; font-weight: 300; font-size: clamp(28px, 3vw, 40px); line-height: 1.15; color: #E6E2D8">Dragoman <span class="pen">(n.)</span></span>',
+        '\n      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">', ref='H5')
+
+# Local. L1: the strip loses the COBOL row; Bird League's figure is Studio's own words (it may wrap, so no nowrap).
+t51_drop('local.html', '<div style="display: flex; justify-content: space-between; gap: 16px; align-items: baseline"><span style="color: #3E4640">A banking COBOL program, checked in public</span><span style="flex: 1; border-bottom: 1px dotted #A6AAA2; transform: translateY(-4px)"></span><strong style="font-weight: 700; color: #16201C; white-space: nowrap">2 AIs compared</strong></div>', ref='L1')
+t48('local.html', '<strong style="font-weight: 700; color: #16201C; white-space: nowrap">zero lines of code to start</strong>',
+    '<strong style="font-weight: 700; color: #16201C; text-align: right">In testing on iPhone and Android</strong>', ref='L1')
+# L5: "See all the work" moves under the strip. The strip takes the id "proof", so the hero's "See real results first"
+# and start.html's "see the receipts" still land on real results.
+t48('local.html', '      <!-- receipt -->\n      <figure class="rise3" style="margin: 0; justify-self: center; width: min(420px, 100%); transform: rotate(-1.6deg)">',
+    '      <!-- receipt -->\n      <div id="proof" class="rise3" style="justify-self: center; width: min(420px, 100%); display: flex; flex-direction: column; gap: 22px">\n'
+    '      <figure style="margin: 0; transform: rotate(-1.6deg)">', ref='L5')
+t48('local.html', '        </div>\n      </figure>\n    </div>\n  </div>\n</header>',
+    '        </div>\n      </figure>\n'
+    '      <p style="margin: 0; font-size: 19px; text-align: center"><a href="work.html" style="color: #F07A4E; white-space: nowrap">See all the work →</a></p>\n'
+    '      </div>\n    </div>\n  </div>\n</header>', ref='L5')
+# Move 1, right under the hero's price line: the number and date from studio.py's own count.
+T57_N, T57_SINCE = t57_studio.log_count()
+t48('local.html', '<p style="margin: 0; font-family: \'JetBrains Mono\', monospace; font-size: 13px; color: #93A39A">Two weeks · fixed price · the $1,500 comes off the price if you go ahead</p>',
+    '<p style="margin: 0; font-family: \'JetBrains Mono\', monospace; font-size: 13px; color: #93A39A">Two weeks · fixed price · the $1,500 comes off the price if you go ahead</p>\n'
+    '        <p style="margin: 0; font-size: 16px; color: #C9D2CB">%d things shipped since %s, each with its date. '
+    '<a href="studio.html" style="color: #F07A4E; white-space: nowrap">See the build log →</a></p>' % (T57_N, T57_SINCE), ref='pull-1')
+# L2.
+t48('local.html',
+    "It works great in the demo. A few weeks later it has stopped working, or it sounds like nobody you know, and nobody can say what it does anymore. So I build it and test it on your real work, the way you'll use it every day. Everything I build is intended to keep working long after the demo. With support, every month you get a one-page report you can read in a minute.",
+    "A few weeks after the demo, it has stopped working, or it sounds like nobody you know. So I build it and test it on your real work, the way you'll use it every day.",
+    ref='L2')
+# L3 and L4 (ruling 13: no Busywork project runs for a client today).
+t48('local.html',
+    "These three already run on real projects, so they're quick, and you don't pay me to start from scratch. If yours is something else, that starts with a Blueprint too.",
+    "Reels and apps already run on real projects, so they're quick, and you don't pay me to start from scratch.", ref='L3 L4')
+for line in ('Send your clips. Get a month of finished, captioned reels back.',
+             'What you teach or sell, in an app with your name on it.',
+             'The one task that eats your week, rebuilt to run on its own.'):
+    t51_drop('local.html', '\n        <p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.35">%s</p>' % line, ref='L3')
+# Moves 2 and 3: under each card's HOW YOU KNOW IT WORKS.
+T57_DATED = '\n        <p style="margin: 0; font-size: 16px; color: #3B4540">%s</p>'
+t48('local.html', 'the calls and bookings the reels bring in.</dd></div>\n        </dl>',
+    'the calls and bookings the reels bring in.</dd></div>\n        </dl>'
+    + T57_DATED % 'Running since Aug 2026: an evening of editing per reel, now about 4 minutes.', ref='pull-2')
+t48('local.html', 'before any family sees it.</dd></div>\n        </dl>',
+    'before any family sees it.</dd></div>\n        </dl>'
+    + T57_DATED % "In testing on the nonprofit's own phones since Nov 7, with over 700 tests.", ref='pull-3')
+# L5: the Results section, and the script that only it used (tap a number for its source).
+t57_cut('local.html', '<!-- ============ RECEIPTS ============ -->\n', '<!-- ============ THE ROUTE ============ -->', ref='L5')
+t57_cut('local.html', '  // 1. Tap a number on a receipt to see where it comes from.\n', '  // 3. The picker opens three more questions', ref='L5')
+# P3: the sample report is the last section of the sample Blueprint now.
+t48('local.html', '<a href="sample-report.html" style="color: #A93F17; font-weight: 600; white-space: nowrap">See a sample report →</a>',
+    '<a href="sample-blueprint.html#report" style="color: #A93F17; font-weight: 600; white-space: nowrap">See a sample report →</a>', ref='P3')
+# L6.
+t51_drop('local.html', ' Bird League, a competitive birding app, went from zero lines of code to real players in testing and an App Store submission.', ref='L6')
+t51_drop('local.html', " On my own time I've built a birding league, an indie game matchmaker and a detective game for birders.", ref='L6')
+# L7: "Bring the work", and its list form's script.
+t57_cut('local.html', '<!-- ============ DROP-IN HOURS ============ -->\n', '<!-- ============ FREE TOOLS ============ -->', ref='L7')
+t57_cut('local.html', '\n\n  // 4. Drop-in list.\n', '\n})();\n</script>\n</body>', ref='L7')
+# L8: the Free tools section becomes one link.
+t57_cut('local.html', '<section id="tools" aria-labelledby="tools-h"', '<section id="contact" aria-labelledby="contact-h"', ref='L8')
+t48('local.html', '<!-- ============ FREE TOOLS ============ -->\n',
+    '<!-- ============ FREE TOOLS ============ -->\n'
+    '<div id="tools" style="background: #F2EDE1">\n'
+    '  <p style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px) clamp(56px, 7vw, 88px); font-size: 19px">'
+    '<a href="work.html#free" style="color: #A93F17; font-weight: 600; white-space: nowrap">Try a free tool first →</a></p>\n'
+    '</div>\n\n', ref='L8')
+
+# Mainframe. F1 to F8, and move 5.
+t48('mainframe.html', '<a href="#correspondence" class="seal"', '<a href="briefing.html#ask=briefing" class="seal"', ref='F1')
+t48('mainframe.html', '>ACCTPROC · public run · Aug 2026<', '>ACCTPROC · made-up test program · Aug 2026<', ref='F2')
+t48('mainframe.html', '>Translating COBOL is nearly free now. Getting it wrong still costs what it always did.</h2>',
+    '>What AI changed about COBOL migrations</h2>', ref='F3')
+t48('mainframe.html',
+    '<p style="margin: 0">On February 23, 2026, an AI lab described Claude Code reading and translating COBOL, and IBM had its worst trading day since 2000.<sup style="font-size: 11px; color: #A93F17">1</sup> By then AWS was already offering its own mainframe transformation agent at no charge.',
+    '<p style="margin: 0">By February 2026, AI tools could read and translate COBOL, and AWS was offering its own mainframe transformation agent at no charge.',
+    ref='F3')
+# Note 1 goes; the list starts at 2, so the notes still match their numbers in the text (2 to 6).
+t51_drop('mainframe.html', '\n      <li>Market reaction to Anthropic\'s COBOL post, Feb 23, 2026. <a href="https://futurumgroup.com/insights/ibm-vs-anthropic-a-tale-of-the-cobol-modernization-tape/">Futurum Group</a>.</li>', ref='F3')
+t48('mainframe.html', '<ol style="flex: 999 1 640px;', '<ol start="2" style="flex: 999 1 640px;', ref='F3')
+t51_drop('mainframe.html', 'On a real mainframe, the records disagree. The code says one thing, the field layouts suggest another, the job setup a third, and the real data shows something else. ', ref='F4')
+t48('mainframe.html', 'Both got the hard technical parts right on the first try. The mistakes left over were the kind that look correct.',
+    'The mistakes they made were the kind that look correct.', ref='F5')
+t51_drop('mainframe.html', '\n      <p style="margin: 0; font-family: \'Newsreader\', Georgia, serif; font-style: italic; font-size: 20px; color: #12161F">Anyone who promises "100% equivalence" without this list is promising something no one can check.</p>', ref='F6')
+t48('mainframe.html', "I'm the one who checks what the veterans and the AIs both assume, and I do it in public, with my misses published next to my results.",
+    "I check what the veterans and the AIs both assume, in public, with my misses published next to my results.", ref='F7')
+T57_ROW = ('\n      <a href="%s" class="quiet" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 76px; '
+           'padding: 0 4px; border-bottom: 1px solid #12161F; color: #12161F; text-decoration: none; transition: background 160ms ease, color 160ms ease">'
+           '<span style="font-family: \'Newsreader\', Georgia, serif; font-size: 26px">%s</span><span aria-hidden="true" style="font-family: \'JetBrains Mono\', monospace">→</span></a>')
+t51_drop('mainframe.html', T57_ROW % ('briefing.html#ask=survey', 'Start a Survey'), ref='F8')
+t51_drop('mainframe.html', T57_ROW % ('comp3.html', 'Try the field decoder'), ref='F8')
+t48('mainframe.html', (T57_ROW % ('briefing.html#ask=briefing', 'Request a briefing'))[1:],
+    (T57_ROW % ('briefing.html#ask=briefing', 'Request a briefing'))[1:]
+    + '\n      <p style="margin: 0; padding: 14px 4px; font-size: 16px; color: #3A4252">The code and every miss, public since Aug 2026.</p>', ref='pull-5')
+
 # ---------------- write ----------------
 if problems:
     print('VOICE: %d edit(s) missed, nothing written:' % len(problems))

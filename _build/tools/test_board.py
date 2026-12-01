@@ -21,6 +21,9 @@
    studio.html and every other entry is still there; R4 a failure forced inside build()
    during remove puts every file back. P1 to P5: board_guard.py --pulled, with a temp pulled
    file outside the repository holding made-up lines only, and nothing from it printed.
+5. The moved addresses (T-57, Dec 1, 2026): S1 board.py build leaves each stub that
+   tools/moved.py lists at the repo root byte for byte, and each still forwards (meta refresh
+   0, canonical, noindex) to its new spot.
 Prints one line per case and exits 1 if any differs from what T-42 states.
 """
 import html
@@ -217,9 +220,23 @@ def pulled_cases(scratch_build):
              f"P5 a malformed pulled line: FAIL expected, nothing from it printed  ->  {out}")
 
 
+def stub_cases(b):
+    sys.path.insert(0, str(b / "tools"))
+    import moved
+    stubs = {f: (b.parent / f).read_bytes() if (b.parent / f).exists() else None for f in moved.MOVED}
+    code, out = board(b, "build")
+    kept = [f for f in stubs if stubs[f] is not None and (b.parent / f).read_bytes() == stubs[f]]
+    fwd = [f for f in kept if all(x in stubs[f].decode("utf-8") for x in (
+        f'<meta http-equiv="refresh" content="0; url={moved.MOVED[f][0]}">', '<link rel="canonical" ',
+        '<meta name="robots" content="noindex">'))]
+    line(code == 0 and len(kept) == len(stubs) == len(fwd) == 4,
+         f"S1 board.py build leaves the moved stubs: {len(kept)} of {len(stubs)} byte for byte, {len(fwd)} forward  ->  exit {code}")
+
+
 def take_down_cases():
     with tempfile.TemporaryDirectory() as t:
         b = scratch_repo(pathlib.Path(t) / "repo")
+        stub_cases(b)
         remove_cases(b)
         pulled_cases(b)
 

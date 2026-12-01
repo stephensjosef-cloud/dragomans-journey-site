@@ -391,12 +391,19 @@ def held_wraps(name, page):
 #    Free 15-min call), plus at most one page-specific link (Local: Start a Blueprint; Mainframe: its briefing
 #    button; start, comp3, briefing: their way back), and on phones the home page's Menu button (enhance.py's
 #    MENU_CSS, MENU_BTN, MENU_JS). Local's logo goes to index.html. The page you are on is marked aria-current.
+#    T-57 (R-03 M1 to M4, Josef ruled them Dec 1, 2026): Local and Mainframe lead the links on every page
+#    (T46_TOP); the three Mainframe pages drop Studio and the call and send The work to work.html#mainframe;
+#    Local drops its Start a Blueprint.
 #  - 3e: "Skip to content", first in the tab order, shown on focus, to <main id="main">. The links sit in a
 #    <nav> outside <main>; every h1 is inside <main>. Where the h1 sat in the same band as the nav (the dark-nav
 #    pages and Local), the band is split in two with the same background: the nav in <header>, the h1 in <main>.
 #  - 3c, 3d: the home page's phone buttons under the intro, and its route cards (a heading each, one link).
-T46_TOP = (('work.html', 'The work'), ('studio.html', 'Studio'), ('work.html#free', 'Free tools'))
+T46_TOP = (('local.html', 'Local'), ('mainframe.html', 'Mainframe'),          # T-57 M1: each route, one tap away
+           ('work.html', 'The work'), ('studio.html', 'Studio'), ('work.html#free', 'Free tools'))
 T46_CALL = 'Free 15-min call'
+# T-57 M2, M3: the three Mainframe pages keep one door (their briefing): no Studio, no call, and "The work"
+# goes to Work's Mainframe filter.
+T46_MF = ('mainframe.html', 'comp3.html', 'briefing.html')
 T46_CSS = ('<style>.t46-skip{position:absolute;left:12px;top:-200px;z-index:1000;display:inline-flex;align-items:center;'
            'min-height:48px;padding:0 18px;background:#17212B;color:#F7F9F3;font-weight:700;font-size:16px;text-decoration:none}'
            '.t46-skip:focus{top:12px}'
@@ -412,10 +419,11 @@ DARK_CALL = ('display:inline-flex;align-items:center;min-height:44px;padding:0 1
 LIGHT_A = 'color: #3A4252; text-decoration: none'
 LIGHT_CALL = ('display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #12161F; '
               'color: #12161F; text-decoration: none; font-weight: 600')
-T46_CURRENT = {'studio.html': 'studio.html', 'work.html': 'work.html', 'call.html': 'call.html'}
-DARK_PAGES = ('call.html', 'captions.html', 'case-reels.html', 'checkup.html', 'receipt.html', 'scaler.html',
+T46_CURRENT = {'studio.html': 'studio.html', 'work.html': 'work.html', 'call.html': 'call.html',
+               'local.html': 'local.html', 'mainframe.html': 'mainframe.html'}
+DARK_PAGES = ('call.html', 'captions.html', 'checkup.html', 'receipt.html', 'scaler.html',
               'shotlist.html', 'start.html', 'voicecheck.html', 'work.html',
-              'sample-blueprint.html', 'sample-report.html')   # T-47   # and every Studio page
+              'sample-blueprint.html')   # T-57: case-reels and sample-report are stubs now   # T-47   # and every Studio page
 
 
 def t46_menu():
@@ -429,7 +437,11 @@ def t46_links(name, a_style, call_style, ind, first='', last='', root=''):
 
     def a(href, text, style):
         return '<a href="%s%s" style="%s"%s>%s</a>' % (root, href, style, ' aria-current="page"' if href == cur else '', text)
-    items = ([first] if first else []) + [a(h, t, a_style) for h, t in T46_TOP] + [a('call.html', T46_CALL, call_style)]
+    if name in T46_MF:
+        top = [(h + '#mainframe' if h == 'work.html' else h, t) for h, t in T46_TOP if h != 'studio.html']
+        items = ([first] if first else []) + [a(h, t, a_style) for h, t in top]
+    else:
+        items = ([first] if first else []) + [a(h, t, a_style) for h, t in T46_TOP] + [a('call.html', T46_CALL, call_style)]
     return ind + ('\n' + ind).join(items + ([last] if last else []))
 
 
@@ -513,7 +525,7 @@ def t46_local(t, btn, js):
     new = t46_one(name, new, '<a href="#top" style="display: flex;', '<a href="index.html" style="display: flex;')
     new = t46_one(name, new, links[0], '\n      ' + btn + '\n      <div class="djm-links" id="djm-links" style="display: flex; flex-wrap: wrap; '
                   'align-items: center; gap: 10px 22px; font-size: 15px; font-weight: 500">\n'
-                  + t46_links(name, DARK_A, DARK_CALL, '        ', last=start[0]) + '\n      </div>')
+                  + t46_links(name, DARK_A, DARK_CALL, '        ') + '\n      </div>')   # T-57 M4: no Start a Blueprint here
     new = new[:-len('</nav>\n')] + '</nav>' + js + '\n'
     t = t[:nav_at] + t[nav_end:].lstrip('\n')
     band = ('<header style="position: relative; background: #0E1B17; color: #E9EEE9">\n'
@@ -530,14 +542,20 @@ def t46_index(t):
         raise ValueError('index.html: T-46 expected the header links once')
     t = t46_one(name, t, '<span class="djm-links" id="djm-links" ' + m[0] + '</span>\n  </header>',
                 '<nav aria-label="Main" class="djm-links" id="djm-links" ' + m[0] + '</nav>\n  </header>')
-    # 3c: under the intro, below 760 px, the call button and a small link to the work.
+    # T-57 M1: the home page's menu starts with the two routes, like every other page's.
+    t = t46_one(name, t, '<a href="work.html" style="color: #3A4252; text-decoration: none">The work</a>',
+                ''.join('<a href="%s" style="color: #3A4252; text-decoration: none">%s</a>' % (h, w)
+                        for h, w in T46_TOP[:2]) + '<a href="work.html" style="color: #3A4252; text-decoration: none">The work</a>')
+    # 3c: under the intro, below 760 px, a button for each route (T-57 H2: what happens next is picking your
+    # route; the call stays in the menu and on every route page).
     p = re.findall(r'(\n    <p style="margin: 0; max-width: 46ch;[^"]*">[^<]*</p>)\n  </header>', t)
     if len(p) != 1:
         raise ValueError('index.html: T-46 expected the intro paragraph once')
+    go = ('<a href="%s" style="display: inline-flex; flex: 1 1 240px; align-items: center; justify-content: center; '
+          'min-height: 52px; padding: 0 22px; background: #12161F; color: #F4F1EA; text-decoration: none; font-weight: 600">%s</a>')
     t = t46_one(name, t, p[0], p[0] + '\n    <div class="t46-cta" style="flex-wrap: wrap; justify-content: center; align-items: center; '
-                'gap: 12px 24px"><a href="call.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; '
-                'background: #12161F; color: #F4F1EA; text-decoration: none; font-weight: 600">' + T46_CALL + '</a>'
-                '<a href="work.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px">See the work</a></div>')
+                'gap: 12px; width: 100%; max-width: 520px">' + go % ('local.html', 'I run a small business →')
+                + go % ('mainframe.html', "I'm moving off COBOL →") + '</div>')
     # 3d: each route card's title is a heading; only its button is a link, stretched over the card.
     for href in ('local.html', 'mainframe.html'):
         cards = re.findall(r'<a href="%s" class="route" style="[^"]*">.*?\n    </a>' % re.escape(href), t, flags=re.S)
@@ -630,6 +648,13 @@ if __name__ == '__main__':
         if pages[name] != before[name]:
             (OUT / name).write_text(pages[name], encoding='utf-8')
     (OUT / 'llms.txt').write_text(llms, encoding='utf-8')
+    # T-57: the four moved addresses (tools/moved.py), written last so no menu, sitemap or llms.txt line reaches them.
+    import moved
+    for old in moved.MOVED:
+        if old in pages:
+            print('FINAL: %s is a page again; take it out of tools/moved.py first' % old)
+            sys.exit(1)
+        (OUT / old).write_text(moved.stub(old), encoding='utf-8')
     print('final: structured data on local.html and mainframe.html')
     if CF_BEACON_TOKEN:
         print('final: visit counter on %d pages (not %s)' % (len(pages) - len(NO_BEACON), ', '.join(NO_BEACON)))

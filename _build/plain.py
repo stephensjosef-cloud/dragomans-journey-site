@@ -342,7 +342,7 @@ EDITS = [
      'Two weeks, $1,500, and it comes off the build price. Or start with a free 15-minute call.'),
 
     # ---------------- Case study ----------------
-    ('CASE STUDY · REELS ENGINE · NONPROFIT', 'CASE STUDY · REELS · NONPROFIT'),
+    # 'CASE STUDY · REELS ENGINE · NONPROFIT': retired by T-57 P1 (case-reels.html moved into work.html's reel card).
     # 'Kept by the motion scan': retired by T-22 K2 (the stat is off case-reels).
     # "The Reels Engine. The clips go in...": retired by T-22 K3 ("What I built" is off case-reels).
     # 'becomes a rule the engine checks on every reel after.': retired by T-22 K3 ("The house rules" is off case-reels).

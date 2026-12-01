@@ -13,6 +13,11 @@
 # git-tracked .html files at the root, so a new page gets its line on its
 # own. index.html is left out (the "/" line covers it), and so is 404.html.
 # A 200 line serves the page at the short address; it does not redirect.
+# T-57 (R-03 P1, P2, P3, Josef ruled them Dec 1, 2026): four pages moved into
+# others. On GitHub Pages their old addresses are stubs that forward
+# (_build/tools/moved.py); here each gets two 301 lines, for the .html and
+# the short address, in place of its 200 line. Keep this list and moved.py
+# the same.
 # Fails loudly if dist/ would be empty or if anything from _build/ lands in it.
 set -eu
 
@@ -53,6 +58,17 @@ while IFS= read -r f; do
     '' | index.html | 404.html) continue ;;
   esac
   [ -f "dist/$f" ] || continue          # only pages that are published
+  case "$f" in
+    case-reels.html) to=/work.html ;;
+    studio-birdleague.html) to=/studio.html#birdleague ;;
+    studio-deepcuts.html) to=/studio.html#deepcuts ;;
+    sample-report.html) to=/sample-blueprint.html#report ;;
+    *) to= ;;
+  esac
+  if [ -n "$to" ]; then
+    printf '/%s %s 301\n/%s %s 301\n' "$f" "$to" "${f%.html}" "$to" >> dist/_redirects
+    continue
+  fi
   printf '/%s /%s 200\n' "${f%.html}" "$f" >> dist/_redirects
   pages=$((pages + 1))
 done <<EOF

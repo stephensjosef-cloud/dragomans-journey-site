@@ -34,17 +34,17 @@ Rules:
   subject "List: <product name>". That mailto is also the form's action, so
   the box still works with scripts off. Its count shows only at 10 or more.
 
-Product pages (T-09): each open product with a join list also gets
-studio-<id>.html: its name, status, what, proof, image, all of its log lines
-that show, and one join box with the line from its list ("line"). Its card
-links there ("More on <name>", T-16) and the page links back ("← The Studio"). A page whose product is gated or loses its list is deleted here. og.py, build.py (sitemap)
-and enhance.py all take the page list from product_pages().
+Product pages (T-09) are gone (T-57, Dec 1, 2026): Bird League and Deepcuts live on
+studio.html alone, their gallery blocks carrying ids (#birdleague, #deepcuts), their join
+boxes kept. The old studio-<id>.html addresses are stubs that forward there (tools/moved.py).
+product_pages() stays, empty, so og.py, build.py (sitemap), enhance.py and board.py, which
+take the page list from it, need no change. Nothing here deletes a file.
 
 Gallery (T-26): one section on studio.html, from studio.json's "gallery" and the
 images in _build/assets/gallery/ (see gallery()). T-29: it comes right after the
 build log, before the product cards. A gallery app with a "product" carries that
 product's card words at the top of its block (app_intro()), and the product gets no
-card on studio.html; its own page (studio-<id>.html) is unchanged.
+card on studio.html.
 
 Shelf (T-27): the ChuckleFits card's products, from that product's "shelf" in
 studio.json and the photos in _build/assets/shelf/ (see shelf()).
@@ -70,8 +70,6 @@ KEEP_DAYS = 120
 FIRST = 8
 COUNT_FROM = 10
 SITE_LABEL = "dragomansjourney.com"      # label for project "site": the site's own address
-MORE = "More on {name}"                  # a card's link to its product page (T-09, words T-16)
-BACK = "← The Studio"                    # a product page's link back to the Studio (T-16)
 ENDPOINT = "https://dj-intake.stephens-josef.workers.dev/"   # the intake Worker, same as start.html (T-10)
 JOINED = "You're on the list"            # a join box after the Worker says ok (T-10)
 
@@ -149,6 +147,21 @@ def short_date(d, today):
 
 def numbers(rows):
     return len(rows), min(r["day"] for r in rows)
+
+
+def count_since(rows, today):
+    """(n, "Oct 5"): the count over the build log and the day it counts from, the Monday of the
+    oldest line's week (T-48 E8). The one place both are worked out: studio.html's count (build())
+    and, T-57, Local's line "<n> things shipped since <date>" (log_count()), so the two can't drift."""
+    n, oldest = numbers(rows)
+    return n, short_date(monday(oldest), today)
+
+
+def log_count(today=None):
+    """count_since() for today's log, as studio.html shows it when built the same day."""
+    today = today or la_today()
+    studio, shipped = load()
+    return count_since(visible(studio, shipped, today), today)
 
 
 def t(s):
@@ -287,13 +300,9 @@ def filters(rows):
             + "\n      ".join(btns) + '\n    </div>'), order
 
 
-def page_slug(p):
-    """Each open product with a join list gets its own page (T-09). None for the rest."""
-    return f'studio-{p["id"]}.html' if p.get("gate") is None and p.get("list") else None
-
-
 def product_pages(studio):
-    return [(page_slug(p), p) for p in studio["products"] if page_slug(p)]
+    """T-57: no product has a page of its own any more (see the top of this file)."""
+    return []
 
 
 def join_button(p):
@@ -328,8 +337,6 @@ def product_card(p, wide=False):
             href = href.rstrip("/") + "/?" + p["link_tag"]
         arrow = "↗" if href.startswith("http") else "→"
         acts.append(f'<a class="go" href="{a(href)}">{t(p["link"]["label"])} {arrow}</a>')
-    if page_slug(p):
-        acts.append(f'<a class="go" data-page href="{page_slug(p)}">{t(MORE.format(name=p["name"]))} →</a>')
     if p.get("list"):
         acts += join_button(p)
     if acts:
@@ -488,11 +495,11 @@ JS_ON = "<script>document.currentScript.parentNode.classList.add('js')</script>"
 def build(studio, shipped, today):
     rows = visible(studio, shipped, today)
     assert rows, "shipped.json: nothing to show in the last 120 days"
-    n, oldest = numbers(rows)
+    n, since = count_since(rows, today)
     strip = (f'\n  <div class="stats" id="stats" data-built="{today.isoformat()}">'
              # T-48 E8 (Nov 24, 2026): "since" names the strip's first date, the Monday of the oldest line's week,
              # so the count and the chart's axis start on the same day.
-             f'\n    <p><strong>{n}</strong> {"thing" if n == 1 else "things"} finished since {short_date(monday(oldest), today)}</p>'
+             f'\n    <p><strong>{n}</strong> {"thing" if n == 1 else "things"} finished since {since}</p>'
              '\n  </div>')
     # T-42: every line is in the page and shows with scripts off; with scripts on, SCRIPT shows
     # the 8 newest (data-more marks the rest) and "See all" (hidden until then).
@@ -582,14 +589,12 @@ def gallery_products(studio):
 
 def app_intro(p):
     """T-29: the card's words, inside the app's gallery block, after its h3: the status pill,
-    the "what" line, the "proof" line (if any), the "More on <name>" link, then the join box,
+    the "what" line, the "proof" line (if any), then the join box,
     each exactly as the card wrote it (same markup, same join form)."""
     text = [f'<div class="meta"><span class="pill">{t(p["status"])}</span></div>',
             f'<p>{t(p["what"])}</p>']
     if p.get("proof"):
         text.append(f'<p class="proof"><strong>{t(p["proof"])}</strong></p>')
-    if page_slug(p):
-        text.append(f'<a class="go" data-page href="{page_slug(p)}">{t(MORE.format(name=p["name"]))} →</a>')
     out = ('\n      <div class="gprod">\n        <div class="gtext">\n          '
            + "\n          ".join(text) + '\n        </div>')
     if p.get("list"):
@@ -776,59 +781,6 @@ LOG_PHONE_CSS = r"""
 .loghead .stats strong{display:inline;font-size:clamp(38px,4.6vw,60px);margin-right:.18em}}
 """
 
-# T-44 (Nov 23, 2026): on a product page with a picture, the picture sits in its zoom link (tools/zoom.py), so the
-# link takes the picture's place in the grid and its 560px limit (the mark then sits on the picture's corner).
-PAGE_ZOOM_CSS = r"""
-.top>.zm{width:100%;max-width:560px}
-@media (min-width:800px){.top.has-log>.zm{grid-area:img}}
-"""
-
-PAGE_CSS = r"""
-.kick a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px}
-.kick a:hover{color:#E9EEE9}
-.hero-pill{align-self:flex-start;display:inline-flex;align-items:center;min-height:30px;padding:0 14px;border-radius:999px;background:#E9EEE9;color:#0E1B17;font-size:14px;font-weight:700}
-.top{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 40px;align-items:start}
-.top .proof{margin:0;font-size:clamp(20px,2vw,24px);line-height:1.4}
-.top img{width:100%;max-width:560px;height:auto;display:block;border:1.5px solid #CFC6B2;border-radius:2px;background:#F4EFE6}
-@media (min-width:800px){.top.has-img{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.top.has-log{grid-template-areas:'proof img' 'log img';grid-template-rows:auto 1fr}.top.has-log>.proof{grid-area:proof}.top.has-log>img{grid-area:img}.top.has-log>.sec{grid-area:log}}
-.log.solo li{grid-template-columns:5.5em minmax(0,1fr)}
-@media (max-width:760px){.log.solo li{grid-template-columns:4.2em minmax(0,1fr);gap:4px 12px}.log.solo .line{grid-column:auto}}
-.join{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:24px;max-width:560px}
-.join .acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
-"""
-
-
-def product_page(p, rows, today, stamp):
-    """One product's page (T-09): name, status, what, proof, image, its own log, one join box."""
-    parts = [stamp]
-    proof = f'<p class="proof"><strong>{t(p["proof"])}</strong></p>' if p.get("proof") else ""
-    img = (zoom.link(f'<img src="{a(p["image"])}" width="1200" height="1331" alt="{a(p["image_alt"] or "")}">',
-                     a(p["image"]))                         # T-44: tap to see it big
-           if p.get("image") else "")
-    mine = [r for r in rows if r["project"] == p["id"]]
-    log = ""
-    if mine:
-        items = "".join(log_item(r, today, label=False, front=i == 0) for i, r in enumerate(mine))
-        log = (f'\n  <section class="sec" aria-labelledby="log-h">'
-               f'\n    <h2 id="log-h" class="big">Shipped lately</h2>'
-               f'\n    <ol class="log solo" id="log">{items}\n    </ol>'
-               '\n  </section>')
-    # With an image and a proof line, the log joins them (T-20 F8), so on wide screens it
-    # fills the column under the proof line, beside the image.
-    beside = bool(proof and img and log)
-    if proof or img:
-        parts.append(f'\n  <div class="top{" has-img" if img else ""}{" has-log" if beside else ""}">'
-                     + (f'\n    {proof}' if proof else "") + (f'\n    {img}' if img else "")
-                     + (log.replace("\n  ", "\n    ") if beside else "") + '\n  </div>')
-    if log and not beside:
-        parts.append(log)
-    parts.append(f'\n  <section class="join panel" id="join">'
-                 f'\n    <div class="acts">{"".join(join_button(p))}</div>'
-                 f'\n    <p class="private">{t(p["list"]["line"])}</p>'
-                 '\n  </section>\n')
-    return "".join(parts)
-
-
 def main(out_dir):
     studio, shipped = load()
     today = la_today()
@@ -846,24 +798,6 @@ def main(out_dir):
           kicker="", h1=hero["h1"], lede=t(hero["intro"]),
           css=CSS + marks_css(shown) + LOG_PHONE_CSS + GALLERY_CSS + APP_CSS + WIDE_CSS + SHELF_CSS + zoom.CSS, body=stamp + body,
           script=SCRIPT + zoom.SCRIPT, more="")
-    # One page per open product with a join list (T-09). A page whose product
-    # closed or lost its list is removed, so it can't be copied into the site.
-    keep = set()
-    for slug, p in product_pages(studio):
-        keep.add(slug)
-        write(out_dir, slug,
-              title=t(p["name"]),
-              description=a(p["what"]),
-              kicker=f'<a href="studio.html">{t(BACK)}</a>',
-              h1=t(p["name"]),
-              badge=f'\n      <span class="hero-pill">{t(p["status"])}</span>',
-              lede=t(p["what"]),
-              css=CSS + marks_css([p["id"]]) + PAGE_CSS + (PAGE_ZOOM_CSS + zoom.CSS if p.get("image") else ""),
-              body=product_page(p, rows, today, stamp), script=JOIN_SCRIPT + (zoom.SCRIPT if p.get("image") else ""), more="")
-    for old in pathlib.Path(out_dir).glob("studio-*.html"):
-        if old.name not in keep:
-            old.unlink()
-            print("removed", old)
 
 
 if __name__ == "__main__":

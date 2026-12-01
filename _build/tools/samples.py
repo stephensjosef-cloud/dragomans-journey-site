@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
-"""Two sample pages (T-47, PROOF-1, Nov 24, 2026).
+"""The sample page (T-47, PROOF-1, Nov 24, 2026; one page since T-57, Dec 1, 2026).
 
     cd _build/tools && python3 samples.py ..
 
-Writes _build/sample-blueprint.html and _build/sample-report.html with the shared
-header and footer from chrome.py. One made-up bakery carried through the real
-Blueprint (Day 1, Day 7, Day 14) and its first monthly report. Every page says it
-is a sample and that the bakery and its numbers are made up. Linked from Local's
-"How it works" (voice2.py, P1-a and P1-b) and from each other. Not free tools:
-no "More free tools" line, not in chrome.TOOLS.
+Writes _build/sample-blueprint.html with the shared header and footer from chrome.py.
+One made-up bakery carried through the real Blueprint (Day 1, Day 7, Day 14) and, as
+its last section (id "report"), its first monthly report. The page says it is a
+sample and that the bakery and its numbers are made up. Linked from Local's "How it
+works" (voice2.py, P1-a and P1-b). Not a free tool: no "More free tools" line, not in
+chrome.TOOLS.
+
+T-57 (R-03 P3, Josef ruled it Dec 1): the sample report was its own page,
+sample-report.html, with the same bakery and the same closing block word for word.
+Its sections moved here under "Its first monthly report"; its h1, intro, the two
+links between the pages and its copy of the closing block went. The old address
+forwards here (tools/moved.py); the old page is in _build/retired/.
 """
 import html
 import pathlib
@@ -64,26 +70,26 @@ BLUEPRINT = "".join([
         + "<h3>Launch date</h3>" + p("The second Monday after she says go.")
         + "<h3>What it should save</h3>" + p("Most of her four hours on Sunday nights. The monthly report will show the real number.")
         + "<h3>If the answer had been no</h3>" + p("With five cafes or fewer, I'd have told her a free shared order form would do the job.")),
-    '<p class="next"><a href="sample-report.html">See the sample report from its first month →</a></p>',
 ])
 
-REPORT = "".join([
-    panel("THE ORDER TOOL · FIRST MONTH", "What it did", rows([
+# T-57 P3: the report is the page's last section, one panel under its own h2, its five parts as h3s.
+REPORT = '<section class="panel" id="report"><p class="day">THE ORDER TOOL · FIRST MONTH</p><h2>Its first monthly report</h2>' + "".join([
+    p("One page on the 1st of every month, from the tool's first month."),
+    "<h3>What it did</h3>", rows([
         ("Orders read", "212"), ("Sundays the bake sheet was ready by 6 PM", "4 of 4"),
         ("Invoices drafted", "44"),   # T-51 WORDS-1b: "Invoices sent without her yes" off the scorecard
         ("Missed orders (2 the month before)", "1"),
         ("Brought in: orders that used to slip through", "4, about $310"),
-    ])),
-    panel("", "Held for her", p(
+    ]),
+    "<h3>Held for her</h3>", p(
         "9 orders. Six were photos of handwritten notes, two asked for an item that isn't on the list yet, and one cafe wanted to change its standing order.",
-        "Most took her a minute or two.")),
-    panel("", "What it saved", p("Sunday nights went from about four hours of typing to about 25 minutes of checking.")),
-    panel("", "What broke, and how I fixed it", p(
+        "Most took her a minute or two."),
+    "<h3>What it saved</h3>", p("Sunday nights went from about four hours of typing to about 25 minutes of checking."),
+    "<h3>What broke, and how I fixed it</h3>", p(
         "On the 9th, one cafe started ordering from a new email address, and its order went missing for a day.",
-        "The cafe called, she filled it that afternoon, and I added the new address the same day.")),
-    panel("", "Next month", p("Two new cafes start on the 1st. They're set up already.")),
-    '<p class="next"><a href="sample-blueprint.html">See the plan this tool came from →</a></p>',
-])
+        "The cafe called, she filled it that afternoon, and I added the new address the same day."),
+    "<h3>Next month</h3>", p("Two new cafes start on the 1st. They're set up already."),
+]) + "</section>"
 
 PAGES = {
     "sample-blueprint.html": dict(
@@ -92,14 +98,7 @@ PAGES = {
         kicker="Sample · a made-up bakery",
         h1="A sample Blueprint",
         lede="This is what you'd hold on Day 14. The bakery is made up, and so are its numbers. The days and the steps are the real ones.",
-        body=BLUEPRINT),
-    "sample-report.html": dict(
-        title="Sample monthly report",
-        description="A sample of the one-page monthly report, for a made-up bakery's order tool.",
-        kicker="Sample · a made-up bakery",
-        h1="A sample monthly report",
-        lede="One page on the 1st of every month. This one is for the bakery's order tool after its first month. The bakery and its numbers are made up.",
-        body=REPORT),
+        body=BLUEPRINT + REPORT),
 }
 
 def build(out_dir):

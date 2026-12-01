@@ -780,9 +780,10 @@ def ck_test_url(body):
     return _re.sub(r"(\nvar CHECKUP_URL = )'[^']*';", r"\1'https://dj-checkup.test/';", body, count=1)
 
 SHARED = ('index', 'local', 'mainframe', 'work', 'comp3', 'shotlist', 'captions', 'receipt',
-          'scaler', 'start', 'call', 'case-reels', 'briefing', 'studio', 'checkup')
-# Plus a page per open Studio product with a join list (T-09).
-SHARED += tuple('studio-' + x['id'] for x in _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'studio.json'), encoding='utf-8'))['products']
+          'scaler', 'start', 'call', 'briefing', 'studio', 'checkup')   # T-57 P1: case-reels is a stub now
+# Plus a page per open Studio product with a join list (T-09). T-57 P2 (Dec 1, 2026): none any more; the old
+# addresses are stubs (tools/moved.py), so this adds nothing.
+SHARED += tuple('studio-' + x['id'] for x in [] and _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'studio.json'), encoding='utf-8'))['products']
                 if x.get('gate') is None and x.get('list'))
 # T-16: every header except the three Mainframe pages, which carry neither Studio nor Free tools.
 MAINFRAME_PAGES = ('mainframe', 'briefing', 'comp3')
@@ -796,6 +797,12 @@ def page_text(src):
     return _re.sub(r'\s+', ' ', _html.unescape(_re.sub(r'<[^>]+>', ' ', src)))
 
 ALL_HTML = [n + '.html' for n in SHARED] + ['404.html']
+# T-57 (Dec 1, 2026): the four moved addresses (tools/moved.py), each now a stub that forwards. Sections written before
+# T-57 that read case-reels.html, sample-report.html or a studio-<id>.html from the served site, or take the T-46 menu
+# back out through un46(), still expect the old pages and menu; T-57's receipt lists them.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools'))
+import moved as _moved57  # noqa: E402
+MOVED57 = tuple(_moved57.MOVED)
 here = os.path.dirname(os.path.abspath(__file__))
 
 STUDIO_J = _json.load(open(os.path.join(here, 'studio.json'), encoding='utf-8'))
@@ -828,7 +835,7 @@ def studio_log():
 sys.path.insert(0, os.path.join(here, 'tools'))
 import studio as _studio
 
-page_p = [x for x in open_p if x.get('list')]
+page_p = []   # T-57 P2 (Dec 1, 2026): no product has a page of its own; was [x for x in open_p if x.get('list')]
 wk = open(os.path.join(here, 'worker', 'intake.js'), encoding='utf-8').read()
 # Catch the fallback mailto instead of letting the browser open a mail app.
 CATCH_MAILTO = ("window.__mailto = []; document.addEventListener('click', function (e) {"
@@ -1268,8 +1275,9 @@ def s_free_tools_findable():
     sec = _re.search(r'<section id="tools".*?</section>', src, _re.S)
     sec = sec.group(0) if sec else ''
     check('local free tools section sits right before contact', bool(sec) and bool(_re.search(_re.escape(sec) + r'\s*<section id="contact"', src)))
-    check('local free tools heading', '>Free tools for your pile</h2>' in sec)
-    check(f'local free tools section links the {len(LINKED)} tools (the checkup only once it is live, T-20 F2)', sorted(_re.findall(r'href="([a-z]+\.html)"', sec)) == sorted(LINKED), sec[:200])
+    # T-57 L8 (Dec 1, 2026): Local's tools section is one line now, "Try a free tool first →" to work.html#free.
+    check('T-57 L8: local free tools is one link to work.html#free', 'Free tools for your pile' not in sec and _re.findall(r'href="([^"]+)"', sec) == ['work.html#free']
+          and 'Try a free tool first →' in sec, sec[:200])
     work = un21(urlopen(BASE + 'work.html').read().decode('utf-8'))   # T-21: compared without its line-breaking spans
     sec = un21(sec)
     for href, title in LINKED33.items():   # T-33 R21: the work page has no recipe scaler card
@@ -1651,7 +1659,7 @@ def s_studio_log():
 @section('studio-pages')
 def s_studio_pages():
     today, _hide, rows = studio_log()   # T-31: as T-08 built them (built here when T-09 runs alone)
-    check('one page per open product with a join list', [x['id'] for x in page_p] == ['birdleague', 'deepcuts'], str([x['id'] for x in page_p]))
+    check('T-57 P2: no product has a page of its own', [x['id'] for x in page_p] == [], str([x['id'] for x in page_p]))
     sitemap = urlopen(BASE + 'sitemap.xml').read().decode('utf-8')
     for x in STUDIO_J['products']:
         slug = f'studio-{x["id"]}.html'
@@ -1661,11 +1669,12 @@ def s_studio_pages():
             urlopen(BASE + slug); served = True
         except Exception:
             served = False
-        check(f'no page for {x["id"]} ({"gated" if x.get("gate") else "no join list"})', not served and slug not in sitemap)
+        check(f'no page for {x["id"]} ({"gated" if x.get("gate") else "no join list"}; T-57: an old address is only its stub)',
+              (not served or slug in MOVED57) and slug not in sitemap)
     q = newpage(1440); q.goto(UN29 + 'studio.html'); q.wait_for_timeout(300)   # T-29: the cards' links, as at T-27 (un29); the T-29 block checks the blocks'
     for x in open_p:
         mv =q.locator(f'#products article[data-id="{x["id"]}"] a[data-page]')
-        if x in page_p:
+        if x in page_p:   # T-57 P2: never; every card has no page link
             check(f'studio card {x["id"]} links "More on {x["name"]} →" to its page (T-16)',
                   mv.count() == 1 and mv.inner_text().strip() == f'More on {x["name"]} →' and mv.get_attribute('href') == f'studio-{x["id"]}.html')
         else:
@@ -1724,7 +1733,7 @@ def s_studio_pages():
     sj = _json.loads(_json.dumps(STUDIO_J))
     for x in sj['products']:
         x['gate'] = None
-    check('a product gets a page once its gate clears', [s for s, _ in _studio.product_pages(sj)] == ['studio-birdleague.html', 'studio-deepcuts.html', 'studio-album.html'])
+    check('T-57 P2: no product gets a page, gate or not', [s for s, _ in _studio.product_pages(sj)] == [])
 
 
 # ---------------- real join lists (T-10, Nov 11, 2026)
@@ -1918,7 +1927,8 @@ def s_checkup():
 def s_intent_pass_2():
     def text_of(src):
         return _html.unescape(_re.sub(r'<[^>]+>', ' ', _re.sub(r'<(script|style)\b.*?</\1>', ' ', src, flags=_re.S)))
-    T16_PAGES = ('index', 'studio', 'studio-birdleague', 'studio-deepcuts', 'work', 'shotlist', 'captions', 'receipt',
+    # T-57 P2 (Dec 1, 2026): studio-birdleague and studio-deepcuts are stubs now, so they're out of this list.
+    T16_PAGES = ('index', 'studio', 'work', 'shotlist', 'captions', 'receipt',
                  'scaler', 'checkup', 'local', 'mainframe', 'briefing', 'comp3')
     site = {n: urlopen(BASE + n + '.html').read().decode('utf-8') for n in SHARED + ('index',)}
 
@@ -1930,12 +1940,12 @@ def s_intent_pass_2():
     check('N5: the removed log lines are on no page', not any(g in text_of(s) for g in GONE for s in site.values()))
     check('N5: shipped.json no longer holds them', not any(g == e['line'] for g in GONE for e in SHIPPED_J['entries']) and len([e for e in SHIPPED_J['entries'] if e != T35_LOG]) == 12)   # T-22 K9 removed two lines; T-35's line left out
     check('N5: the Deepcuts line reads "Deepcuts got its new look."', any(e['line'] == 'Deepcuts got its new look.' and e['date'] == '2026-11-04' for e in SHIPPED_J['entries'])
-          and 'Deepcuts got its new look.' in text_of(site['studio']) and 'Deepcuts got its new look.' in text_of(site['studio-deepcuts']))
+          and 'Deepcuts got its new look.' in text_of(site['studio']))   # T-57 P2: studio-deepcuts is a stub
     RULE = 'A line stays only if a stranger can picture what changed: no build number without what a person can now do.'
     check('N5: the stranger rule ends shipped.json\'s _about and is in the README\'s "To log a ship" line',
           SHIPPED_J['_about'].endswith(RULE) and any(l.startswith('   To log a ship:') and RULE in l for l in open(os.path.join(here, 'README.md'), encoding='utf-8')))
     # N9: each product page's log is the JSON's, already checked above; and none of the removed lines.
-    for slug in ('studio-birdleague', 'studio-deepcuts'):
+    for slug in ():   # T-57 P2: the product pages are stubs
         check(f'N9: {slug} log follows shipped.json, without the removed lines', not any(g in text_of(site[slug]) for g in GONE))
 
     # N10 to N12: the work page.
@@ -1969,8 +1979,8 @@ def s_intent_pass_2():
         check(f'N10: the {f_} filter puts cards with and without a figure in one row', len(mixed) == 1, str(mixed))
         q.screenshot(path=f'{SHOTS}/t16-work-{f_}-1440.png', full_page=True)
     bl = q.locator('#cards .card.feature a.go')
-    check('N11: the Bird League card links "See Bird League →" to studio-birdleague.html', bl.count() == 1 and bl.inner_text().strip() == 'See Bird League →'
-          and bl.get_attribute('href') == 'studio-birdleague.html')
+    check('N11: the Bird League card links "See Bird League →" to studio.html#birdleague (T-57 P2)', bl.count() == 1 and bl.inner_text().strip() == 'See Bird League →'
+          and bl.get_attribute('href') == 'studio.html#birdleague')
     check('N11: "More about how I work" is gone', 'More about how I work' not in site['work'])
     check('N12: the cooking app card says "iPhone, iPad, Android and the web."', 'iPhone, iPad, Android and the web.</p>' in site['work']
           and 'iPhone, iPad and Android.</p>' not in site['work'])
@@ -2052,7 +2062,7 @@ def s_t_17():
         'V3 line': "First me, then you.",
         'V4 bold': "You never have to take my word for it.",
         'V4 line': "The checks stay with you, and you can run them again any time.",
-        'V5 bold': "The first step is small and the price is fixed.",
+        'V5 bold': "The first step is small and the price is agreed before it starts.",   # T-57 H3
         'V5 line': "And if you don't need me, I'll tell you. I sold insurance for years and learned to give the honest answer even when it cost me the sale.",
         'V6 bold': "What's yours stays yours.",
         'V6 line': "Your accounts, your data, and it's in the contract.",
@@ -2137,8 +2147,8 @@ def s_t_18():
     OLD = BASE + '__t17/'
     check('T-18: the T-17 pages can be read from git for comparison', t17_file('shotlist.html') is not None and t17_file('comp3.html') is not None)
     TOOLS6 = ('shotlist', 'captions', 'receipt', 'scaler', 'checkup', 'comp3')
-    MENU = ('index', 'work', 'call', 'case-reels', 'start', 'shotlist', 'captions', 'receipt', 'scaler', 'checkup',
-            'studio', 'studio-birdleague', 'studio-deepcuts')
+    MENU = ('index', 'work', 'call', 'start', 'shotlist', 'captions', 'receipt', 'scaler', 'checkup',
+            'studio')   # T-57: case-reels and the product pages are stubs
     # Built on Windows the pages end lines with CRLF and git holds LF, so compare without CR.
     new_src = {n: urlopen(BASE + n + '.html').read().decode('utf-8').replace('\r', '') for n in TOOLS6 + MENU}
     old_src = {n: t17_file(n + '.html').decode('utf-8').replace('\r', '') for n in TOOLS6 + MENU}
@@ -2413,7 +2423,9 @@ def s_t_18():
           return [...L.querySelectorAll('a')].map(a => [a.getAttribute('href'), a.textContent.trim()]) })()''')
     for n in MENU:
         # T-46 3b: every page's menu holds the home page's four links (start.html first goes back to the Local Route).
+        # T-57 M1: Local and Mainframe lead.
         want = ([['local.html', '← Back to the Local Route']] if n == 'start' else []) + [
+            ['local.html', 'Local'], ['mainframe.html', 'Mainframe'],
             ['work.html', 'The work'], ['studio.html', 'Studio'], ['work.html#free', 'Free tools'], ['call.html', 'Free 15-min call']]
         for w in (320, 390):
             q = newpage(w, 844); q.goto(BASE + n + '.html'); q.wait_for_timeout(300)
@@ -2941,7 +2953,7 @@ def s_t_20():
     check('T-20 F9: the orange "Start a Blueprint" button text is #0E1A17', q.evaluate("getComputedStyle([...document.querySelectorAll('a.btn-blaze')].find(a => a.textContent.includes('Start a Blueprint'))).color") == 'rgb(14, 26, 23)')
     q = newpage(1440); q.goto(BASE + 'scaler.html'); settle(q)
     check('T-20 F9: the struck-through "was" amounts are #6F736D', q.evaluate("getComputedStyle(document.querySelector('.was')).color") == 'rgb(111, 115, 109)')
-    for n in ('studio', 'studio-birdleague', 'studio-deepcuts'):
+    for n in ('studio',):   # T-57 P2: the product pages are stubs
         q = newpage(1440); q.goto(BASE + n + '.html'); settle(q)
         check(f'T-20 F9: the dates on {n} are #676D66', q.evaluate("getComputedStyle(document.querySelector('.log time')).color") == 'rgb(103, 109, 102)')
 
@@ -5942,8 +5954,7 @@ T33_R3 = ("I'm Josef. Hand me the work you never get to. If someone on your team
           "AI tool that does it instead, and I'll walk you through it in plain English. Nothing reaches your customers until a person "
           "has checked it.")
 T33_R4_ROWS = [('A 40-reel series for a nonprofit', '~4 min a reel'), ('A teaching app, iPhone, iPad, Android and web', 'Over 700 tests'),   # T-43: was '535 tests'
-               ('A birding league app, with real players in testing', 'zero lines of code to start'),   # T-46 4d: was 'A birding league with real players'
-               ('A banking COBOL program, checked in public', '2 AIs compared')]
+               ('A birding league app, with real players in testing', 'In testing on iPhone and Android')]   # T-57 L1: was 'zero lines of code to start'; the COBOL row is off Local's strip   # T-46 4d: was 'A birding league with real players'
 T33_R4_OLD = ("REAL RESULT KIDS' COOKING REELS A 40-reel series for a children's nonprofit, cut by one engine. Editing each reel, before "
               "An evening Now ~4 min Reels in the series 40 Posted without their yes 0 Client: a Sonoma County children's nonprofit")
 T33_R4 = 'REAL RESULTS BUILT WITH AI ' + ' '.join(k + ' ' + v for k, v in T33_R4_ROWS)
@@ -6206,7 +6217,7 @@ def _t33_checks(TB):
           len(ob) == 3 and nb[:3] == [ob[0], [ob[1][0].replace(T33_R8_OLD[2], T33_R8[2]), ob[1][1]], ob[2]], str(nb[:3])[:300])
     check('T-33 R8: "It won\'t take a broken entry, like a recipe with no photo," is still in the app offer',
           "It won't take a broken entry, like a recipe with no photo," in nb[1][0])
-    check('T-33: "One engine, built for forty reels." is still on local.html', 'One engine, built for forty reels.' in D['local.html'][1]['text'])   # T-51
+    check('T-57 L5: "One engine, built for forty reels." is off local.html (its Results section is cut)', 'One engine, built for forty reels.' not in D['local.html'][1]['text'])   # T-51
 
     # ---- R4 (the proof card), R9 (four offers), R20 (local's tools), at 320, 390, 1024 and 1440.
     for w in (320, 390, 1024, 1440):
@@ -7144,8 +7155,7 @@ def _t35_checks(TB):
     q = page35(390, 844)
     load(q, TB + 'local.html')
     L = q.evaluate(r"""() => [...document.querySelectorAll('#tools article')].map(a => [a.querySelector('h3').textContent.trim(), a.querySelector('a').getAttribute('href'), a.querySelector('a').textContent.trim()])""")
-    check('T-35: local.html: the voice checker shows first in "Free tools for your pile", named and linked as on the work page',
-          L[:1] == [['Voice checker', 'voicecheck.html', 'Check your words →']] and [x[0] for x in L] == ['Voice checker', 'Busywork receipt', 'Reel shot list', 'Caption fitter'], str(L))
+    check('T-57 L8: local.html lists no tool cards (one link to work.html#free)', L == [], str(L))
     q.screenshot(path=f'{SHOTS}/t35-local-390.png', full_page=True)
     q.close()
 

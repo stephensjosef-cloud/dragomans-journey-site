@@ -218,8 +218,14 @@ MT_SEP = 20     # px: wider than "&nbsp;·&nbsp;" at 15 px
 MT_PAD = 6      # px of room left of the column for a link's focus ring (3 px + 3 px offset)
 
 
+# T-57 T1 (R-03, Josef ruled it Dec 1, 2026): the "More free tools" line names every other tool page, the recipe
+# scaler included, last. TOOLS (the order local.html and work.html read) stays as it is.
+MORE_TOOLS_TOO = (("scaler.html", "Recipe scaler"),)
+
+
 def more_tools(slug):
-    names = [f'<a href="{href}">{NOWRAP}{name}</span></a>' for href, name in linked_tools() if href != slug]
+    names = [f'<a href="{href}">{NOWRAP}{name}</span></a>' for href, name in linked_tools() + MORE_TOOLS_TOO
+             if href != slug]
     sep = (f'<span style="display:inline-block;width:{MT_SEP}px;text-align:center;text-indent:0">'
            '&nbsp;·&nbsp;</span>')
     return (f'<span style="display:block;margin-left:-{MT_SEP}px;text-indent:{MT_SEP}px">'

@@ -113,6 +113,8 @@ html.zv-lock{overflow:hidden}
       </a>
       <button type="button" class="djm-btn" aria-expanded="false" aria-controls="djm-links">Menu</button>
       <div class="djm-links" id="djm-links" style="display:flex;flex-wrap:wrap;align-items:center;gap:18px;font-size:15px">
+        <a href="local.html" style="color:#4F5A63;text-decoration:none">Local</a>
+        <a href="mainframe.html" style="color:#4F5A63;text-decoration:none">Mainframe</a>
         <a href="work.html" style="color:#4F5A63;text-decoration:none" aria-current="page">The work</a>
         <a href="studio.html" style="color:#4F5A63;text-decoration:none">Studio</a>
         <a href="work.html#free" style="color:#4F5A63;text-decoration:none">Free tools</a>
@@ -143,13 +145,13 @@ html.zv-lock{overflow:hidden}
   </div>
 
   <div class="grid" id="cards">
-    <article class="card" data-k="video">
+    <!-- T-57 P1 (Dec 1, 2026): case-reels.html's story moved into this card, in its own words; the old address forwards to #reels -->
+    <article class="card" data-k="video" id="reels">
       <div class="tags"><span class="tag">Client</span><span class="tag">Reels</span></div>
       <!-- T-22 K6; T-23 L5 keeps "4 minutes." on one line; T-25 F1: "of editing," and "now about" are held too, so no line holds one word ("about 4 minutes." whole is wider than the card at 320 and 1440) -->
       <p class="num">An evening <span style="white-space: nowrap">of editing,</span> <span style="white-space: nowrap">now about</span> <span style="white-space: nowrap">4 minutes.</span></p>
       <h2>One engine for a planned <span style="white-space: nowrap">40-reel</span> series.</h2>
-      <p>A children's nonprofit used to spend an evening editing each class. Now the clips go through an engine and come back as finished, captioned reels. They approve every one.</p>
-      <a class="go" href="case-reels.html">Read the case study →</a>
+      <p>A children's nonprofit used to spend an evening editing each class. Now the clips and the recipe card go through an engine that finds the action and cuts the dead time. I choose the cuts, it captions every step in her style, and every mistake she has caught becomes a rule it checks on every reel after. Nothing posts until she says yes.</p>
     </article>
 
     <article class="card feature" data-k="apps">
@@ -158,7 +160,7 @@ html.zv-lock{overflow:hidden}
       <div class="tags"><span class="tag">My own build</span><span class="tag">App</span></div>
       <h2>Bird League</h2>
       <p>A competitive birding app I built from zero lines of code. It names birds from a photo or a song, has real players in testing, and sends sightings to eBird in one tap.</p>
-      <a class="go" href="studio-birdleague.html">See Bird League →</a>
+      <a class="go" href="studio.html#birdleague">See Bird League →</a>
       </div>
     </article>
 

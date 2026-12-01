@@ -197,5 +197,5 @@ write(sys.argv[1], "receipt.html",
       h1="Ring up your<br>busywork",
       lede="Tap the chores that eat your week. See what a year of them costs you.",
       css=CSS, body=BODY, script=SCRIPT, folds=True,
-      cta_h="Want the real numbers?", cta_p="The first step is me watching how the work actually gets done. Two weeks, $1,500, and it comes off the price if you go ahead.",
-      cta_href="start.html", cta_btn="Start a Blueprint →")
+      cta_h="Want the real numbers?", cta_p="The first step is me watching how the work actually gets done. Start with a free 15-minute call.",   # T-57 R1
+      cta_href="call.html", cta_btn="Free 15-minute call")

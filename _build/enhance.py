@@ -365,24 +365,7 @@ def fix_linkedin():
         p.write_text(t, encoding="utf-8")
 
 
-# T-23 L6: the Studio page ends with the work page's closing call box. It is not a copy
-# kept by hand: the box is lifted out of _build/work.html (the one source) at build time
-# and put at the end of studio.html's <main>, before plain.py, intent.py, voice2.py and
-# final.py run, so every later pass (the plain-words sentence, the button colour, the
-# no-wrap spans) treats both pages alike and they come out the same.
-CLOSING_CALL = re.compile(r'\n  <section aria-labelledby="next-h".*?</section>\n', re.S)
-
-
-def closing_call(t):
-    src = CLOSING_CALL.findall((HERE / "work.html").read_text(encoding="utf-8"))
-    assert len(src) == 1, "work.html: expected one closing call box"
-    assert 'id="next-h"' not in t, "studio.html already has a closing call box"
-    return rep(t, "\n</main>", "\n" + src[0].lstrip("\n").rstrip("\n") + "\n</main>")
-
-
-def add_closing_call():
-    p = OUT / "studio.html"
-    p.write_text(closing_call(p.read_text(encoding="utf-8")), encoding="utf-8")
+# T-23 L6 put work.html's closing call box at the end of studio.html too; T-57 (S1) took it off (Work has it).
 
 
 # T-25 F5: the closing call box (work.html's, which add_closing_call() sets on studio.html,
@@ -393,7 +376,7 @@ def add_closing_call():
 # One rule, written here once into the three pages; phones keep their one column.
 CALL_BOX_CSS = ('<style>@media (min-width:900px){section[aria-labelledby="next-h"],section[aria-labelledby="c7"]'
                 '{grid-template-columns:minmax(0,1fr) auto!important}}</style>\n')
-CALL_BOX_PAGES = {"work.html": "next-h", "studio.html": "next-h", "case-reels.html": "c7"}
+CALL_BOX_PAGES = {"work.html": "next-h"}   # T-57: the Studio's copy ("Yours could be next", S1) and case-reels (P1) are gone
 
 
 def balance(f, t):
@@ -430,10 +413,9 @@ def add_pages():
         mark = re.search(r"<!-- studio\.py (\S+) (\S+) -->", src.read_text(encoding="utf-8")) if src.exists() else None
         assert mark and mark.group(2) == STUDIO.fingerprint(), \
             f"{f} is older than studio.json or shipped.json: run  cd tools && python3 studio.py ..  first"
-    for f in ("comp3.html", "start.html", "briefing.html", "work.html", "case-reels.html", "call.html", "shotlist.html", "captions.html", "receipt.html", "scaler.html", "checkup.html", "voicecheck.html", "sample-blueprint.html", "sample-report.html") + STUDIO_PAGES:   # T-47: the two samples
+    for f in ("comp3.html", "start.html", "briefing.html", "work.html", "call.html", "shotlist.html", "captions.html", "receipt.html", "scaler.html", "checkup.html", "voicecheck.html", "sample-blueprint.html") + STUDIO_PAGES:   # T-47: the two samples
         (OUT / f).write_text(client((HERE / f).read_text(encoding="utf-8")), encoding="utf-8")
     add_zoom_work()
-    add_closing_call()
     balance_closing_call()
     if PHOTO.exists():
         shutil.copy(PHOTO, OUT / "josef.jpg")
@@ -465,6 +447,12 @@ def enhance_index():
     t = rep(t, '.route:hover{transform:translateY(-4px)}\n',
             '.route:hover{transform:translateY(-4px)}\n'
             '@media (max-width:699px){.rules{grid-template-columns:1fr!important}.rules>li{padding:24px 0!important;border-right:0!important}}\n')
+    # T-57 (Dec 1, 2026): Josef's face on the first screen, above the hero line, small and square, the 2px ink border
+    # of a card (DESIGN.md). A smaller copy of the About photo (tools/home_photo.py), so the first screen stays light.
+    t = rep(t, '<header style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) clamp(16px, 4vw, 48px) 24px; display: flex; flex-direction: column; gap: 22px; align-items: center; text-align: center">\n    <p ',
+            '<header style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) clamp(16px, 4vw, 48px) 24px; display: flex; flex-direction: column; gap: 22px; align-items: center; text-align: center">\n'
+            '    <img src="josef-home.jpg" alt="Josef Stephens" width="240" height="240" style="display: block; width: clamp(80px, 8vw, 112px); height: auto; border: 2px solid #12161F">\n    <p ')
+    shutil.copy(HERE / "assets" / "josef-home.jpg", OUT / "josef-home.jpg")
     p.write_text(t, encoding="utf-8")
 
 
@@ -576,8 +564,7 @@ def add_free_tools():
 
     # The three Mainframe pages (mainframe, briefing, comp3) keep their headers
     # without Studio and Free tools (T-16, Nov 12, 2026).
-    for f, last, style in (("call.html", "See the work", light), ("case-reels.html", "← All the work", light),
-                           ("start.html", "← Back to the Local Route", light)):
+    for f, last, style in (("call.html", "See the work", light), ("start.html", "← Back to the Local Route", light)):
         p = OUT / f
         t = p.read_text(encoding="utf-8")
         t = nav_pair(t, r'<a href="[a-z]+\.html" style="' + re.escape(style) + r'">' + re.escape(last) + '</a>',
@@ -609,7 +596,7 @@ MENU_JS = ("<script>(function(n){n.classList.add('djm');var b=n.querySelector('.
            "n.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}})"
            "})(document.currentScript.previousElementSibling)</script>")
 DARK_NAV = '<nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:26px 0">'
-MENU_PAGES = ("index.html", "work.html", "call.html", "case-reels.html", "start.html") + FREE_TOOLS + STUDIO_PAGES + ("sample-blueprint.html", "sample-report.html")   # T-47
+MENU_PAGES = ("index.html", "work.html", "call.html", "start.html") + FREE_TOOLS + STUDIO_PAGES + ("sample-blueprint.html",)   # T-47
 
 
 def add_phone_menu():
@@ -649,7 +636,7 @@ def phone_menu(f, t):
 # No word alone on a line (T-20 F5): the same rules tools/chrome.py gives the pages it
 # writes, once on each pipeline page, 404 included.
 WRAP_PAGES = ("index.html", "local.html", "mainframe.html", "comp3.html", "start.html", "briefing.html",
-              "work.html", "case-reels.html", "call.html", "404.html")
+              "work.html", "call.html", "404.html")
 
 
 def add_wrap():
@@ -953,8 +940,8 @@ def use_hello():
 # Share cards (T-01, Nov 9, 2026). tools/og.py draws them into assets/og/;
 # the tool pages get their tags from tools/chrome.py.
 OG_PAGES = ("index.html", "local.html", "mainframe.html", "comp3.html", "start.html", "briefing.html",
-            "work.html", "case-reels.html", "call.html")
-TOOL_PAGES = ("shotlist.html", "captions.html", "receipt.html", "scaler.html", "checkup.html", "voicecheck.html", "sample-blueprint.html", "sample-report.html") + STUDIO_PAGES   # T-47: the samples get their tags from chrome.py too   # tags from tools/chrome.py
+            "work.html", "call.html")
+TOOL_PAGES = ("shotlist.html", "captions.html", "receipt.html", "scaler.html", "checkup.html", "voicecheck.html", "sample-blueprint.html") + STUDIO_PAGES   # T-47: the samples get their tags from chrome.py too   # tags from tools/chrome.py
 
 
 def add_og():
@@ -988,8 +975,6 @@ def studio_steps(f, t):
     that does must be added here too (README step 4d says so)."""
     assert f in STUDIO_PAGES, f
     t = client(t)                                                 # add_pages()
-    if f in CALL_BOX_PAGES:
-        t = balance(f, closing_call(t))                           # add_closing_call(), balance_closing_call()
     t = phone_menu(f, rep(t, "</head>", MENU_CSS + "</head>"))     # add_phone_menu()
     assert t.count(CHROME.WRAP_CSS) == 1, "wrap rules in " + f    # add_wrap()
     t = contrast(t)[0]                                            # fix_contrast()
@@ -1018,6 +1003,6 @@ if __name__ == "__main__":
     fix_contrast()
     use_hello()
     add_og()
-    for f in ("index.html", "local.html", "mainframe.html", "comp3.html", "start.html", "briefing.html", "work.html", "case-reels.html", "call.html", "shotlist.html", "captions.html", "receipt.html", "scaler.html", "checkup.html", "voicecheck.html", "sample-blueprint.html", "sample-report.html") + STUDIO_PAGES:
+    for f in ("index.html", "local.html", "mainframe.html", "comp3.html", "start.html", "briefing.html", "work.html", "call.html", "shotlist.html", "captions.html", "receipt.html", "scaler.html", "checkup.html", "voicecheck.html", "sample-blueprint.html") + STUDIO_PAGES:
         assert "—" not in (OUT / f).read_text(encoding="utf-8"), "em dash in " + f
     print("enhanced")

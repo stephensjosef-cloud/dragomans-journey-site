@@ -359,7 +359,8 @@ def fonts(html):
 # 1440 x 900 view). Measured on the themed pages; the T-32 test checks each one against that rule.
 # page -> the exact start tag of the ringed element (it must occur exactly once).
 RINGS = {
-    'local.html': '<a href="start.html" class="btn-blaze" style="display: inline-flex; align-items: center; min-height: 44px;',   # the header's
+    # T-57 (M4): the header's "Start a Blueprint" is gone from Local, so the ring moves to the hero's.
+    'local.html': '<a href="start.html" class="btn-blaze" style="display: inline-flex; align-items: center; gap: 12px; min-height: 56px;',   # the hero's
     # In the first screen at 390 (its bottom at 802 of 844); below the fold at 1440. The page's only accent button.
     'checkup.html': '<a href="call.html" style="display:inline-flex;align-items:center;min-height:56px;padding:0 24px;background:#E8592B;',
 }
