@@ -1,0 +1,72 @@
+[Dragoman's Journey -> mainframe.html]
+
+[button: Menu]
+
+[← The Mainframe Route -> mainframe.html]
+[The work -> work.html]
+[Studio -> studio.html]
+[Free tools -> work.html#free]
+[Free 15-min call -> call.html]
+
+# Ask me about your system
+
+Tell me where the migration stands. I'll reply personally with what I'd look at first, and if it isn't a fit, I'll tell you who is.
+
+## What are you asking for?
+
+[button: A briefing call]
+
+[button: A quote for the Survey]
+
+## Who you are
+
+Your name [field: text]
+
+Work email [field: email]
+
+Institution [field: text]
+
+Role [field: text]
+
+## Your system
+
+Which programs (a rough description is enough) [field: text "For example: deposit interest"]
+
+Roughly how large
+
+[button: Under 100 programs]
+
+[button: 100 to 1,000]
+
+[button: Over 1,000]
+
+[button: Not sure]
+
+Where the migration stands
+
+[button: Exploring options]
+
+[button: Choosing a vendor or integrator]
+
+[button: Translation underway]
+
+[button: Running old and new side by side]
+
+## What worries you
+
+What you're least sure about
+[field: textarea "A field nobody can explain, a vendor's claim you can't check, an examiner's question you can't answer yet."]
+
+Please don't send source code or production data here. If we go ahead, we'll agree how it's shared.
+
+Phone, if you prefer a call
+
+[field: tel]
+
+[button: Send the request →]
+
+It comes straight to me. No mailing list.
+
+Dragoman's Journey · Santa Rosa, California
+
+[hello@dragomansjourney.com -> mailto:hello@dragomansjourney.com] · [707-394-8719 -> tel:+17073948719]

@@ -1,0 +1,80 @@
+[Dragoman's Journey -> index.html]
+
+[button: Menu]
+
+[The work -> work.html]
+[Studio -> studio.html]
+[Free tools -> work.html#free]
+[Free 15-min call -> call.html]
+
+Sample · a made-up bakery
+
+# A sample Blueprint
+
+This is what you'd hold on Day 14. The bakery is made up, and so are its numbers. The days and the steps are the real ones.
+
+DAY 1
+
+## What I saw
+
+The owner takes wholesale orders from 11 cafes. They come in by text, email and voicemail.
+
+Every Sunday night she types them all into a spreadsheet, then copies the totals onto a bake sheet for the morning crew. It takes her about four hours.
+
+Last month two orders slipped through, and one cafe opened without its croissants.
+
+DAY 7
+
+## The sample
+
+I built a working sample from four weeks of her real orders. It reads each order, adds it to the week and writes the bake sheet.
+
+She checked it against her own sheets, and they matched except for one order that came in as a photo of a handwritten note. The sample set that one aside for her to read.
+
+DAY 14
+
+## The plan
+
+### What I'll build
+
+One place for every order. By 6 PM each Sunday, the week's order list and Monday's bake sheet are ready.
+
+Anything it can't read goes to her first. Invoices are drafted for her, and none go out until she says yes.
+
+### What stays the same
+
+The cafes order the way they always have, by text, email or voicemail.
+
+### The price
+
+- The Build, fixed$3,600
+
+- Less the Blueprint−$1,500
+
+- Left to pay for the build$2,100
+
+- Optional support and the monthly report$750 a month
+
+### Launch date
+
+The second Monday after she says go.
+
+### What it should save
+
+Most of her four hours on Sunday nights. The monthly report will show the real number.
+
+### If the answer had been no
+
+With five cafes or fewer, I'd have told her a free shared order form would do the job.
+
+[See the sample report from its first month → -> sample-report.html]
+
+## Want a plan like this of your own?
+
+Two weeks, $1,500. Half after the Day 7 sample, and it comes off the price if you go ahead.
+
+[Start a Blueprint → -> start.html]
+
+Dragoman's Journey · Santa Rosa, California
+
+[hello@dragomansjourney.com -> mailto:hello@dragomansjourney.com] · [707-394-8719 -> tel:+17073948719]

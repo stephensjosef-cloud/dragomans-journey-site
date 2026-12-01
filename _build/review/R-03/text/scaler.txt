@@ -1,0 +1,58 @@
+[Dragoman's Journey -> index.html]
+
+[button: Menu]
+
+[The work -> work.html]
+[Studio -> studio.html]
+[Free tools -> work.html#free]
+[Free 15-min call -> call.html]
+
+Free tool
+
+# Any recipe.
+
+Any crowd.
+
+Paste a recipe and say who's eating. You get amounts you can actually measure.
+
+## Paste the ingredients
+
+Ingredients, one per line
+
+[field: textarea]
+
+One ingredient per line, any format: 1 1/2 cups, 1½ cups, 3 Tbsp, 200 g, 2 large eggs.
+
+Recipe serves [field: number "4"]
+
+Grown-ups [field: number "2"]
+
+Kids [field: number "20"]
+
+A kid counts as half a portion. Set grown-ups to the whole group if everyone eats like a grown-up.
+
+## What to measure
+
+Amount
+
+Ingredient
+
+Good to know
+
+[button: Copy the shopping list]
+
+[button: Print it]
+
+This scales amounts. It does not check allergens: a person who knows the kids does that.
+
+More free tools: [Website checkup -> checkup.html] · [Voice checker -> voicecheck.html] · [Busywork receipt -> receipt.html] · [Reel shot list -> shotlist.html] · [Caption fitter -> captions.html]
+
+## Built from a real kitchen
+
+This is one trick from a cooking app I'm building for a Sonoma County children's nonprofit. If your program has a binder of recipes or lessons, start with a free 15-minute call.
+
+[Free 15-minute call -> call.html]
+
+Dragoman's Journey · Santa Rosa, California
+
+[hello@dragomansjourney.com -> mailto:hello@dragomansjourney.com] · [707-394-8719 -> tel:+17073948719]

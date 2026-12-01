@@ -1,0 +1,53 @@
+[Dragoman's Journey -> index.html]
+
+[button: Menu]
+
+[The work -> work.html]
+[Studio -> studio.html]
+[Free tools -> work.html#free]
+[Free 15-min call -> call.html]
+
+Free tool
+
+# Can people read the words on your video?
+
+Type the words that go on your video. See them on a phone, and find out if people can read them before they're gone.
+
+## Your caption
+
+Caption text
+
+[field: textarea]
+
+How long is your clip? (1 to 60 seconds)
+
+[field: number "7.5"]
+seconds
+
+[button: Change how it looks]
+
+## Why
+
+## Your caption, split up
+
+[button: Save this caption as an image]
+
+[button: Save all of them]
+
+[button: Copy the text]
+
+This picture is see-through except for your words. Lay it over your video in CapCut or the Instagram editor and the words land right where you see them here.
+
+Covered by the app's buttons and text (approximate)
+
+More free tools: [Website checkup -> checkup.html] · [Voice checker -> voicecheck.html] · [Busywork receipt -> receipt.html] · [Reel shot list -> shotlist.html]
+
+## Rather hand it off?
+
+Captions are one step of the reels I make for local businesses. Start with a free 15-minute call.
+
+[Free 15-minute call -> call.html]
+
+Dragoman's Journey · Santa Rosa, California
+
+[hello@dragomansjourney.com -> mailto:hello@dragomansjourney.com] · [707-394-8719 -> tel:+17073948719]

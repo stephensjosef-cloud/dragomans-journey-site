@@ -1,0 +1,60 @@
+[Dragoman's Journey -> index.html]
+
+[button: Menu]
+
+[The work -> work.html]
+[Studio -> studio.html]
+[Free tools -> work.html#free]
+[Free 15-min call -> call.html]
+
+Sample · a made-up bakery
+
+# A sample monthly report
+
+One page on the 1st of every month. This one is for the bakery's order tool after its first month. The bakery and its numbers are made up.
+
+THE ORDER TOOL · FIRST MONTH
+
+## What it did
+
+- Orders read212
+
+- Sundays the bake sheet was ready by 6 PM4 of 4
+
+- Invoices drafted44
+
+- Missed orders (2 the month before)1
+
+- Brought in: orders that used to slip through4, about $310
+
+## Held for her
+
+9 orders. Six were photos of handwritten notes, two asked for an item that isn't on the list yet, and one cafe wanted to change its standing order.
+
+Most took her a minute or two.
+
+## What it saved
+
+Sunday nights went from about four hours of typing to about 25 minutes of checking.
+
+## What broke, and how I fixed it
+
+On the 9th, one cafe started ordering from a new email address, and its order went missing for a day.
+
+The cafe called, she filled it that afternoon, and I added the new address the same day.
+
+## Next month
+
+Two new cafes start on the 1st. They're set up already.
+
+[See the plan this tool came from → -> sample-blueprint.html]
+
+## Want a plan like this of your own?
+
+Two weeks, $1,500. Half after the Day 7 sample, and it comes off the price if you go ahead.
+
+[Start a Blueprint → -> start.html]
+
+Dragoman's Journey · Santa Rosa, California
+
+[hello@dragomansjourney.com -> mailto:hello@dragomansjourney.com] · [707-394-8719 -> tel:+17073948719]

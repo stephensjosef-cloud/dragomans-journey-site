@@ -1,0 +1,56 @@
+[Dragoman's Journey -> index.html]
+
+[button: Menu]
+
+[The work -> work.html]
+[Studio -> studio.html]
+[Free tools -> work.html#free]
+[Free 15-min call -> call.html]
+
+[← The Studio -> studio.html]
+
+# Bird League
+
+In testing on iPhone and Android
+
+Fantasy sports for birders. Draft real species, then score points against your league each week by finding them in the wild.
+
+It names birds from a photo or a song, and sends sightings to eBird in one tap.
+
+[picture: Then: the first Bird League build, naming birds by sound with mock data. Now: the Log screen, which identifies a bird by sound or photo. -> bird-league-then-now.jpg]
+
+## Shipped lately
+
+- Nov 21Bird League players can add a photo to any bird they've already logged.
+
+- Nov 20New Bird League players get a short welcome and land in a league near them.
+
+- Nov 18Bird League added safety settings for its teen players.
+
+- Nov 16Bird League runs on Android now, as well as iPhone.
+
+- Nov 14New Bird League players see the birds near them first.
+
+- Nov 12Bird League players can submit their best photos to a shared gallery.
+
+- Nov 9Open Leagues went live in Bird League: anyone can join a league and play.
+
+- Nov 2Bird League's bird map stopped crashing when you zoom in, and its bird pages got new stats cards.
+
+- Oct 26Bird League fixed 320 problems from a full audit in one round of updates.
+
+- Oct 15Bird League players now earn a medal for every head-to-head win, kept in their trophy case.
+
+- Oct 14Bird League players can now send their sightings to eBird in one tap.
+
+- Oct 8Bird League got a monthly almanac for its players and a trophy ceremony for league champions.
+
+Email [field: email]
+
+[button: Get the launch email]
+
+One email when it's out. No newsletter.
+
+Dragoman's Journey · Santa Rosa, California
+
+[hello@dragomansjourney.com -> mailto:hello@dragomansjourney.com] · [707-394-8719 -> tel:+17073948719]

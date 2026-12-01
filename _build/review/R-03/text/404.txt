@@ -1,0 +1,14 @@
+[Dragoman's Journey -> index.html]
+
+[button: Menu]
+
+[The work -> work.html]
+[Studio -> studio.html]
+[Free tools -> work.html#free]
+[Free 15-min call -> call.html]
+
+# This trail doesn't go anywhere
+
+The page you asked for isn't here. Head back to the front door and pick a route.
+
+[Back to the front door → -> index.html]

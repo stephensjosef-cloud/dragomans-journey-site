@@ -1,0 +1,48 @@
+[Dragoman's Journey -> index.html]
+
+[button: Menu]
+
+[The work -> work.html]
+[Studio -> studio.html]
+[Free tools -> work.html#free]
+[Free 15-min call -> call.html]
+
+Free tool
+
+# Ring up your
+
+busywork
+
+Tap the chores that eat your week. See what a year of them costs you.
+
+## Tap the chores that eat your week
+
+[button: + Something else]
+
+What an hour of it is worth
+
+$
+[field: number "30"]
+an hour
+
+Their pay if staff do it. Yours if you do it, which is usually more than you think.
+
+[Bring this receipt to a Blueprint -> start.html]
+
+[button: Copy it]
+
+[button: Print it]
+
+The hours you could get back are a rough rule of thumb for each kind of chore, not a promise. The real numbers come from me watching how the work actually gets done.
+
+More free tools: [Website checkup -> checkup.html] · [Voice checker -> voicecheck.html] · [Reel shot list -> shotlist.html] · [Caption fitter -> captions.html]
+
+## Want the real numbers?
+
+The first step is me watching how the work actually gets done. Two weeks, $1,500, and it comes off the price if you go ahead.
+
+[Start a Blueprint → -> start.html]
+
+Dragoman's Journey · Santa Rosa, California
+
+[hello@dragomansjourney.com -> mailto:hello@dragomansjourney.com] · [707-394-8719 -> tel:+17073948719]

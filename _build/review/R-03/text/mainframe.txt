@@ -1,0 +1,324 @@
+[Dragoman's Journey The Mainframe Route -> index.html]
+
+[button: Menu]
+
+[The work -> work.html]
+[Studio -> studio.html]
+[Free tools -> work.html#free]
+[Free 15-min call -> call.html]
+[Request a briefing -> mainframe.html#correspondence]
+
+# The code was translated correctly. The interest came out 100 times too high.
+
+AI can translate COBOL in an afternoon now. What it can't do is tell you what a number means when nobody ever wrote it down. I build a tool that runs your old system and your new one on the same real data and flags every difference. You and your auditors see the proof before anything goes live.
+
+[Tell me about one program -> mainframe.html#correspondence]
+[Start with the Survey · from $8,000 -> mainframe.html#s3]
+
+EXHIBIT A
+
+ACCTPROC · public run · Aug 2026
+
+05 APR-RATE PIC S9(2)V9(5) COMP-3.
+
+COMPUTE WS-MONTHLY-RATE ROUNDED =
+APR-RATE / 12
+COMPUTE WS-INTEREST ROUNDED =
+CURR-BAL * WS-MONTHLY-RATE
+
+The code never divides by 100, and the field fits 3.5% stored either way. See each one:
+
+[button: Stored as 0.035]
+
+[button: Stored as 3.5]
+
+Bytes on disk
+
+03 50 00 0C
+
+APR-RATE holds
+
+3.50000
+
+Monthly rate (7 dp)
+
+0.2916667
+
+Interest on $1,000.00
+
+$291.67
+
+Correct to the code, line for line. 100 times too much interest.
+
+Both readings run, and both pass a test written from the code. Only the real data your business stores can tell you which one is right.
+
+Reading the code more closely won't settle it, and neither will an AI checking its own work against the same unclear code. The answer lives in your real data and with whoever fills in that field. My job is to find it and prove the new system gets it right. [Check your own field → -> comp3.html]
+
+## Translating COBOL is nearly free now. Getting it wrong still costs what it always did.
+
+On February 23, 2026, an AI lab described Claude Code reading and translating COBOL, and IBM had its worst trading day since 2000.1 By then AWS was already offering its own mainframe transformation agent at no charge.2 Turning COBOL into Java stopped being the hard part.
+
+What changed is how it goes wrong. When people translated by hand, mistakes usually showed up right away because the code wouldn't run. AI-translated code runs fine and passes the tests the AI wrote for itself, and it can still drop a rule your business depends on. It can also add a rule nobody asked for, which is even harder to spot (Exhibit B).
+
+97%
+
+of failed COBOL tasks where the AI thought it had succeeded3
+
+34.8%
+
+the best score any AI got on the same COBOL test3
+
+£48.65M
+
+in regulator fines for one bank's 2018 migration, before £330M in other costs4
+
+## The code, the layouts, the job setup and the data each tell a different story. The real data settles it.
+
+On a real mainframe, the records disagree. The code says one thing, the field layouts suggest another, the job setup a third, and the real data shows something else. The engineer who knew why retired years ago. A tool that quietly picks one version hides the problem, so I write down every disagreement as a finding.
+
+1 · THE CODE
+
+"Divide the rate by twelve."
+
+Says what happens. Never says what the number means.
+
+2 · THE FIELD LAYOUT (COPYBOOK)
+
+"Seven digits, five after the point."
+
+Fits 0.03500 and 3.50000 equally well. Doesn't say which.
+
+3 · THE FILE SETUP (PROGRAM)
+
+"This file is line sequential."
+
+One wrong line here made two AIs read numbers as text. See Exhibit D.
+
+4 · THE STORED DATA
+
+00 03 50 0C
+
+Reads 0.035: a fraction. The only one that can't be wrong about what your business actually stored.
+
+Public examples
+
+## What two AIs got wrong in a banking program, and why it looked right
+
+I asked two different AIs to translate the same banking program, with a one-line request and no hints. Both got the hard technical parts right on the first try. The mistakes left over were the kind that look correct. Everything is public, code and prompts included, so anyone can rerun it.5
+
+[button: Exhibit B · The extra rule]
+
+[button: Exhibit C · The silent damage]
+
+[button: Exhibit D · The wrong file setting]
+
+### The rule nobody asked for.
+
+Asked to translate a monthly interest program, one AI started adding to a year-to-date total that the original program never touches.
+
+A missing rule gets noticed when output goes missing. An extra rule looks correct, and it is probably true somewhere else in the system, just not in this program.
+
+EXHIBIT B
+
+FINDING
+
+Field
+
+DEP-INTEREST-YTD
+
+Original reads it
+
+No
+
+Original writes it
+
+No
+
+Translation 2
+
+Adds to it monthly
+
+Caught by
+
+Comparing the code, line by line
+
+Limits, plainly: this is one made-up test program, not a full bank system, and I'm the only reviewer. So far I've compared the code. Running all three versions on the same data file and comparing the output hasn't been done yet.
+
+## Four steps, each with a fixed scope and a price agreed before it starts
+
+I don't charge by the hour to review translations. I build the tool that checks them, and you keep it. Start with one group of related programs and decide after you've seen it work.
+
+-
+
+I.
+
+### The Survey
+
+THREE WEEKS · ONE GROUP OF PROGRAMS
+
+I read the code, the field layouts, the job setup and a sample of real records. You get a written record of where they agree and disagree, a list of every field whose meaning isn't clear from the code, and a fixed quote for the next step.
+
+From $8,000 · counts toward step II
+
+-
+
+II.
+
+### The Checker
+
+A tool that runs your old code and your new code on the same input files and compares every bit of the output. Each difference comes back as a case you can rerun, showing the input, both outputs and the cause.
+
+From $15,000 · yours to keep and rerun
+
+-
+
+III.
+
+### The Move
+
+The translation itself, done by your team, your vendor or me, with tools your security team already approved. Nothing goes live until it passes the checker and a named person signs off.
+
+Ongoing checks from $5,000/month
+
+-
+
+IV.
+
+### The Audit Report
+
+AT EVERY RELEASE
+
+Proof that the new system matches the old one, written up finding by finding, so your risk team, auditors and examiners can check it without me.
+
+Included with II and III
+
+Already working with a vendor, or running old and new side by side? That works. The checker explains every difference your side-by-side run finds, and it checks your vendor's work the same way it checks mine.
+
+## The audit report you hand the examiner
+
+Every claim in it points to data you can reproduce on demand. It answers the questions examiners and risk teams already ask about software an AI helped write.
+
+A note on the rules. U.S. banking guidance on model risk was rewritten in April 2026 and, for now, doesn't cover generative AI.6 Until that's settled, the report covers what examiners already look for: testing, results anyone can reproduce and a named person who signs off.
+
+[button:
+01
+
+What's covered, and the starting point
+
++
+]
+
+Exactly which programs, files and data are included, saved at a fixed point so every later claim refers to the same starting version.
+
+[button:
+02
+
+Where the records agree
+
++
+]
+
+[button:
+03
+
+Unclear fields
+
++
+]
+
+[button:
+04
+
+The checker and its test data
+
++
+]
+
+[button:
+05
+
+Differences found
+
++
+]
+
+[button:
+06
+
+How to rerun everything
+
++
+]
+
+[button:
+07
+
+Sign-off
+
++
+]
+
+## What this does not prove.
+
+- How the system handles data that never showed up in testing. I report what was covered and never imply more.
+
+- What the business meant, where nobody can say anymore. Those fields go on the unclear-fields list with a named owner, not a guess.
+
+- Speed, capacity or overnight batch timing. Those need their own tests, and the report says so.
+
+- Anything outside the systems we agreed on.
+
+Anyone who promises "100% equivalence" without this list is promising something no one can check.
+
+[image: Josef Stephens]
+
+## One person you can hold accountable.
+
+I'm Josef Stephens. I work on my own, from Santa Rosa, California. I grew up in Alaska around my dad's computer repair business, which he founded and ran on his own for years. I'm not a thirty-year mainframe veteran. I'm the one who checks what the veterans and the AIs both assume, and I do it in public, with my misses published next to my results.
+
+I don't sell a translation tool and no vendor pays me. The checker I build is yours, and it runs without me.
+
+I came to this from commission sales and insurance, at State Farm and Allstate. If the Survey finds your migration doesn't need me, it will say that in writing.
+
+PUBLIC RECORD
+
+[Two AI translation runs, findings and prompts -> https://github.com/stephensjosef-cloud/cobol-behavioral-equivalence]
+
+SPECIALTY
+
+COMP-3, REDEFINES, copybooks, rounding, encoding
+
+PLATFORMS
+
+z/OS and distributed COBOL
+
+## Tell me about one program and see what I'd look at first
+
+Tell me which programs you're least sure about, roughly how big your system is and where the move stands. I'll reply myself with what I'd look at first. If I'm not the right fit, I'll tell you who is.
+
+[Request a briefing → -> briefing.html#ask=briefing]
+[Start a Survey → -> briefing.html#ask=survey]
+[Read the public findings first ↗ -> https://github.com/stephensjosef-cloud/cobol-behavioral-equivalence]
+[Try the field decoder → -> comp3.html]
+
+## Notes
+
+- Market reaction to Anthropic's COBOL post, Feb 23, 2026. [Futurum Group -> https://futurumgroup.com/insights/ibm-vs-anthropic-a-tale-of-the-cobol-modernization-tape/] .
+
+- AWS Transform pricing. [aws.amazon.com -> https://aws.amazon.com/transform/pricing/] .
+
+- Factory, Legacy-Bench, Apr 1, 2026. [factory.com -> https://factory.com/news/legacy-bench] .
+
+- TSB: FCA and PRA fines, Dec 2022, [fca.org.uk -> https://www.fca.org.uk/news/press-releases/tsb-fined-ps4865m-operational-resilience-failings] . Post-migration costs, [Finextra -> https://finextra.com/newsarticle/33300/tsb-blames-losses-on-it-meltdown] .
+
+- Synthetic fixture and two translations, Aug 2026. [github.com/stephensjosef-cloud -> https://github.com/stephensjosef-cloud/cobol-behavioral-equivalence] .
+
+- OCC Bulletin 2026-13 (with SR 26-2), Apr 17, 2026. [occ.gov -> https://www.comptrollerofthecurrency.gov/news-issuances/bulletins/2026/bulletin-2026-13.html] .
+
+Dragoman's Journey
+
+[hello@dragomansjourney.com -> mailto:hello@dragomansjourney.com] · [707-394-8719 -> tel:+17073948719]
+
+[GitHub -> https://github.com/stephensjosef-cloud]
+
+Santa Rosa, California

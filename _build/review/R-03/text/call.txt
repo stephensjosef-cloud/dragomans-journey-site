@@ -1,0 +1,59 @@
+[Dragoman's Journey -> index.html]
+
+[button: Menu]
+
+[The work -> work.html]
+[Studio -> studio.html]
+[Free tools -> work.html#free]
+[Free 15-min call -> call.html]
+
+FREE · 15 MINUTES · BY PHONE OR VIDEO
+
+# Let's talk
+
+it through
+
+Fifteen minutes, free. Tell me what you run and when you're free. I'll call you, we'll look at the part that never gets done, and you'll leave with one idea you can use whether or not we work together.
+
+What's it about?
+
+[button: My small business or nonprofit]
+
+[button: A COBOL migration]
+
+[button: Not sure yet]
+
+Your name [field: text]
+
+Email [field: email]
+
+Phone (best for a call) [field: tel]
+
+Business or program [field: text]
+
+Good times (pick any)
+
+[button: Monday]
+
+[button: Tuesday]
+
+[button: Wednesday]
+
+[button: Thursday]
+
+[button: Friday]
+
+[button: Mornings]
+
+[button: Afternoons]
+
+Anything I should know first? (optional)
+[field: textarea]
+
+[button: Request my call →]
+
+I'll reply with a time by the next weekday afternoon.
+
+Dragoman's Journey · Santa Rosa, California
+
+[hello@dragomansjourney.com -> mailto:hello@dragomansjourney.com] · [707-394-8719 -> tel:+17073948719]

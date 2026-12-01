@@ -1,0 +1,42 @@
+[Dragoman's Journey -> index.html]
+
+[button: Menu]
+
+[The work -> work.html]
+[Studio -> studio.html]
+[Free tools -> work.html#free]
+[Free 15-min call -> call.html]
+
+Free tool
+
+# What to film for your reel
+
+Tell me what you run. You get 10 clips to film, in the order you walk your shop.
+
+What do you run?
+
+[button: Change the details]
+
+## Your 10 clips. Film them in this order.
+
+Start at the top of the list and film as you go. You never walk back.
+
+[button: How it gets cut together]
+
+## Five rules for every clip
+
+[button: Copy the shot list]
+
+[button: Print it]
+
+More free tools: [Website checkup -> checkup.html] · [Voice checker -> voicecheck.html] · [Busywork receipt -> receipt.html] · [Caption fitter -> captions.html]
+
+## Rather hand it off?
+
+Send me the clips and I'll cut the reel. Or start with a free 15-minute call.
+
+[Free 15-minute call -> call.html]
+
+Dragoman's Journey · Santa Rosa, California
+
+[hello@dragomansjourney.com -> mailto:hello@dragomansjourney.com] · [707-394-8719 -> tel:+17073948719]

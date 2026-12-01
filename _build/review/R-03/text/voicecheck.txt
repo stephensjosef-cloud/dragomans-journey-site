@@ -1,0 +1,26 @@
+[Dragoman's Journey -> index.html]
+
+[button: Menu]
+
+[The work -> work.html]
+[Studio -> studio.html]
+[Free tools -> work.html#free]
+[Free 15-min call -> call.html]
+
+# Does it sound like AI?
+
+Paste words you wrote with AI. I'll mark the sentences that give it away and tell you what to put there instead.
+
+Your words
+
+[field: textarea]
+
+[button: Check it]
+
+[button: Try a sample]
+
+More free tools: [Website checkup -> checkup.html] · [Busywork receipt -> receipt.html] · [Reel shot list -> shotlist.html] · [Caption fitter -> captions.html]
+
+Dragoman's Journey · Santa Rosa, California
+
+[hello@dragomansjourney.com -> mailto:hello@dragomansjourney.com] · [707-394-8719 -> tel:+17073948719]

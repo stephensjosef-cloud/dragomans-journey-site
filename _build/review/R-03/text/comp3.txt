@@ -1,0 +1,50 @@
+[Dragoman's Journey -> index.html]
+
+[button: Menu]
+
+[The Mainframe Route → -> mainframe.html]
+[The work -> work.html]
+[Studio -> studio.html]
+[Free tools -> work.html#free]
+[Free 15-min call -> call.html]
+
+Free tool
+
+# Packed-decimal decoder
+
+One stored number. Two ways to read it. On a $1,000 balance, one reading charges $2.92 of interest a month and the other charges $291.67. The code can't tell you which is right. Paste your own below.
+
+[button: Bytes to value]
+
+[button: Value to bytes]
+
+Bytes, in hex
+
+[field: text "03 50 00 0C"]
+
+Picture clause
+
+[field: text "S9(2)V9(5)"]
+
+The line in the program that says how the number is stored. Paste it however it appears: PIC S9(7)V99 COMP-3. works.
+
+Try one
+
+[button: Exhibit A, stored as 3.5]
+
+[button: Exhibit A, stored as 0.035]
+
+[button: A negative balance]
+
+[button: A damaged field]
+
+## The picture clause tells you where the point goes. It never tells you what the number means.
+
+In Exhibit A, two AIs translated a banking program that divides a rate by twelve and never by one hundred. Both readings run and both pass a test written from the code. Only the data the business actually stored can settle it, so that is where every Survey starts.
+
+[Found a field with two readings? → -> mainframe.html#correspondence]
+[See the exhibits → -> mainframe.html#s2]
+
+Dragoman's Journey · Santa Rosa, California
+
+[hello@dragomansjourney.com -> mailto:hello@dragomansjourney.com] · [707-394-8719 -> tel:+17073948719]

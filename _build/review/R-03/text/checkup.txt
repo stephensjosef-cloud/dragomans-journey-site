@@ -1,0 +1,38 @@
+[Dragoman's Journey -> index.html]
+
+[button: Menu]
+
+[The work -> work.html]
+[Studio -> studio.html]
+[Free tools -> work.html#free]
+[Free 15-min call -> call.html]
+
+Free tool
+
+# Website
+
+checkup
+
+Paste your website's address. You get a plain list of what's broken, worst first, and whether AI tools can find your business.
+
+## Your website's address
+
+Your website's address
+
+[field: text "yourbusiness.com"]
+
+[button: Check it]
+
+This checks your public page the way a visitor's phone would.
+
+More free tools: [Voice checker -> voicecheck.html] · [Busywork receipt -> receipt.html] · [Reel shot list -> shotlist.html] · [Caption fitter -> captions.html]
+
+## Rather hand it off?
+
+Start with a free 15-minute call.
+
+[Free 15-minute call -> call.html]
+
+Dragoman's Journey · Santa Rosa, California
+
+[hello@dragomansjourney.com -> mailto:hello@dragomansjourney.com] · [707-394-8719 -> tel:+17073948719]

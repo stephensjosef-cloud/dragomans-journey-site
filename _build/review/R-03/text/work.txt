@@ -1,0 +1,134 @@
+[Dragoman's Journey -> index.html]
+
+[button: Menu]
+
+[The work -> work.html]
+[Studio -> studio.html]
+[Free tools -> work.html#free]
+[Free 15-min call -> call.html]
+
+# Things
+
+I've built
+
+[button: All]
+
+[button: Apps]
+
+[button: Video]
+
+[button: Mainframe]
+
+[button: Free tools]
+
+ClientReels
+
+An evening of editing, now about 4 minutes.
+
+## One engine for a planned 40-reel series.
+
+A children's nonprofit used to spend an evening editing each class. Now the clips go through an engine and come back as finished, captioned reels. They approve every one.
+
+[Read the case study → -> case-reels.html]
+
+[picture: Two phone screens side by side. Then: the first Bird League build, naming birds by sound with mock data. Now: the Log screen, where you type a bird's name or identify it by sound or photo, then log it. -> bird-league-then-now.jpg]
+
+My own buildApp
+
+## Bird League
+
+A competitive birding app I built from zero lines of code. It names birds from a photo or a song, has real players in testing, and sends sightings to eBird in one tap.
+
+[See Bird League → -> studio-birdleague.html]
+
+ClientAppIn progress
+
+Their recipe cards, now an app.
+
+## A seasonal cooking app for teachers
+
+The program's own recipes, in an app teachers cook from in class, with a grocery list that scales to the class and pages that print like their own cards. iPhone, iPad, Android and the web.
+
+[About custom apps → -> local.html#engines]
+[Try its recipe scaler → -> scaler.html]
+
+My own buildGame
+
+## Birdsighted
+
+A detective game for birders. Twelve cases, each one a bird you work out from the clues.
+
+[See it on Studio → -> studio.html#birdsighted]
+
+My own buildCOBOLPublic
+
+2 AI translations of one bank program
+
+## A banking program, checked in public
+
+Two different AIs translated the same COBOL interest program. The code, the prompts and every miss are published for anyone to rerun.
+
+[Open the repo ↗ -> https://github.com/stephensjosef-cloud/cobol-behavioral-equivalence]
+
+Free toolWebsites
+
+## Website checkup
+
+Paste your site's address and get a plain report of what's broken, worst first, and whether a machine can read the facts AI tools need.
+
+[Check your site → -> checkup.html]
+
+Free toolWriting
+
+## Voice checker
+
+Paste words written with AI and see which sentences give it away, and why.
+
+[Check your words → -> voicecheck.html]
+
+Free toolBusywork
+
+## Busywork receipt
+
+Tap the chores that eat your week and get a receipt for a year of them, with an honest read on which ones could come back and which should stay human.
+
+[Ring it up → -> receipt.html]
+
+Free toolCOBOL
+
+## COBOL field decoder
+
+A free tool for COBOL teams. Paste a packed number and see what it really says.
+
+[Try the decoder → -> comp3.html]
+
+From my reel engine
+
+The same rules my reel engine runs on.
+
+Free toolReels
+
+## Reel shot list
+
+Pick what you run and what the reel should do. Get the 10 clips to film, how long each lasts, and the order to shoot them in one lap of the room.
+
+[Plan your reel → -> shotlist.html]
+
+Free toolReels
+
+## Caption fitter
+
+Type a caption once. It breaks the lines evenly, splits it into screens, checks it against each app's buttons, times it, and hands you a see-through PNG.
+
+[Fit a caption → -> captions.html]
+
+## Yours could be next
+
+Two weeks, $1,500, and it comes off the build price. Or start with a free 15-minute call.
+
+[Start a Blueprint → -> start.html]
+[Free 15-minute call -> call.html]
+
+Dragoman's Journey · Santa Rosa, California
+
+[hello@dragomansjourney.com -> mailto:hello@dragomansjourney.com] · [707-394-8719 -> tel:+17073948719]

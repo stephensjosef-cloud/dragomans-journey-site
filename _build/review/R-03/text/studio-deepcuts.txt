@@ -1,0 +1,36 @@
+[Dragoman's Journey -> index.html]
+
+[button: Menu]
+
+[The work -> work.html]
+[Studio -> studio.html]
+[Free tools -> work.html#free]
+[Free 15-min call -> call.html]
+
+[← The Studio -> studio.html]
+
+# Deepcuts
+
+In testing on iPhone
+
+Indie games matched by how they actually play.
+
+## Shipped lately
+
+- Nov 13Deepcuts' Gift Room went live: describe a friend and get up to three indie games to send them.
+
+- Nov 4Deepcuts got its new look.
+
+- Nov 2The first Deepcuts build went up to TestFlight, Apple's testing app.
+
+- Oct 8Deepcuts' iPhone app got its game-matching engine, the same one behind the website.
+
+Email [field: email]
+
+[button: Join the beta]
+
+One email when a tester spot opens. No newsletter.
+
+Dragoman's Journey · Santa Rosa, California
+
+[hello@dragomansjourney.com -> mailto:hello@dragomansjourney.com] · [707-394-8719 -> tel:+17073948719]

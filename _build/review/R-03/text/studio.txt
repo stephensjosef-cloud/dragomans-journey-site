@@ -1,0 +1,253 @@
+[Dragoman's Journey -> index.html]
+
+[button: Menu]
+
+[The work -> work.html]
+[Studio -> studio.html]
+[Free tools -> work.html#free]
+[Free 15-min call -> call.html]
+
+# Follow along
+
+while I piece it together
+
+Everything I'm building right now, and the date each piece was finished.
+
+29 things finished since Oct 5
+
+## Shipped lately
+
+Finished each week
+
+- Oct 5: 3
+
+- Oct 12: 3
+
+- Oct 19: 0
+
+- Oct 26: 2
+
+- Nov 2: 4
+
+- Nov 9: 7
+
+- Nov 16: 10
+
+- Nov 23: 0
+
+[button: All 29]
+
+[button: Bird League 12]
+
+[button: A kids' cooking app 5]
+
+[button: Free tools 4]
+
+[button: Deepcuts 4]
+
+[button: dragomansjourney.com 2]
+
+[button: Birdsighted 2]
+
+- Nov 22Free toolsThe voice checker stopped marking a person's own plain writing as AI.
+
+- Nov 21Bird LeagueBird League players can add a photo to any bird they've already logged.
+
+- Nov 21Free toolsThe website checkup is live: paste your site's address and get a plain report of what's broken, worst first.
+
+- Nov 21Free toolsA new free tool: paste words written with AI and see which sentences give it away.
+
+- Nov 20dragomansjourney.comdragomansjourney.com got its new chart-paper look.
+
+- Nov 20Bird LeagueNew Bird League players get a short welcome and land in a league near them.
+
+- Nov 20BirdsightedBirdsighted got a 20-picture Eye Test and its own icon.
+
+- Nov 18A kids' cooking appThe cooking app finds the recipes you can make with what's in the fridge.
+
+- Nov 18Bird LeagueBird League added safety settings for its teen players.
+
+- Nov 16Bird LeagueBird League runs on Android now, as well as iPhone.
+
+- Nov 14Bird LeagueNew Bird League players see the birds near them first.
+
+- Nov 13DeepcutsDeepcuts' Gift Room went live: describe a friend and get up to three indie games to send them.
+
+- Nov 12Bird LeagueBird League players can submit their best photos to a shared gallery.
+
+- Nov 12BirdsightedBirdsighted, a detective game for birders, went onto testers' phones.
+
+- Nov 9Free toolsFour free tools went live, including a recipe scaler and a shot list maker for phone video.
+
+- Nov 9Bird LeagueOpen Leagues went live in Bird League: anyone can join a league and play.
+
+- Nov 9A kids' cooking appThe kids' cooking app got the nonprofit's logo on every screen and a font that's easier to read.
+
+- Nov 7A kids' cooking appThe nonprofit's leaders started testing the kids' cooking app on their own phones.
+
+- Nov 4DeepcutsDeepcuts got its new look.
+
+- Nov 2Bird LeagueBird League's bird map stopped crashing when you zoom in, and its bird pages got new stats cards.
+
+- Nov 2DeepcutsThe first Deepcuts build went up to TestFlight, Apple's testing app.
+
+- Oct 27A kids' cooking appThe nonprofit's own recipes went into the kids' cooking app, ready to print.
+
+- Oct 26Bird LeagueBird League fixed 320 problems from a full audit in one round of updates.
+
+- Oct 18dragomansjourney.comdragomansjourney.com went live.
+
+- Oct 15Bird LeagueBird League players now earn a medal for every head-to-head win, kept in their trophy case.
+
+- Oct 14Bird LeagueBird League players can now send their sightings to eBird in one tap.
+
+- Oct 8DeepcutsDeepcuts' iPhone app got its game-matching engine, the same one behind the website.
+
+- Oct 8Bird LeagueBird League got a monthly almanac for its players and a trophy ceremony for league champions.
+
+- Oct 6A kids' cooking appThe kids' cooking app runs on Android as well as iPhone and iPad.
+
+## Inside the apps
+
+### Deepcuts
+
+In testing on iPhone
+
+Indie games matched by how they actually play.
+
+[More on Deepcuts → -> studio-deepcuts.html]
+
+Email [field: email]
+
+[button: Join the beta]
+
+Then
+
+[picture: Deepcuts as a spreadsheet: indie games ranked by match score, each with its developer. -> gallery/deepcuts-then-spreadsheet.jpg]
+A spreadsheet
+
+Now
+
+November 2026
+
+[picture: Today's Dig in the Deepcuts app: one game picked for you, with its fit score and why it was picked. -> gallery/deepcuts-now-dig.jpg]
+
+[picture: Your Keeps: the games you saved, each with Started, Finished and Bounced buttons. -> gallery/deepcuts-now-keeps.jpg]
+
+[picture: The Rooms screen: rooms for games, gifts, records and books, each marked open. -> gallery/deepcuts-now-rooms.jpg]
+
+[picture: A taste profile, The Grand Strategist, with sliders from Depth to Breadth and Solo to Social. -> gallery/deepcuts-now-taste.jpg]
+
+### Bird League
+
+In testing on iPhone and Android
+
+Fantasy sports for birders. Draft real species, then score points against your league each week by finding them in the wild.
+
+It names birds from a photo or a song, and sends sightings to eBird in one tap.
+
+[More on Bird League → -> studio-birdleague.html]
+
+Email [field: email]
+
+[button: Get the launch email]
+
+Then
+
+[picture: A photo of the first Bird League sketch in Figma: a green header, a gray map box and four tabs. -> gallery/birdleague-then-sketch.jpg]
+A Figma sketch
+
+[picture: An early Bird League screen that names birds by sound and still says mock data. -> gallery/birdleague-then-firstbuild.jpg]
+The first build
+
+Now
+
+November 2026
+
+[picture: Bird League's home screen: a countdown to the Winter Big Day, the trophy case and recent sightings. -> gallery/birdleague-now-home.jpg]
+
+[picture: The Log screen: type a bird's name or identify it by sound or photo, then log it to your leagues or your life list. -> gallery/birdleague-now-log.jpg]
+
+[picture: A league card: this week's matchup, your rank, your points and the days left in the season. -> gallery/birdleague-now-leagues.jpg]
+
+[picture: The life list wall: birds grouped by family, with the ones you've seen in color. -> gallery/birdleague-now-wall.jpg]
+
+[picture: The life list: 141 species, and how many of the birds reported near home you've seen. -> gallery/birdleague-now-lifelist.jpg]
+
+[picture: Life list records: the heaviest, lightest and widest-winged birds seen, and a size parade. -> gallery/birdleague-now-records.jpg]
+
+[picture: A player profile: lifetime points, species, sightings, leagues and the next goals. -> gallery/birdleague-now-profile.jpg]
+
+[picture: The badge case: earned badges in color and locked ones in gray. -> gallery/birdleague-now-badges.jpg]
+
+### Birdsighted
+
+One case, start to finish
+
+[picture: Birdsighted's case files: twelve cases, two marked solved, plus a training case and an eye test. -> gallery/birdsighted-1-cases.jpg]
+1. Pick a case
+
+[picture: Case 01, Creek at First Light: a question about jays diving at one pine, with two answers to choose from. -> gallery/birdsighted-2-read.jpg]
+2. Read the clues
+
+[picture: The case's results: rings on the scene mark each clue found or missed, a lookalike, the hidden bird and a secret. -> gallery/birdsighted-3-results.jpg]
+3. See what you missed
+
+[picture: A clue's lesson: whitewash on a cliff ledge, and what it says about the birds that perch there. -> gallery/birdsighted-4-lesson.jpg]
+4. Learn why
+
+[picture: The marks earned on a case and the field rank they add up to. -> gallery/birdsighted-5-rank.jpg]
+5. Earn your rank
+
+## A kids' cooking app
+
+Built for a client
+
+Over 700 tests, and every change checked on a real phone before it ships.
+
+[See the work → -> work.html]
+
+## COBOL, checked in public
+
+Public
+
+[Open the repo ↗ -> https://github.com/stephensjosef-cloud/cobol-behavioral-equivalence]
+
+## Free tools
+
+Live
+
+A website checkup, a voice checker, a busywork receipt, a COBOL field decoder and two tools from my reel engine.
+
+[Use them → -> work.html#free]
+
+## ChuckleFits
+
+Live
+
+My humor shirt shop.
+
+- [That's Coo Baby tee From $28 -> https://chucklefits.com/products/thats-coo-womens-baby-tee?utm_source=dragomansjourney&utm_medium=studio&utm_campaign=shelf]
+
+- [I Hold A Grudge Women's tee From $28 -> https://chucklefits.com/products/i-hold-a-grudge-womens-t-shirt?utm_source=dragomansjourney&utm_medium=studio&utm_campaign=shelf]
+
+- [Bird Watchin Buddies Tee From $26 -> https://chucklefits.com/products/bird-watchin-buddies-unisex-classic-tee?utm_source=dragomansjourney&utm_medium=studio&utm_campaign=shelf]
+
+- [Easy Tiger Tee From $26 -> https://chucklefits.com/products/easy-tiger-unisex-classic-tee?utm_source=dragomansjourney&utm_medium=studio&utm_campaign=shelf]
+
+- [As Far As I Know, I'm Delightful Tee From $26 -> https://chucklefits.com/products/as-far-as-i-know-im-delightful?utm_source=dragomansjourney&utm_medium=studio&utm_campaign=shelf]
+
+- [Love Your Mother Cap From $26 -> https://chucklefits.com/products/love-your-mother-5-panel-cap?utm_source=dragomansjourney&utm_medium=studio&utm_campaign=shelf]
+
+[Visit the shop ↗ -> https://chucklefits.com/?utm_source=dragomansjourney&utm_medium=studio&utm_campaign=shelf]
+
+## Yours could be next
+
+Two weeks, $1,500, and it comes off the build price. Or start with a free 15-minute call.
+
+[Start a Blueprint → -> start.html]
+[Free 15-minute call -> call.html]
+
+Dragoman's Journey · Santa Rosa, California
+
+[hello@dragomansjourney.com -> mailto:hello@dragomansjourney.com] · [707-394-8719 -> tel:+17073948719]
