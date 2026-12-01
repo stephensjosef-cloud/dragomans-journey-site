@@ -336,13 +336,42 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-58 · POLISH-1: four small fixes from the T-57 walk · READY
+## T-58 · POLISH-1: four small fixes from the T-57 walk · DONE (build)
 
 **Why:** Claude's walk of T-57 (Dec 1) found three things T-57 left behind and one older one that both reviewers saw. Principle for judgment calls: the page should look finished and calm; nothing on it should pressure a first-time visitor or look out of place. Change layout and numbering only; add no words.
 
 **Done when:** the four fixes below are built through the pipeline on trip/T-58; checks C1 to C6 pass; T-58's receipt is filled in; trip/T-58 is pushed. main does not move.
 
-**Receipt:**
+**Receipt:** Dec 1, 2026 (Pacific). DONE (build), on branch `trip/T-58`, not on main. No Worker or Cloudflare work. No browser.
+
+- **Branch and commits:** `trip/T-58` from origin/main `4876f9a` (T-57 receipt). `542945f` queue item. `56bd4f3` the work ("T-58: POLISH-1, four fixes from the T-57 walk"). Then "T-58 receipt" (this text). main still `4876f9a`.
+- **Gates 0a to 0c PASS.** 0a: fresh clone in an empty folder, origin/main `4876f9a`, no origin/trip/T-58. 0b: trip/T-58 cut from origin/main, queue item added above T-57. 0c: a scratch worktree of origin/main built in full (steps 2 to 6c, the tools first); `out-themed/` equals its root on 72 of 72 files (the Studio pages too, same build day). Visible text recorded for all 21 root pages (930 lines, script, style, svg and head stripped). Rings at 0c: local.html 1, checkup.html 1, every other page 0. test_board.py 58 ok on origin/main.
+- **Where each fix was made, and why there** (README's rule: a change goes where it is born, so no later pass undoes it):
+  1. Home's Local card: `final.py`, the T-46 home step's `<style>` (`T58_INDEX_CSS`, joined to `T46_INDEX_CSS`), because final.py writes the route cards and their CSS. The section becomes a size container; when its content box is under 900px (the grid's own switch: 2 x 440 + 20) the cards drop their 520px floor, so each card is as tall as its words and the button follows the pitch by the card's 20px gap, as on the Mainframe card. Side by side, nothing changes: 520px floor, one row height, both buttons at the bottom.
+  2. Mainframe's notes: `voice2.py`, a T-58 block (N1) right after T-57's F3, which wrote `start="2"`. It drops `start`, gives each note an id (`note-1` to `note-5`), and turns each marker in the text into its number minus one, linked to that note. It checks first that it hasn't run, and stops the build unless it finds 5 notes and 6 markers numbered 2 to 6.
+  3. Local's ring: `theme.py`, `RINGS` (Local's entry removed, comment says why). theme.py draws every ring, so no other page moved. checkup.html keeps its ring.
+  4. The footer: `_build/canvas/Main.dc.html` and `Mainframe.dc.html`, the footer row that holds the email line and GitHub, `align-items: flex-start` to `align-items: baseline`. That row is born in the canvas. Only local.html and mainframe.html put GitHub beside the email line; Home's footer stacks them in a column and the other pages have no GitHub link.
+- **C1 PASS:** visible text of all 21 root pages against 0c: one page changed, mainframe.html, 6 lines, each only a marker's number (2 to 1, 3 to 2 twice, 4 to 3, 5 to 4, 6 to 5). Nothing else.
+- **C2 PASS:** the notes list has no start attribute; 5 notes with ids note-1 to note-5; 6 markers in the text with 5 distinct numbers (1 to 5; marker 2 is used twice, on the two Factory figures, as marker 3 was before); every marker links to an id that exists, and marker N links to note-N.
+- **C3 PASS:** local.html has no `t32-ring` anywhere (no ring element, no ring CSS); its hero button reads "Start with a Blueprint $1,500" with the same color, size and padding (it only loses the `position: relative` the ring needed). Every other root page has its 0c ring count (checkup.html 1, the rest 0).
+- **C4 PASS, every changed path:** `_build/canvas/Main.dc.html`, `_build/canvas/Mainframe.dc.html`, `_build/final.py`, `_build/theme.py`, `_build/voice2.py`, `_build/test_new.py`, `_build/trip/QUEUE.md`, `index.html`, `local.html`, `mainframe.html`. og/ unchanged; og.py not run (no title or description changed).
+- **C5 PASS:** `python3 tools/test_board.py` (from `_build/`) 58 ok, ALL AS STATED, the same 58 as origin/main. `python3 _build/tools/test_queue.py` PASS (109,060 bytes before this receipt; PASS again after it).
+- **C6 PASS:** after the work commit a second full build gives `out-themed/` equal to the root on 72 of 72 files, and git clean apart from build output.
+- **Every visible change:**
+  - Home, phone and tablet widths (cards stacked): the Local card ends about 125px sooner; its "Take the Local Route →" sits 20px under its pitch. The Mainframe card is unchanged wherever its words already filled 520px; where they didn't (wider single-column widths), it also ends 20px under its button's pitch. Home at 1440: unchanged.
+  - Mainframe: the note markers read 1, 2, 2, 3, 4, 5 (were 2, 3, 3, 4, 5, 6), each now an underlined link to its note; the Notes list shows 1 to 5.
+  - Local: no orange ring around the hero's "Start with a Blueprint $1,500".
+  - Local and Mainframe footers: GitHub (and on Mainframe "Santa Rosa, California") drops onto the email line's baseline.
+- **test_new.py edits (not run), and why:** T32_RINGS drops local.html (the T-32 checks now expect no ring on Local); a new `T58_NO_RING = ('local.html',)` lets the T-32 rule "the first accent button in the first phone screen gets the ring" skip Local, which Josef ruled ring-free. No other check reads the notes' numbers, the footer row or the card heights.
+- **Added no words.**
+- **Not looked at: everything visual; moved: Home's Local card, Mainframe's Notes, Local's hero button, every footer.** The pixel claims are reasoned from the CSS and markup, not seen: (1) the gap: in one column, `margin-top: auto` on the button has no spare height to take, so the card's flex gap (20px) is all that's left; the switch width is the grid's own (content box 900px), so it holds with or without a desktop scrollbar; side by side the cards stretch to one row height, so both buttons' tops stay level at 1440 (T-55). Container queries need Safari 16 or Chrome 105; older browsers keep today's look. (2) the footer: the email line is a 44px-tall line with its text centered (about 12px down); baseline alignment moves GitHub's text onto that baseline, about 12px lower than before. At 320, where GitHub wraps to its own line, alignment within one item changes nothing, so it sits 10px under the email row, as before. (3) the ring and the notes are markup facts, checked in C2 and C3.
+- **Differed from this plan:**
+  1. The markers didn't link to their notes before (plain `<sup>` numbers), so "each marker must still link to its own note" and C2 had nothing to check. I added the links (`#note-N` on each marker, an id on each note): markup only, no words, the number keeps its blue and gets the browser's underline.
+  2. C2's "count of notes equals count of markers": 5 notes, 6 markers, 5 distinct numbers. Two Factory figures cite the same note, as before T-57. I read the check as distinct numbers.
+  3. Fix 4 also moves Mainframe's "Santa Rosa, California", which sat in the same footer row and floated the same way. Same links, words and order.
+  4. The queue item went in with a heredoc and a script run in one call; the full builds ran through one scratch script (`build_all.py`, outside the repo) that runs the README's steps one after another. Every git and test command ran on its own.
+  5. Build caches (`__pycache__`) and the first build's output were moved aside, outside the repository. `_build/out/`, `_build/out-themed/` and `_build/vals.json` are build output, left untracked as before.
+- **Josef, by hand:** wait for Claude's look, then say push it in the Dragoman's Journey chat.
 
 ---
 
