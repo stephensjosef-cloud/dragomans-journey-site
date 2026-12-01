@@ -336,6 +336,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-58 · POLISH-1: four small fixes from the T-57 walk · READY
+
+**Why:** Claude's walk of T-57 (Dec 1) found three things T-57 left behind and one older one that both reviewers saw. Principle for judgment calls: the page should look finished and calm; nothing on it should pressure a first-time visitor or look out of place. Change layout and numbering only; add no words.
+
+**Done when:** the four fixes below are built through the pipeline on trip/T-58; checks C1 to C6 pass; T-58's receipt is filled in; trip/T-58 is pushed. main does not move.
+
+**Receipt:**
+
+---
+
 ## T-57 · CONSOLIDATE-2: R-03's plan, as Josef ruled it · DONE (build)
 
 **Why:** the site grew page by page and a first-time visitor on a phone gets lost. Josef wants it impeccable, compelling and safe-feeling, and ruled R-03's plan (Dec 1, "yes to everything" on Claude's picks). Principle for judgment calls: fewer doors, each one clear; a stranger on a phone must always know where they are and what to tap next. Never trade trust for urgency.
