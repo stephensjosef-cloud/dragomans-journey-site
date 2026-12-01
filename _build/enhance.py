@@ -447,12 +447,15 @@ def enhance_index():
     t = rep(t, '.route:hover{transform:translateY(-4px)}\n',
             '.route:hover{transform:translateY(-4px)}\n'
             '@media (max-width:699px){.rules{grid-template-columns:1fr!important}.rules>li{padding:24px 0!important;border-right:0!important}}\n')
-    # T-57 (Dec 1, 2026): Josef's face on the first screen, above the hero line, small and square, the 2px ink border
-    # of a card (DESIGN.md). A smaller copy of the About photo (tools/home_photo.py), so the first screen stays light.
-    t = rep(t, '<header style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) clamp(16px, 4vw, 48px) 24px; display: flex; flex-direction: column; gap: 22px; align-items: center; text-align: center">\n    <p ',
-            '<header style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) clamp(16px, 4vw, 48px) 24px; display: flex; flex-direction: column; gap: 22px; align-items: center; text-align: center">\n'
-            '    <img src="josef-home.jpg" alt="Josef Stephens" width="240" height="240" style="display: block; width: clamp(80px, 8vw, 112px); height: auto; border: 2px solid #12161F">\n    <p ')
-    shutil.copy(HERE / "assets" / "josef-home.jpg", OUT / "josef-home.jpg")
+    # T-59 (NAV-1, Dec 1, 2026; Josef ruled it "Agreed"): no photo above the hero any more (T-57's small head crop,
+    # assets/josef-home.jpg, is in retired/). The whole About photo, uncropped, sits in "How I work, on either side",
+    # between its heading and the first promise, as wide as the text column up to 480px. It is josef.jpg, which the
+    # pages already copy in (PHOTO above), 960 by 1200 and under 200 KB.
+    # The heading's words come later (voice2.py); here it is the one h2 right before the list of promises.
+    t = rep(t, '</h2>\n      <ol class="rules"',
+            '</h2>\n'
+            '      <img src="josef.jpg" alt="Josef Stephens" width="960" height="1200" loading="lazy" style="display: block; width: 100%; max-width: 480px; height: auto; border: 2px solid #12161F">\n'
+            '      <ol class="rules"')
     p.write_text(t, encoding="utf-8")
 
 
@@ -720,9 +723,9 @@ LOCAL_T20_CSS = """<style>
 }
 </style>
 """
+# T-59 (NAV-1, Dec 1, 2026): the two rules for the old letterhead's phone menu (.djm-bar) went with it; the one
+# menu's CSS is in tools/chrome.py.
 INDEX_T20_CSS = """<style>
-@media (max-width:699px){.djm-bar.djm{column-gap:12px!important}}
-@media (max-width:360px){.djm-bar>span:first-child{gap:8px!important}.djm-bar>.djm-btn{padding:0 9px}}
 .route span[style*="min-height: 52px"]{text-align:center;justify-content:center}
 </style>
 """

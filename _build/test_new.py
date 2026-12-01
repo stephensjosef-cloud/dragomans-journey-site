@@ -530,6 +530,8 @@ def un45(s, name=None):
 # of lines beside origin/main's (88f6094) for both folders. Checked when it was written: every T-46 file of out/ and
 # out-themed/ through un46() is the origin/main build byte for byte, and a second pass changes nothing. un33(), un34()
 # and un35() call it first, before un45() and un44(), so their undo files still match. Idempotent.
+# T-59 (NAV-1, Dec 1, 2026): the one menu replaced that header on every page, so un46() no longer takes a page back to
+# 88f6094 byte for byte; the older side-by-side checks that lean on it expect the T-46 header and are not run.
 T46_UNDO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 't46_undo.json'), encoding='utf-8'))
 
 
@@ -786,6 +788,7 @@ SHARED = ('index', 'local', 'mainframe', 'work', 'comp3', 'shotlist', 'captions'
 SHARED += tuple('studio-' + x['id'] for x in [] and _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'studio.json'), encoding='utf-8'))['products']
                 if x.get('gate') is None and x.get('list'))
 # T-16: every header except the three Mainframe pages, which carry neither Studio nor Free tools.
+# T-59 (NAV-1): no longer so; the one menu (Studio and Free tools in it) is on every page. Kept for the older checks that still name them.
 MAINFRAME_PAGES = ('mainframe', 'briefing', 'comp3')
 
 def ld_blocks(src):
@@ -1257,37 +1260,25 @@ def s_free_tools_findable():
     LINKED33 = {k: v for k, v in LINKED.items() if k != 'scaler.html'}   # T-33 R21: the recipe scaler is off the lists (local.html is read below as at T-29)
     for name in SHARED:
         src = urlopen(BASE + name + '.html').read().decode('utf-8')
-        # The header nav: <nav> where the page has one, else its <header>, else the home page's letterhead bar.
-        top = (_re.search(r'<nav aria-label="Main".*?</nav>', src, _re.S) or _re.search(r'<!-- letterhead -->.*?<!-- hero -->', src, _re.S)
-               or _re.search(r'<header.*?</header>', src, _re.S))
+        # T-59 (NAV-1, Dec 1, 2026): one menu on every page, the Mainframe pages too; its Free tools group names each tool.
+        top = _re.search(r'<nav class="dj-nav" aria-label="Main">.*?</nav>', src, _re.S)
         top = top.group(0) if top else ''
-        links = _re.findall(r'<a href="work\.html#free"[^>]*>([^<]*)</a>', top)
-        if name in MAINFRAME_PAGES:
-            check(f'{name} header has no Free tools link (T-16)', bool(top) and links == [] and 'Free tools' not in top, str(links))
-            continue
-        check(f'{name} nav links Free tools to work.html#free', links == ['Free tools'], str(links))
-        if 'Free 15-min call' in top:
-            check(f'{name} Free tools sits before the free call', -1 < top.find('work.html#free') < top.index('Free 15-min call'))
+        check(f'T-59: {name} menu has the Free tools group with every tool', '>Free tools</p>' in top
+              and all(f'<a href="/{t}"' in top for t in ('receipt.html', 'captions.html', 'scaler.html', 'shotlist.html', 'checkup.html', 'voicecheck.html')))
+        check(f'T-59: {name} menu lists the free call before the Free tools group', -1 < top.find('href="/call.html"') < top.find('>Free tools</p>'))
     q = newpage(1440); q.goto(BASE + 'work.html#free'); q.wait_for_timeout(300)
     check('work.html#free opens on the free tools', q.get_attribute('.filt[data-f="free"]', 'aria-pressed') == 'true'
           and q.locator('#cards .card:visible').count() == q.locator('#cards .card[data-k~="free"]').count())
-    src = un30(urlopen(BASE + 'local.html').read().decode('utf-8'), 'local.html')   # T-30: the four descriptions back (they live on work.html now; the T-30 block checks it)
-    sec = _re.search(r'<section id="tools".*?</section>', src, _re.S)
-    sec = sec.group(0) if sec else ''
-    check('local free tools section sits right before contact', bool(sec) and bool(_re.search(_re.escape(sec) + r'\s*<section id="contact"', src)))
-    # T-57 L8 (Dec 1, 2026): Local's tools section is one line now, "Try a free tool first →" to work.html#free.
-    check('T-57 L8: local free tools is one link to work.html#free', 'Free tools for your pile' not in sec and _re.findall(r'href="([^"]+)"', sec) == ['work.html#free']
-          and 'Try a free tool first →' in sec, sec[:200])
-    work = un21(urlopen(BASE + 'work.html').read().decode('utf-8'))   # T-21: compared without its line-breaking spans
-    sec = un21(sec)
-    for href, title in LINKED33.items():   # T-33 R21: the work page has no recipe scaler card
-        para = _re.search(r'<h2>' + title + r'</h2>\s*<p>([^<]*)</p>\s*<a class="go" href="' + href, work)
-        check(f'local card for {href} matches the work page', bool(para) and f'>{title}</h3>' in sec and f'>{para.group(1)}</p>' in sec)
-    for w in (390, 1440):
-        q = newpage(w); q.goto(BASE + 'local.html'); q.wait_for_timeout(300)
-        xs = q.eval_on_selector_all('#tools article', 'e => e.map(a => Math.round(a.getBoundingClientRect().left))')
-        check(f'local free tools: {"one column" if w == 390 else "one row of all " + str(len(LINKED33))} at {w}',   # T-33 R21
-              len(xs) == len(LINKED33) and (len(set(xs)) == 1 if w == 390 else len(set(xs)) == len(LINKED33)), str(xs))
+    # T-59 B4 (Dec 1, 2026): Local has no tools section now. "Try a free tool first →" is a quiet third line in the
+    # closing section, right under the reply line (sr-status, "Expect a reply the next weekday afternoon."); the tools
+    # themselves are each in the menu's Free tools group (checked above) and on work.html.
+    src = urlopen(BASE + 'local.html').read().decode('utf-8')
+    check('T-59 B4: local has no tools section', 'id="tools"' not in src and '<!-- ============ FREE TOOLS ============ -->' not in src)
+    contact = _re.search(r'<section id="contact".*?</section>', src, _re.S)
+    contact = contact.group(0) if contact else ''
+    check('T-59 B4: "Try a free tool first →" sits right under the reply line', src.count('Try a free tool first →') == 1
+          and bool(_re.search(r'id="sr-status"></span></span>\s*</p>\s*<p[^>]*><a href="work\.html#free"[^>]*>Try a free tool first →</a></p>', contact)))
+    check('T-59 B4: the closing heading comes before the free tool line', -1 < contact.find('Tell me what eats your week.') < contact.find('Try a free tool first →'))
     for href in TOOLS:
         q = newpage(1440); q.goto(BASE + href); q.wait_for_timeout(300)
         line = q.locator('main > p', has_text='More free tools:')
@@ -1622,21 +1613,20 @@ def s_studio_log():
     for w in (390, 1440):
         q = newpage(w); q.goto(BASE + 'index.html'); q.wait_for_timeout(300)
         check(f'home no overflow at {w}', q.evaluate('document.documentElement.scrollWidth - innerWidth') <= 0)
-        check(f'home header keeps its Studio link at {w}', q.locator('a[href="studio.html"]').count() == 1)
+        # T-59 (NAV-1): Studio is in the one menu, and inline in the bar from 1024 wide.
+        check(f'T-59: home keeps its Studio link at {w}', q.locator('#dj-menu a[href="/studio.html"]').count() == 1
+              and q.locator('.dj-inline a[href="/studio.html"]').is_visible() == (w >= 1024))
         q.screenshot(path=f'{SHOTS}/t16-home-top-{w}.png')
 
-    # Studio in every header, before Free tools, except the three Mainframe pages (T-16).
+    # T-59 (NAV-1, Dec 1, 2026): Studio is in the one menu on every page, the Mainframe pages too (T-16 kept it off them),
+    # in "The work" group, before the Free tools group.
     for name in SHARED:
         src = urlopen(BASE + name + '.html').read().decode('utf-8')
-        top = (_re.search(r'<nav aria-label="Main".*?</nav>', src, _re.S) or _re.search(r'<!-- letterhead -->.*?<!-- hero -->', src, _re.S)
-               or _re.search(r'<header.*?</header>', src, _re.S))
+        top = _re.search(r'<nav class="dj-nav" aria-label="Main">.*?</nav>', src, _re.S)
         top = top.group(0) if top else ''
-        links = _re.findall(r'<a href="studio\.html"[^>]*>([^<]*)</a>', top)
-        if name in MAINFRAME_PAGES:
-            check(f'{name} header has no Studio link (T-16)', bool(top) and links == [] and '>Studio<' not in top, str(links))
-            continue
-        check(f'{name} nav links Studio', links == ['Studio'], str(links))
-        check(f'{name} Studio sits before Free tools', -1 < top.find('href="studio.html"') < top.find('work.html#free'))
+        links = _re.findall(r'<a href="/studio\.html"[^>]*><span class="dj-t">([^<]*)</span>', top)
+        check(f'T-59: {name} menu links Studio', links == ['Studio'], str(links))
+        check(f'T-59: {name} Studio sits before Free tools', -1 < top.find('href="/studio.html"') < top.find('>Free tools</p>'))
 
     # enhance.py refuses a studio.html that is older than its JSON.
     tmp = _tmp.mkdtemp()
@@ -2100,7 +2090,7 @@ def s_t_17():
         check(f'T-17: home has no sideways scroll at {w}', sw <= w, str(sw))
         cards = q.locator('.route').evaluate_all('e => e.map(a => { const r = a.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y), Math.round(r.height), a.scrollHeight - a.clientHeight, a.scrollWidth - a.clientWidth] })')
         check(f'T-17: neither route card spills at {w}', len(cards) == 2 and all(c[3] <= 0 and c[4] <= 0 for c in cards), str(cards))
-        lis = q.locator('#rules-h + ol > li').evaluate_all('e => e.map(l => { const r = l.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y), Math.round(r.height), l.scrollWidth - l.clientWidth] })')
+        lis = q.locator('#rules-h ~ ol > li').evaluate_all('e => e.map(l => { const r = l.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y), Math.round(r.height), l.scrollWidth - l.clientWidth] })')
         check(f'T-17: four "How I work" items, none spilling sideways, at {w}', len(lis) == 4 and all(l[3] <= 0 for l in lis), str(lis))
         if w == 1440:
             check('T-17: the two route cards sit side by side, same top and height, at 1440',
@@ -2417,65 +2407,80 @@ def s_t_18():
     q.click('text=A damaged field'); q.wait_for_timeout(100)
     check('T-18 S29: a damaged field still leads with its warning', q.locator('#out > *').first.evaluate('e => e.className') == 'warn')
 
-    # S1: the phone header.
-    def header_links(q):
-        return q.evaluate('''(() => { const L = document.querySelector('a[href="work.html#free"]').parentElement;
-          return [...L.querySelectorAll('a')].map(a => [a.getAttribute('href'), a.textContent.trim()]) })()''')
-    for n in MENU:
-        # T-46 3b: every page's menu holds the home page's four links (start.html first goes back to the Local Route).
-        # T-57 M1: Local and Mainframe lead.
-        want = ([['local.html', '← Back to the Local Route']] if n == 'start' else []) + [
-            ['local.html', 'Local'], ['mainframe.html', 'Mainframe'],
-            ['work.html', 'The work'], ['studio.html', 'Studio'], ['work.html#free', 'Free tools'], ['call.html', 'Free 15-min call']]
+    # S1: the phone header. T-59 (NAV-1, Dec 1, 2026): one menu on every page. The bar holds the wordmark, the page's
+    # one action button and "Menu"; "Menu" opens the same full-screen panel everywhere, in the same order.
+    NAV_WANT = [['/local.html', 'The Local route'], ['/sample-blueprint.html', 'A sample Blueprint'], ['/start.html', 'Start a Blueprint'],
+                ['/call.html', 'Free 15-minute call'], ['/mainframe.html', 'The Mainframe route'], ['/comp3.html', 'Packed-decimal decoder'],
+                ['/briefing.html', 'Request a briefing'], ['/work.html', "Things I've built"], ['/studio.html', 'Studio'],
+                ['/receipt.html', 'Busywork Receipt'], ['/captions.html', 'Caption Fitter'], ['/scaler.html', 'Recipe Scaler'],
+                ['/shotlist.html', 'Reel Shot List'], ['/checkup.html', 'Website Checkup'], ['/voicecheck.html', 'Voice checker'],
+                ['mailto:hello@dragomansjourney.com', 'hello@dragomansjourney.com'], ['tel:+17073948719', '707-394-8719']]
+    NAV_ACT = {'index': None, 'call': None, 'briefing': None, 'mainframe': ['/briefing.html', 'Briefing'], 'comp3': ['/briefing.html', 'Briefing']}
+    NAV_BACKS = {'start': ['/local.html', '← The Local route'], 'sample-blueprint': ['/local.html', '← The Local route'],
+                 'call': ['/local.html', '← The Local route'], 'briefing': ['/mainframe.html', '← The Mainframe route'],
+                 'comp3': ['/mainframe.html', '← The Mainframe route']}
+    for n in MENU + ('local', 'mainframe', 'briefing', 'comp3', 'sample-blueprint', 'voicecheck', '404'):
         for w in (320, 390):
             q = newpage(w, 844); q.goto(BASE + n + '.html'); q.wait_for_timeout(300)
-            btn = q.locator('.djm-btn')
-            links = q.locator('#djm-links')
-            logo = q.locator('.djm > a, .djm > span').first.bounding_box()
+            btn = q.locator('.dj-bar .dj-menubtn')
+            panel = q.locator('#dj-menu')
+            logo = q.locator('.dj-bar .dj-mark').bounding_box()
             bb = btn.bounding_box() if btn.is_visible() else None
-            check(f'T-18 S1: {n} at {w}: one row, the site name and "Menu", links closed', bb is not None and btn.inner_text() == 'Menu'
-                  and btn.get_attribute('aria-expanded') == 'false' and not links.is_visible() and bb['height'] >= 48
-                  and abs((bb['y'] + bb['height'] / 2) - (logo['y'] + logo['height'] / 2)) <= 6 and bb['x'] > logo['x'] + logo['width'], f'{bb} {logo}')
+            check(f'T-59 S1: {n} at {w}: the bar shows the wordmark, then "Menu", the menu closed', bb is not None and btn.inner_text() == 'Menu'
+                  and btn.get_attribute('aria-expanded') == 'false' and btn.get_attribute('aria-controls') == 'dj-menu' and not panel.is_visible()
+                  and bb['height'] >= 44 and bb['width'] >= 44 and bb['x'] > logo['x'] + logo['width'], f'{bb} {logo}')
+            act = q.locator('.dj-bar .dj-act').evaluate_all('es => es.map(a => [a.getAttribute("href"), a.textContent.trim()])')
+            want_act = NAV_ACT.get(n, ['/call.html', 'Free call'])
+            check(f'T-59 A3: {n} at {w}: the action button', act == ([want_act] if want_act else []), str(act))
+            back = q.locator('.dj-bar .dj-back a').evaluate_all('es => es.map(a => [a.getAttribute("href"), a.textContent.trim()])')
+            check(f'T-59 A6: {n} at {w}: the back line', back == ([NAV_BACKS[n]] if n in NAV_BACKS else []), str(back))
             btn.click(); q.wait_for_timeout(80)
-            items = links.locator('a').evaluate_all('es => es.map(a => { const r = a.getBoundingClientRect(); return [a.getAttribute("href"), a.textContent.trim(), Math.round(r.top), r.height] })')
-            check(f'T-18 S1: {n} at {w}: "Menu" opens the same links and call button, in the same order, under the header row',
-                  btn.get_attribute('aria-expanded') == 'true' and [i[:2] for i in items] == want and all(i[3] >= 48 for i in items)
-                  and [i[2] for i in items] == sorted(i[2] for i in items) and items[0][2] >= bb['y'] + bb['height'], f'{items} {want}')
+            items = panel.locator('nav a').evaluate_all('es => es.map(a => { const r = a.getBoundingClientRect(), t = a.querySelector(".dj-t"); return [a.getAttribute("href"), (t || a).textContent.trim(), Math.round(r.top), r.height, r.width] })')
+            check(f'T-59 S1: {n} at {w}: "Menu" opens the same links in the same order, each at least 44 by 44',
+                  btn.get_attribute('aria-expanded') == 'true' and panel.is_visible() and [i[:2] for i in items] == NAV_WANT
+                  and all(i[3] >= 44 and i[4] >= 44 for i in items), f'{items}')
+            check(f'T-59 A4: {n} at {w}: the open menu fills the screen, stops the page scrolling and takes focus to Close',
+                  panel.evaluate('e => { const r = e.getBoundingClientRect(); return r.left <= 0 && r.right >= innerWidth - 1 && r.bottom >= innerHeight - 1 }')
+                  and q.evaluate('getComputedStyle(document.documentElement).overflow') == 'hidden'
+                  and q.locator('#dj-menu .dj-close').evaluate('e => e === document.activeElement'))
             sw = q.evaluate('document.documentElement.scrollWidth')
-            check(f'T-18 S1: {n} at {w}: no sideways scroll with the menu open', sw <= w, str(sw))
-            if w == 390 and n in ('index', 'captions'):
-                q.screenshot(path=f'{SHOTS}/t18-menu-{n}-390.png')
-            btn.click(); q.wait_for_timeout(60)
-            check(f'T-18 S1: {n} at {w}: pressing again closes it', btn.get_attribute('aria-expanded') == 'false' and not links.is_visible())
+            check(f'T-59 S1: {n} at {w}: no sideways scroll with the menu open', sw <= w, str(sw))
+            for _ in range(len(NAV_WANT) + 3):
+                q.keyboard.press('Tab')
+            check(f'T-59 A4: {n} at {w}: Tab stays inside the open menu', q.evaluate("document.getElementById('dj-menu').contains(document.activeElement)"))
+            if w == 390 and n in ('index', 'captions', 'mainframe'):
+                q.screenshot(path=f'{SHOTS}/t59-menu-{n}-390.png')
+            q.locator('#dj-menu .dj-close').click(); q.wait_for_timeout(60)
+            check(f'T-59 A4: {n} at {w}: Close closes it and returns focus to "Menu"', btn.get_attribute('aria-expanded') == 'false'
+                  and not panel.is_visible() and btn.evaluate('e => e === document.activeElement')
+                  and q.evaluate('getComputedStyle(document.documentElement).overflow') != 'hidden')
             btn.focus(); q.keyboard.press('Enter'); q.wait_for_timeout(60)
-            o = links.is_visible()
+            o = panel.is_visible()
             q.keyboard.press('Escape'); q.wait_for_timeout(60)
-            check(f'T-18 S1: {n} at {w}: opens from the keyboard, Escape closes it and leaves focus on "Menu"', o and not links.is_visible()
+            check(f'T-59 A4: {n} at {w}: opens from the keyboard, Escape closes it and leaves focus on "Menu"', o and not panel.is_visible()
                   and btn.evaluate('e => e === document.activeElement'))
-        # 700 px and wider: the header as it was at T-17, to the pixel.
-        HJS = '''(() => { const L = document.querySelector('a[href="work.html#free"]').parentElement.parentElement;
-          const r = e => { const b = e.getBoundingClientRect(); return [Math.round(b.x), Math.round(b.y), Math.round(b.width), Math.round(b.height)] };
-          return [r(L), [...L.querySelectorAll('*')].filter(e => e.getBoundingClientRect().width > 0 && !(e.tagName === 'SPAN' && e.closest('a') && (e.getAttribute('style') === 'white-space: nowrap' || (!e.attributes.length && e.querySelector('span[style="white-space: nowrap"]'))))).map(e => [e.tagName, e.tagName === 'svg' ? '' : e.textContent.trim().slice(0, 30), r(e)]),
-                  Math.round(document.querySelector('h1').getBoundingClientRect().top)] })()'''
-        for w in ():   # T-46 3b: the headers changed on purpose (the four links on every page), so no longer T-17's to the pixel
-            got = []
-            for base_, pgf in ((BASE, lambda: newpage(w)), (OLD, lambda: old_page(w))):
-                q = pgf(); q.goto(base_ + n + '.html'); settle(q)
-                got.append(q.evaluate(HJS))
-            # T-21 G1: the call button's words now sit in one span, which can move the right-hand links by
-            # a sub-pixel amount (1 px after rounding, at 1024); everything else must match exactly.
-            near = lambda a, b: type(a) == type(b) and (abs(a - b) <= 1 if isinstance(a, (int, float)) else
-                                                        (len(a) == len(b) and all(near(x, y) for x, y in zip(a, b))) if isinstance(a, list) else a == b)
-            check(f'T-18 S1: {n} at {w}: the header matches T-17 (no Menu button, every link where it was; T-21: within 1 px)', near(got[0], got[1]), str(got[0])[:200] + ' | ' + str(got[1])[:200])
-    for n in ('local', 'mainframe', 'briefing', 'comp3', '404'):
+    for n in ('index', 'local', 'work', 'comp3'):
+        q = newpage(1440); q.goto(BASE + n + '.html'); q.wait_for_timeout(300)
+        inline = q.locator('.dj-bar .dj-inline a').evaluate_all('es => es.filter(a => a.getBoundingClientRect().width > 0).map(a => [a.getAttribute("href"), a.textContent.trim()])')
+        check(f'T-59 A3: {n} at 1440: Local, Mainframe, The work and Studio inline, and "Menu" still there',
+              inline == [['/local.html', 'Local'], ['/mainframe.html', 'Mainframe'], ['/work.html', 'The work'], ['/studio.html', 'Studio']]
+              and q.locator('.dj-bar .dj-menubtn').is_visible(), str(inline))
+        q.locator('.dj-bar .dj-menubtn').click(); q.wait_for_timeout(80)
+        check(f'T-59 A4: {n} at 1440: the menu opens as a panel under the bar', q.evaluate(
+              "(() => { const p = document.getElementById('dj-menu').getBoundingClientRect(), b = document.querySelector('.dj-bar .dj-row').getBoundingClientRect(); return p.top >= b.bottom - 1 })()"))
+        q.locator('#dj-menu a[href="/studio.html"]').click(); q.wait_for_timeout(300)
+        check(f'T-59 A4: {n}: a link inside the menu goes there', q.url.endswith('/studio.html'))
+    for n in ('local', 'index'):
+        # Without JavaScript nothing adds dj-js, so the menu's links show as a plain list under the bar.
         src_ = urlopen(BASE + n + '.html').read().decode('utf-8')
-        check(f'T-46 3b: {n} has the Menu button now (T-18 S1 kept it off)', 'djm-btn' in src_)
+        check(f'T-59 A4: {n}: the menu hides only once its script runs', '.dj-js .dj-menu{display:none}' in src_
+              and 'id="dj-menu" hidden' not in src_ and 'class="dj-js' not in src_)
 
     # S31: "How I work" on phones; 700 px and up as at T-17.
     LI = 'es => es.map(l => { const r = l.getBoundingClientRect(), s = getComputedStyle(l); return [Math.round(r.x), Math.round(r.y), Math.round(r.width), s.paddingLeft, s.paddingRight, s.borderRightWidth] })'
     for w in (320, 390, 600, 699):
         q = newpage(w); q.goto(BASE + 'index.html'); q.wait_for_timeout(300)
-        lis = q.locator('#rules-h + ol > li').evaluate_all(LI)
+        lis = q.locator('#rules-h ~ ol > li').evaluate_all(LI)
         check(f'T-18 S31: at {w}, the four "How I work" items share one left edge, no line at the right', len(lis) == 4 and len({l[0] for l in lis}) == 1
               and all(l[3] == '0px' and l[5] == '0px' for l in lis) and [l[1] for l in lis] == sorted(l[1] for l in lis), str(lis))
         if w in (320, 390):
@@ -2484,8 +2489,10 @@ def s_t_18():
         got = []
         for base_, pgf in ((UN30, lambda: newpage(w)), (OLD, lambda: old_page(w))):   # T-33: R2's card line out (it moves the section)
             q = pgf(); q.goto(base_ + 'index.html'); settle(q)
-            got.append(q.locator('#rules-h + ol > li').evaluate_all(LI))
-        check(f'T-18 S31: at {w}, "How I work" is as it was at T-17', got[0] == got[1], str(got))
+            got.append(q.locator('#rules-h ~ ol > li').evaluate_all(LI))
+        # T-59 B1: the full photo now sits between the heading and the list, so the list sits lower; the rest is as at T-17.
+        drop_y = lambda ls: [l[:1] + l[2:] for l in ls]
+        check(f'T-18 S31: at {w}, "How I work" is as it was at T-17 (T-59: but for its top, under the photo)', drop_y(got[0]) == drop_y(got[1]), str(got))
 
     # No sideways scroll at 320 and 390 on every changed page, folds closed and open.
     for n in MENU + ('comp3',):
@@ -3063,7 +3070,8 @@ def s_t_20():
     bp = q.evaluate("(() => { const h = document.querySelector('#blueprint h3'), r = document.createRange(); r.selectNodeContents(h); return [r.getClientRects().length, h.scrollWidth <= h.clientWidth + 1] })()")
     check('T-20 F8: local at 320, "$1,500" stays on the line with "THE BLUEPRINT"', bp == [1, True], str(bp))
     q = newpage(320); q.goto(BASE + 'index.html'); settle(q)
-    g = q.evaluate("(() => { const bar = document.querySelector('.djm-bar'), logo = bar.children[0], m = bar.querySelector('.djm-btn'); return [Math.round(m.getBoundingClientRect().left - logo.getBoundingClientRect().right), Math.round(m.getBoundingClientRect().top - logo.getBoundingClientRect().top)] })()")
+    # T-59 (NAV-1): the one bar. Its wordmark and "Menu" (Home has no action button).
+    g = q.evaluate("(() => { const logo = document.querySelector('.dj-bar .dj-mark'), m = document.querySelector('.dj-bar .dj-menubtn'); return [Math.round(m.getBoundingClientRect().left - logo.getBoundingClientRect().right), Math.round(m.getBoundingClientRect().top - logo.getBoundingClientRect().top)] })()")
     check('T-20 F8: index at 320, at least 12 px between the logo and Menu, on one row', g[0] >= 12 and abs(g[1]) < 24, str(g))
     c = q.evaluate("(() => { const s = [...document.querySelectorAll('.route span')].find(s => s.textContent.startsWith('Take the Mainframe Route')); return getComputedStyle(s).textAlign })()")
     check('T-20 F8: index, the "Take the Mainframe Route" label is centered when it wraps', c == 'center', c)
@@ -5555,16 +5563,23 @@ def s_t_30():
     check('T-30: the COBOL card keeps "Public" and "Open the repo ↗"', '<span class="pill">Public</span>' in S30
           and '<a class="go" href="https://github.com/stephensjosef-cloud/cobol-behavioral-equivalence">Open the repo ↗</a>' in S30)
     TOOLS30_RX = r'<article style="[^"]*">\s*<h3 style="[^"]*">([^<]*)</h3>\s*(<p [^>]*>.*?</p>\s*)?<a href="([^"]*)" style="[^"]*">([^<]*)</a>\s*</article>'
-    sec30 = lambda s: _re.search(r'<section id="tools".*?</section>', s, _re.S).group(0)
-    t30, t29_ = _re.findall(TOOLS30_RX, sec30(L30), _re.S), _re.findall(TOOLS30_RX, sec30(OLD30['local.html']), _re.S)
-    check('T-30: local\'s tools section holds the same tools in the same order, with the same names, hrefs and link words as at T-29',
-          [(h, a_, g) for h, _p, a_, g in t30] == [(h, a_, g) for h, _p, a_, g in t29_] and len(t30) == 4
-          and [g for _h, _p, _a, g in t30] == ['Plan your reel →', 'Fit a caption →', 'Ring it up →', 'Scale a recipe →'], str([t30, t29_]))
-    check('T-30: local\'s tool cards have no description paragraph (each card is its name and its link)',
-          all(_p == '' for _h, _p, _a, _g in t30) and '<p' not in sec30(L30) and sec30(L30).count('<article') == 4)
-    WCARDS30 = {m[1]: (m[0], m[2]) for m in _re.findall(r'<h2>([^<]*)</h2>\s*<p>.*?</p>\s*<a class="go" href="([^"]*)">([^<]*)</a>', W30, _re.S)}
-    check('T-30: each tool\'s name and link words on local.html are the work page card\'s (read from it)',
-          all(WCARDS30.get(a_) == (h, g) for h, _p, a_, g in t30), str([(h, a_, g, WCARDS30.get(a_)) for h, _p, a_, g in t30]))
+    # T-59 B4 (Dec 1, 2026): Local has no tools section now; its one link is the quiet third line in the closing section,
+    # and every tool is in the menu's Free tools group and on work.html. These T-30 tool-card checks (already stale since
+    # T-57 L8 cut the cards to one link) run only while such a section exists.
+    TOOLS30_LIVE = '<section id="tools"' in L30
+    check('T-59 B4: local.html has no tools section (the T-30 tool-card checks retire with it)', not TOOLS30_LIVE)
+    t29_ = []
+    if TOOLS30_LIVE:
+        sec30 = lambda s: _re.search(r'<section id="tools".*?</section>', s, _re.S).group(0)
+        t30, t29_ = _re.findall(TOOLS30_RX, sec30(L30), _re.S), _re.findall(TOOLS30_RX, sec30(OLD30['local.html']), _re.S)
+        check('T-30: local\'s tools section holds the same tools in the same order, with the same names, hrefs and link words as at T-29',
+              [(h, a_, g) for h, _p, a_, g in t30] == [(h, a_, g) for h, _p, a_, g in t29_] and len(t30) == 4
+              and [g for _h, _p, _a, g in t30] == ['Plan your reel →', 'Fit a caption →', 'Ring it up →', 'Scale a recipe →'], str([t30, t29_]))
+        check('T-30: local\'s tool cards have no description paragraph (each card is its name and its link)',
+              all(_p == '' for _h, _p, _a, _g in t30) and '<p' not in sec30(L30) and sec30(L30).count('<article') == 4)
+        WCARDS30 = {m[1]: (m[0], m[2]) for m in _re.findall(r'<h2>([^<]*)</h2>\s*<p>.*?</p>\s*<a class="go" href="([^"]*)">([^<]*)</a>', W30, _re.S)}
+        check('T-30: each tool\'s name and link words on local.html are the work page card\'s (read from it)',
+              all(WCARDS30.get(a_) == (h, g) for h, _p, a_, g in t30), str([(h, a_, g, WCARDS30.get(a_)) for h, _p, a_, g in t30]))
     check('T-30: the work page\'s free-tool cards are as at T-29, descriptions and all (T-38: compared without regard to order; the checkup card moved to first)',
           sorted(_re.findall(r'<article class="card" data-k="free[^"]*">.*?</article>', W30, _re.S)) == sorted(_re.findall(r'<article class="card" data-k="free[^"]*">.*?</article>', OLD30['work.html'], _re.S)))
 
@@ -5667,6 +5682,8 @@ def s_t_30():
                   and abs(k['box'][3] - c['box'][3]) < 0.5, str([k['box'], c['box']]))
             check('T-30: at 1440, their links line up at the bottom', abs(k['link'][2] - c['link'][2]) < 0.5, str([k['link'], c['link']]))
         q.close()
+        if not TOOLS30_LIVE:   # T-59 B4: no tools section on Local any more
+            continue
         q = page30(UN33 + 'local.html', w)   # T-33: its lines out (__un33/): R20 and R21 change these cards; the T-33 block checks them
         T = q.evaluate(TOOLSEC30_JS)
         q.locator('#tools').screenshot(path=f'{SHOTS}/t30-local-tools-{w}.png')
@@ -5953,7 +5970,8 @@ T33_R2 = ("For shops and nonprofits around Sonoma County. Whatever keeps sliding
 T33_R3_OLD = ("I'm Josef. Hand me the work you never get to, like the phone videos nobody has time to edit or the lessons sitting in a "
               "binder. I'll build the AI tool that handles it and walk you through it in plain English. Nothing reaches your customers "
               "until a person has checked it.")
-T33_R3 = ("I'm Josef. Hand me the work you never get to. If someone on your team does it by hand every week, I can usually build an "
+# T-59 B2 (Dec 1, 2026): "I'm Josef. " is off the front of Local's hero paragraph; the rest is unchanged.
+T33_R3 = ("Hand me the work you never get to. If someone on your team does it by hand every week, I can usually build an "
           "AI tool that does it instead, and I'll walk you through it in plain English. Nothing reaches your customers until a person "
           "has checked it.")
 T33_R4_ROWS = [('A 40-reel series for a nonprofit', '~4 min a reel'), ('A teaching app, iPhone, iPad, Android and web', 'Over 700 tests'),   # T-43: was '535 tests'
@@ -6875,8 +6893,8 @@ T35_STATE_JS = r"""() => { const v = e => e && !e.closest('[hidden]') && getComp
     end: v(document.querySelector('.vend')) ? sp(document.querySelector('.vend').textContent) : null,
     fix: v(document.querySelector('.fixit')) ? [sp(document.querySelector('.fixit').textContent), document.querySelector('.fixit').getAttribute('href')] : null}; }"""
 # Tap targets: every control in the page's own content (the "More free tools" row is a line of inline links, as on the
-# other tool pages), and the phone header's Menu button.
-T35_TAP_JS = r"""() => [...document.querySelectorAll('main a, main button, main textarea, .djm-btn')]
+# other tool pages), and the phone header's Menu button. T-59 (NAV-1): the one bar's controls, the action button and Menu.
+T35_TAP_JS = r"""() => [...document.querySelectorAll('main a, main button, main textarea, .dj-bar .dj-act, .dj-bar .dj-menubtn')]
   .filter(e => !e.closest('[hidden]') && getComputedStyle(e).display !== 'none' && e.getClientRects().length && !e.closest('p.noprint'))
   .map(e => { const r = e.getBoundingClientRect(); return [e.id || e.className || e.tagName, (e.textContent || '').trim().slice(0, 30), Math.round(r.width * 10) / 10, Math.round(r.height * 10) / 10]; })"""
 T35_FIT_JS = r"""() => { const out = [];

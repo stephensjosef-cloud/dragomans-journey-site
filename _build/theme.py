@@ -16,6 +16,8 @@ What it changes, and nothing else (no word, link, image or structured data moves
 4. The route: a dashed line, 3px, 10 on and 8 off, along each ordered list of steps (ROUTE_CSS below).
 5. The pen underline (T-34, Nov 20, 2026): a hand-drawn line under the few words a headline marks (class="pen" in
    the sources), in place of the italic switch Josef found "tacky" (PEN below).
+6. Not the menu (T-59, Dec 1, 2026): the <style id="dj-nav"> block from tools/chrome.py is already in DESIGN.md's
+   colors and fonts, so it is left exactly as written, and the mark stays #A93F17 on the Mainframe pages too.
 
 The accent is today's orange (Josef, Nov 19, 2026, after Stephanie found DESIGN.md's magenta "too Barney"). The
 Mainframe pages (MF) use blue in its place.
@@ -489,7 +491,9 @@ def theme_page(html, page):
             continue
         if m.group(1):                                   # <script> or <style>
             kind, attrs, body = m.group(1).lower(), m.group(2), m.group(3)
-            if kind == 'style':
+            if kind == 'style' and 'id="dj-nav"' in attrs:
+                pass                                     # T-59: the one menu's CSS ships as written (tools/chrome.py)
+            elif kind == 'style':
                 body = theme_css(body, mf, page)
             elif 'ld+json' not in attrs:
                 body = theme_script(body, mf, page)

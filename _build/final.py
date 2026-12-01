@@ -387,27 +387,17 @@ def held_wraps(name, page):
 # ---------------- T-46 (Nov 23, 2026): one menu on every page, a skip link, the landmarks ----------------
 # After every exact-match pass (intent.py writes Local's and Mainframe's header links), before the line
 # breaking. tools/board.py runs t46_page() on the Studio pages in the same place.
-#  - 3b: every page's header carries the home page's four links in its order (The work, Studio, Free tools,
-#    Free 15-min call), plus at most one page-specific link (Local: Start a Blueprint; Mainframe: its briefing
-#    button; start, comp3, briefing: their way back), and on phones the home page's Menu button (enhance.py's
-#    MENU_CSS, MENU_BTN, MENU_JS). Local's logo goes to index.html. The page you are on is marked aria-current.
-#    T-57 (R-03 M1 to M4, Josef ruled them Dec 1, 2026): Local and Mainframe lead the links on every page
-#    (T46_TOP); the three Mainframe pages drop Studio and the call and send The work to work.html#mainframe;
-#    Local drops its Start a Blueprint.
+#  - The header: since T-59 (NAV-1, Dec 1, 2026) every live page's top is tools/chrome.py's nav_bar(): the same
+#    bar (wordmark, the page's one action button, Menu; four inline links from 1024px), the same menu panel and,
+#    on the five pages inside a route, one back line. Each page family's own old header links (the canvas pages',
+#    the templates', chrome.HEAD's, enhance.py's phone menu) are taken out whole here and never reach a page.
 #  - 3e: "Skip to content", first in the tab order, shown on focus, to <main id="main">. The links sit in a
-#    <nav> outside <main>; every h1 is inside <main>. Where the h1 sat in the same band as the nav (the dark-nav
-#    pages and Local), the band is split in two with the same background: the nav in <header>, the h1 in <main>.
+#    <nav> outside <main>; every h1 is inside <main>. Where the h1 sat in the same band as the old nav (the
+#    dark-nav pages and Local), that band now holds only the h1, inside <main>.
 #  - 3c, 3d: the home page's phone buttons under the intro, and its route cards (a heading each, one link).
-T46_TOP = (('local.html', 'Local'), ('mainframe.html', 'Mainframe'),          # T-57 M1: each route, one tap away
-           ('work.html', 'The work'), ('studio.html', 'Studio'), ('work.html#free', 'Free tools'))
-T46_CALL = 'Free 15-min call'
-# T-57 M2, M3: the three Mainframe pages keep one door (their briefing): no Studio, no call, and "The work"
-# goes to Work's Mainframe filter.
-T46_MF = ('mainframe.html', 'comp3.html', 'briefing.html')
 T46_CSS = ('<style>.t46-skip{position:absolute;left:12px;top:-200px;z-index:1000;display:inline-flex;align-items:center;'
            'min-height:48px;padding:0 18px;background:#17212B;color:#F7F9F3;font-weight:700;font-size:16px;text-decoration:none}'
            '.t46-skip:focus{top:12px}'
-           '@media (max-width:699px){.djm.open .djm-links>a[style*="padding"]{justify-content:center!important;margin-top:8px}}'
            '</style>\n')
 # T-58 (POLISH-1, Dec 1, 2026): when the two route cards stack (one column), a card is as tall as its words, so each
 # button follows its pitch by the card's own 20px gap, as the Mainframe card's always did (T-57 left about 125px empty
@@ -420,36 +410,16 @@ T46_INDEX_CSS = ('<style>.t46-cta{display:none}@media (max-width:759px){.t46-cta
                  '.route{position:relative}.t46-go::after{content:"";position:absolute;inset:0}'
                  '.route .t46-go{text-align:center;justify-content:center}' + T58_INDEX_CSS + '</style>\n')
 T46_SKIP = '<a class="t46-skip" href="#main">Skip to content</a>\n'
-DARK_A = 'color:#C9D2CB;text-decoration:none'
-DARK_CALL = ('display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid #4C5F56;'
-             'color:#E9EEE9;text-decoration:none;font-weight:600;border-radius:2px')
-LIGHT_A = 'color: #3A4252; text-decoration: none'
-LIGHT_CALL = ('display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #12161F; '
-              'color: #12161F; text-decoration: none; font-weight: 600')
-T46_CURRENT = {'studio.html': 'studio.html', 'work.html': 'work.html', 'call.html': 'call.html',
-               'local.html': 'local.html', 'mainframe.html': 'mainframe.html'}
 DARK_PAGES = ('call.html', 'captions.html', 'checkup.html', 'receipt.html', 'scaler.html',
               'shotlist.html', 'start.html', 'voicecheck.html', 'work.html',
               'sample-blueprint.html')   # T-57: case-reels and sample-report are stubs now   # T-47   # and every Studio page
 
 
-def t46_menu():
+def t46_chrome():
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    import enhance                          # the home page's phone menu, written once there (T-18)
-    return enhance.MENU_CSS, enhance.MENU_BTN, enhance.MENU_JS
-
-
-def t46_links(name, a_style, call_style, ind, first='', last='', root=''):
-    cur = T46_CURRENT.get(name)
-
-    def a(href, text, style):
-        return '<a href="%s%s" style="%s"%s>%s</a>' % (root, href, style, ' aria-current="page"' if href == cur else '', text)
-    if name in T46_MF:
-        top = [(h + '#mainframe' if h == 'work.html' else h, t) for h, t in T46_TOP if h != 'studio.html']
-        items = ([first] if first else []) + [a(h, t, a_style) for h, t in top]
-    else:
-        items = ([first] if first else []) + [a(h, t, a_style) for h, t in T46_TOP] + [a('call.html', T46_CALL, call_style)]
-    return ind + ('\n' + ind).join(items + ([last] if last else []))
+    sys.path.insert(0, str(Path(__file__).resolve().parent / 'tools'))
+    import enhance, chrome                  # enhance: the old phone menu's CSS, to take out; chrome: the one menu (T-59)
+    return enhance.MENU_CSS, chrome
 
 
 def t46_one(name, page, old, new):
@@ -459,14 +429,8 @@ def t46_one(name, page, old, new):
     return page.replace(old, new)
 
 
-def t46_dark(name, t, btn, js):
-    """A dark-nav page (the templates, the tools, the Studio): its links, then the band split in two."""
-    found = re.findall(r'<div class="djm-links" id="djm-links" style="[^"]*">.*?</div>', t, flags=re.S)
-    if len(found) != 1:
-        raise ValueError('%s: T-46 expected one menu link list, found %d' % (name, len(found)))
-    first = {'start.html': '<a href="local.html" style="%s">← Back to the Local Route</a>' % DARK_A}.get(name, '')
-    t = t.replace(found[0], '<div class="djm-links" id="djm-links" style="display:flex;flex-wrap:wrap;align-items:center;'
-                  'gap:18px;font-size:15px">\n' + t46_links(name, DARK_A, DARK_CALL, '        ', first) + '\n      </div>')
+def t46_dark(name, t, bar):
+    """A dark-nav page (the templates, the tools, the Studio): the old nav out, the one bar in, the hero in <main>."""
     a = t.index('<header style="background:#0E1B17;color:#E9EEE9')
     oe = t.index('>\n', a) + 2
     hopen = t[a:oe]
@@ -479,7 +443,7 @@ def t46_dark(name, t, btn, js):
     k = inner.index('>\n') + 2
     wrap = inner[:k]
     s = inner.index('</script>\n', inner.index('</nav><script>', k)) + len('</script>\n')
-    nav, hero = inner[k:s], inner[s:]
+    hero = inner[s:]
     if not wrap.startswith('  <div class="wrap"') or not hero.endswith('  </div>') or '<h1' not in hero:
         raise ValueError('%s: T-46 the header band is not nav, then the hero' % name)
     rest = t[end + len('\n</header>\n'):]
@@ -488,71 +452,44 @@ def t46_dark(name, t, btn, js):
         raise ValueError('%s: T-46 no single <main class="wrap"> after the header' % name)
     rest = '\n<div' + m.group(1) + '>' + rest[m.end():]
     rest = rest.replace('</main>', '</div>\n</main>')
-    return (t[:a] + hopen + wrap + nav + '  </div>\n</header>\n\n<main id="main">\n'
+    return (t[:a] + bar + '\n<main id="main">\n'
             + '<div' + hopen[len('<header'):] + svg + wrap + hero + '\n</div>\n' + rest)
 
 
-def t46_light(name, t, btn, js, root=''):
-    """A light letterhead (comp3, briefing, 404): the logo, then the Menu button and the links in a <nav>."""
-    m = re.search(r'(<header [^>]*>\n)(.*?)(</header>)', t, flags=re.S)
-    inner = m.group(2)
-    le = inner.index('</a>') + len('</a>')
-    own = inner[le:].strip()
-    if own.count('<a ') > 1:
-        raise ValueError('%s: T-46 more than one link beside the logo' % name)
-    ind = inner[:len(inner) - len(inner.lstrip(' '))]
-    new = (inner[:le] + '\n' + ind + btn + '\n' + ind + '<nav aria-label="Main" class="djm-links" id="djm-links" style="display: flex; '
-           'flex-wrap: wrap; align-items: center; gap: 10px 20px; font-size: 15px">\n'
-           + t46_links(name, LIGHT_A, LIGHT_CALL, ind + '  ', own, root=root) + '\n' + ind + '</nav>\n')
-    return t.replace(m.group(0), m.group(1) + new + m.group(3) + js, 1)
+def t46_light(name, t, bar):
+    """A light letterhead (comp3, briefing, 404): the whole old header gives way to the one bar."""
+    m = re.search(r'(<header [^>]*>\n)(.*?)(</header>\n)', t, flags=re.S)
+    if not m or m.group(2).count('<a ') > 2:
+        raise ValueError('%s: T-46 expected the letterhead: the logo and at most one link' % name)
+    return t.replace(m.group(0), bar, 1)
 
 
-def t46_mainframe(t, btn, js):
+def t46_mainframe(t, bar):
     name = 'mainframe.html'
-    found = re.findall(r'\n    <div class="mnav" style="[^"]*">.*?</div>', t, flags=re.S)
-    req = re.findall(r'\n    (<a href="#correspondence" class="quiet" style="[^"]*">[^<]*</a>)\n  </nav>', t)
-    if len(found) != 1 or len(req) != 1:
-        raise ValueError('mainframe.html: T-46 expected the jump links and the briefing button once each')
-    t = t46_one(name, t, '\n    ' + req[0] + '\n  </nav>', '\n  </nav>' + js)
-    return t46_one(name, t, found[0], '\n    ' + btn + '\n    <div class="djm-links" id="djm-links" style="display: flex; flex-wrap: wrap; '
-                   'align-items: center; gap: 10px 26px; font-size: 15px">\n' + t46_links(name, LIGHT_A, LIGHT_CALL, '      ', last=req[0])
-                   + '\n    </div>')
+    found = re.findall(r'<!-- ======= LETTERHEAD NAV ======= -->\n<div style="border-bottom: 1px solid #CFC8B8">\n  <nav aria-label="Main" '
+                       r'.*?\n  </nav>\n</div>\n', t, flags=re.S)
+    if len(found) != 1 or 'href="#correspondence"' not in found[0]:
+        raise ValueError('mainframe.html: T-46 expected the letterhead nav and its briefing button once')
+    return t46_one(name, t, found[0], '<!-- ======= LETTERHEAD NAV ======= -->\n' + bar)
 
 
-def t46_local(t, btn, js):
+def t46_local(t, bar):
     name = 'local.html'
     nav_at = t.index('    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 0">')
     nav_end = t.index('</nav>\n', nav_at) + len('</nav>\n')
-    nav = t[nav_at:nav_end]
-    links = re.findall(r'\n      <div class="navlinks" style="[^"]*">.*?</div>', nav, flags=re.S)
-    start = re.findall(r'\n      (<a href="start.html" class="btn-blaze" style="[^"]*">Start a Blueprint</a>)', nav)
-    if len(links) != 1 or len(start) != 1:
-        raise ValueError('local.html: T-46 expected the header links and its Start a Blueprint once each')
-    new = t46_one(name, nav, '\n      ' + start[0], '')
-    new = t46_one(name, new, '<a href="#top" style="display: flex;', '<a href="index.html" style="display: flex;')
-    new = t46_one(name, new, links[0], '\n      ' + btn + '\n      <div class="djm-links" id="djm-links" style="display: flex; flex-wrap: wrap; '
-                  'align-items: center; gap: 10px 22px; font-size: 15px; font-weight: 500">\n'
-                  + t46_links(name, DARK_A, DARK_CALL, '        ') + '\n      </div>')   # T-57 M4: no Start a Blueprint here
-    new = new[:-len('</nav>\n')] + '</nav>' + js + '\n'
+    if 'href="start.html" class="btn-blaze"' not in t[nav_at:nav_end]:
+        raise ValueError('local.html: T-46 expected the header links and its Start a Blueprint')
     t = t[:nav_at] + t[nav_end:].lstrip('\n')
-    band = ('<header style="position: relative; background: #0E1B17; color: #E9EEE9">\n'
-            '  <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px)">\n'
-            + new + '  </div>\n</header>\n\n')
     return t46_one(name, t, '<main>\n<!-- ============ HERO (night) ============ -->',
-                   band + '<main id="main">\n<!-- ============ HERO (night) ============ -->')
+                   bar + '\n<main id="main">\n<!-- ============ HERO (night) ============ -->')
 
 
-def t46_index(t):
+def t46_index(t, bar):
     name = 'index.html'
-    m = re.findall(r'<span class="djm-links" id="djm-links" (style="[^"]*">.*?)</span>\n  </header>', t, flags=re.S)
+    m = re.findall(r'  <!-- letterhead -->\n  <header class="djm-bar" .*?</header>\n\n  <script>\(function\(n\)\{.*?</script>\n', t, flags=re.S)
     if len(m) != 1:
-        raise ValueError('index.html: T-46 expected the header links once')
-    t = t46_one(name, t, '<span class="djm-links" id="djm-links" ' + m[0] + '</span>\n  </header>',
-                '<nav aria-label="Main" class="djm-links" id="djm-links" ' + m[0] + '</nav>\n  </header>')
-    # T-57 M1: the home page's menu starts with the two routes, like every other page's.
-    t = t46_one(name, t, '<a href="work.html" style="color: #3A4252; text-decoration: none">The work</a>',
-                ''.join('<a href="%s" style="color: #3A4252; text-decoration: none">%s</a>' % (h, w)
-                        for h, w in T46_TOP[:2]) + '<a href="work.html" style="color: #3A4252; text-decoration: none">The work</a>')
+        raise ValueError('index.html: T-46 expected the letterhead and its menu script once')
+    t = t46_one(name, t, m[0], '  <!-- letterhead -->\n' + bar)
     # 3c: under the intro, below 760 px, a button for each route (T-57 H2: what happens next is picking your
     # route; the call stays in the menu and on every route page).
     p = re.findall(r'(\n    <p style="margin: 0; max-width: 46ch;[^"]*">[^<]*</p>)\n  </header>', t)
@@ -587,31 +524,40 @@ def t46_index(t):
 
 def t46_page(name, t):
     """One page through T-46's header step (see above). Raises ValueError, naming the page, if a pattern misses."""
-    css, btn, js = t46_menu()
-    if 'class="t46-skip"' in t:
+    old_css, chrome = t46_chrome()
+    if 'class="t46-skip"' in t or 'class="dj-bar"' in t:
         raise ValueError('%s: T-46 already ran' % name)
+    try:
+        bar = chrome.nav_bar(name)
+    except ValueError as e:
+        raise ValueError('%s: T-59 %s' % (name, e))
     if name in DARK_PAGES or name.startswith('studio'):
-        t = t46_dark(name, t, btn, js)
+        t = t46_dark(name, t, bar)
     elif name in ('comp3.html', 'briefing.html', '404.html'):
-        t = t46_one(name, t46_light(name, t, btn, js, '/' if name == '404.html' else ''), '</head>', css + '</head>')
+        t = t46_light(name, t, bar)
     elif name == 'mainframe.html':
-        t = t46_one(name, t46_mainframe(t, btn, js), '</head>', css + '</head>')
+        t = t46_mainframe(t, bar)
     elif name == 'local.html':
-        t = t46_one(name, t46_local(t, btn, js), '</head>', css + '</head>')
+        t = t46_local(t, bar)
     elif name == 'index.html':
-        t = t46_index(t)
+        t = t46_index(t, bar)
     else:
         raise ValueError('%s: T-46 does not know this page' % name)
+    if t.count(old_css) > 1:
+        raise ValueError('%s: T-59 the old phone menu CSS is in the page more than once' % name)
+    t = t.replace(old_css, '')
     if '<main id="main"' not in t:
         t = t46_one(name, t, '<main', '<main id="main"') if t.count('<main') == 1 else t
     if t.count('<main id="main"') != 1:
         raise ValueError('%s: T-46 expected one <main id="main">' % name)
+    if t.count('class="dj-bar"') != 1 or t.count('<nav ') != 1 or 'djm-' in t:
+        raise ValueError('%s: T-59 expected the one bar, one <nav> and nothing left of the old menu' % name)
     b = t.index('<body>\n') + len('<body>\n')
     w = t.index('>\n', b) + 2                      # the page's wrapper, the first element in <body>
     if not t[b:w].startswith('<div class="'):
         raise ValueError('%s: T-46 the first thing in <body> is not the page wrapper' % name)
     t = t[:w] + T46_SKIP + t[w:]
-    return t46_one(name, t, '</head>', T46_CSS + '</head>')
+    return t46_one(name, t, '</head>', T46_CSS + chrome.NAV_CSS + '</head>')
 
 
 def t46_all():

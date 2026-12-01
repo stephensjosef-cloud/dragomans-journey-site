@@ -592,6 +592,34 @@ def t58_notes(page, ref):
 
 t58_notes('mainframe.html', ref='N1')
 
+# ---------------- T-59 (Dec 1, 2026, NAV-1): Josef's fixes on Local (he ruled them "Agreed", 1:41 PM) ----------------
+# B2: the hero no longer opens on his name (Home's "Hey, I'm Josef" and Mainframe's "I'm Josef Stephens." stay).
+# B4: "Try a free tool first →" moves from above the closing heading to under the reply line, a quiet third choice
+# under the two buttons; the band it sat in goes, so the section above runs straight into the closing one.
+# B5: the story section ends closer to the questions: the same gap as between "why" and the picker (the first
+# section's bottom, clamp(64px, 8vw, 112px), plus the picker's top, clamp(48px, 6vw, 80px): 112px on a phone,
+# 192px at 1440), where it was the story's 72 to 120px plus the questions' 72 to 120px. Each edit checks first
+# that it hasn't run, then has to hit exactly once.
+t48('local.html', "color: #C9D2CB\">I'm Josef. Hand me the work you never get to.",
+    "color: #C9D2CB\">Hand me the work you never get to.", ref='B2')
+if 'Try a free tool first →</a></p>\n  </div>\n</section>' in pages['local.html']:
+    problems.append('B4 local.html: already applied  (the free tool line under the reply line)')
+else:
+    t57_cut('local.html', '<!-- ============ FREE TOOLS ============ -->\n<div id="tools"',
+            '<section id="contact" aria-labelledby="contact-h"', ref='B4')
+    text('local.html', '<span><span id="sr-clock" hidden>afternoon</span><span id="sr-status"></span></span>\n    </p>\n',
+         '<span><span id="sr-clock" hidden>afternoon</span><span id="sr-status"></span></span>\n    </p>\n'
+         '    <p style="margin: 0; font-size: 18px"><a href="work.html#free" style="display: inline-flex; align-items: center; '
+         'min-height: 44px; color: #F07A4E; font-weight: 600; white-space: nowrap">Try a free tool first →</a></p>\n', ref='B4')
+t48('local.html', '<section id="josef" style="background: #F2EDE1">\n  <div style="max-width: 1240px; margin: 0 auto; '
+    'padding: clamp(72px, 9vw, 120px) clamp(16px, 4vw, 48px); display: grid;',
+    '<section id="josef" style="background: #F2EDE1">\n  <div style="max-width: 1240px; margin: 0 auto; '
+    'padding: clamp(72px, 9vw, 120px) clamp(16px, 4vw, 48px) clamp(64px, 8vw, 112px); display: grid;', ref='B5')
+t48('local.html', '<section id="faq" aria-labelledby="faq-h" style="background: #F2EDE1">\n  <div style="max-width: 1240px; '
+    'margin: 0 auto; padding: clamp(72px, 9vw, 120px) clamp(16px, 4vw, 48px);',
+    '<section id="faq" aria-labelledby="faq-h" style="background: #F2EDE1">\n  <div style="max-width: 1240px; '
+    'margin: 0 auto; padding: clamp(48px, 6vw, 80px) clamp(16px, 4vw, 48px) clamp(72px, 9vw, 120px);', ref='B5')
+
 # ---------------- write ----------------
 if problems:
     print('VOICE: %d edit(s) missed, nothing written:' % len(problems))

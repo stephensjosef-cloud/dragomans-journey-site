@@ -294,3 +294,158 @@ def write(out_dir, slug, **k):
     p = pathlib.Path(out_dir) / slug
     p.write_text(html, encoding="utf-8")
     print("wrote", p, len(html))
+
+
+# ---------------- NAV-1 (T-59, Dec 1, 2026): the one menu ----------------
+# Every live page carries the same top bar and the same menu, from this one list and nav_bar() below. final.py's
+# header step (t46_page(), which tools/board.py runs on the Studio page too) puts it in place of each page's own
+# old header links. Every place a visitor could reach from a menu before still has its line here (Josef, Dec 1:
+# "i dont want to lose any features"). The links are root-relative, so the menu is the same bytes on every page,
+# 404.html included; only the current page's item carries aria-current="page". No price in the menu.
+# The bar: the wordmark (to the home page), the page's one action button (ACTION), the Menu button; at 1024px and
+# wider, also the four INLINE links. Under the bar, on the four pages that belong to a route, one back line (BACK).
+# The open menu: full screen on phones, a panel under the bar from 760px; closes on its Close button, Escape, a
+# link inside it or a tap outside; holds keyboard focus while open and gives it back to the Menu button; stops
+# the page behind it from scrolling. Without scripts the menu is a plain list under the bar. Colors are
+# DESIGN.md's, written here as they ship: theme.py leaves the <style id="dj-nav"> block as it is, so the mark
+# stays #A93F17 on the Mainframe pages too.
+NAV_ROOT = "/"
+NAV_GROUPS = (
+    ("For small businesses", (
+        ("local.html", "The Local route", "AI tools for Sonoma County businesses"),
+        ("sample-blueprint.html", "A sample Blueprint", "See one for a made-up bakery"),
+        ("start.html", "Start a Blueprint", "Two weeks, fixed price"),
+        ("call.html", "Free 15-minute call", ""))),
+    ("For COBOL migrations", (
+        ("mainframe.html", "The Mainframe route", "Proof your new system matches the old"),
+        ("comp3.html", "Packed-decimal decoder", "A free tool for COMP-3 fields"),
+        ("briefing.html", "Request a briefing", ""))),
+    ("The work", (
+        ("work.html", "Things I've built", "Apps, reels and tools"),
+        ("studio.html", "Studio", "The live build log"))),
+    ("Free tools", (
+        ("receipt.html", "Busywork Receipt", ""),
+        ("captions.html", "Caption Fitter", ""),
+        ("scaler.html", "Recipe Scaler", ""),
+        ("shotlist.html", "Reel Shot List", ""),
+        ("checkup.html", "Website Checkup", ""),
+        ("voicecheck.html", "Voice checker", ""))),
+)
+NAV_CONTACT = (("mailto:hello@dragomansjourney.com", "hello@dragomansjourney.com"), ("tel:+17073948719", "707-394-8719"))
+NAV_INLINE = (("local.html", "Local"), ("mainframe.html", "Mainframe"), ("work.html", "The work"), ("studio.html", "Studio"))
+_CALL, _BRIEF = ("call.html", "Free call"), ("briefing.html", "Briefing")
+NAV_ACTION = {p: _CALL for p in ("local.html", "sample-blueprint.html", "start.html", "work.html", "studio.html",
+                                 "receipt.html", "captions.html", "scaler.html", "shotlist.html", "checkup.html",
+                                 "voicecheck.html", "404.html")}
+NAV_ACTION.update({"mainframe.html": _BRIEF, "comp3.html": _BRIEF})   # none on index.html, call.html, briefing.html
+_LOCAL_BACK, _MF_BACK = ("local.html", "← The Local route"), ("mainframe.html", "← The Mainframe route")
+NAV_BACK = {"start.html": _LOCAL_BACK, "sample-blueprint.html": _LOCAL_BACK, "call.html": _LOCAL_BACK,
+            "briefing.html": _MF_BACK, "comp3.html": _MF_BACK}
+NAV_PAGES = ("404.html", "index.html") + tuple(h for _, items in NAV_GROUPS for h, _, _ in items)
+NAV_MARK = ('<svg class="dj-logo" aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 34 34">'
+            '<path d="M4 28 L13 10 L19 20 L23 14 L30 28 Z"></path><circle cx="23" cy="7" r="2.4"></circle></svg>')
+
+NAV_CSS = """<style id="dj-nav">
+.dj-bar{position:relative;z-index:900;width:100%;align-self:stretch;box-sizing:border-box;background:#E4ECD8;color:#17212B;border-bottom:1px solid #9BAA90;font-family:'Barlow',system-ui,sans-serif;font-size:16px;line-height:1.3;text-align:left}
+.dj-bar *{box-sizing:border-box}
+.dj-row{max-width:1240px;margin:0 auto;padding:12px clamp(16px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.dj-mark{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-right:auto;color:#17212B;text-decoration:none}
+.dj-logo{flex:none;display:block}.dj-logo path{fill:none;stroke:#A93F17;stroke-width:2.2;stroke-linejoin:round}.dj-logo circle{fill:#A93F17}
+.dj-word{font-family:'Barlow Semi Condensed','Barlow',system-ui,sans-serif;font-weight:800;font-size:22px;letter-spacing:.06em;line-height:1}
+@media (max-width:559.98px){.dj-word{width:min-content}}
+.dj-inline{display:none}
+.dj-acts{display:flex;align-items:center;gap:8px;margin-left:auto}
+.dj-act,.dj-menubtn,.dj-close{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;padding:0 12px;border:1.5px solid #17212B;border-radius:0;font-family:'Barlow',system-ui,sans-serif;font-size:16px;font-weight:600;line-height:1;text-decoration:none;cursor:pointer;white-space:nowrap}
+.dj-act{background:#17212B;color:#F7F9F3}.dj-act:hover{background:#2E3A47;color:#F7F9F3}
+.dj-menubtn,.dj-close{background:transparent;color:#17212B}.dj-menubtn:hover,.dj-close:hover{color:#A93F17;border-color:#A93F17}
+.dj-menubtn,.dj-close{display:none}
+.dj-back{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px) 4px}
+.dj-back a{display:inline-flex;align-items:center;min-height:44px;color:#17212B;font-weight:600;text-decoration:none}.dj-back a:hover{color:#A93F17}
+.dj-menu{background:#F7F9F3;border-top:1px solid #9BAA90}
+.dj-in{max-width:1240px;margin:0 auto;padding:16px clamp(16px,4vw,48px) 28px}
+.dj-top{display:flex;justify-content:flex-end}
+.dj-nav{display:grid;gap:24px 40px}
+.dj-g{margin:0 0 4px;font-family:'Barlow Semi Condensed','Barlow',system-ui,sans-serif;font-size:18px;font-weight:600;color:#A93F17}
+.dj-nav ul{list-style:none;margin:0;padding:0}
+.dj-nav li a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:48px;padding:8px 10px 8px 12px;border-left:4px solid transparent;color:#17212B;text-decoration:none}
+.dj-t{font-size:18px;font-weight:600}.dj-d{font-size:15px;color:#4F5A63}
+.dj-nav li a:hover .dj-t{color:#A93F17}
+.dj-nav li a[aria-current="page"]{border-left-color:#E8592B;background:#EDF2E6}.dj-nav li a[aria-current="page"] .dj-t{font-weight:800}
+.dj-tools ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));column-gap:8px}
+.dj-contact{grid-column:1/-1;margin:0;padding-top:12px;border-top:1px solid #9BAA90;display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}
+.dj-contact a{display:inline-flex;align-items:center;min-height:44px;color:#17212B;font-weight:600;text-decoration:none}.dj-contact a:hover{color:#A93F17}
+.dj-bar :focus-visible{outline:3px solid #A93F17;outline-offset:2px}
+.dj-js .dj-menubtn,.dj-js .dj-close{display:inline-flex}
+.dj-js .dj-menu{display:none}.dj-js .dj-menu.open{display:block}
+html.dj-lock,html.dj-lock body{overflow:hidden}
+@media (max-width:759.98px){.dj-js .dj-menu{position:fixed;inset:0;z-index:1000;overflow-y:auto;overscroll-behavior:contain;border-top:0}}
+@media (min-width:760px){.dj-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.dj-js .dj-menu{position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - 80px);overflow-y:auto;overscroll-behavior:contain;border-bottom:2px solid #17212B}}
+@media (min-width:1024px){.dj-nav{grid-template-columns:repeat(4,minmax(0,1fr))}.dj-tools ul{display:block}
+.dj-inline{display:flex;align-items:center;gap:0 22px}.dj-inline a{display:inline-flex;align-items:center;min-height:44px;color:#2E3A47;font-weight:600;text-decoration:none}
+.dj-inline a:hover{color:#A93F17}.dj-inline a.here{color:#17212B;text-decoration:underline;text-decoration-color:#E8592B;text-decoration-thickness:3px;text-underline-offset:8px}}
+@media print{.dj-acts,.dj-inline,.dj-menu,.dj-back{display:none!important}}
+</style>
+"""
+
+NAV_JS = ("<script>(function(){var d=document,h=d.documentElement,m=d.getElementById('dj-menu'),"
+          "b=d.querySelector('.dj-menubtn');if(!m||!b)return;h.classList.add('dj-js');var c=m.querySelector('.dj-close');"
+          "function on(){return m.classList.contains('open')}"
+          "function set(o,back){m.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));"
+          "h.classList.toggle('dj-lock',o);if(o)c.focus();else if(back)b.focus()}"
+          "b.addEventListener('click',function(){set(!on(),true)});"
+          "c.addEventListener('click',function(){set(false,true)});"
+          "m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))set(false,false)});"
+          "d.addEventListener('keydown',function(e){if(!on())return;if(e.key==='Escape'){e.preventDefault();set(false,true)}"
+          "else if(e.key==='Tab'){var f=m.querySelectorAll('a[href],button'),a=f[0],z=f[f.length-1];"
+          "if(!m.contains(d.activeElement)){e.preventDefault();a.focus()}"
+          "else if(e.shiftKey&&d.activeElement===a){e.preventDefault();z.focus()}"
+          "else if(!e.shiftKey&&d.activeElement===z){e.preventDefault();a.focus()}}});"
+          "d.addEventListener('click',function(e){if(on()&&!m.contains(e.target)&&!b.contains(e.target))set(false,true)})"
+          "})()</script>")
+
+
+def nav_current(name):
+    """The menu item a page marks: its own, the Studio's for a Studio page, none for a page in no group."""
+    name = "studio.html" if name.startswith("studio") else name
+    return name if name in NAV_PAGES[2:] else ""
+
+
+def nav_panel(name):
+    """The open menu, the same bytes on every page but for the current item's aria-current."""
+    cur = nav_current(name)
+    groups = []
+    for i, (label, items) in enumerate(NAV_GROUPS, 1):
+        lis = []
+        for href, title, desc in items:
+            here = ' aria-current="page"' if href == cur else ""
+            d = f'<span class="dj-d">{desc}</span>' if desc else ""
+            lis.append(f'<li><a href="{NAV_ROOT}{href}"{here}><span class="dj-t">{title}</span>{d}</a></li>')
+        cls = "dj-grp dj-tools" if label == "Free tools" else "dj-grp"
+        groups.append(f'      <div class="{cls}"><p class="dj-g" id="dj-g{i}">{label}</p>'
+                      f'<ul aria-labelledby="dj-g{i}">{"".join(lis)}</ul></div>\n')
+    (m, mt), (t, tt) = NAV_CONTACT
+    contact = (f'      <p class="dj-contact"><a href="{m}">{mt}</a><span aria-hidden="true">·</span>'
+               f'<a href="{t}">{tt}</a></p>\n')
+    return ('  <div class="dj-menu" id="dj-menu">\n    <div class="dj-in">\n'
+            '      <div class="dj-top"><button type="button" class="dj-close">Close</button></div>\n'
+            '      <nav class="dj-nav" aria-label="Main">\n' + "".join(groups) + contact
+            + '      </nav>\n    </div>\n  </div>\n')
+
+
+def nav_bar(name):
+    """The whole top of a page: the bar, its back line if any, the menu, and the script that opens it."""
+    if name not in NAV_PAGES and not name.startswith("studio"):
+        raise ValueError(f"{name}: the menu does not know this page (tools/chrome.py NAV_GROUPS)")
+    cur = nav_current(name)
+    inline = "".join(f'<a href="{NAV_ROOT}{h}"{" class=" + chr(34) + "here" + chr(34) if h == cur else ""}>{w}</a>'
+                     for h, w in NAV_INLINE)
+    act = NAV_ACTION.get("studio.html" if name.startswith("studio") else name)
+    act = f'<a class="dj-act" href="{NAV_ROOT}{act[0]}">{act[1]}</a>' if act else ""
+    back = NAV_BACK.get(name)
+    back = f'  <p class="dj-back"><a href="{NAV_ROOT}{back[0]}">{back[1]}</a></p>\n' if back else ""
+    return ('<header class="dj-bar">\n  <div class="dj-row">\n'
+            f'    <a class="dj-mark" href="{NAV_ROOT}">{NAV_MARK}<span class="dj-word">Dragoman\'s Journey</span></a>\n'
+            f'    <div class="dj-inline">{inline}</div>\n'
+            f'    <div class="dj-acts">{act}<button type="button" class="dj-menubtn" aria-expanded="false" '
+            'aria-controls="dj-menu">Menu</button></div>\n  </div>\n'
+            + back + nav_panel(name) + '</header>\n' + NAV_JS + '\n')

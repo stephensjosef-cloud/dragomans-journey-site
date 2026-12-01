@@ -90,42 +90,72 @@ p,li,dd,dt,td,th,span,strong,figcaption{text-wrap:pretty}:is(h1,h2,h3,h4,button,
 @media print{.noprint{display:none!important}body{background:#fff}.lay{display:block}.paper{box-shadow:none;-webkit-mask:none;mask:none;border:1px dashed #9BAA90;max-width:440px;margin:0 auto}}
 
 </style>
-<style>
-.djm-btn{display:none}
-@media (max-width:699px){
-.djm{flex-wrap:wrap!important;row-gap:0!important;column-gap:0!important}
-.djm .djm-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 12px;margin-left:auto;font:inherit;font-size:16px;font-weight:600;cursor:pointer;background:transparent;color:inherit;border:1.5px solid currentColor;border-radius:2px}
-.djm .djm-links{display:none!important}
-.djm.open .djm-links{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;flex-basis:100%;padding:12px 0 4px}
-.djm.open .djm-links>a{display:flex!important;align-items:center!important;min-height:48px!important;font-size:16px!important}
-.djm.open .djm-links>a[href="call.html"]{justify-content:center!important;margin-top:8px}
-}
+<style>.t46-skip{position:absolute;left:12px;top:-200px;z-index:1000;display:inline-flex;align-items:center;min-height:48px;padding:0 18px;background:#17212B;color:#F7F9F3;font-weight:700;font-size:16px;text-decoration:none}.t46-skip:focus{top:12px}</style>
+<style id="dj-nav">
+.dj-bar{position:relative;z-index:900;width:100%;align-self:stretch;box-sizing:border-box;background:#E4ECD8;color:#17212B;border-bottom:1px solid #9BAA90;font-family:'Barlow',system-ui,sans-serif;font-size:16px;line-height:1.3;text-align:left}
+.dj-bar *{box-sizing:border-box}
+.dj-row{max-width:1240px;margin:0 auto;padding:12px clamp(16px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.dj-mark{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-right:auto;color:#17212B;text-decoration:none}
+.dj-logo{flex:none;display:block}.dj-logo path{fill:none;stroke:#A93F17;stroke-width:2.2;stroke-linejoin:round}.dj-logo circle{fill:#A93F17}
+.dj-word{font-family:'Barlow Semi Condensed','Barlow',system-ui,sans-serif;font-weight:800;font-size:22px;letter-spacing:.06em;line-height:1}
+@media (max-width:559.98px){.dj-word{width:min-content}}
+.dj-inline{display:none}
+.dj-acts{display:flex;align-items:center;gap:8px;margin-left:auto}
+.dj-act,.dj-menubtn,.dj-close{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;padding:0 12px;border:1.5px solid #17212B;border-radius:0;font-family:'Barlow',system-ui,sans-serif;font-size:16px;font-weight:600;line-height:1;text-decoration:none;cursor:pointer;white-space:nowrap}
+.dj-act{background:#17212B;color:#F7F9F3}.dj-act:hover{background:#2E3A47;color:#F7F9F3}
+.dj-menubtn,.dj-close{background:transparent;color:#17212B}.dj-menubtn:hover,.dj-close:hover{color:#A93F17;border-color:#A93F17}
+.dj-menubtn,.dj-close{display:none}
+.dj-back{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px) 4px}
+.dj-back a{display:inline-flex;align-items:center;min-height:44px;color:#17212B;font-weight:600;text-decoration:none}.dj-back a:hover{color:#A93F17}
+.dj-menu{background:#F7F9F3;border-top:1px solid #9BAA90}
+.dj-in{max-width:1240px;margin:0 auto;padding:16px clamp(16px,4vw,48px) 28px}
+.dj-top{display:flex;justify-content:flex-end}
+.dj-nav{display:grid;gap:24px 40px}
+.dj-g{margin:0 0 4px;font-family:'Barlow Semi Condensed','Barlow',system-ui,sans-serif;font-size:18px;font-weight:600;color:#A93F17}
+.dj-nav ul{list-style:none;margin:0;padding:0}
+.dj-nav li a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:48px;padding:8px 10px 8px 12px;border-left:4px solid transparent;color:#17212B;text-decoration:none}
+.dj-t{font-size:18px;font-weight:600}.dj-d{font-size:15px;color:#4F5A63}
+.dj-nav li a:hover .dj-t{color:#A93F17}
+.dj-nav li a[aria-current="page"]{border-left-color:#E8592B;background:#EDF2E6}.dj-nav li a[aria-current="page"] .dj-t{font-weight:800}
+.dj-tools ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));column-gap:8px}
+.dj-contact{grid-column:1/-1;margin:0;padding-top:12px;border-top:1px solid #9BAA90;display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}
+.dj-contact a{display:inline-flex;align-items:center;min-height:44px;color:#17212B;font-weight:600;text-decoration:none}.dj-contact a:hover{color:#A93F17}
+.dj-bar :focus-visible{outline:3px solid #A93F17;outline-offset:2px}
+.dj-js .dj-menubtn,.dj-js .dj-close{display:inline-flex}
+.dj-js .dj-menu{display:none}.dj-js .dj-menu.open{display:block}
+html.dj-lock,html.dj-lock body{overflow:hidden}
+@media (max-width:759.98px){.dj-js .dj-menu{position:fixed;inset:0;z-index:1000;overflow-y:auto;overscroll-behavior:contain;border-top:0}}
+@media (min-width:760px){.dj-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.dj-js .dj-menu{position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - 80px);overflow-y:auto;overscroll-behavior:contain;border-bottom:2px solid #17212B}}
+@media (min-width:1024px){.dj-nav{grid-template-columns:repeat(4,minmax(0,1fr))}.dj-tools ul{display:block}
+.dj-inline{display:flex;align-items:center;gap:0 22px}.dj-inline a{display:inline-flex;align-items:center;min-height:44px;color:#2E3A47;font-weight:600;text-decoration:none}
+.dj-inline a:hover{color:#A93F17}.dj-inline a.here{color:#17212B;text-decoration:underline;text-decoration-color:#E8592B;text-decoration-thickness:3px;text-underline-offset:8px}}
+@media print{.dj-acts,.dj-inline,.dj-menu,.dj-back{display:none!important}}
 </style>
-<style>.t46-skip{position:absolute;left:12px;top:-200px;z-index:1000;display:inline-flex;align-items:center;min-height:48px;padding:0 18px;background:#17212B;color:#F7F9F3;font-weight:700;font-size:16px;text-decoration:none}.t46-skip:focus{top:12px}@media (max-width:699px){.djm.open .djm-links>a[style*="padding"]{justify-content:center!important;margin-top:8px}}</style>
 </head>
 <body>
 <div class="dj">
 <a class="t46-skip" href="#main">Skip to content</a>
 
-<header style="background:#E4ECD8;color:#17212B" class="noprint">
-  <div class="wrap">
-    <nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:26px 0">
-      <a href="index.html" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#17212B;text-decoration:none">
-        <svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 28 L13 10 L19 20 L23 14 L30 28 Z" fill="none" stroke="#17212B" stroke-width="1.8" stroke-linejoin="round"/><circle cx="23" cy="7" r="2.4" fill="#E8592B"/></svg>
-        <span style="font-weight:700;font-size:18px">Dragoman's Journey</span>
-      </a>
-      <button type="button" class="djm-btn" aria-expanded="false" aria-controls="djm-links">Menu</button>
-      <div class="djm-links" id="djm-links" style="display:flex;flex-wrap:wrap;align-items:center;gap:18px;font-size:15px">
-        <a href="local.html" style="color:#4F5A63;text-decoration:none">Local</a>
-        <a href="mainframe.html" style="color:#4F5A63;text-decoration:none">Mainframe</a>
-        <a href="work.html" style="color:#4F5A63;text-decoration:none">The work</a>
-        <a href="studio.html" style="color:#4F5A63;text-decoration:none">Studio</a>
-        <a href="work.html#free" style="color:#4F5A63;text-decoration:none">Free tools</a>
-        <a href="call.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid #9BAA90;color:#17212B;text-decoration:none;font-weight:600;border-radius:2px"><span>Free <span style="white-space: nowrap">15-min</span> call</span></a>
-      </div>
-    </nav><script>(function(n){n.classList.add('djm');var b=n.querySelector('.djm-btn');function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))}b.addEventListener('click',function(){set(!n.classList.contains('open'))});n.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}})})(document.currentScript.previousElementSibling)</script>
+<header class="dj-bar">
+  <div class="dj-row">
+    <a class="dj-mark" href="/"><svg class="dj-logo" aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 34 34"><path d="M4 28 L13 10 L19 20 L23 14 L30 28 Z"></path><circle cx="23" cy="7" r="2.4"></circle></svg><span class="dj-word">Dragoman's Journey</span></a>
+    <div class="dj-inline"><a href="/local.html">Local</a><a href="/mainframe.html">Mainframe</a><a href="/work.html">The work</a><a href="/studio.html">Studio</a></div>
+    <div class="dj-acts"><a class="dj-act" href="/call.html">Free call</a><button type="button" class="dj-menubtn" aria-expanded="false" aria-controls="dj-menu">Menu</button></div>
+  </div>
+  <div class="dj-menu" id="dj-menu">
+    <div class="dj-in">
+      <div class="dj-top"><button type="button" class="dj-close">Close</button></div>
+      <nav class="dj-nav" aria-label="Main">
+      <div class="dj-grp"><p class="dj-g" id="dj-g1">For small businesses</p><ul aria-labelledby="dj-g1"><li><a href="/local.html"><span class="dj-t">The Local route</span><span class="dj-d">AI tools for Sonoma County businesses</span></a></li><li><a href="/sample-blueprint.html"><span class="dj-t">A sample Blueprint</span><span class="dj-d">See one for a <span style="white-space: nowrap">made-up</span> bakery</span></a></li><li><a href="/start.html"><span class="dj-t">Start a Blueprint</span><span class="dj-d">Two weeks, fixed price</span></a></li><li><a href="/call.html"><span class="dj-t">Free <span style="white-space: nowrap">15-minute</span> call</span></a></li></ul></div>
+      <div class="dj-grp"><p class="dj-g" id="dj-g2">For COBOL migrations</p><ul aria-labelledby="dj-g2"><li><a href="/mainframe.html"><span class="dj-t">The Mainframe route</span><span class="dj-d">Proof your new system matches the old</span></a></li><li><a href="/comp3.html"><span class="dj-t"><span style="white-space: nowrap">Packed-decimal</span> decoder</span><span class="dj-d">A free tool for <span style="white-space: nowrap">COMP-3</span> fields</span></a></li><li><a href="/briefing.html"><span class="dj-t">Request a briefing</span></a></li></ul></div>
+      <div class="dj-grp"><p class="dj-g" id="dj-g3">The work</p><ul aria-labelledby="dj-g3"><li><a href="/work.html"><span class="dj-t">Things I've built</span><span class="dj-d">Apps, reels and tools</span></a></li><li><a href="/studio.html"><span class="dj-t">Studio</span><span class="dj-d">The live build log</span></a></li></ul></div>
+      <div class="dj-grp dj-tools"><p class="dj-g" id="dj-g4">Free tools</p><ul aria-labelledby="dj-g4"><li><a href="/receipt.html" aria-current="page"><span class="dj-t">Busywork Receipt</span></a></li><li><a href="/captions.html"><span class="dj-t">Caption Fitter</span></a></li><li><a href="/scaler.html"><span class="dj-t">Recipe Scaler</span></a></li><li><a href="/shotlist.html"><span class="dj-t">Reel Shot List</span></a></li><li><a href="/checkup.html"><span class="dj-t">Website Checkup</span></a></li><li><a href="/voicecheck.html"><span class="dj-t">Voice checker</span></a></li></ul></div>
+      <p class="dj-contact"><a href="mailto:hello@dragomansjourney.com">hello@dragomansjourney.com</a><span aria-hidden="true">·</span><a href="tel:+17073948719"><span style="white-space: nowrap">707-394-8719</span></a></p>
+      </nav>
+    </div>
   </div>
 </header>
+<script>(function(){var d=document,h=d.documentElement,m=d.getElementById('dj-menu'),b=d.querySelector('.dj-menubtn');if(!m||!b)return;h.classList.add('dj-js');var c=m.querySelector('.dj-close');function on(){return m.classList.contains('open')}function set(o,back){m.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));h.classList.toggle('dj-lock',o);if(o)c.focus();else if(back)b.focus()}b.addEventListener('click',function(){set(!on(),true)});c.addEventListener('click',function(){set(false,true)});m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))set(false,false)});d.addEventListener('keydown',function(e){if(!on())return;if(e.key==='Escape'){e.preventDefault();set(false,true)}else if(e.key==='Tab'){var f=m.querySelectorAll('a[href],button'),a=f[0],z=f[f.length-1];if(!m.contains(d.activeElement)){e.preventDefault();a.focus()}else if(e.shiftKey&&d.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&d.activeElement===z){e.preventDefault();a.focus()}}});d.addEventListener('click',function(e){if(on()&&!m.contains(e.target)&&!b.contains(e.target))set(false,true)})})()</script>
 
 <main id="main">
 <div style="background:#E4ECD8;color:#17212B" class="noprint">
