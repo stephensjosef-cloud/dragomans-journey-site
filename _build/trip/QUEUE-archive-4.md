@@ -380,3 +380,51 @@ Nothing changed on it: every word is Josef's, approved as written. For Josef: th
 
 ---
 
+## T-53 · PULL-1: the build log can take a line down · DONE (build)
+
+**Why:** Josef ruled on Nov 22 that the Studio build log publishes on its own, behind tight filters, and that "pull it" takes a line down. A nightly job will add lines with no one reading them first, so taking one down has to be one safe command, and a pulled line must never come back the next night. The pulled lines can be the very ones that shouldn't be public, so they live outside this public repo, like the deny list. Principle for judgment calls: fail closed, and never print or store a pulled or denied word inside the repo.
+
+**Done when:** `tools/board.py remove` takes one exact line off and rebuilds the Studio pages (or changes nothing and says why); `tools/board_guard.py --pulled <file>` refuses a line that matches a pulled one; tools/test_board.py covers both and passes; no page, shipped.json or share card changes; T-53's receipt is filled in; trip/T-53 is pushed. main does not move.
+
+**Receipt:** Nov 30, 2026 (Pacific). DONE (build), on branch `trip/T-53`, not on main. No Worker or Cloudflare work.
+
+- **Branch and commits:** `trip/T-53` from origin/main `5b59365` (T-54 receipt). `2f5f41b` queue item. `d92584f` the work ("T-53: PULL-1, board remove and pulled filter": tools/board.py, tools/board_guard.py, tools/test_board.py). Then "T-53 receipt" (this text). main still `5b59365`.
+- **First run:** stopped at gate 0c earlier on Nov 30, when tools/test_board.py failed on main (it counted T-43's rewordings as new lines). Nothing was pushed then. T-54 fixed the test; this is the rerun, cut fresh from origin/main.
+- **Gates 0a to 0c PASS.** 0a: origin/main `5b59365`, which contains `c48a1ad`; no origin/trip/T-53. 0b: trip/T-53 cut from origin/main, queue item added above T-52 and committed. 0c: tools/test_board.py on the untouched branch: ALL AS STATED, 48 cases.
+- **tools/board.py:** new subcommand `remove --date --project --line`. It finds the one entry whose date, project and stripped line all match exactly. No match: exit 1, "board.py: not in shipped.json", no file written. More than one match: exit 1, nothing written (see below). One match: takes it out, writes shipped.json with write_shipped(), runs build(), prints "board.py: removed <date> <project>: <line>". The keep-and-restore is now one helper, `put_back_on_failure()` (with `kept_paths()`), used by both add and remove. add and build behave as before. Docstring usage and command list updated.
+- **tools/board_guard.py:** new optional `--pulled <path>`. The file must be outside this repository; unreadable means FAIL; one `YYYY-MM-DD|<project>|<line>` per line, blank and # lines skipped, an empty file passes; a malformed line means FAIL with "the --pulled file has a line it can't read". A candidate whose date and project both match a pulled entry, or whose words overlap a pulled line's at 80% Dice, gets the one reason "matches a line that was pulled". Nothing from the file is ever printed. Without --pulled the guard runs exactly as before. Docstring updated.
+- **tools/test_board.py:** new section 4, R1 to R4 (board.py remove, in a scratch copy of the repository without .git) and P1 to P5 (--pulled, temp files outside the repository, made-up words only). The guard helper also takes --pulled and reads stderr.
+- **C1 PASS.** ALL AS STATED, 57 cases: the 48 from 0c plus R1 to R4 and P1 to P5. R2: 7 files (shipped.json and the Studio pages in _build/ and the root) byte for byte the same-day baseline after remove and add back. R3: the newest line 0 times in shipped.json and the root studio.html (1 before), the other 29 entries kept. R4: forced failure after build() wrote the _build/ pages, exit 1, every file as before.
+- **C2 PASS.** After the test runs, git status shows only the three tool files changed; no shipped.json, studio*.html, root file or og/ change. An untracked `_build/tools/__pycache__/` from the test runs was moved aside, not deleted.
+- **C3 PASS.** Against origin/main, changed files: _build/tools/board.py, _build/tools/board_guard.py, _build/tools/test_board.py, _build/trip/QUEUE.md. Nothing else.
+- **C4 PASS.** The 237 added lines: no em or en dash, no name, no deny or pulled word but the test's own made-up ones.
+- **Also checked by hand, outside the repository:** an empty --pulled file passes; a missing file or a folder given as --pulled fails with "can't be read".
+- **INTENT RULE:** added no words a site reader sees.
+- **LOOK RULE:** nothing visual changed. No root page or share card changed.
+- **Differed from this plan:** (1) remove refuses, with nothing written, when more than one entry matches after stripping, failing closed instead of guessing which to take. (2) The guard test helper now returns stdout and stderr together, so the R and P cases can check that nothing from a pulled file is printed anywhere; the old cases' results are unchanged. (3) P4 needs a pulled file inside a repository, so it runs the scratch copy's board_guard.py against a made-up file inside that copy, never inside this repository. (4) R3 is measured between the remove and the add back but printed after R2, so the cases print in order. (5) The first run, which stopped at 0c, chained a few commands with && and its queue commit with them; this run ran each command on its own.
+- **Josef, by hand:** nothing; Claude grades it, then push it in the Dragoman's Journey chat.
+
+---
+
+## T-54 · BOARDTEST-1: the build log's test stops counting T-43's rewordings · DONE (build)
+
+**Why:** tools/test_board.py has failed on main since T-43. It finds T-42's 16 approved lines by comparing today's shipped.json against shipped.json before T-42, so T-43's 8 approved rewordings (6 of older lines) count as new: it finds 22, not 16. And the reworded 2026-10-27 kids line gets checked against its own old wording and fails as a repeat. PULL-1 (T-53) stops at its gate 0c until this passes. Principle for judgment calls: the test checks what T-42 stated, at T-42's own words, and checks T-43's rewordings separately; the filter itself does not change.
+
+**Done when:** python3 tools/test_board.py passes on trip/T-54 with every old case kept and 8 new ones; only _build/tools/test_board.py and _build/trip/QUEUE.md change; T-54's receipt is filled in; trip/T-54 is pushed. main does not move.
+
+**Receipt:** Nov 30, 2026 (Pacific). DONE (build), on branch `trip/T-54`, not on main. No Worker or Cloudflare work.
+
+- **Branch and commits:** `trip/T-54` from origin/main `c48a1ad`. `8b5448e` queue item. `beb3b91` the work ("T-54: BOARDTEST-1, build log test counts from T-42's own commit": _build/tools/test_board.py). Then "T-54 receipt" (this text). main still `c48a1ad`.
+- **Gates 0a to 0c PASS.** 0a: origin/main `c48a1ad`; no origin/trip/T-54. 0b: trip/T-54 cut from origin/main, queue item committed. 0c: 45 cases, 43 ok, 2 WRONG, exactly the two named: the 16-count line (found 22) and the 2026-10-27 kids PASS line (failed as a repeat of its own old wording).
+- **What changed in test_board.py:** new constants `T42` (2a27492, "T-42's own commit: its 16 lines in their T-42 words") and `T43` (32a3365) beside `BASE`. `guard_cases()` builds `approved` from T-42's shipped.json (git show) minus BASE's, not the working tree; every other line of it is as before, so the 16 are still checked on their own dates against shipped.json before T-42. New `rewording_cases()`, run after `guard_cases()`: finds the entries in today's shipped.json that aren't in T-42's, one case that there are exactly 8, then one case per line that it PASSes on its own date against a temp copy of today's shipped.json with only that entry taken out, same made-up deny word. Docstring: item 1 names T-42's own commit, new item 2 says what the rewording check does and why; old item 2 is now 3.
+- **C1 PASS (changed from 54 to 48 cases on Josef's word, Nov 30).** ALL AS STATED, 48 cases, every one ok. The plan's 54 counted 6 lines twice: of 0c's 22 "approved" lines, 6 were T-43's rewordings of lines from before T-42, and step 1 moves them out of the 16 loop into the new check (45 - 6 + 9 = 48). Against 0c, 36 case texts are the same; 9 differ: the count line (now 16 of 16) and the 8 rewordings, which now read "guard PASS expected (reworded)". The 2 T-42 lines T-43 reworded (2026-11-07 and 2026-11-09 kids) print in their T-42 words in the 16 loop and in their T-43 words in the new check. All 22 lines from 0c are still checked and pass.
+- **C2 PASS.** After the test run, git status showed only test_board.py modified, plus an untracked `_build/tools/__pycache__/` the run made, moved aside outside the repository. No change to shipped.json, studio.json, any studio*.html, any root file or og/.
+- **C3 PASS.** Against origin/main the only changed files are `_build/tools/test_board.py` and `_build/trip/QUEUE.md`.
+- **C4 PASS.** In the two changed files: no deny word but the test's own made-up one, no name but Josef's, no em dash.
+- **Words:** added no words a site reader sees (INTENT RULE).
+- **Look:** nothing visual changed (LOOK RULE).
+- **Differed from this plan:** (1) C1's count, 54 to 48, on Josef's word after the first run stopped at C1 (report in the project files under dragomans-journey/review/T-54). (2) `T43` is named in comments; the rewording check finds the 8 lines from T-42's file, as step 2 says, so it doesn't read T-43's commit. (3) One read-only command at the start (git status, remote, log) was chained with `&&`; every other command ran on its own.
+- **Josef, by hand:** nothing. Claude grades it, then push it in the Dragoman's Journey chat, then rerun PULL-1 as written.
+
+---
+
