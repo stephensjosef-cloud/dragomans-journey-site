@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Packed-decimal decoder · Dragoman's Journey</title>
+<title>COBOL Field Decoder · Dragoman's Journey</title>
 <meta name="description" content="Paste the bytes of a COMP-3 field and its picture clause. See every digit, the sign and the value, and what the number becomes under each reading of a rate.">
 <link rel="canonical" href="https://dragomansjourney.com/comp3.html">
-<meta property="og:title" content="Packed-decimal decoder · Dragoman's Journey">
+<meta property="og:title" content="COBOL Field Decoder · Dragoman's Journey">
 <meta property="og:description" content="Paste the bytes of a COMP-3 field and its picture clause. See every digit, the sign and the value.">
 <meta property="og:site_name" content="Dragoman's Journey">
 <meta property="og:type" content="website">
@@ -112,9 +112,9 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
       <div class="dj-top"><button type="button" class="dj-close">Close</button></div>
       <nav class="dj-nav" aria-label="Main">
       <div class="dj-grp"><p class="dj-g" id="dj-g1">For small businesses</p><ul aria-labelledby="dj-g1"><li><a href="/local.html"><span class="dj-t">The Local route</span><span class="dj-d">AI tools for Sonoma County businesses</span></a></li><li><a href="/sample-blueprint.html"><span class="dj-t">A sample Blueprint</span><span class="dj-d">See one for a <span style="white-space: nowrap">made-up</span> bakery</span></a></li><li><a href="/start.html"><span class="dj-t">Start a Blueprint</span><span class="dj-d">Two weeks, fixed price</span></a></li><li><a href="/call.html"><span class="dj-t">Free <span style="white-space: nowrap">15-minute</span> call</span></a></li></ul></div>
-      <div class="dj-grp"><p class="dj-g" id="dj-g2">For COBOL migrations</p><ul aria-labelledby="dj-g2"><li><a href="/mainframe.html"><span class="dj-t">The Mainframe route</span><span class="dj-d">Proof your new system matches the old</span></a></li><li><a href="/comp3.html" aria-current="page"><span class="dj-t"><span style="white-space: nowrap">Packed-decimal</span> decoder</span><span class="dj-d">A free tool for <span style="white-space: nowrap">COMP-3</span> fields</span></a></li><li><a href="/briefing.html"><span class="dj-t">Request a briefing</span></a></li></ul></div>
+      <div class="dj-grp"><p class="dj-g" id="dj-g2">For COBOL migrations</p><ul aria-labelledby="dj-g2"><li><a href="/mainframe.html"><span class="dj-t">The Mainframe route</span><span class="dj-d">Proof your new system matches the old</span></a></li><li><a href="/comp3.html" aria-current="page"><span class="dj-t">COBOL Field Decoder</span><span class="dj-d">Reads <span style="white-space: nowrap">packed-decimal</span> (<span style="white-space: nowrap">COMP-3</span>) fields</span></a></li><li><a href="/briefing.html"><span class="dj-t">Request a briefing</span></a></li></ul></div>
       <div class="dj-grp"><p class="dj-g" id="dj-g3">The work</p><ul aria-labelledby="dj-g3"><li><a href="/work.html"><span class="dj-t">Things I've built</span><span class="dj-d">Apps, reels and tools</span></a></li><li><a href="/studio.html"><span class="dj-t">Studio</span><span class="dj-d">The live build log</span></a></li></ul></div>
-      <div class="dj-grp dj-tools"><p class="dj-g" id="dj-g4">Free tools</p><ul aria-labelledby="dj-g4"><li><a href="/receipt.html"><span class="dj-t">Busywork Receipt</span></a></li><li><a href="/captions.html"><span class="dj-t">Caption Fitter</span></a></li><li><a href="/scaler.html"><span class="dj-t">Recipe Scaler</span></a></li><li><a href="/shotlist.html"><span class="dj-t">Reel Shot List</span></a></li><li><a href="/checkup.html"><span class="dj-t">Website Checkup</span></a></li><li><a href="/voicecheck.html"><span class="dj-t">Voice checker</span></a></li></ul></div>
+      <div class="dj-grp dj-tools"><p class="dj-g" id="dj-g4">Free tools</p><ul aria-labelledby="dj-g4"><li><a href="/receipt.html"><span class="dj-t">Busywork Receipt</span></a></li><li><a href="/captions.html"><span class="dj-t">Caption Fitter</span></a></li><li><a href="/scaler.html"><span class="dj-t">Recipe Scaler</span></a></li><li><a href="/shotlist.html"><span class="dj-t">Reel Shot List</span></a></li><li><a href="/checkup.html"><span class="dj-t">Website Checkup</span></a></li><li><a href="/voicecheck.html"><span class="dj-t">Voice Checker</span></a></li></ul></div>
       <p class="dj-contact"><a href="mailto:hello@dragomansjourney.com">hello@dragomansjourney.com</a><span aria-hidden="true">·</span><a href="tel:+17073948719"><span style="white-space: nowrap">707-394-8719</span></a></p>
       </nav>
     </div>
@@ -125,7 +125,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
 <main id="main">
 <section class="wrap" style="padding-top:clamp(48px,7vw,96px);padding-bottom:24px;display:flex;flex-direction:column;gap:18px;max-width:1240px">
   <span class="label" style="color:#1C5FA8">Free tool</span>
-  <h1 class="serif" style="margin:0;font-weight:300;font-size:clamp(44px,6vw,84px);line-height:1;letter-spacing:-0.025em"><span style="white-space: nowrap">Packed-decimal</span> <span class="pen" style="color:#1C5FA8">decoder</span></h1>
+  <h1 class="serif" style="margin:0;font-weight:300;font-size:clamp(44px,6vw,84px);line-height:1;letter-spacing:-0.025em">COBOL Field <span class="pen" style="color:#1C5FA8">Decoder</span></h1>
   <p style="margin:0;max-width:60ch;font-size:clamp(18px,1.5vw,20px);color:#2E3A47">One stored number. Two ways to read it. On a $1,000 balance, one reading charges $2.92 of interest a month and the other charges $291.67. The code can't tell you which is right. Paste your own below.</p>
 </section>
 

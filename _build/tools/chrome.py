@@ -184,9 +184,12 @@ function djCopy(text,label){{
 # T-35 (Nov 21, 2026, R17): the voice checker joins, linked from day one. The order is R16's:
 # the website checkup (still hidden while CHECKUP_URL is empty), the voice checker, the
 # Busywork receipt, then the reel engine's pair.
-TOOLS = (("checkup.html", "Website checkup"), ("voicecheck.html", "Voice checker"),
-         ("receipt.html", "Busywork receipt"), ("shotlist.html", "Reel shot list"),
-         ("captions.html", "Caption fitter"))
+# T-60 (Dec 1, 2026, POLISH-2): each tool has one name, a proper name in Title Case, the same in the menu, on work.html,
+# on its own page and in these lists: Busywork Receipt, Caption Fitter, Recipe Scaler, Reel Shot List, Website Checkup,
+# Voice Checker, COBOL Field Decoder.
+TOOLS = (("checkup.html", "Website Checkup"), ("voicecheck.html", "Voice Checker"),
+         ("receipt.html", "Busywork Receipt"), ("shotlist.html", "Reel Shot List"),
+         ("captions.html", "Caption Fitter"))
 
 
 # The website checkup is linked only once it is live (T-20 F2, Nov 15, 2026). The one
@@ -220,7 +223,7 @@ MT_PAD = 6      # px of room left of the column for a link's focus ring (3 px + 
 
 # T-57 T1 (R-03, Josef ruled it Dec 1, 2026): the "More free tools" line names every other tool page, the recipe
 # scaler included, last. TOOLS (the order local.html and work.html read) stays as it is.
-MORE_TOOLS_TOO = (("scaler.html", "Recipe scaler"),)
+MORE_TOOLS_TOO = (("scaler.html", "Recipe Scaler"),)
 
 
 def more_tools(slug):
@@ -318,7 +321,7 @@ NAV_GROUPS = (
         ("call.html", "Free 15-minute call", ""))),
     ("For COBOL migrations", (
         ("mainframe.html", "The Mainframe route", "Proof your new system matches the old"),
-        ("comp3.html", "Packed-decimal decoder", "A free tool for COMP-3 fields"),
+        ("comp3.html", "COBOL Field Decoder", "Reads packed-decimal (COMP-3) fields"),   # T-60: one name per tool
         ("briefing.html", "Request a briefing", ""))),
     ("The work", (
         ("work.html", "Things I've built", "Apps, reels and tools"),
@@ -329,7 +332,7 @@ NAV_GROUPS = (
         ("scaler.html", "Recipe Scaler", ""),
         ("shotlist.html", "Reel Shot List", ""),
         ("checkup.html", "Website Checkup", ""),
-        ("voicecheck.html", "Voice checker", ""))),
+        ("voicecheck.html", "Voice Checker", ""))),
 )
 NAV_CONTACT = (("mailto:hello@dragomansjourney.com", "hello@dragomansjourney.com"), ("tel:+17073948719", "707-394-8719"))
 NAV_INLINE = (("local.html", "Local"), ("mainframe.html", "Mainframe"), ("work.html", "The work"), ("studio.html", "Studio"))

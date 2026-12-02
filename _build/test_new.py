@@ -1254,8 +1254,8 @@ def s_share_cards():
 # ---------------- free tools, findable (T-02, Nov 10, 2026)
 @section('free-tools-findable')
 def s_free_tools_findable():
-    TOOLS = {'shotlist.html': 'Reel shot list', 'captions.html': 'Caption fitter',
-             'receipt.html': 'Busywork receipt', 'scaler.html': 'Recipe scaler', 'checkup.html': 'Website checkup'}
+    TOOLS = {'shotlist.html': 'Reel Shot List', 'captions.html': 'Caption Fitter',   # T-60: Title Case names
+             'receipt.html': 'Busywork Receipt', 'scaler.html': 'Recipe Scaler', 'checkup.html': 'Website Checkup'}
     LINKED = {k: v for k, v in TOOLS.items() if k != 'checkup.html' or CK_LIVE}   # T-20 F2
     LINKED33 = {k: v for k, v in LINKED.items() if k != 'scaler.html'}   # T-33 R21: the recipe scaler is off the lists (local.html is read below as at T-29)
     for name in SHARED:
@@ -1814,8 +1814,8 @@ def s_checkup():
     card = _re.search(r'<article class="card" data-k="([^"]*)">((?:(?!</article>).)*href="checkup\.html"(?:(?!</article>).)*)</article>', work, _re.S)
     # T-16 N10: the card keeps its place but no longer carries the "25 links" figure.
     if CK_LIVE:
-        check('checkup: a fifth tool card on the work page, data-k free, "Website checkup", no figure', bool(card) and card.group(1) == 'free'
-              and 'class="num"' not in card.group(2) and '25 links' not in card.group(2) and '<h2>Website checkup</h2>' in card.group(2))
+        check('checkup: a fifth tool card on the work page, data-k free, "Website Checkup", no figure', bool(card) and card.group(1) == 'free'
+              and 'class="num"' not in card.group(2) and '25 links' not in card.group(2) and '<h2>Website Checkup</h2>' in card.group(2))
     else:
         check('checkup: no card on the work page while it isn\'t live (T-20 F2)', card is None)
 
@@ -2053,7 +2053,7 @@ def s_t_17():
         'V4 bold': "You never have to take my word for it.",
         'V4 line': "The checks stay with you, and you can run them again any time.",
         'V5 bold': "The first step is small and the price is agreed before it starts.",   # T-57 H3
-        'V5 line': "And if you don't need me, I'll tell you. I sold insurance for years and learned to give the honest answer even when it cost me the sale.",
+        'V5 line': "And if you don't need me, I'll tell you.",   # T-60 G3: the insurance sentence is off Home
         'V6 bold': "What's yours stays yours.",
         'V6 line': "Your accounts, your data, and it's in the contract.",
     }
@@ -2155,7 +2155,7 @@ def s_t_18():
                 b_ = [x.replace('Day 1 of a Blueprint is me watching how the work actually gets done. Two weeks, $1,500, and it comes off the build price.',
                                 'The first step is me watching how the work actually gets done. Two weeks, $1,500, and it comes off the price if you go ahead.') for x in b_]
             if not CK_LIVE:   # T-20 F2: no checkup link while it isn't live
-                b_ = [x.replace(' · <a href="checkup.html">Website checkup</a>', '') for x in b_]
+                b_ = [x.replace(' · <a href="checkup.html">Website Checkup</a>', '') for x in b_]
             a = [un21(x).replace('#0E1A17', '#0E1B17') for x in a]   # T-20 F9: the orange button's text is one shade darker; T-21: line-breaking spans out
             check(f'T-18: {n} keeps its {"More free tools line" if "More" in rx else "dark panel"} as at T-17', a == b_ and len(a) == 1)
 
@@ -2410,10 +2410,10 @@ def s_t_18():
     # S1: the phone header. T-59 (NAV-1, Dec 1, 2026): one menu on every page. The bar holds the wordmark, the page's
     # one action button and "Menu"; "Menu" opens the same full-screen panel everywhere, in the same order.
     NAV_WANT = [['/local.html', 'The Local route'], ['/sample-blueprint.html', 'A sample Blueprint'], ['/start.html', 'Start a Blueprint'],
-                ['/call.html', 'Free 15-minute call'], ['/mainframe.html', 'The Mainframe route'], ['/comp3.html', 'Packed-decimal decoder'],
+                ['/call.html', 'Free 15-minute call'], ['/mainframe.html', 'The Mainframe route'], ['/comp3.html', 'COBOL Field Decoder'],
                 ['/briefing.html', 'Request a briefing'], ['/work.html', "Things I've built"], ['/studio.html', 'Studio'],
                 ['/receipt.html', 'Busywork Receipt'], ['/captions.html', 'Caption Fitter'], ['/scaler.html', 'Recipe Scaler'],
-                ['/shotlist.html', 'Reel Shot List'], ['/checkup.html', 'Website Checkup'], ['/voicecheck.html', 'Voice checker'],
+                ['/shotlist.html', 'Reel Shot List'], ['/checkup.html', 'Website Checkup'], ['/voicecheck.html', 'Voice Checker'],
                 ['mailto:hello@dragomansjourney.com', 'hello@dragomansjourney.com'], ['tel:+17073948719', '707-394-8719']]
     NAV_ACT = {'index': None, 'call': None, 'briefing': None, 'mainframe': ['/briefing.html', 'Briefing'], 'comp3': ['/briefing.html', 'Briefing']}
     NAV_BACKS = {'start': ['/local.html', '← The Local route'], 'sample-blueprint': ['/local.html', '← The Local route'],
@@ -2856,7 +2856,7 @@ def s_t_20():
         check('T-20 F2: CHECKUP_URL is still empty in checkup.py', "\nvar CHECKUP_URL = '';" in ck_src and _chrome20.checkup_url() == '')
     for n in ALL_HTML:
         if n != 'checkup.html' and not CK_LIVE:
-            check(f'T-20 F2: {n} does not link to or list the checkup while it isn\'t live', 'checkup.html' not in SRC20[n] and 'Website checkup' not in SRC20[n])
+            check(f'T-20 F2: {n} does not link to or list the checkup while it isn\'t live', 'checkup.html' not in SRC20[n] and 'Website Checkup' not in SRC20[n])
     sm = urlopen(BASE + 'sitemap.xml').read().decode('utf-8')
     if CK_LIVE:
         check('T-20 F2 (live, T-36): checkup.html is in sitemap.xml once', sm.count('<loc>https://dragomansjourney.com/checkup.html</loc>') == 1)
@@ -6004,15 +6004,15 @@ T33_CARDS = [('A 40-reel series on one engine.', ['Client', 'Reels']),
              ('A seasonal cooking app for teachers', ['Client', 'App', 'In progress']),
              ('Birdsighted', ['My own build', 'Game']),
              ('A banking program, checked in public', ['My own build', 'COBOL', 'Public']),
-             ('Busywork receipt', ['Free tool', 'Busywork']),
-             ('COBOL field decoder', ['Free tool', 'COBOL']),
-             ('Reel shot list', ['Free tool', 'Reels']),
-             ('Caption fitter', ['Free tool', 'Reels'])]
+             ('Busywork Receipt', ['Free tool', 'Busywork']),   # T-60: Title Case names
+             ('COBOL Field Decoder', ['Free tool', 'COBOL']),
+             ('Reel Shot List', ['Free tool', 'Reels']),
+             ('Caption Fitter', ['Free tool', 'Reels'])]
 T33_TABS_SHOW = {'All': [c for c, _t in T33_CARDS],
                  'Apps': ['Bird League', 'A seasonal cooking app for teachers', 'Birdsighted'],
                  'Video': ['A 40-reel series on one engine.'],
-                 'Mainframe': ['A banking program, checked in public', 'COBOL field decoder'],
-                 'Free tools': ['Busywork receipt', 'COBOL field decoder', 'Reel shot list', 'Caption fitter']}
+                 'Mainframe': ['A banking program, checked in public', 'COBOL Field Decoder'],
+                 'Free tools': ['Busywork Receipt', 'COBOL Field Decoder', 'Reel Shot List', 'Caption Fitter']}
 T33_R13 = ('Birdsighted', 'A detective game for birders. Twelve cases, each one a bird you work out from the clues.', 'See it on Studio →',
            'studio.html#birdsighted')
 T33_R14_KEEP = ("I taught myself to build software with AI. Bird League, a competitive birding app, went from zero lines of code to real "
@@ -6020,13 +6020,13 @@ T33_R14_KEEP = ("I taught myself to build software with AI. Bird League, a compe
 T33_R14 = "This year a Sonoma County children's nonprofit became my first client. On my own time I've built a birding league, an indie game matchmaker and a detective game for birders."
 T33_R14_OLD = "This year a Sonoma County children's nonprofit became my first client, and the tools I built for them are the ones on this page."
 T33_GROUP = ('From my reel engine', 'The same rules my reel engine runs on.')
-T33_LOCAL_TOOLS = ['Busywork receipt', 'Reel shot list', 'Caption fitter']               # R20, local.html
-T33_WORK_TOOLS = ['Busywork receipt', 'COBOL field decoder', 'Reel shot list', 'Caption fitter']   # R20, work.html
-T33_ROW_ORDER = ['Busywork receipt', 'Reel shot list', 'Caption fitter']   # R20, each tool page's "More free tools:" row
+T33_LOCAL_TOOLS = ['Busywork Receipt', 'Reel Shot List', 'Caption Fitter']               # R20, local.html
+T33_WORK_TOOLS = ['Busywork Receipt', 'COBOL Field Decoder', 'Reel Shot List', 'Caption Fitter']   # R20, work.html
+T33_ROW_ORDER = ['Busywork Receipt', 'Reel Shot List', 'Caption Fitter']   # R20, each tool page's "More free tools:" row
 T33_ROW_OLD = ['Reel shot list', 'Caption fitter', 'Busywork receipt', 'Recipe scaler']
-T33_TOOL_NAME = {'shotlist.html': 'Reel shot list', 'captions.html': 'Caption fitter', 'receipt.html': 'Busywork receipt',
-                 'scaler.html': 'Recipe scaler', 'checkup.html': 'Website checkup'}
-T33_R21 = ('Try its recipe scaler →', 'scaler.html')
+T33_TOOL_NAME = {'shotlist.html': 'Reel Shot List', 'captions.html': 'Caption Fitter', 'receipt.html': 'Busywork Receipt',   # T-60
+                 'scaler.html': 'Recipe Scaler', 'checkup.html': 'Website Checkup'}
+T33_R21 = ('Try its Recipe Scaler →', 'scaler.html')   # T-60: Title Case name
 T33_R23 = 'A sentence or two is plenty. Something like "every Friday someone spends three hours copying orders into a spreadsheet."'
 T33_R23_OLD = 'A sentence or two is plenty. Something like "we film every class and post maybe one clip a month."'
 # Old words that must be gone from every page's visible text (whitespace aside). A regex where a new line holds the old one.
@@ -6177,8 +6177,8 @@ def _t33_checks(TB):
                             (T33_R10_OLD, T33_R10), (T33_R14_OLD, T33_R14),
                             ('Free tools for your pile Reel shot list Plan your reel → Caption fitter Fit a caption → Busywork receipt Ring it up → '
                              'Recipe scaler Scale a recipe →',
-                             'Free tools for your pile Busywork receipt Ring it up → ' + ' '.join(T33_GROUP) + ' Reel shot list Plan your reel → '
-                             'Caption fitter Fit a caption →')],
+                             'Free tools for your pile Busywork Receipt Ring it up → ' + ' '.join(T33_GROUP) + ' Reel Shot List Plan your reel → '
+                             'Caption Fitter Fit a caption →')],
              'start.html': [(' '.join(T33_R5_OLD), ' '.join(T33_R5)), (T33_R23_OLD, T33_R23)]}
     for p in T33_TOOL_PAGES:
         swaps[p] = [(t33_more(p, T33_ROW_OLD), t33_more(p, T33_ROW_ORDER))]
@@ -6275,7 +6275,7 @@ def _t33_checks(TB):
         check(f'T-33 R20: at {w}, local.html\'s tools in order: Busywork receipt, then the reel engine pair', tl['h3'] == T33_LOCAL_TOOLS, str(tl['h3']))
         check(f'T-33 R20: at {w}, the reel engine pair sits under its label and line',
               len(tl['group']) == 1 and tl['group'][0] == {'label': T33_GROUP[0], 'ps': list(T33_GROUP), 'h3': T33_LOCAL_TOOLS[1:]}, str(tl['group']))
-        check(f'T-33 R21: at {w}, no recipe scaler in local.html\'s tools', all('scaler' not in h for h, _x in tl['links']) and 'Recipe scaler' not in tl['h3'])
+        check(f'T-33 R21: at {w}, no recipe scaler in local.html\'s tools', all('scaler' not in h for h, _x in tl['links']) and 'Recipe Scaler' not in tl['h3'])
         check(f'T-33 R20: at {w}, each tool keeps its own name and link', tl['links'] == [['receipt.html', 'Ring it up →'], ['shotlist.html', 'Plan your reel →'],
               ['captions.html', 'Fit a caption →']], str(tl['links']))
         bx = tl['boxes']
@@ -6392,7 +6392,7 @@ def _t33_checks(TB):
         if c_['h'] == 'A seasonal cooking app for teachers':
             exp += t33_ws(T33_R21[0])
         check(f'T-33: work.html "{c_["h"]}" reads as on origin/main, its tags aside (and R21\'s link on the kids\' app card)', got == exp, str([exp, got])[:400])
-    check('T-33 R21: work.html, the recipe scaler card is gone', 'Recipe scaler' in old_cards and 'Recipe scaler' not in [c_['h'] for c_ in W['cards']]
+    check('T-33 R21: work.html, the recipe scaler card is gone', 'Recipe scaler' in old_cards and 'Recipe Scaler' not in [c_['h'] for c_ in W['cards']]
           and 'Kitchens' not in sum((c_['tags'] for c_ in W['cards']), []))
     kid = next((c_ for c_ in W['cards'] if c_['h'] == 'A seasonal cooking app for teachers'), {'links': []})
     check('T-33 R21: the kids\' app card links its recipe scaler, under "About custom apps →"',
@@ -6405,7 +6405,7 @@ def _t33_checks(TB):
                        'return [c.querySelectorAll("img").length, c.querySelectorAll(".num").length, c.className] }')
     check('T-33 R13: the Birdsighted card has no picture and no number, and is a card like Bird League\'s', n_img[:2] == [0, 0] and 'card' in n_img[2].split(), str(n_img))
     check('T-33 R20: work.html, the reel engine pair sits under its label and line',
-          W['groups'] == [{'hidden': False, 'label': T33_GROUP[0], 'line': T33_GROUP[1], 'cards': ['Reel shot list', 'Caption fitter'], 'labelled': 'reel-tools'}], str(W['groups']))
+          W['groups'] == [{'hidden': False, 'label': T33_GROUP[0], 'line': T33_GROUP[1], 'cards': ['Reel Shot List', 'Caption Fitter'], 'labelled': 'reel-tools'}], str(W['groups']))
     check('T-33 R11: work.html reads as on origin/main outside the cards, the tabs aside',
           t33_ws(W['outside']) == t33_ws(MW['outside']).replace(t33_ws(' '.join(T33_R11_OLD_TABS)), t33_ws(' '.join(T33_R11_TABS))), str([MW['outside'][:300], W['outside'][:300]]))
     for tab in T33_R11_TABS:
@@ -6416,7 +6416,7 @@ def _t33_checks(TB):
         check(f'T-33 R11: work.html, "{tab}" shows exactly its cards', shown == T33_TABS_SHOW[tab], str(shown))
         grp_on = not S['groups'][0]['hidden']
         check(f'T-33 R20: work.html, under "{tab}" the reel engine label shows only with its cards',
-              grp_on == ('Reel shot list' in shown), str([tab, grp_on]))
+              grp_on == ('Reel Shot List' in shown), str([tab, grp_on]))
         if tab == 'Free tools':
             check('T-33 R20: work.html\'s free tools in order: Busywork receipt, COBOL field decoder, then the reel engine pair', shown == T33_WORK_TOOLS, str(shown))
     q.close()
@@ -6848,7 +6848,7 @@ T35_SAMPLE_MARKS = [
 ]
 # THE WORDS, character for character.
 T35_W = {
-    'title': 'Voice checker',
+    'title': 'Voice Checker',   # T-60: Title Case name
     'desc': 'Paste words written with AI and see which sentences give it away, and what to put there instead.',   # T-37: "Nothing you paste leaves the page." cut
     'h1': 'Does it sound like AI?',
     'lede': "Paste words you wrote with AI. I'll mark the sentences that give it away and tell you what to put there instead.",   # T-37: "Nothing you paste leaves this page." cut
@@ -6861,7 +6861,7 @@ T35_W = {
     'fix': 'Want me to fix it?',
     'rhythm': 'Most of your sentences are about the same length, which reads flat. Mix in a short one.',
 }
-T35_CARD = ['Free tool', 'Writing', 'Voice checker', 'Paste words written with AI and see which sentences give it away, and why.', 'Check your words →']
+T35_CARD = ['Free tool', 'Writing', 'Voice Checker', 'Paste words written with AI and see which sentences give it away, and why.', 'Check your words →']
 # One string per rule that hits it (the expected (level, rule, hit) among its first sentence's marks) and one that must not.
 T35_RULES = [
     ('a', 'We open at 7 — the line starts at 6.', (1, 'a', '—'), 'We open at 7. The line starts at 6.'),
@@ -7060,7 +7060,7 @@ def _t35_checks(TB):
                 label: sp(document.querySelector('label[for="words"]').textContent), check: sp(document.getElementById('check').textContent),
                 sample: sp(document.getElementById('sample').textContent), kick: !!document.querySelector('.kick'), band: !!document.getElementById('more-h'),
                 fn: typeof window.voiceCheck}; }""")
-            check('T-35: the title and og:title are "Voice checker" (with the site name, as every page)',
+            check('T-35: the title and og:title are "Voice Checker" (with the site name, as every page)',
                   P['title'] == T35_W['title'] + " · Dragoman's Journey" and P['ogt'] == T35_W['title'] + " · Dragoman's Journey", str([P['title'], P['ogt']]))
             check('T-35: the meta and og descriptions are the approved words', P['desc'] == T35_W['desc'] == P['ogd'])
             for k in ('h1', 'lede', 'label', 'check', 'sample'):
@@ -7170,7 +7170,7 @@ def _t35_checks(TB):
           sp(a.querySelector('a.go').textContent), a.querySelector('a.go').getAttribute('href')])); }""")
     # T-38: the Website checkup card is first now (R16), so the voice checker is second, before the Busywork receipt.
     check('T-35: work.html: the voice checker is second among the free tools (the checkup first, T-38), before the Busywork receipt, as written',
-          len(W) > 2 and W[0][2] == 'Website checkup' and W[1] == T35_CARD + ['voicecheck.html'] and W[2][2] == 'Busywork receipt', str(W[:3]))
+          len(W) > 2 and W[0][2] == 'Website Checkup' and W[1] == T35_CARD + ['voicecheck.html'] and W[2][2] == 'Busywork Receipt', str(W[:3]))
     q.screenshot(path=f'{SHOTS}/t35-work-390.png', full_page=True)
     q.close()
     q = page35(390, 844)

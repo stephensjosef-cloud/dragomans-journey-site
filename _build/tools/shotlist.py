@@ -270,7 +270,7 @@ document.addEventListener('click',function(e){
 });
 document.getElementById('copy').addEventListener('click',function(){
   var T=TYPES[st.type];
-  var txt='Reel shot list: '+T.label+', '+st.len+' seconds ('+GOALS[st.goal].label.toLowerCase()+')\n\nTHE EDIT\n'+window._dj.map(function(c){return c.no+'. '+ROLE_NAME[c.role]+' ('+c.sec+' s): '+c.text+(c.cap?'  On-screen: "'+c.cap+'"':'')}).join('\n');
+  var txt='Reel Shot List: '+T.label+', '+st.len+' seconds ('+GOALS[st.goal].label.toLowerCase()+')\n\nTHE EDIT\n'+window._dj.map(function(c){return c.no+'. '+ROLE_NAME[c.role]+' ('+c.sec+' s): '+c.text+(c.cap?'  On-screen: "'+c.cap+'"':'')}).join('\n');
   txt+='\n\nTHE SHOOT (one lap)\n'+shoot(T,window._dj).map(function(g){return T.spots[g[0]]+':\n'+g[1].map(function(f){return f.film+'. '+f.c.text+' ('+nth(f.c.no)+' in the video)'}).join('\n')}).join('\n');
   txt+='\n\nFrom dragomansjourney.com/shotlist.html';
   djCopy(txt,'Shot list');

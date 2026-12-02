@@ -620,6 +620,21 @@ t48('local.html', '<section id="faq" aria-labelledby="faq-h" style="background: 
     '<section id="faq" aria-labelledby="faq-h" style="background: #F2EDE1">\n  <div style="max-width: 1240px; '
     'margin: 0 auto; padding: clamp(48px, 6vw, 80px) clamp(16px, 4vw, 48px) clamp(72px, 9vw, 120px);', ref='B5')
 
+# ---------------- T-60 (Dec 1, 2026, POLISH-2): the guide line, fewer repeats ----------------
+# G1: Home's hero line, Josef's words exactly as he ruled them (Dec 1): the guide is tied to AI.
+# G3: Home, "How I work, on either side": the insurance sentence goes; the bios on Local and Mainframe tell that story.
+# G4: Local, "Questions people ask", the robot answer: "nothing goes out until a person..." stays in the hero and on each
+# offer card, and goes here. final.py reads the FAQ data from the page, so it follows. Each edit checks first that it
+# hasn't run, then has to hit exactly once. The tool names (G2) are in tools/chrome.py, the tool scripts, work.html,
+# comp3.html, plain.py and shipped.json; Mainframe's contour lines (G5) in theme.py.
+t48('index.html',
+    "Hey, I'm Josef, your dragoman, the old word for a guide travelers trusted in a strange land. I build AI tools",
+    "Hey, I'm Josef, your dragoman, the old word for a guide travelers trusted in a strange land. "
+    "AI is the strange land now, and I'll help guide you through it. I build AI tools", ref='G1')
+t51_drop('index.html', " I sold insurance for years and learned to give the honest answer even when it cost me the sale.", ref='G3')
+t48('local.html', "Not if it goes through me. You approve the style up front, and nothing goes out until a person has read it and you've said yes.",
+    "Not if it goes through me. You approve the style up front, and every piece is checked against it.", ref='G4')
+
 # ---------------- write ----------------
 if problems:
     print('VOICE: %d edit(s) missed, nothing written:' % len(problems))

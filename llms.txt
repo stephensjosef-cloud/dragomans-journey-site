@@ -3,7 +3,7 @@
 - [Dragoman's Journey · Josef Stephens](https://dragomansjourney.com/): AI, made easy. Josef Stephens builds AI tools for Sonoma County small businesses, and proves COBOL migrations work for banks.
 - [The Local Route · Dragoman's Journey](https://dragomansjourney.com/local.html): Reels, apps and workflows for Sonoma County small businesses, made from what you already have and checked by a person before anything reaches your customers.
 - [The Mainframe Route · Dragoman's Journey](https://dragomansjourney.com/mainframe.html): Moving off COBOL with AI? I build a tool that runs your old and new systems on the same real data and flags every difference, with proof auditors can check.
-- [Packed-decimal decoder · Dragoman's Journey](https://dragomansjourney.com/comp3.html): Paste the bytes of a COMP-3 field and its picture clause. See every digit, the sign and the value, and what the number becomes under each reading of a rate.
+- [COBOL Field Decoder · Dragoman's Journey](https://dragomansjourney.com/comp3.html): Paste the bytes of a COMP-3 field and its picture clause. See every digit, the sign and the value, and what the number becomes under each reading of a rate.
 - [Start a Blueprint · Dragoman's Journey](https://dragomansjourney.com/start.html): Start a two-week Blueprint: five minutes of questions, and Josef takes it from there. $1,500, fixed, credited in full toward your build.
 - [Request a briefing · Dragoman's Journey](https://dragomansjourney.com/briefing.html): Request a briefing or a Survey quote for a COBOL migration. Tell me where it stands and I'll reply personally with what I'd look at first.
 - [The Work · Dragoman's Journey](https://dragomansjourney.com/work.html): What I've built with AI: reels cut from an evening to about 4 minutes, a recipe app for teachers, two birding apps, a public COBOL check and free tools.
@@ -13,6 +13,6 @@
 - [Busywork Receipt · Dragoman's Journey](https://dragomansjourney.com/receipt.html): A free calculator for small businesses: ring up the chores that eat your week and see what they cost in a year, and which ones could honestly come back.
 - [Recipe Scaler · Dragoman's Journey](https://dragomansjourney.com/scaler.html): A free recipe scaler for classrooms, kitchens and events: paste any ingredient list, set grown-ups and kids, and get amounts you can actually measure.
 - [Website Checkup · Dragoman's Journey](https://dragomansjourney.com/checkup.html): A free check for small businesses: paste your site's address and get a plain report of what's broken, and whether a machine can read your facts.
-- [Voice checker · Dragoman's Journey](https://dragomansjourney.com/voicecheck.html): Paste words written with AI and see which sentences give it away, and what to put there instead.
+- [Voice Checker · Dragoman's Journey](https://dragomansjourney.com/voicecheck.html): Paste words written with AI and see which sentences give it away, and what to put there instead.
 - [The studio · Dragoman's Journey](https://dragomansjourney.com/studio.html): Everything I'm building and the date each piece shipped: apps, free tools and shirts, made with AI and tested on real phones. Get on the list to hear first.
 - [Sample Blueprint · Dragoman's Journey](https://dragomansjourney.com/sample-blueprint.html): A sample of the plan you get on Day 14 of a Blueprint, for a made-up bakery.

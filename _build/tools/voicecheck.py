@@ -314,7 +314,7 @@ SCRIPT = r"""
 """
 
 write(sys.argv[1], "voicecheck.html",
-      title="Voice checker",
+      title="Voice Checker",
       description="Paste words written with AI and see which sentences give it away, and what to put there instead.",
       h1="Does it sound like AI?",
       lede="Paste words you wrote with AI. I'll mark the sentences that give it away and tell you what to put there instead.",

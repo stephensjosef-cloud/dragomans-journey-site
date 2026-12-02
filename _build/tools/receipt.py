@@ -168,7 +168,7 @@ function updateBring(c){
   var a=document.getElementById('bring');
   if(!c.rows.length){a.href='start.html';return}
   var top=c.rows.slice().sort(function(x,y){return y.h-x.h}).slice(0,4).map(function(r){return r.l.name.toLowerCase()+' ('+hrs(r.h)+' a year)'});
-  var never='From my busywork receipt: '+top.join(', ')+'. About '+hrs(c.tot)+' a year in all.';
+  var never='From my Busywork Receipt: '+top.join(', ')+'. About '+hrs(c.tot)+' a year in all.';
   a.href='start.html#pile='+encodeURIComponent('A weekly task that eats hours')+'&never='+encodeURIComponent(never);
 }
 document.addEventListener('click',function(e){

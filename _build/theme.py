@@ -474,6 +474,24 @@ def pen_css(mf):
             '.pen.pen-ink{background-image:' + pen_img(BLUE_ON_INK if mf else ORANGE_ON_INK) + '}')
 
 
+# ---------------------------------------------------------------- the contour lines stay off the words
+# T-60 (Dec 1, 2026, POLISH-2): Mainframe's two contour drawings (the hero and the §3 band with the four prices) are SVGs
+# stretched over the whole band, so at any width a line could run through a word or a price like a strikethrough. Each
+# text block in those two bands gets the band's own color behind it (CHART: the hero sits on the page, which is CHART,
+# and §3's band is CHART too). The lines still run through the margins and the gaps between blocks, and stop at the
+# edge of each block of words, at every width, because the cover moves with the words, not with the drawing. Elements
+# that carry their own background (the dark button, Exhibit A's card) keep it: an inline style wins over this rule.
+# Hero: the text column's headline, paragraph and links (not Exhibit A, which is its own card). §3: the heading, every
+# paragraph, and every part of each step (number, name, label, text, price line).
+CALM = {'mainframe.html': ('#main>header>div>div>h1', '#main>header>div>div>p', '#main>header>div>div>div>a',
+                           '#s3 h2', '#s3 p', '#s3 li>*')}
+
+
+def calm_css(page):
+    sel = CALM.get(page)
+    return (','.join(sel) + '{background-color:' + CHART + '}') if sel else ''
+
+
 # ---------------------------------------------------------------- one page
 TAG = re.compile(r'<!--.*?-->|<(script|style)\b([^>]*)>(.*?)</\1\s*>|<(/?)([A-Za-z][\w:-]*)((?:[^>"\']|"[^"]*"|\'[^\']*\')*)>', re.S)
 SVG_PAINT = re.compile(r'(\s(?:fill|stroke|stop-color)=")([^"]*)(")')
@@ -539,7 +557,7 @@ def theme_page(html, page):
     html = mark_routes(html, page)
     html = add_ring(html, page, mf)
     css = (RING_CSS if RINGS.get(page) else '') + route_css(page, mf) + (pen_css(mf) if PEN_ON.search(html) else '') \
-        + (focus_dark_css(mf) if 't46-dark' in html else '')
+        + (focus_dark_css(mf) if 't46-dark' in html else '') + calm_css(page)
     if css:
         if html.count('</head>') != 1:
             raise SystemExit(f'theme.py: {page}: no single </head>')
