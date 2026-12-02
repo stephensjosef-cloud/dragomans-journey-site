@@ -428,3 +428,38 @@ Nothing changed on it: every word is Josef's, approved as written. For Josef: th
 
 ---
 
+## T-55 · CARDS-1: the Home route cards lose their price lines · DONE (build)
+
+**Why:** Josef, Nov 30: on the Home page, "The Blueprint: two weeks, $1,500, fixed..." sits right above "Take the Local Route →", so pressing the button "almost agrees to pay me 1500, feels exclusionary". The button only opens the Local page, which already shows the price at the real buy button. Josef ruled: take the price block off both route cards on Home, and where the price stays, keep the line that the $1,500 comes off the final price. Principle for judgment calls: Home invites people in; each route page is where the price and the decision live. Remove words, add none.
+
+**Done when:** neither route card on the Home page has a "BEGINS WITH" block or a price; each card ends with its pitch, then its button at the bottom of the card; local.html and start.html still carry every "comes off" line they had, word for word; no page but index.html changes; T-55's receipt is filled in; trip/T-55 is pushed. main does not move.
+
+**Receipt:** Nov 30, 2026 (Pacific). DONE (build), on branch `trip/T-55`, not on main. No Worker or Cloudflare work.
+
+- **Branch and commits:** `trip/T-55` from origin/main `af5670e` (T-53 receipt). `948cda2` queue item. `0e42f4b` the work ("T-55: CARDS-1, Home route cards without price lines"). Then "T-55 receipt" (this text). main still `af5670e`.
+- **Gates 0a to 0c PASS.** 0a: origin/main `af5670e`; no origin/trip/T-55. 0b: trip/T-55 cut from origin/main, queue item added above T-54 and committed. 0c: scratch worktree of origin/main built in full (tool pages, steps 2 to 6c); `out-themed/` equals its root on 72 of 75 files, the 3 Studio pages differing only by build day (see below). Baseline root counts: "comes off" 2 on local.html ("Two weeks · fixed price · the $1,500 comes off the price if you go ahead"; "Fixed price. If you go ahead with the build, the $1,500 comes off its price. If you don't, the plan is still yours. Half is due up front and half after the Day 7 sample. Stop at Day 7 and you owe nothing more."), 1 on start.html ("$1,500, fixed. It comes off the build price if you go ahead, and the plan is yours to keep if you don't."); "BEGINS WITH" 2 on index.html.
+- **Where the change was made, and why there:** `_build/canvas/Fork.dc.html`, the original of both cards: each card's price block (the container with its divider line, the "BEGINS WITH" label and the line under it) is gone, and its `margin-top: auto` moved onto the button's own style, so the button still sits at the bottom of the card, left-aligned, same size, colors and words. `final.py`'s T-46 step turns that span into the card's link and keeps the style. Removing the words at the source means no later pass rewrites text that no longer exists; the four pass entries that only ever rewrote these two lines came out with them (step 3), each leaving a comment naming T-55:
+  - `plain.py`: ('The Blueprint · $1,500 · two weeks · credited in full' to '... counts toward the build') and ('The Survey · one program family · fixed fee · credited in full' to '... one group of programs · fixed fee · counts toward the next step'). Both strings existed only on the Fork canvas, and plain.py stops the build if an edit doesn't hit.
+  - `intent.py`: L4/F4 (the Survey line, "fixed fee" to "from $8,000").
+  - `voice2.py`: W1 (the Blueprint line to "The Blueprint: two weeks, $1,500, fixed. If you go ahead, the $1,500 comes off the price.").
+- **Removed (INTENT RULE), where and why:**
+  - index.html, Local route card, under the pitch: "BEGINS WITH" and "The Blueprint: two weeks, $1,500, fixed. If you go ahead, the $1,500 comes off the price." Why: right above "Take the Local Route →", it made the button read like agreeing to pay; the price lives on local.html at the real buy button.
+  - index.html, Mainframe route card, under the pitch: "BEGINS WITH" and "The Survey · one group of programs · from $8,000 · counts toward the next step". Why: the same, for the Mainframe Route; the price lives on mainframe.html.
+- **Added no words.**
+- **C1 PASS.** Root index.html: "BEGINS WITH" 0, "$1,500" 0, "$8,000" 0; "Take the Local Route →" 1, "Take the Mainframe Route →" 1; "The first step is small and the price is fixed." 1.
+- **C2 PASS.** Root local.html and start.html byte for byte the baseline's; "comes off" 2 and 1, the same three sentences as 0c.
+- **C3 PASS.** Against the 0c baseline, changed root files: index.html and sitemap.xml (one line: the home page's lastmod, 2026-11-24 to 2026-11-30). Under `_build/`: canvas/Fork.dc.html, plain.py, intent.py, voice2.py, trip/QUEUE.md, test_new.py.
+- **C4 PASS.** Visible text of index.html (scripts, styles and comments out) against the baseline: 370 words to 334; gone exactly "BEGINS WITH The Blueprint: two weeks, $1,500, fixed. If you go ahead, the $1,500 comes off the price." and "BEGINS WITH The Survey · one group of programs · from $8,000 · counts toward the next step"; nothing added. The raw diff is those two blocks and `margin-top: auto; ` at the front of each button's style.
+- **C5 PASS.** `python3 tools/test_board.py`: ALL AS STATED, 57 of 57.
+- **C6 PASS.** After the work commit, a full build gives root equal to `out-themed/` on 72 of 75; the 3 Studio pages differ only by build day, exactly as on origin/main's own build in 0c.
+- **test_new.py (not run), updated to the new truth:**
+  - T-17 keep list: the W1 Blueprint line and the Survey line are out of it; a new T-55 check right under it says each, and "BEGINS WITH", is on the home page 0 times.
+  - T-17 at 1440: the "Begins with" height check is now "both route buttons' tops sit within 1 px of each other at 1440" (`.route .t46-go`), the same 1 px allowance for the Mainframe card's border.
+  - T-19 W1 (word table): reads index.html as it was at `af5670e` (new `T55_DONE`, beside `T22_DONE` and `T24_DONE`), so it still proves what T-19 did; the T-17 block checks the line is gone.
+  - No undo file (t33, t34, t35, t46) holds a removed line.
+- **Not looked at: everything visual.** Moved: the two route cards on Home (each now ends with its pitch, then its button at the bottom of the card).
+- **Differed from this plan:** (1) In 0c and C6 the Studio pages differ by more than the stamp line: `data-built` and the week strip too, because Nov 30 starts a new week. All three come from the build day, and origin/main's own build shows the same, so they were treated as the build-day stamp the plan allows. (2) The `_build/` copies of the Studio pages, rewritten with today's date by each build, were restored from git after each build; `__pycache__` folders the runs made were moved aside outside the repository. (3) Two read-only commands at the start (git status with git branch, and the ancestor check with its echo) were chained with `;` and `&&`; every other command ran on its own. (4) The test edits add checks (T-55's "gone" check and the W1 read from git), not only edit old ones, so the removed lines stay proven gone.
+- **Josef, by hand:** wait for Claude's look, then say push it in the Dragoman's Journey chat.
+
+---
+
