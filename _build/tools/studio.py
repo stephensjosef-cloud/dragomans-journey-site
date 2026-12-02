@@ -116,7 +116,7 @@ def load_holidays():
     hol = json.loads(HOLIDAYS.read_text(encoding="utf-8"))["holidays"]
     assert len({h["id"] for h in hol}) == len(hol), "holidays.json: two holidays share an id"
     for h in hol:
-        assert "—" not in h["note"], "em dash in holidays.json: " + h["note"]
+        assert "\u2014" not in h["note"], "em dash in holidays.json: " + h["note"]
     return hol
 
 
