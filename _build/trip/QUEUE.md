@@ -336,6 +336,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-61 · HOLIDAY-1: Nov 23 to 30 build log lines and holiday notes · READY
+
+**Why:** the Studio build log skips Nov 23 to 30 (before the nightly job started), and Josef wants a short celebratory note in the log when he was clearly off for a holiday, like Thanksgiving. Principle: the build log counts only things that reached people, so a holiday note is never a log entry: it is drawn at build time from a fixed file of approved words, never counted, never written by the nightly job.
+
+**Done when:** trip/T-61 holds the 9 approved lines in shipped.json, the holiday notes from _build/holidays.json drawn on the Studio pages by tools/studio.py, checks C1 to C9 pass, the receipt is filled in, trip/T-61 is pushed. main does not move.
+
+**Receipt:**
+
+---
+
 ## T-60 · POLISH-2: the guide line, one name per tool, fewer repeats, clear prices on Mainframe · DONE (build)
 
 **Why:** two fresh reviewers of T-59 (Dec 1) found one tool with two names, the same promise said five times on Local, the insurance story told on Home and again in the bios, and Mainframe's decorative lines running through its prices like strikethroughs; Josef added a line tying the guide to AI. Principle for judgment calls: say each thing once, in the place a reader needs it, and never let decoration cross a word or a price.
