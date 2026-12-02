@@ -11,6 +11,8 @@
    2 of T-42's 16), so today's shipped.json no longer holds T-42's words for them. They are
    found as the entries in today's shipped.json that aren't in T-42's: there must be 8, and
    each must PASS on its own date against today's shipped.json with only itself taken out.
+   Since T-60b (Dec 1, 2026) rewordings are counted only among lines dated on or before the newest
+   date in T-42's file; every later line is an addition (a nightly line) and must PASS the same way.
 3. The voice checker's list rule, on its script in _build/voicecheck.html: two plain lists
    not marked, three clauses and three adjectives marked; the sample text marks as it did
    before T-42 except where the list rule changes it; and the headline words W1 to W3.
@@ -18,7 +20,9 @@
    R1 board.py remove of an entry that isn't there exits 1 and changes no file; R2 build,
    remove the newest entry, add it back: shipped.json and every Studio page are byte for byte
    the build's; R3 between the two, the line is gone from shipped.json and the root
-   studio.html and every other entry is still there; R4 a failure forced inside build()
+   studio.html and every other entry is still there (since T-60b the page is searched as a reader
+   sees it: tags stripped, entities decoded, spaces collapsed, so a hyphenated word the build
+   wraps in a no-wrap span still counts); R4 a failure forced inside build()
    during remove puts every file back. P1 to P5: board_guard.py --pulled, with a temp pulled
    file outside the repository holding made-up lines only, and nothing from it printed.
 5. The moved addresses (T-57, Dec 1, 2026): S1 board.py build leaves each stub that
@@ -30,6 +34,7 @@ import html
 import json
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -109,16 +114,31 @@ def rewording_cases():
                                          capture_output=True, check=True).stdout.decode("utf-8"))["entries"]
         was = {(e["date"], e["project"], e["line"]) for e in at42}
         today = json.loads((HERE / "shipped.json").read_text(encoding="utf-8"))
-        reworded = [e for e in today["entries"] if (e["date"], e["project"], e["line"]) not in was]
+        # T-60b (Dec 1, 2026): a line dated after the newest date T-42's shipped.json had (CUTOFF) is an addition
+        # (the nightly build log job's, or a site session's), not a rewording. Rewordings are counted only among
+        # lines dated on or before CUTOFF; every later line is still run through the guard below, as an addition.
+        cutoff = max(e["date"] for e in at42)
+        reworded = [e for e in today["entries"]
+                    if e["date"] <= cutoff and (e["date"], e["project"], e["line"]) not in was]
+        added = [e for e in today["entries"] if e["date"] > cutoff]
         # T-60 (Dec 1, 2026): three Free tools lines took the tools' Title Case names (Voice Checker, Website Checkup,
         # Recipe Scaler and Reel Shot List), so 11 lines differ from T-42 now. Each still passes the guard below.
-        line(len(reworded) == 11, f"guard: 11 lines reworded since T-42 found in shipped.json (8 by T-43, 3 by T-60) ({len(reworded)})")
-        for e in reworded:
+        line(len(reworded) == 11, f"guard: 11 lines reworded since T-42 found in shipped.json (8 by T-43, 3 by T-60), "
+                                  f"among lines dated on or before {cutoff} ({len(reworded)})")
+
+        def passes(e):
             rest = dict(today, entries=[x for x in today["entries"] if x is not e])
             shipped = tmp / "shipped-without-one.json"
             shipped.write_text(json.dumps(rest, ensure_ascii=False, indent=2), encoding="utf-8")
-            code, out = guard(tmp, e["date"], e["project"], e["line"], e["date"], shipped)
+            return guard(tmp, e["date"], e["project"], e["line"], e["date"], shipped)
+
+        for e in reworded:
+            code, out = passes(e)
             line(code == 0 and out == "PASS", f'guard PASS expected (reworded): {e["date"]} {e["project"]}: {e["line"]}  ->  {out}')
+        outs = [(e, *passes(e)) for e in added]
+        failed = [f'{e["date"]} {e["project"]}: {e["line"]}  ->  {out}' for e, code, out in outs if not (code == 0 and out == "PASS")]
+        line(not failed, f"guard PASS expected (additions): {len(added)} lines dated after {cutoff} checked, "
+                         f"{len(added) - len(failed)} PASS" + ("".join("\n      " + f for f in failed)))
 
 
 def scratch_repo(dest):
@@ -141,6 +161,12 @@ def board(build_dir, *args):
     return r.returncode, (r.stdout + r.stderr).strip()
 
 
+def plain_text(s):
+    """What a reader sees (T-60b): every tag stripped, HTML entities decoded, runs of whitespace
+    (no-break spaces too) collapsed to one space. Pages are searched for a line's text this way."""
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", "", s))).strip()
+
+
 def differs(a, b):
     return sorted(set(a) ^ set(b)) + sorted(k for k in set(a) & set(b) if a[k] != b[k])
 
@@ -160,8 +186,9 @@ def remove_cases(b):
     base = snapshot(b)
     newest = json.loads((b / "shipped.json").read_text(encoding="utf-8"))["entries"][0]
     page = lambda: (b.parent / "studio.html").read_text(encoding="utf-8")
-    shown = lambda s: s.count(newest["line"]) + (s.count(html.escape(newest["line"], quote=False))
-                                                 if html.escape(newest["line"], quote=False) != newest["line"] else 0)
+    # T-60b: the page is searched as a reader sees it (plain_text()), so a hyphenated word the build wraps
+    # in a no-wrap span, or a no-break space, doesn't hide the line.
+    shown = lambda s: plain_text(s).count(plain_text(newest["line"]))
     on_page = shown(page())
     three = ["--date", newest["date"], "--project", newest["project"], "--line", newest["line"]]
     code, out = board(b, "remove", *three)
