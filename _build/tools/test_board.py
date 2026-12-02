@@ -13,6 +13,8 @@
    each must PASS on its own date against today's shipped.json with only itself taken out.
    Since T-60b (Dec 1, 2026) rewordings are counted only among lines dated on or before the newest
    date in T-42's file; every later line is an addition (a nightly line) and must PASS the same way.
+   T-61 (Dec 2, 2026): 2026-11-23 is a catch-up day with five approved lines; a line on it may fail
+   the guard for that day's count and nothing else.
 3. The voice checker's list rule, on its script in _build/voicecheck.html: two plain lists
    not marked, three clauses and three adjectives marked; the sample text marks as it did
    before T-42 except where the list rule changes it; and the headline words W1 to W3.
@@ -136,9 +138,22 @@ def rewording_cases():
             code, out = passes(e)
             line(code == 0 and out == "PASS", f'guard PASS expected (reworded): {e["date"]} {e["project"]}: {e["line"]}  ->  {out}')
         outs = [(e, *passes(e)) for e in added]
-        failed = [f'{e["date"]} {e["project"]}: {e["line"]}  ->  {out}' for e, code, out in outs if not (code == 0 and out == "PASS")]
+        # T-61 (Dec 2, 2026): Josef approved five lines for 2026-11-23 at once (Dec 2, 10:17 AM), the catch-up for
+        # the days before the nightly job, past the guard's three a day. A line on a CATCHUP date passes here when the
+        # guard's one and only reason is that day's count; every other rule still applies to it, as to every addition.
+        catchup = {"2026-11-23": 5}
+        def ok(e, code, out):
+            if code == 0 and out == "PASS":
+                return True
+            return e["date"] in catchup and code == 1 and out == f'FAIL - {e["date"]} already has 3 lines'
+        failed = [f'{e["date"]} {e["project"]}: {e["line"]}  ->  {out}' for e, code, out in outs if not ok(e, code, out)]
         line(not failed, f"guard PASS expected (additions): {len(added)} lines dated after {cutoff} checked, "
-                         f"{len(added) - len(failed)} PASS" + ("".join("\n      " + f for f in failed)))
+                         f"{sum(1 for e, c, o in outs if c == 0 and o == 'PASS')} PASS, "
+                         f"{sum(1 for e, c, o in outs if c != 0 and ok(e, c, o))} refused only for the count on a catch-up day"
+                         + ("".join("\n      " + f for f in failed)))
+        for day, n in catchup.items():
+            got = sum(1 for e in today["entries"] if e["date"] == day)
+            line(got == n, f"guard: the catch-up day {day} holds the {n} lines Josef approved ({got})")
 
 
 def scratch_repo(dest):
@@ -151,7 +166,8 @@ def snapshot(build_dir):
     """shipped.json and every studio*.html in _build/ and the repo root, by bytes."""
     root = build_dir.parent
     files = [build_dir / "shipped.json"] + sorted(build_dir.glob("studio*.html")) + sorted(root.glob("studio*.html"))
-    return {str(f.relative_to(root)): f.read_bytes() for f in files}
+    # T-61: as_posix(), so the keys read "_build/shipped.json" on Windows too (str() gave backslashes there).
+    return {f.relative_to(root).as_posix(): f.read_bytes() for f in files}
 
 
 def board(build_dir, *args):

@@ -133,6 +133,7 @@ p,li,dd,dt,td,th,span,strong,figcaption{text-wrap:pretty}:is(h1,h2,h3,h4,button,
 .log li[data-p="kids"] .proj{color:#4F5A63}
 .log li[data-p="deepcuts"]::after,.lf .dot[data-p="deepcuts"]{color:#17212B}
 .log li[data-p="deepcuts"] .proj{color:#17212B}
+.log li[data-h]::after{content:none}.log li[data-h] .line{color:#4F5A63}@media (min-width:761px){.log li[data-h] .line{grid-column:3}}
 
 @media (max-width:799px){.loghead{flex-direction:row-reverse;flex-wrap:wrap-reverse;justify-content:flex-end;align-items:baseline;gap:8px 24px}
 .loghead .stats{border:0}.loghead .stats p{padding:0}
@@ -288,7 +289,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
 </div>
 
 <div class="wrap" style="padding-top:clamp(32px,4.5vw,56px);padding-bottom:clamp(64px,8vw,112px);display:flex;flex-direction:column;gap:24px">
-<!-- studio.py 2026-12-02 f0bc0b6c4d661681 -->
+<!-- studio.py 2026-12-02 201e792a9f6b64c7 -->
   <section class="sec logsec" aria-labelledby="log-h"><script>document.currentScript.parentNode.classList.add('js')</script>
     <div class="logtop">
     <div class="loghead">
@@ -315,6 +316,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
     <ol class="log" id="log">
       <li data-p="site" class="front"><time class="mono" datetime="2026-12-01">Dec 1</time><span class="proj">dragomansjourney.com</span><span class="line">dragomansjourney.com now has one menu on every page, with all seven free tools in it by name.</span></li>
       <li data-p="birdsighted"><time class="mono" datetime="2026-11-30">Nov 30</time><span class="proj">Birdsighted</span><span class="line">A second Birdsighted case got the new <span style="white-space: nowrap">field-guide</span> drawing style.</span></li>
+      <li data-h="thanksgiving"><time class="mono" datetime="2026-11-26">Nov 26</time><span class="line">Off for Thanksgiving!</span></li>
       <li data-p="tools"><time class="mono" datetime="2026-11-26">Nov 26</time><span class="proj">Free tools</span><span class="line"><span style="white-space: nowrap">Fifty-four</span> bugs found in a hunt through the free tools were fixed in one round.</span></li>
       <li data-p="birdsighted"><time class="mono" datetime="2026-11-25">Nov 25</time><span class="proj">Birdsighted</span><span class="line">Birdsighted's eleventh case got more clues to find, and they're easier to spot.</span></li>
       <li data-p="site"><time class="mono" datetime="2026-11-24">Nov 24</time><span class="proj">dragomansjourney.com</span><span class="line">dragomansjourney.com now shows a sample <span style="white-space: nowrap">two-week</span> plan and a sample monthly report.</span></li>
@@ -472,7 +474,12 @@ var cs=[].slice.call(document.querySelectorAll('#log-f .chip')),f='all',open=fal
 function draw(){
   var n=0;
   var end=null;
-  lis.forEach(function(li){var m=f==='all'||li.getAttribute('data-p')===f;if(m)n++;li.hidden=!(m&&(open||n<=8));li.classList.remove('end');if(!li.hidden)end=li;});
+  var up=true;
+  lis.forEach(function(li){
+    li.classList.remove('end');
+    if(li.hasAttribute('data-h')){li.hidden=!(f==='all'&&up);if(!li.hidden)end=li;return;}
+    var m=f==='all'||li.getAttribute('data-p')===f;if(m)n++;li.hidden=!(m&&(open||n<=8));up=!li.hidden;if(!li.hidden)end=li;
+  });
   if(end)end.classList.add('end');
   if(b){b.hidden=n<=8;b.textContent=open?"Show fewer":'See all '+n;b.setAttribute('aria-expanded',String(open));}
   cs.forEach(function(c){c.setAttribute('aria-pressed',String(c.getAttribute('data-f')===f));});

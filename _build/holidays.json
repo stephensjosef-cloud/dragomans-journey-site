@@ -1,0 +1,11 @@
+{
+  "_about": "Holiday notes for the Studio build log. A note shows only when Josef was clearly off: the window is over and holds two or more days in a row with no build log line. Never counted, never a log entry, never written by the nightly job. Name the holiday only.",
+  "holidays": [
+    {"id": "thanksgiving", "note": "Off for Thanksgiving!", "day": {"month": 11, "weekday": "Thursday", "nth": 4}, "window": {"days_before": 0, "days_after": 3}},
+    {"id": "christmas", "note": "Off for Christmas!", "day": {"month": 12, "date": 25}, "window": {"days_before": 1, "days_after": 1}},
+    {"id": "newyear", "note": "Off for New Year's!", "day": {"month": 1, "date": 1}, "window": {"days_before": 1, "days_after": 0}},
+    {"id": "fourth", "note": "Off for the Fourth of July!", "day": {"month": 7, "date": 4}, "window": {"days_before": 1, "days_after": 1}},
+    {"id": "laborday", "note": "Off for Labor Day!", "day": {"month": 9, "weekday": "Monday", "nth": 1}, "window": {"days_before": 2, "days_after": 0}},
+    {"id": "memorialday", "note": "Off for Memorial Day!", "day": {"month": 5, "weekday": "Monday", "nth": "last"}, "window": {"days_before": 2, "days_after": 0}}
+  ]
+}

@@ -6,7 +6,8 @@
 Writes _build/studio.html from _build/studio.json (the products) and
 _build/shipped.json (the dated build log, newest first), with the shared
 header and footer from chrome.py. Every word on the page comes from those two
-files; this script adds only numbers, dates and arrows.
+files, and the holiday notes' words from _build/holidays.json (T-61); this script
+adds only numbers, dates and arrows.
 
 Rules:
 - A product with a non-null "gate" does not render, and neither do its log lines.
@@ -49,6 +50,22 @@ card on studio.html.
 Shelf (T-27): the ChuckleFits card's products, from that product's "shelf" in
 studio.json and the photos in _build/assets/shelf/ (see shelf()).
 
+Holiday notes (T-61, Dec 2, 2026):
+- _build/holidays.json holds six holidays: each one's id, its note's words, how to find
+  its day in any year, and the window of days around it. Its words are fixed; nothing
+  here writes them, and the nightly build log job never touches the file.
+- A note shows when its window ended before today, its day is on or after the oldest
+  log line showing, and its window holds two or more days in a row with no log line
+  showing (holiday_notes()). The note's date is the holiday's day.
+- It sits in the log by date, newest first, above every line of its own date: an li with
+  data-h and no data-p, the date, the words, no label (note_item()). NOTE_CSS gives it the
+  line's type in the muted ink and no dot on the route. It is never the front.
+- A note is never counted: not in the count, the filter buttons, the week strip, "See all",
+  the 8 newest, or Local's "things shipped since" line. With scripts on it shows under All
+  only, when the line just above it shows; with scripts off every note shows.
+- holidays.json is in fingerprint(), so enhance.py asks for a rerun when it changes.
+  tools/board.py draws the notes too, because it runs this script.
+
 enhance.py copies studio.html into the site, and refuses to if either JSON
 file changed since this script last ran.
 """
@@ -65,6 +82,7 @@ import zoom                          # T-44: the picture viewer, shared with enh
 HERE = pathlib.Path(__file__).resolve().parent.parent      # _build/
 STUDIO = HERE / "studio.json"
 SHIPPED = HERE / "shipped.json"
+HOLIDAYS = HERE / "holidays.json"        # T-61: the holiday notes' fixed words
 EMAIL = "hello@dragomansjourney.com"
 KEEP_DAYS = 120
 FIRST = 8
@@ -93,9 +111,18 @@ def load():
             json.loads(SHIPPED.read_text(encoding="utf-8")))
 
 
+def load_holidays():
+    """T-61: the holidays from holidays.json, read the way load() reads the other two files."""
+    hol = json.loads(HOLIDAYS.read_text(encoding="utf-8"))["holidays"]
+    assert len({h["id"] for h in hol}) == len(hol), "holidays.json: two holidays share an id"
+    for h in hol:
+        assert "—" not in h["note"], "em dash in holidays.json: " + h["note"]
+    return hol
+
+
 def fingerprint():
     # Line endings don't count, so a Windows checkout and a Linux one agree.
-    data = "\0".join(f.read_text(encoding="utf-8").replace("\r\n", "\n") for f in (STUDIO, SHIPPED))
+    data = "\0".join(f.read_text(encoding="utf-8").replace("\r\n", "\n") for f in (STUDIO, SHIPPED, HOLIDAYS))
     h = hashlib.sha256(data.encode("utf-8"))
     return h.hexdigest()[:16]
 
@@ -182,6 +209,82 @@ def log_item(r, today, more=False, label=True, front=False):
             + f'<span class="line">{t(r["line"])}</span></li>')
 
 
+# T-61 (Dec 2, 2026): holiday notes, from holidays.json. A holiday's "day" is a fixed date
+# ({"month", "date"}) or the nth weekday of a month ({"month", "weekday", "nth"}, nth 1 to 4
+# or "last"); its "window" runs days_before the day to days_after it, both included.
+WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+
+
+def holiday_day(h, year):
+    """The holiday's day in that year."""
+    d = h["day"]
+    if "date" in d:
+        return datetime.date(year, d["month"], d["date"])
+    wd = WEEKDAYS.index(d["weekday"])
+    if d["nth"] == "last":
+        nxt = datetime.date(year + 1, 1, 1) if d["month"] == 12 else datetime.date(year, d["month"] + 1, 1)
+        last = nxt - datetime.timedelta(days=1)
+        return last - datetime.timedelta(days=(last.weekday() - wd) % 7)
+    first = datetime.date(year, d["month"], 1)
+    return first + datetime.timedelta(days=(wd - first.weekday()) % 7 + 7 * (int(d["nth"]) - 1))
+
+
+def holiday_window(h, year):
+    """(first day, last day) of the holiday's window in that year, both included."""
+    day = holiday_day(h, year)
+    w = h["window"]
+    return day - datetime.timedelta(days=w["days_before"]), day + datetime.timedelta(days=w["days_after"])
+
+
+def holiday_notes(rows, today, holidays):
+    """The notes that show for today's build, newest first: a holiday, in any year, whose window
+    ended before today, whose day is on or after the oldest line showing, and whose window holds
+    two or more days in a row with no line showing. A note's date is the holiday's day."""
+    if not rows or not holidays:
+        return []
+    oldest = min(r["day"] for r in rows)
+    logged = {r["day"] for r in rows}
+    out = []
+    for year in range(oldest.year, today.year + 1):
+        for h in holidays:
+            day = holiday_day(h, year)
+            start, end = holiday_window(h, year)
+            if end >= today or day < oldest:
+                continue
+            run = longest = 0
+            d = start
+            while d <= end:
+                run = 0 if d in logged else run + 1
+                longest = max(longest, run)
+                d += datetime.timedelta(days=1)
+            if longest >= 2:
+                out.append({"id": h["id"], "note": h["note"], "day": day, "date": day.isoformat()})
+    out.sort(key=lambda n: n["day"], reverse=True)
+    return out
+
+
+def note_item(n, today, more=False):
+    """A holiday note on the route (T-61): data-h names the holiday, no data-p (no project, no
+    dot, never in a filter's count), the date as a line has it, the words in the line's span.
+    data-more when the line just above it is past the 8 newest, so it waits with that line."""
+    return (f'\n      <li data-h="{a(n["id"])}"{" data-more" if more else ""}>'
+            f'<time class="mono" datetime="{n["date"]}">{short_date(n["day"], today)}</time>'
+            f'<span class="line">{t(n["note"])}</span></li>')
+
+
+def log_items(rows, notes, today):
+    """The route's items: every line, and each note above the lines of its own date (T-61)."""
+    out, k = [], 0
+    for i, r in enumerate(rows):
+        while k < len(notes) and notes[k]["day"] >= r["day"]:
+            out.append(note_item(notes[k], today, more=i > FIRST))   # the line above it is rows[i - 1]
+            k += 1
+        out.append(log_item(r, today, i >= FIRST, front=i == 0))
+    for n in notes[k:]:                                                  # none: a note's day is never before the oldest line
+        out.append(note_item(n, today, more=len(rows) > FIRST))
+    return "".join(out)
+
+
 # T-42 (Nov 22, 2026): each project's mark on the route, from DESIGN.md's palette, written in the
 # old palette's names that theme.py turns into it (blue is kept as it is, theme.py's DATA_MARKS):
 #   #16201C ink #17212B (13.41:1 on chart), #5A635D ink muted #4F5A63 (5.80:1),
@@ -212,6 +315,13 @@ def marks_css(projects):
             out.append(sel + '{background:#F2EDE1;border:3px solid currentColor}')
         out.append(f'.log li[data-p="{pid}"] .proj{{color:{color}}}')
     return "\n".join(out) + "\n"
+
+
+# T-61: a holiday note (note_item()): the line's type in the muted ink (#5A635D, which theme.py
+# writes as #4F5A63), no dot (the dashed route runs on past it), and its words in the lines'
+# column from 761 px (under that, a line's words already take the whole row). Only on a page with a note.
+NOTE_CSS = ('.log li[data-h]::after{content:none}.log li[data-h] .line{color:#5A635D}'
+            '@media (min-width:761px){.log li[data-h] .line{grid-column:3}}\n')
 
 
 def monday(d):
@@ -468,6 +578,8 @@ document.querySelectorAll('form.jf').forEach(function(f){
 # to the 8 newest of whatever the filter shows (aria-expanded follows; focus stays on it, and
 # if closing moved it off screen it is scrolled back into view). A filter keeps the list open
 # or closed as it was.
+# T-61 (Dec 2, 2026): a holiday note (li with data-h) is never counted in n. It shows under All
+# only, when the real line just above it shows (up), so also whenever the list is open.
 SHOW_FEWER = "Show fewer"
 SCRIPT = r"""
 (function(){
@@ -478,7 +590,12 @@ var cs=[].slice.call(document.querySelectorAll('#log-f .chip')),f='all',open=fal
 function draw(){
   var n=0;
   var end=null;
-  lis.forEach(function(li){var m=f==='all'||li.getAttribute('data-p')===f;if(m)n++;li.hidden=!(m&&(open||n<=%d));li.classList.remove('end');if(!li.hidden)end=li;});
+  var up=true;
+  lis.forEach(function(li){
+    li.classList.remove('end');
+    if(li.hasAttribute('data-h')){li.hidden=!(f==='all'&&up);if(!li.hidden)end=li;return;}
+    var m=f==='all'||li.getAttribute('data-p')===f;if(m)n++;li.hidden=!(m&&(open||n<=%d));up=!li.hidden;if(!li.hidden)end=li;
+  });
   if(end)end.classList.add('end');
   if(b){b.hidden=n<=%d;b.textContent=open?%s:'See all '+n;b.setAttribute('aria-expanded',String(open));}
   cs.forEach(function(c){c.setAttribute('aria-pressed',String(c.getAttribute('data-f')===f));});
@@ -492,7 +609,9 @@ sec.classList.add('js','ready');
 JS_ON = "<script>document.currentScript.parentNode.classList.add('js')</script>"
 
 
-def build(studio, shipped, today):
+def build(studio, shipped, today, holidays=()):
+    """The page's body. holidays (T-61): load_holidays()'s list; main() passes it, and with none
+    the page has no notes. Nothing counted here reads it."""
     rows = visible(studio, shipped, today)
     assert rows, "shipped.json: nothing to show in the last 120 days"
     n, since = count_since(rows, today)
@@ -503,7 +622,8 @@ def build(studio, shipped, today):
              '\n  </div>')
     # T-42: every line is in the page and shows with scripts off; with scripts on, SCRIPT shows
     # the 8 newest (data-more marks the rest) and "See all" (hidden until then).
-    items = "".join(log_item(r, today, i >= FIRST, front=i == 0) for i, r in enumerate(rows))
+    # T-61: each holiday note sits above the lines of its own date; it is not one of the rows.
+    items = log_items(rows, holiday_notes(rows, today, holidays), today)
     toggle = (f'\n    <button type="button" id="log-all" class="btn ghost" aria-controls="log" aria-expanded="false" hidden>See all {n}</button>'
               if n > FIRST else "")
     buttons, projects = filters(rows)
@@ -785,18 +905,20 @@ def main(out_dir):
     studio, shipped = load()
     today = la_today()
     hero = studio["hero"]
-    body = build(studio, shipped, today)
+    holidays = load_holidays()                       # T-61
+    body = build(studio, shipped, today, holidays)
     title = hero["kicker"].split(" · ")[0]          # "The studio"; the kicker itself isn't printed (T-16)
     lede = hero_lede(studio)                         # the meta description, as before T-16
     stamp = f'<!-- studio.py {today.isoformat()} {fingerprint()} -->'
     rows = visible(studio, shipped, today)
     shown = list(dict.fromkeys(r["project"] for r in rows))   # the projects with lines showing, newest first
+    note_css = NOTE_CSS if holiday_notes(rows, today, holidays) else ""
     from chrome import write
     write(out_dir, "studio.html",
           title=title,
           description=lede.replace('"', "&quot;"),
           kicker="", h1=hero["h1"], lede=t(hero["intro"]),
-          css=CSS + marks_css(shown) + LOG_PHONE_CSS + GALLERY_CSS + APP_CSS + WIDE_CSS + SHELF_CSS + zoom.CSS, body=stamp + body,
+          css=CSS + marks_css(shown) + note_css + LOG_PHONE_CSS + GALLERY_CSS + APP_CSS + WIDE_CSS + SHELF_CSS + zoom.CSS, body=stamp + body,
           script=SCRIPT + zoom.SCRIPT, more="")
 
 
