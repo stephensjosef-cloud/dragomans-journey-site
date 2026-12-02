@@ -22,7 +22,7 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - `QUEUE-archive-1.md`: T-01, T-02, T-11, T-08, T-09, T-16, T-17, T-18, T-19, T-20, T-21
 - `QUEUE-archive-2.md`: T-22, T-23, T-24, T-25, T-26, T-27, T-29, T-30, T-31, T-32, T-33, T-34
 - `QUEUE-archive-3.md`: T-35, T-36, T-37, T-38, T-39, T-40, T-41, T-42, T-43, T-44, T-45, T-52, T-51
-- `QUEUE-archive-4.md`: T-50, T-49, T-48, T-47, T-46, T-53, T-54, T-55
+- `QUEUE-archive-4.md`: T-50, T-49, T-48, T-47, T-46, T-53, T-54, T-55, T-56
 
 ---
 
@@ -336,13 +336,32 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-61 · HOLIDAY-1: Nov 23 to 30 build log lines and holiday notes · READY
+## T-61 · HOLIDAY-1: Nov 23 to 30 build log lines and holiday notes · DONE (build)
 
 **Why:** the Studio build log skips Nov 23 to 30 (before the nightly job started), and Josef wants a short celebratory note in the log when he was clearly off for a holiday, like Thanksgiving. Principle: the build log counts only things that reached people, so a holiday note is never a log entry: it is drawn at build time from a fixed file of approved words, never counted, never written by the nightly job.
 
 **Done when:** trip/T-61 holds the 9 approved lines in shipped.json, the holiday notes from _build/holidays.json drawn on the Studio pages by tools/studio.py, checks C1 to C9 pass, the receipt is filled in, trip/T-61 is pushed. main does not move.
 
-**Receipt:**
+**Receipt:** Dec 2, 2026 (Pacific). DONE (build), on branch `trip/T-61`, not on main. No Worker or Cloudflare work. No browser.
+
+- **Branch and commits:** `trip/T-61` cut from origin/main `73905ec` (T-60b receipt), checked in 0a: a fresh clone in an empty folder, origin/main exactly `73905ec`, no origin/trip/T-61. `bcd8fba` "T-61 queue item". `0ccd485` "T-61: build log Nov 23 to 30". `b695041` "T-61: holiday notes". `d77d30c` "T-61: the em dash guard written as an escape". Then "T-61 receipt" (this text). main still `73905ec`.
+- **The 9 lines:** each added with `tools/board.py add`, words as approved; none was in shipped.json before.
+- **Holiday notes:** `_build/holidays.json`, the six holidays and their words, the `_about` line as given. Each `day` is a fixed date (`month`, `date`) or the nth weekday of a month (`month`, `weekday`, `nth` 1 to 4 or `last`); each `window` is `days_before` and `days_after` the day. `tools/studio.py`: `load_holidays()`, `holiday_day()`, `holiday_window()`, `holiday_notes()` (the three rules), `note_item()` and `log_items()` (each note above the lines of its date; never the front), `NOTE_CSS` beside `marks_css()`, the filter script's note rule, holidays.json in `fingerprint()`, the docstring (T-61, Dec 2, 2026). Today one note shows: "Off for Thanksgiving!", Nov 26, between the Nov 30 line and the Nov 26 line. board.py and board_guard.py are unchanged; board.py draws the notes because it runs studio.py, and board_guard.py never reads holidays.json.
+- **C1 PASS:** `tools/test_holidays.py` 47 ok, ALL AS STATED: (a) the six holidays and words, each day and window for 2026 and 2027 (Thanksgiving 2026 Nov 26 to 29, Labor Day 2026 Sep 5 to 7, Memorial Day 2027 May 29 to 31); (b) the real shipped.json on 2026-12-02 gives exactly Thanksgiving, dated Nov 26, after the Nov 30 line and before the Nov 26 line, in a fresh build and in both studio.html files; (c) a copy with a line on Nov 27, 28 and 29: no note; (d) today 2026-11-29: no note; (e) the count, every filter button, "See all", the week strip, the 8 newest, the front and Local's line are the same with and without the notes, and the page with the note's li taken out is the page without notes, byte for byte; (f) the filter script in node: under All a note shows when the line above it shows and with the list open, never under a project's filter, never counted.
+- **C2 PASS:** studio.html and _build/studio.html each hold one note, `data-h="thanksgiving"`, no `data-p`, no label, not the front, the same `<time class="mono">` as a line, words equal to holidays.json. "Off for Thanksgiving!" shows once on studio.html.
+- **C3 PASS:** n = 30 visible lines on origin/main + 9 added = 39. studio.html "39 things finished since Oct 5", the All button 39, "See all 39", local.html "39 things shipped since Oct 5".
+- **C4 PASS:** each of the 9 lines once on studio.html (as a reader sees it; the build wraps hyphenated words in no-wrap spans) and once in shipped.json, as written.
+- **C5 PASS:** `tools/test_board.py` 63 ok, ALL AS STATED. `tools/test_queue.py` PASS.
+- **C6 PASS:** a baseline built from origin/main with the same steps (a git worktree in a scratch folder, so the sitemap's dates could read history; it reproduced main's committed root exactly). 72 root files each, none only on one side. Differ: `studio.html` (the 9 lines, the note and its CSS, the count, filters, strip, the script), `local.html` (its count line, 30 to 39), `sitemap.xml` (lastmod of local.html and studio.html, 2026-12-01 to 2026-12-02). Under `_build/`: shipped.json, studio.html, README.md, holidays.json, tools/studio.py, tools/test_board.py, tools/test_holidays.py, trip/QUEUE.md, trip/QUEUE-archive-4.md.
+- **C7 PASS:** no em dash in holidays.json or in any line added since origin/main. Grep of the changed files: only `tools/studio.py` holds the character, 3 times, all on lines from before T-61.
+- **C8 PASS:** a second full build after the work commits: `out-themed/` equals the root on 71 of 71 files.
+- **C9 PASS:** origin/main is an ancestor of trip/T-61.
+- **Lines added (reader, job):** "Off for Thanksgiving!" (a visitor reading the Studio build log; says the empty days after Nov 26 were a holiday, not a stall). The other five notes' words are in holidays.json and show only when their holiday qualifies; none shows today. The 9 build log lines (a stranger scanning the log; says what reached people Nov 23 to 30).
+- **Lines removed:** none.
+- **test_board.py edits:** 2026-11-23 is a catch-up day with five approved lines, past the guard's three a day: a line on it passes the additions check when the guard's only reason is that day's count, and a new check counts the day's 5 lines. `snapshot()` keys its paths with `as_posix()`: on Windows `str()` gave backslashes and R2 stopped with KeyError `_build/shipped.json` before checking anything (no change on Linux).
+- **Not looked at: everything visual.** Layout moved on studio.html (9 more lines, the note, the strip's last two bars, the filter buttons' order and numbers) and local.html (its count, 30 to 39).
+- **Differed from this plan:** (1) `python3` is the Microsoft Store stub on this machine; every Python step ran as `python` (3.14.3). (2) The first clone (`C:\Users\Josef\t61-holiday`) checked out with CRLF line endings; it was left unused. The work clone (`C:\Users\Josef\t61-lf`) was made with `core.autocrlf=false`, then set to `input` once board.py wrote CRLF files (Windows Python), so every commit keeps LF as main does. (3) Commits are authored "Claude", as every commit on main, from the clone's own config, not this machine's personal identity. (4) The branch's link to origin/main was removed, so a bare push can't reach main. (5) The full build ran twice before the commit: a page's sitemap date is today only once the root copy differs from its commit, so the second pass gave local.html the date a later build gives. (6) `NOTE_CSS` is three short rules in one constant (no dot, muted ink, the lines' column from 761 px), written only on a page with a note. (7) A note under a line past the 8 newest carries `data-more`, so it waits with that line; a note with no line above it shows under All. (8) README 4d got a holiday notes paragraph (it said every word comes from two files). (9) An extra commit, `d77d30c`: studio.py's guard against an em dash in holidays.json held the character itself; C7 caught it, and it is now the escape. (10) Rule breaks: the first `board.py add` ran as `cd ...; python ...`, and one test_board run saved its output with `; echo`. No git command was chained. (11) The old `out/` and `out-themed/` were moved aside to the scratch folder before each build, never deleted; the baseline worktree `C:\Users\Josef\t61-base` is left in place. (12) Rule 8: this receipt took QUEUE.md past 120,000 bytes, so T-56, the oldest finished item, moved word for word to the end of `QUEUE-archive-4.md` and its Archive line.
+- **Josef, by hand:** none. Claude looks before Josef says push it.
 
 ---
 
@@ -523,33 +542,6 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
   15. The work commit was amended once before the push, to fix a test_new.py line whose comment had swallowed three page names from T16_PAGES (`88ba5ab` to `d4cbf8b`, never pushed). test_new.py isn't part of the build, so C10 still holds.
   16. test_board.py runs left `__pycache__` in `_build/tools/`; each was moved aside outside the repository. `_build/out/`, `_build/out-themed/` and `_build/vals.json` are build output, left untracked as before.
 - **Josef, by hand:** wait for Claude's full walk, then say push it in the Dragoman's Journey chat.
-
----
-
-## T-56 · QUEUE-SLIM-1: the queue keeps open and recent items; history moves to archive files · DONE (build)
-
-**Why:** _build/trip/QUEUE.md is 568 KB (2,622 lines) and every site job opens it to add its item and fill its receipt, so each job pays to load finished history it never needs. Keep what a job needs (the rules, every item with an open gate, the three newest finished items), move the rest out word for word, and add a size check so it can't grow back. Principle for judgment calls: moving is never deleting, and no word of a moved item changes.
-
-**Done when:** QUEUE.md is under 120,000 bytes; every moved item sits word for word in _build/trip/QUEUE-archive-N.md, and QUEUE.md's new Archive section names which items each part holds; a proof script rebuilds the old QUEUE.md's items byte for byte, in their old order, from QUEUE.md plus the archive parts; _build/tools/test_queue.py passes and guards the size from now on; T-56's receipt is filled in; trip/T-56 is pushed. main does not move.
-
-**Receipt:**
-
-- **Date:** Nov 30, 2026 (Pacific). Branch `trip/T-56`, cut from origin/main at `7b6f74c` (T-55 receipt). Commits: `fd3a0e1` (T-56: QUEUE-SLIM-1, queue history moved word for word to archive files) and the T-56 receipt commit after it. main did not move.
-- **QUEUE.md:** 568,134 bytes and 2,622 lines before. 87,158 bytes and 472 lines at `fd3a0e1`; 90,781 bytes and 489 lines with this receipt.
-- **Archive parts** (each starts with the two-line move header and a blank line):
-  - `QUEUE-archive-1.md`: 140,073 bytes. T-01, T-02, T-11, T-08, T-09, T-16, T-17, T-18, T-19, T-20, T-21.
-  - `QUEUE-archive-2.md`: 146,515 bytes. T-22, T-23, T-24, T-25, T-26, T-27, T-29, T-30, T-31, T-32, T-33, T-34.
-  - `QUEUE-archive-3.md`: 138,063 bytes. T-35, T-36, T-37, T-38, T-39, T-40, T-41, T-42, T-43, T-44, T-45, T-52, T-51.
-  - `QUEUE-archive-4.md`: 59,041 bytes. T-50, T-49, T-48, T-47, T-46.
-- **Kept in QUEUE.md:** every GATED item (T-12, T-14, T-10, T-03, T-04, T-15, T-28, T-13, T-05, T-06, T-07) and the three newest finished ones (T-53, T-54, T-55), in their old order, plus this item above T-55. T-15's receipt, which README.md points at, stays here.
-- **C1 proof:** PASS. The new QUEUE.md without T-56, the Archive section and rule 8, plus each archive part without its first three lines, put back in the old order behind the old preamble, equals the old file byte for byte. Old SHA-256 `b3bd91ef86e566a7fd826f66f6a8c3bf8908fc425936f76e0d92eb551b5ed65a`, rebuilt SHA-256 `b3bd91ef86e566a7fd826f66f6a8c3bf8908fc425936f76e0d92eb551b5ed65a`. The preamble diff shows added lines only: house rule 8, a blank line, `## Archive`, a blank line and the four part lines. Nothing removed or changed.
-- **C2:** all 55 old `## T-` heading lines appear exactly once across QUEUE.md and the four parts; QUEUE.md also holds T-56.
-- **C3:** against origin/main the only changed files are `_build/trip/QUEUE.md`, `_build/trip/QUEUE-archive-1.md` to `-4.md` and `_build/tools/test_queue.py`. No root file, page, og/ or sitemap changed.
-- **C4:** `python3 tools/test_queue.py` PASS (run again after this receipt). `python3 tools/test_board.py` 57 of 57, ALL AS STATED. A copy outside the repo also showed test_queue.py exits 1 on each broken case: file too big, a part not listed, a T-number listed under the wrong part, a missing header, a heading in two files, a GATED item archived.
-- **C5:** no em dash and no name in the lines this job wrote (QUEUE.md's added lines, the archive headers, test_queue.py).
-- **Words:** added no words a site reader sees. **Look:** nothing visual changed.
-- **Differed from this plan:** (1) The old file holds 55 items, not 59: T-01 to T-55, each once, with no item past T-55. Its total (568,134 bytes) and preamble (2,263 bytes) match the plan, so the count in the plan was off, not main. C2's total is 55 for the same reason. (2) The new file came to 87,158 bytes before this receipt, below the plan's estimate of about 92,000. (3) Each shell command started with `cd` into the repository joined by `&&`, and one read-only check at the start chained git status, git branch and git log with `&&`. (4) To match the house format, small slices of the old file were printed: its first 2,400 bytes (the preamble and the start of T-01) and the ends of T-55, T-54 and T-07, never the whole file. (5) test_board.py's run left a `__pycache__` folder in `_build/tools/`; it was moved aside outside the repository. (6) test_queue.py finds the queue from its own location, so it also runs from the repository root.
-- **Josef, by hand:** nothing; Claude grades it, then push it in the Dragoman's Journey chat.
 
 ---
 
