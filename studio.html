@@ -122,13 +122,13 @@ p,li,dd,dt,td,th,span,strong,figcaption{text-wrap:pretty}:is(h1,h2,h3,h4,button,
 .log li[data-p="site"]::after,.lf .dot[data-p="site"]{color:#17212B}
 .log li[data-p="site"]::after,.lf .dot[data-p="site"]{background:#E4ECD8;border:3px solid currentColor}
 .log li[data-p="site"] .proj{color:#17212B}
+.log li[data-p="birdsighted"]::after,.lf .dot[data-p="birdsighted"]{color:#1C5FA8}
+.log li[data-p="birdsighted"]::after,.lf .dot[data-p="birdsighted"]{background:#E4ECD8;border:3px solid currentColor}
+.log li[data-p="birdsighted"] .proj{color:#1C5FA8}
 .log li[data-p="tools"]::after,.lf .dot[data-p="tools"]{color:#A93F17}
 .log li[data-p="tools"] .proj{color:#A93F17}
 .log li[data-p="birdleague"]::after,.lf .dot[data-p="birdleague"]{color:#1C5FA8}
 .log li[data-p="birdleague"] .proj{color:#1C5FA8}
-.log li[data-p="birdsighted"]::after,.lf .dot[data-p="birdsighted"]{color:#1C5FA8}
-.log li[data-p="birdsighted"]::after,.lf .dot[data-p="birdsighted"]{background:#E4ECD8;border:3px solid currentColor}
-.log li[data-p="birdsighted"] .proj{color:#1C5FA8}
 .log li[data-p="kids"]::after,.lf .dot[data-p="kids"]{color:#4F5A63}
 .log li[data-p="kids"] .proj{color:#4F5A63}
 .log li[data-p="deepcuts"]::after,.lf .dot[data-p="deepcuts"]{color:#17212B}
@@ -288,39 +288,48 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
 </div>
 
 <div class="wrap" style="padding-top:clamp(32px,4.5vw,56px);padding-bottom:clamp(64px,8vw,112px);display:flex;flex-direction:column;gap:24px">
-<!-- studio.py 2026-12-02 07d7c3f427813a19 -->
+<!-- studio.py 2026-12-02 f0bc0b6c4d661681 -->
   <section class="sec logsec" aria-labelledby="log-h"><script>document.currentScript.parentNode.classList.add('js')</script>
     <div class="logtop">
     <div class="loghead">
       <div class="stats" id="stats" data-built="2026-12-02">
-        <p><strong>30</strong> things finished since Oct 5</p>
+        <p><strong>39</strong> things finished since Oct 5</p>
       </div>
       <h2 id="log-h" class="big">Shipped lately</h2>
     </div>
     <figure class="wk">
       <figcaption>Finished each week</figcaption>
-      <svg class="wk-bars" viewBox="0 0 144 106" width="216" height="159" aria-hidden="true" focusable="false"><line x1="0" y1="62.75" x2="144" y2="62.75" stroke="#9BAA90" stroke-width="1.5"/><path d="M0.5 63.5v4M16.5 63.5v4M32.5 63.5v4M48.5 63.5v4M64.5 63.5v4M80.5 63.5v4M96.5 63.5v4M112.5 63.5v4M128.5 63.5v4M144.5 63.5v4" stroke="#9BAA90" stroke-width="1"/><rect x="3" y="49" width="10" height="13" fill="#4F5A63"/><text x="8" y="45" text-anchor="middle" fill="#2E3A47">3</text><rect x="19" y="49" width="10" height="13" fill="#4F5A63"/><text x="24" y="45" text-anchor="middle" fill="#2E3A47">3</text><text x="40" y="58" text-anchor="middle" fill="#2E3A47">0</text><rect x="51" y="53" width="10" height="9" fill="#4F5A63"/><text x="56" y="49" text-anchor="middle" fill="#2E3A47">2</text><rect x="67" y="44" width="10" height="18" fill="#4F5A63"/><text x="72" y="40" text-anchor="middle" fill="#2E3A47">4</text><rect x="83" y="31" width="10" height="31" fill="#4F5A63"/><text x="88" y="27" text-anchor="middle" fill="#2E3A47">7</text><rect x="99" y="18" width="10" height="44" fill="#4F5A63"/><text x="104" y="14" text-anchor="middle" fill="#2E3A47">10</text><text x="120" y="58" text-anchor="middle" fill="#2E3A47">0</text><rect x="131" y="58" width="10" height="4" fill="#A93F17"/><text x="136" y="54" text-anchor="middle" fill="#A93F17" font-weight="700">1</text><path d="M131 75 L136 67 L141 75 Z" fill="#A93F17"/><text class="now" x="144" y="88" text-anchor="end" fill="#A93F17">This week</text><text class="d" x="0" y="102" fill="#4F5A63">Oct 5</text><text class="d" x="144" y="102" text-anchor="end" fill="#4F5A63">Nov 30</text></svg>
-      <ol class="sr"><li>Oct 5: 3</li><li>Oct 12: 3</li><li>Oct 19: 0</li><li>Oct 26: 2</li><li>Nov 2: 4</li><li>Nov 9: 7</li><li>Nov 16: 10</li><li>Nov 23: 0</li><li>Nov 30: 1</li></ol>
+      <svg class="wk-bars" viewBox="0 0 144 106" width="216" height="159" aria-hidden="true" focusable="false"><line x1="0" y1="62.75" x2="144" y2="62.75" stroke="#9BAA90" stroke-width="1.5"/><path d="M0.5 63.5v4M16.5 63.5v4M32.5 63.5v4M48.5 63.5v4M64.5 63.5v4M80.5 63.5v4M96.5 63.5v4M112.5 63.5v4M128.5 63.5v4M144.5 63.5v4" stroke="#9BAA90" stroke-width="1"/><rect x="3" y="49" width="10" height="13" fill="#4F5A63"/><text x="8" y="45" text-anchor="middle" fill="#2E3A47">3</text><rect x="19" y="49" width="10" height="13" fill="#4F5A63"/><text x="24" y="45" text-anchor="middle" fill="#2E3A47">3</text><text x="40" y="58" text-anchor="middle" fill="#2E3A47">0</text><rect x="51" y="53" width="10" height="9" fill="#4F5A63"/><text x="56" y="49" text-anchor="middle" fill="#2E3A47">2</text><rect x="67" y="44" width="10" height="18" fill="#4F5A63"/><text x="72" y="40" text-anchor="middle" fill="#2E3A47">4</text><rect x="83" y="31" width="10" height="31" fill="#4F5A63"/><text x="88" y="27" text-anchor="middle" fill="#2E3A47">7</text><rect x="99" y="18" width="10" height="44" fill="#4F5A63"/><text x="104" y="14" text-anchor="middle" fill="#2E3A47">10</text><rect x="115" y="27" width="10" height="35" fill="#4F5A63"/><text x="120" y="23" text-anchor="middle" fill="#2E3A47">8</text><rect x="131" y="53" width="10" height="9" fill="#A93F17"/><text x="136" y="49" text-anchor="middle" fill="#A93F17" font-weight="700">2</text><path d="M131 75 L136 67 L141 75 Z" fill="#A93F17"/><text class="now" x="144" y="88" text-anchor="end" fill="#A93F17">This week</text><text class="d" x="0" y="102" fill="#4F5A63">Oct 5</text><text class="d" x="144" y="102" text-anchor="end" fill="#4F5A63">Nov 30</text></svg>
+      <ol class="sr"><li>Oct 5: 3</li><li>Oct 12: 3</li><li>Oct 19: 0</li><li>Oct 26: 2</li><li>Nov 2: 4</li><li>Nov 9: 7</li><li>Nov 16: 10</li><li>Nov 23: 8</li><li>Nov 30: 2</li></ol>
     </figure>
     </div>
     <div class="lf" id="log-f" role="group" aria-labelledby="log-h">
-      <button type="button" class="chip" data-f="all" aria-pressed="true" aria-controls="log">All <span class="n">30</span></button>
-      <button type="button" class="chip" data-f="birdleague" aria-pressed="false" aria-controls="log"><span class="dot" data-p="birdleague" aria-hidden="true"></span>Bird League <span class="n">12</span></button>
+      <button type="button" class="chip" data-f="all" aria-pressed="true" aria-controls="log">All <span class="n">39</span></button>
+      <button type="button" class="chip" data-f="birdleague" aria-pressed="false" aria-controls="log"><span class="dot" data-p="birdleague" aria-hidden="true"></span>Bird League <span class="n">15</span></button>
+      <button type="button" class="chip" data-f="site" aria-pressed="false" aria-controls="log"><span class="dot" data-p="site" aria-hidden="true"></span>dragomansjourney.com <span class="n">5</span></button>
+      <button type="button" class="chip" data-f="birdsighted" aria-pressed="false" aria-controls="log"><span class="dot" data-p="birdsighted" aria-hidden="true"></span>Birdsighted <span class="n">5</span></button>
+      <button type="button" class="chip" data-f="tools" aria-pressed="false" aria-controls="log"><span class="dot" data-p="tools" aria-hidden="true"></span>Free tools <span class="n">5</span></button>
       <button type="button" class="chip" data-f="kids" aria-pressed="false" aria-controls="log"><span class="dot" data-p="kids" aria-hidden="true"></span>A kids' cooking app <span class="n">5</span></button>
-      <button type="button" class="chip" data-f="tools" aria-pressed="false" aria-controls="log"><span class="dot" data-p="tools" aria-hidden="true"></span>Free tools <span class="n">4</span></button>
       <button type="button" class="chip" data-f="deepcuts" aria-pressed="false" aria-controls="log"><span class="dot" data-p="deepcuts" aria-hidden="true"></span>Deepcuts <span class="n">4</span></button>
-      <button type="button" class="chip" data-f="site" aria-pressed="false" aria-controls="log"><span class="dot" data-p="site" aria-hidden="true"></span>dragomansjourney.com <span class="n">3</span></button>
-      <button type="button" class="chip" data-f="birdsighted" aria-pressed="false" aria-controls="log"><span class="dot" data-p="birdsighted" aria-hidden="true"></span>Birdsighted <span class="n">2</span></button>
     </div>
     <ol class="log" id="log">
       <li data-p="site" class="front"><time class="mono" datetime="2026-12-01">Dec 1</time><span class="proj">dragomansjourney.com</span><span class="line">dragomansjourney.com now has one menu on every page, with all seven free tools in it by name.</span></li>
-      <li data-p="tools"><time class="mono" datetime="2026-11-22">Nov 22</time><span class="proj">Free tools</span><span class="line">The Voice Checker stopped marking a person's own plain writing as AI.</span></li>
-      <li data-p="birdleague"><time class="mono" datetime="2026-11-21">Nov 21</time><span class="proj">Bird League</span><span class="line">Bird League players can add a photo to any bird they've already logged.</span></li>
-      <li data-p="tools"><time class="mono" datetime="2026-11-21">Nov 21</time><span class="proj">Free tools</span><span class="line">The Website Checkup is live: paste your site's address and get a plain report of what's broken, worst first.</span></li>
-      <li data-p="tools"><time class="mono" datetime="2026-11-21">Nov 21</time><span class="proj">Free tools</span><span class="line">A new free tool: paste words written with AI and see which sentences give it away.</span></li>
-      <li data-p="site"><time class="mono" datetime="2026-11-20">Nov 20</time><span class="proj">dragomansjourney.com</span><span class="line">dragomansjourney.com got its new <span style="white-space: nowrap">chart-paper</span> look.</span></li>
-      <li data-p="birdleague"><time class="mono" datetime="2026-11-20">Nov 20</time><span class="proj">Bird League</span><span class="line">New Bird League players get a short welcome and land in a league near them.</span></li>
-      <li data-p="birdsighted"><time class="mono" datetime="2026-11-20">Nov 20</time><span class="proj">Birdsighted</span><span class="line">Birdsighted got a <span style="white-space: nowrap">20-picture</span> Eye Test and its own icon.</span></li>
+      <li data-p="birdsighted"><time class="mono" datetime="2026-11-30">Nov 30</time><span class="proj">Birdsighted</span><span class="line">A second Birdsighted case got the new <span style="white-space: nowrap">field-guide</span> drawing style.</span></li>
+      <li data-p="tools"><time class="mono" datetime="2026-11-26">Nov 26</time><span class="proj">Free tools</span><span class="line"><span style="white-space: nowrap">Fifty-four</span> bugs found in a hunt through the free tools were fixed in one round.</span></li>
+      <li data-p="birdsighted"><time class="mono" datetime="2026-11-25">Nov 25</time><span class="proj">Birdsighted</span><span class="line">Birdsighted's eleventh case got more clues to find, and they're easier to spot.</span></li>
+      <li data-p="site"><time class="mono" datetime="2026-11-24">Nov 24</time><span class="proj">dragomansjourney.com</span><span class="line">dragomansjourney.com now shows a sample <span style="white-space: nowrap">two-week</span> plan and a sample monthly report.</span></li>
+      <li data-p="birdsighted"><time class="mono" datetime="2026-11-23">Nov 23</time><span class="proj">Birdsighted</span><span class="line">One Birdsighted case was redrawn in a new <span style="white-space: nowrap">field-guide</span> drawing style.</span></li>
+      <li data-p="birdleague"><time class="mono" datetime="2026-11-23">Nov 23</time><span class="proj">Bird League</span><span class="line">Bird League added a set of field notes with six painted bird plates.</span></li>
+      <li data-p="birdleague"><time class="mono" datetime="2026-11-23">Nov 23</time><span class="proj">Bird League</span><span class="line">Bird League's sound ID now counts a bird as sure when you add a photo of it.</span></li>
+      <li data-p="birdleague" data-more><time class="mono" datetime="2026-11-23">Nov 23</time><span class="proj">Bird League</span><span class="line">Bird League's score card now shows the points you earned in every league at once.</span></li>
+      <li data-p="site" data-more><time class="mono" datetime="2026-11-23">Nov 23</time><span class="proj">dragomansjourney.com</span><span class="line">Tap any app picture on dragomansjourney.com to see it full screen, then swipe through the rest.</span></li>
+      <li data-p="tools" data-more><time class="mono" datetime="2026-11-22">Nov 22</time><span class="proj">Free tools</span><span class="line">The Voice Checker stopped marking a person's own plain writing as AI.</span></li>
+      <li data-p="birdleague" data-more><time class="mono" datetime="2026-11-21">Nov 21</time><span class="proj">Bird League</span><span class="line">Bird League players can add a photo to any bird they've already logged.</span></li>
+      <li data-p="tools" data-more><time class="mono" datetime="2026-11-21">Nov 21</time><span class="proj">Free tools</span><span class="line">The Website Checkup is live: paste your site's address and get a plain report of what's broken, worst first.</span></li>
+      <li data-p="tools" data-more><time class="mono" datetime="2026-11-21">Nov 21</time><span class="proj">Free tools</span><span class="line">A new free tool: paste words written with AI and see which sentences give it away.</span></li>
+      <li data-p="site" data-more><time class="mono" datetime="2026-11-20">Nov 20</time><span class="proj">dragomansjourney.com</span><span class="line">dragomansjourney.com got its new <span style="white-space: nowrap">chart-paper</span> look.</span></li>
+      <li data-p="birdleague" data-more><time class="mono" datetime="2026-11-20">Nov 20</time><span class="proj">Bird League</span><span class="line">New Bird League players get a short welcome and land in a league near them.</span></li>
+      <li data-p="birdsighted" data-more><time class="mono" datetime="2026-11-20">Nov 20</time><span class="proj">Birdsighted</span><span class="line">Birdsighted got a <span style="white-space: nowrap">20-picture</span> Eye Test and its own icon.</span></li>
       <li data-p="kids" data-more><time class="mono" datetime="2026-11-18">Nov 18</time><span class="proj">A kids' cooking app</span><span class="line">The cooking app finds the recipes you can make with what's in the fridge.</span></li>
       <li data-p="birdleague" data-more><time class="mono" datetime="2026-11-18">Nov 18</time><span class="proj">Bird League</span><span class="line">Bird League added safety settings for its teen players.</span></li>
       <li data-p="birdleague" data-more><time class="mono" datetime="2026-11-16">Nov 16</time><span class="proj">Bird League</span><span class="line">Bird League runs on Android now, as well as iPhone.</span></li>
@@ -344,7 +353,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
       <li data-p="birdleague" data-more><time class="mono" datetime="2026-10-08">Oct 8</time><span class="proj">Bird League</span><span class="line">Bird League got a monthly almanac for its players and a trophy ceremony for league champions.</span></li>
       <li data-p="kids" data-more><time class="mono" datetime="2026-10-06">Oct 6</time><span class="proj">A kids' cooking app</span><span class="line">The kids' cooking app runs on Android as well as iPhone and iPad.</span></li>
     </ol>
-    <button type="button" id="log-all" class="btn ghost" aria-controls="log" aria-expanded="false" hidden>See all 30</button>
+    <button type="button" id="log-all" class="btn ghost" aria-controls="log" aria-expanded="false" hidden>See all 39</button>
   </section>
   <section class="sec gal" aria-labelledby="gallery-h">
     <h2 id="gallery-h" class="big">Inside the apps</h2>
