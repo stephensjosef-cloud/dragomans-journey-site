@@ -336,6 +336,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-60 · POLISH-2: the guide line, one name per tool, fewer repeats, clear prices on Mainframe · READY
+
+**Why:** two fresh reviewers of T-59 (Dec 1) found one tool with two names, the same promise said five times on Local, the insurance story told on Home and again in the bios, and Mainframe's decorative lines running through its prices like strikethroughs; Josef added a line tying the guide to AI. Principle for judgment calls: say each thing once, in the place a reader needs it, and never let decoration cross a word or a price.
+
+**Done when:** the six changes below are built through the pipeline on trip/T-60; checks C1 to C8 pass; T-60's receipt is filled in; trip/T-60 is pushed. main does not move.
+
+**Receipt:**
+
+---
+
 ## T-59 · NAV-1: one menu on every page, plus Josef's five fixes · DONE (build)
 
 **Why:** the live site has six different menus across its 18 pages (items appear and vanish by page, and the seven free tools have no place of their own), so a visitor never sees the same menu twice. Josef (Dec 1): "i dont want to lose any features, but what it really needs is a better navigational/menu system." Principle for judgment calls: one menu a stranger learns once and trusts everywhere; every place a visitor can reach today stays reachable; nothing is cut.
