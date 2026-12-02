@@ -110,7 +110,9 @@ def rewording_cases():
         was = {(e["date"], e["project"], e["line"]) for e in at42}
         today = json.loads((HERE / "shipped.json").read_text(encoding="utf-8"))
         reworded = [e for e in today["entries"] if (e["date"], e["project"], e["line"]) not in was]
-        line(len(reworded) == 8, f"guard: 8 lines reworded since T-42 found in shipped.json ({len(reworded)})")
+        # T-60 (Dec 1, 2026): three Free tools lines took the tools' Title Case names (Voice Checker, Website Checkup,
+        # Recipe Scaler and Reel Shot List), so 11 lines differ from T-42 now. Each still passes the guard below.
+        line(len(reworded) == 11, f"guard: 11 lines reworded since T-42 found in shipped.json (8 by T-43, 3 by T-60) ({len(reworded)})")
         for e in reworded:
             rest = dict(today, entries=[x for x in today["entries"] if x is not e])
             shipped = tmp / "shipped-without-one.json"

@@ -336,7 +336,7 @@ EDITS = [
     ('<span class="tag">Program app</span>', '<span class="tag">App</span>'),
     ('<span class="tag">In build</span>', '<span class="tag">In progress</span>'),
     ('See Program Apps →', 'About custom apps →'),
-    ('>Packed-decimal decoder</h2>', '>COBOL field decoder</h2>'),
+    ('>Packed-decimal decoder</h2>', '>COBOL Field Decoder</h2>'),   # T-60 (Dec 1, 2026): tool names are proper names in Title Case
     # The COBOL field decoder card's line ("A free tool for COBOL teams. Paste a packed number and see what it really says.") is now written in work.html itself (T-38), so there is nothing here to replace.
     ('Two weeks, $1,500, credited in full toward the build. Or start with a free 15-minute call.',
      'Two weeks, $1,500, and it comes off the build price. Or start with a free 15-minute call.'),
@@ -365,7 +365,7 @@ EDITS = [
     ('It comes straight to me. No newsletter, no sequence.', 'It comes straight to me. No mailing list.'),
     ("I'll read this myself and reply with what I'd look at first in your estate.", "I'll read this myself and reply with what I'd look at first in your system."),
     ('Parallel run underway', 'Running old and new side by side'),
-    ('Try the packed-decimal decoder →', 'Try the field decoder →'),
+    ('Try the packed-decimal decoder →', 'Try the COBOL Field Decoder →'),   # T-60: the tool's one name
 
     # ---------------- search and link-preview descriptions ----------------
     ('Two routes, one guide: AI productions for Sonoma County small businesses and nonprofits, and proof of behavioral equivalence for COBOL migrations.',
