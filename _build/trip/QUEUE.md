@@ -22,7 +22,7 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - `QUEUE-archive-1.md`: T-01, T-02, T-11, T-08, T-09, T-16, T-17, T-18, T-19, T-20, T-21
 - `QUEUE-archive-2.md`: T-22, T-23, T-24, T-25, T-26, T-27, T-29, T-30, T-31, T-32, T-33, T-34
 - `QUEUE-archive-3.md`: T-35, T-36, T-37, T-38, T-39, T-40, T-41, T-42, T-43, T-44, T-45, T-52, T-51
-- `QUEUE-archive-4.md`: T-50, T-49, T-48, T-47, T-46, T-53, T-54
+- `QUEUE-archive-4.md`: T-50, T-49, T-48, T-47, T-46, T-53, T-54, T-55
 
 ---
 
@@ -336,13 +336,31 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-60 · POLISH-2: the guide line, one name per tool, fewer repeats, clear prices on Mainframe · READY
+## T-60 · POLISH-2: the guide line, one name per tool, fewer repeats, clear prices on Mainframe · DONE (build)
 
 **Why:** two fresh reviewers of T-59 (Dec 1) found one tool with two names, the same promise said five times on Local, the insurance story told on Home and again in the bios, and Mainframe's decorative lines running through its prices like strikethroughs; Josef added a line tying the guide to AI. Principle for judgment calls: say each thing once, in the place a reader needs it, and never let decoration cross a word or a price.
 
 **Done when:** the six changes below are built through the pipeline on trip/T-60; checks C1 to C8 pass; T-60's receipt is filled in; trip/T-60 is pushed. main does not move.
 
-**Receipt:**
+**Receipt:** Dec 1, 2026 (Pacific). DONE (build), on branch `trip/T-60`, not on main. No Worker or Cloudflare work. No browser.
+
+- **Branch and commits:** `trip/T-60` from origin/main `8dad8ba` (T-59 receipt). `07d1c00` "T-60 queue item". `6f3ee6c` "T-60: POLISH-2". Then "T-60 receipt" (this text). main still `8dad8ba`.
+- **Gates 0a to 0c PASS.** 0a: fresh clone in an empty folder, origin/main `8dad8ba`, no origin/trip/T-60. 0b: branch cut, item added above T-59. 0c: a scratch copy of origin/main built in full; `out-themed/` equals its root on 71 of 71 files. Recorded: visible text of 21 root pages (1,416 lines), money sentences (local 10, mainframe 5, start 5), `test_board.py` 58 ok.
+- **Where each change was made:** (1) Home's hero line and (3) Home's insurance sentence and (4) Local's robot answer: `voice2.py`, a T-60 block (G1, G3, G4), each edit checked as not yet run and hitting once. (2) Tool names: `tools/chrome.py` (`TOOLS`, `MORE_TOOLS_TOO`, `NAV_GROUPS`: "COBOL Field Decoder", second line "Reads packed-decimal (COMP-3) fields"), `tools/checkup.py`, `tools/voicecheck.py`, `tools/shotlist.py`, `tools/receipt.py`, `work.html`, `comp3.html` (title, og:title, h1), `plain.py` (briefing), `shipped.json` (three Studio log lines). (5) Mainframe's contour lines: `theme.py`, `calm_css()`: every block of words in Mainframe's hero and in §3 (the heading, each paragraph, each part of each step, price lines too) gets the band's own color behind it. The lines still cross the margins and gaps and stop at each block's edge. It covers every width because the cover is tied to the words' own boxes, not to where the drawing lands, so it moves when the words wrap. No line was deleted. (6) `README.md`: tool names note under 4b, menu note in 6d, the cover in 6c.
+- **C1 PASS:** 21 pages against 0c, 1,416 lines before and after. Every change is a named one: the hero line, the tool names (menu, cards, titles, h1s, "More free tools" rows, briefing's link, three Studio log lines), the removed Home sentence, Local's answer.
+- **C2 PASS:** index.html has the new hero paragraph exactly once.
+- **C3 PASS:** no old-case tool name in any page's visible text, `<title>` or link text, or in llms.txt's names. 17 live pages carry one identical menu but for aria-current; the 4 forwarding stubs carry none, as before.
+- **C4 PASS:** "cost me the sale" 0 times on index.html. Local's and Mainframe's bio lines (State Farm and Allstate) are word for word as at 0c.
+- **C5 PASS:** Local's robot answer is the new text (also in its FAQ data). "Nothing reaches your customers until a person has checked it." 1 time before and after; each offer card unchanged.
+- **C6 PASS:** local 10 of 10, mainframe 5 of 5, start 5 of 5 money sentences word for word.
+- **C7 PASS:** `tools/test_board.py` 61 ok, ALL AS STATED (0c: 58; the 3 reworded Studio lines each add a guard check). `test_queue.py` PASS. No em dash and no name but Josef's in any added line.
+- **C8 PASS:** changed paths: `_build/README.md`, `_build/plain.py`, `_build/shipped.json`, `_build/test_new.py`, `_build/theme.py`, `_build/voice2.py`, `_build/work.html`, `_build/comp3.html`, `_build/tools/chrome.py`, `checkup.py`, `receipt.py`, `shotlist.py`, `voicecheck.py`, `test_board.py`; the built tool pages in `_build/` (captions, checkup, receipt, scaler, shotlist, studio, voicecheck); `_build/assets/og/comp3.png`, `checkup.png`; the 17 live root pages; `llms.txt`; `og/comp3.png`, `og/checkup.png`; `_build/trip/QUEUE.md` and `QUEUE-archive-4.md` (rule 8: this receipt would pass 120,000 bytes, so T-55 moved there word for word). og.py run for comp3 and checkup only (their share card titles changed). A second full build after the work commit: `out-themed/` equals the root on 71 of 71 files.
+- **Lines added (reader, job):** "AI is the strange land now, and I'll help guide you through it." (a first visitor on Home; ties the old word to why they came). "every piece is checked against it." (an owner worried AI posts sound robotic; answers that question). "Reads packed-decimal (COMP-3) fields" (a COBOL reader in the menu; says what the decoder does). The seven Title Case names are renames, not new lines.
+- **Lines removed (where, why):** Home, "How I work, on either side": "I sold insurance for years and learned to give the honest answer even when it cost me the sale." (the bios on Local and Mainframe tell it). Local, robot answer: "and nothing goes out until a person has read it and you've said yes." (the hero and each offer card already promise it). Menu: "A free tool for COMP-3 fields" (replaced by the line above).
+- **test_new.py edits (not run):** asserts that read today's pages now expect the Title Case names: free-tools-findable `TOOLS`, the checkup card's h2, the T-59 menu list, T-20 F2's checkup line, T-33's card, tab, tool and row constants and its R21 link, the T-33 Local swap's new side, the reel group cards, T-35's title and card, T-38's order check. T-17's "V5 line" loses the insurance sentence. Older "before" strings kept. `test_board.py`: the reworded-lines count 8 to 11, with why.
+- **Not looked at: everything visual.** Layout moved on all 17 live pages (the menu's decoder item) and most on: index (hero longer, one sentence fewer), local (shorter answer), mainframe (word blocks get a background), comp3 (h1), checkup (label and h1), work (card names), the five tool pages ("More free tools" rows), studio (log lines), briefing (link).
+- **Differed from this plan:** (1) A few early commands were chained (the clone, a log check, a grep, one script run) before every command ran on its own; no git write was chained. (2) Descriptions that use a tool's job as a plain noun ("A free recipe scaler for classrooms...") stay descriptions, in meta tags and llms.txt. (3) work.html's "Try the decoder →" stays a verb link. (4) Studio's Nov 9 line now says "the Recipe Scaler and the Reel Shot List" (was "a recipe scaler and a shot list maker"). (5) Local's and Start's fainter contour drawings were left alone; only Mainframe's were the complaint. (6) og.py also redrew 7 unchanged cards with this machine's byte drift (the same on origin/main); those were put back. comp3's and checkup's new cards carry that drift too. (7) Builds ran through one scratch script, outside the repo.
+- **Josef, by hand:** wait for Claude's look, then say push it in the Dragoman's Journey chat.
 
 ---
 
@@ -521,41 +539,6 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - **Words:** added no words a site reader sees. **Look:** nothing visual changed.
 - **Differed from this plan:** (1) The old file holds 55 items, not 59: T-01 to T-55, each once, with no item past T-55. Its total (568,134 bytes) and preamble (2,263 bytes) match the plan, so the count in the plan was off, not main. C2's total is 55 for the same reason. (2) The new file came to 87,158 bytes before this receipt, below the plan's estimate of about 92,000. (3) Each shell command started with `cd` into the repository joined by `&&`, and one read-only check at the start chained git status, git branch and git log with `&&`. (4) To match the house format, small slices of the old file were printed: its first 2,400 bytes (the preamble and the start of T-01) and the ends of T-55, T-54 and T-07, never the whole file. (5) test_board.py's run left a `__pycache__` folder in `_build/tools/`; it was moved aside outside the repository. (6) test_queue.py finds the queue from its own location, so it also runs from the repository root.
 - **Josef, by hand:** nothing; Claude grades it, then push it in the Dragoman's Journey chat.
-
----
-
-## T-55 · CARDS-1: the Home route cards lose their price lines · DONE (build)
-
-**Why:** Josef, Nov 30: on the Home page, "The Blueprint: two weeks, $1,500, fixed..." sits right above "Take the Local Route →", so pressing the button "almost agrees to pay me 1500, feels exclusionary". The button only opens the Local page, which already shows the price at the real buy button. Josef ruled: take the price block off both route cards on Home, and where the price stays, keep the line that the $1,500 comes off the final price. Principle for judgment calls: Home invites people in; each route page is where the price and the decision live. Remove words, add none.
-
-**Done when:** neither route card on the Home page has a "BEGINS WITH" block or a price; each card ends with its pitch, then its button at the bottom of the card; local.html and start.html still carry every "comes off" line they had, word for word; no page but index.html changes; T-55's receipt is filled in; trip/T-55 is pushed. main does not move.
-
-**Receipt:** Nov 30, 2026 (Pacific). DONE (build), on branch `trip/T-55`, not on main. No Worker or Cloudflare work.
-
-- **Branch and commits:** `trip/T-55` from origin/main `af5670e` (T-53 receipt). `948cda2` queue item. `0e42f4b` the work ("T-55: CARDS-1, Home route cards without price lines"). Then "T-55 receipt" (this text). main still `af5670e`.
-- **Gates 0a to 0c PASS.** 0a: origin/main `af5670e`; no origin/trip/T-55. 0b: trip/T-55 cut from origin/main, queue item added above T-54 and committed. 0c: scratch worktree of origin/main built in full (tool pages, steps 2 to 6c); `out-themed/` equals its root on 72 of 75 files, the 3 Studio pages differing only by build day (see below). Baseline root counts: "comes off" 2 on local.html ("Two weeks · fixed price · the $1,500 comes off the price if you go ahead"; "Fixed price. If you go ahead with the build, the $1,500 comes off its price. If you don't, the plan is still yours. Half is due up front and half after the Day 7 sample. Stop at Day 7 and you owe nothing more."), 1 on start.html ("$1,500, fixed. It comes off the build price if you go ahead, and the plan is yours to keep if you don't."); "BEGINS WITH" 2 on index.html.
-- **Where the change was made, and why there:** `_build/canvas/Fork.dc.html`, the original of both cards: each card's price block (the container with its divider line, the "BEGINS WITH" label and the line under it) is gone, and its `margin-top: auto` moved onto the button's own style, so the button still sits at the bottom of the card, left-aligned, same size, colors and words. `final.py`'s T-46 step turns that span into the card's link and keeps the style. Removing the words at the source means no later pass rewrites text that no longer exists; the four pass entries that only ever rewrote these two lines came out with them (step 3), each leaving a comment naming T-55:
-  - `plain.py`: ('The Blueprint · $1,500 · two weeks · credited in full' to '... counts toward the build') and ('The Survey · one program family · fixed fee · credited in full' to '... one group of programs · fixed fee · counts toward the next step'). Both strings existed only on the Fork canvas, and plain.py stops the build if an edit doesn't hit.
-  - `intent.py`: L4/F4 (the Survey line, "fixed fee" to "from $8,000").
-  - `voice2.py`: W1 (the Blueprint line to "The Blueprint: two weeks, $1,500, fixed. If you go ahead, the $1,500 comes off the price.").
-- **Removed (INTENT RULE), where and why:**
-  - index.html, Local route card, under the pitch: "BEGINS WITH" and "The Blueprint: two weeks, $1,500, fixed. If you go ahead, the $1,500 comes off the price." Why: right above "Take the Local Route →", it made the button read like agreeing to pay; the price lives on local.html at the real buy button.
-  - index.html, Mainframe route card, under the pitch: "BEGINS WITH" and "The Survey · one group of programs · from $8,000 · counts toward the next step". Why: the same, for the Mainframe Route; the price lives on mainframe.html.
-- **Added no words.**
-- **C1 PASS.** Root index.html: "BEGINS WITH" 0, "$1,500" 0, "$8,000" 0; "Take the Local Route →" 1, "Take the Mainframe Route →" 1; "The first step is small and the price is fixed." 1.
-- **C2 PASS.** Root local.html and start.html byte for byte the baseline's; "comes off" 2 and 1, the same three sentences as 0c.
-- **C3 PASS.** Against the 0c baseline, changed root files: index.html and sitemap.xml (one line: the home page's lastmod, 2026-11-24 to 2026-11-30). Under `_build/`: canvas/Fork.dc.html, plain.py, intent.py, voice2.py, trip/QUEUE.md, test_new.py.
-- **C4 PASS.** Visible text of index.html (scripts, styles and comments out) against the baseline: 370 words to 334; gone exactly "BEGINS WITH The Blueprint: two weeks, $1,500, fixed. If you go ahead, the $1,500 comes off the price." and "BEGINS WITH The Survey · one group of programs · from $8,000 · counts toward the next step"; nothing added. The raw diff is those two blocks and `margin-top: auto; ` at the front of each button's style.
-- **C5 PASS.** `python3 tools/test_board.py`: ALL AS STATED, 57 of 57.
-- **C6 PASS.** After the work commit, a full build gives root equal to `out-themed/` on 72 of 75; the 3 Studio pages differ only by build day, exactly as on origin/main's own build in 0c.
-- **test_new.py (not run), updated to the new truth:**
-  - T-17 keep list: the W1 Blueprint line and the Survey line are out of it; a new T-55 check right under it says each, and "BEGINS WITH", is on the home page 0 times.
-  - T-17 at 1440: the "Begins with" height check is now "both route buttons' tops sit within 1 px of each other at 1440" (`.route .t46-go`), the same 1 px allowance for the Mainframe card's border.
-  - T-19 W1 (word table): reads index.html as it was at `af5670e` (new `T55_DONE`, beside `T22_DONE` and `T24_DONE`), so it still proves what T-19 did; the T-17 block checks the line is gone.
-  - No undo file (t33, t34, t35, t46) holds a removed line.
-- **Not looked at: everything visual.** Moved: the two route cards on Home (each now ends with its pitch, then its button at the bottom of the card).
-- **Differed from this plan:** (1) In 0c and C6 the Studio pages differ by more than the stamp line: `data-built` and the week strip too, because Nov 30 starts a new week. All three come from the build day, and origin/main's own build shows the same, so they were treated as the build-day stamp the plan allows. (2) The `_build/` copies of the Studio pages, rewritten with today's date by each build, were restored from git after each build; `__pycache__` folders the runs made were moved aside outside the repository. (3) Two read-only commands at the start (git status with git branch, and the ancestor check with its echo) were chained with `;` and `&&`; every other command ran on its own. (4) The test edits add checks (T-55's "gone" check and the W1 read from git), not only edit old ones, so the removed lines stay proven gone.
-- **Josef, by hand:** wait for Claude's look, then say push it in the Dragoman's Journey chat.
 
 ---
 
