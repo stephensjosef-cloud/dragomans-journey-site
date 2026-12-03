@@ -1,6 +1,8 @@
 {
   "_about": "The public build log. Newest first. One plain line per thing that reached people (live, on testers' phones or on the web), written for a stranger. Lines come from Claude: by hand in a site session, or by the nightly build log job, which checks each line with tools/board_guard.py and a private word list before it adds it with tools/board.py. Never name a person, a client or anything private. A line stays only if a stranger can picture what changed: no build number without what a person can now do.",
   "entries": [
+    {"date": "2026-12-02", "project": "tools", "line": "Each free tool on dragomansjourney.com now goes by one name everywhere it appears."},
+    {"date": "2026-12-02", "project": "site", "line": "The Studio build log now marks a holiday break with a short note, starting with Thanksgiving."},
     {"date": "2026-12-01", "project": "site", "line": "dragomansjourney.com now has one menu on every page, with all seven free tools in it by name."},
     {"date": "2026-11-30", "project": "birdsighted", "line": "A second Birdsighted case got the new field-guide drawing style."},
     {"date": "2026-11-26", "project": "tools", "line": "Fifty-four bugs found in a hunt through the free tools were fixed in one round."},
