@@ -15,6 +15,10 @@
    date in T-42's file; every later line is an addition (a nightly line) and must PASS the same way.
    T-61 (Dec 2, 2026): 2026-11-23 is a catch-up day with five approved lines; a line on it may fail
    the guard for that day's count and nothing else.
+   T-62 (Dec 6, 2026): the guard refuses the project "site" (Josef, Dec 4: the build log leaves out
+   the site's own updates). T-42's one "site" line now FAILs for that reason alone; a made-up
+   "site" line FAILs with it, beside any other reason; the same line under kids PASSes. The
+   catch-up day holds 4 lines, since its "site" line came out.
 3. The voice checker's list rule, on its script in _build/voicecheck.html: two plain lists
    not marked, three clauses and three adjectives marked; the sample text marks as it did
    before T-42 except where the list rule changes it; and the headline words W1 to W3.
@@ -79,9 +83,15 @@ def guard_cases():
         old = {(e["date"], e["project"], e["line"]) for e in json.loads(before.read_text(encoding="utf-8"))["entries"]}
         approved = [e for e in now if (e["date"], e["project"], e["line"]) not in old]
         line(len(approved) == 16, f"guard: 16 approved lines found in shipped.json ({len(approved)})")
+        # T-62 (Dec 6, 2026): the guard now refuses the project "site" (Josef, Dec 4). T-42's one "site" line is refused
+        # for that one reason; every other approved line still passes.
+        site_only = "FAIL - the build log leaves out the site's own updates (Josef, Dec 4)"
         for e in reversed(approved):
             code, out = guard(tmp, e["date"], e["project"], e["line"], e["date"], before)
-            line(code == 0 and out == "PASS", f'guard PASS expected: {e["date"]} {e["project"]}: {e["line"]}  ->  {out}')
+            if e["project"] == "site":
+                line(code == 1 and out == site_only, f'guard FAIL expected, the site reason only (T-62): {e["date"]} {e["project"]}: {e["line"]}  ->  {out}')
+            else:
+                line(code == 0 and out == "PASS", f'guard PASS expected: {e["date"]} {e["project"]}: {e["line"]}  ->  {out}')
         today = "2026-11-22"
         cases = [
             ("2026-11-22", "birdleague", "Shipped OTA 9b412add to testers."),
@@ -103,6 +113,16 @@ def guard_cases():
                             "--project", "kids", "--line", "The cooking app now prints a week of lunches.", "--today", today],
                            capture_output=True, text=True, encoding="utf-8")
         line(r.returncode == 1 and "inside this repository" in r.stdout, "guard FAIL expected: a --deny file inside the repository")
+        # T-62 (Dec 6, 2026): the project "site" is refused with its own reason, beside any other; another project with
+        # the same harmless line is not refused for it.
+        harmless = "The cooking app now prints a week of lunches."
+        code, out = guard(tmp, today, "site", harmless, today)
+        line(code == 1 and out == site_only, f"guard FAIL expected, the site reason only: {today} site: {harmless}  ->  {out}")
+        code, out = guard(tmp, "2026-11-23", "site", harmless, today)
+        line(code == 1 and "the site's own updates" in out and "in the future" in out,
+             f"guard FAIL expected, the site reason beside the future date: 2026-11-23 site: {harmless}  ->  {out}")
+        code, out = guard(tmp, today, "kids", harmless, today)
+        line(code == 0 and out == "PASS", f"guard PASS expected (the same line under kids, control): {out}")
 
 
 def rewording_cases():
@@ -141,7 +161,8 @@ def rewording_cases():
         # T-61 (Dec 2, 2026): Josef approved five lines for 2026-11-23 at once (Dec 2, 10:17 AM), the catch-up for
         # the days before the nightly job, past the guard's three a day. A line on a CATCHUP date passes here when the
         # guard's one and only reason is that day's count; every other rule still applies to it, as to every addition.
-        catchup = {"2026-11-23": 5}
+        # T-62 (Dec 6, 2026): Josef took the day's "site" line out of the log (Dec 4), so the day holds 4 of the 5.
+        catchup = {"2026-11-23": 4}
         def ok(e, code, out):
             if code == 0 and out == "PASS":
                 return True

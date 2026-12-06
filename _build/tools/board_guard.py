@@ -10,6 +10,8 @@ exit 1 and every reason, one per line. Python 3's standard library only.
 
 It refuses:
 - a project with no label (a product in studio.json or a name in its "labels");
+- the project "site" (T-62, Dec 6, 2026): the build log leaves out the site's own
+  updates (Josef, Dec 4); the log shows his products, not the site's housekeeping;
 - a date that isn't YYYY-MM-DD, is in the future, or is more than 3 days old
   (today in America/Los_Angeles);
 - a 4th line on one date;
@@ -151,6 +153,8 @@ def check(date, project, line, deny, today=None, shipped=None, pulled=None):
     today = today or studio.la_today()
     if project not in studio.labels(st):
         why.append(f'project "{project}" has no label (a product in studio.json, or its "labels")')
+    if project == "site":
+        why.append("the build log leaves out the site's own updates (Josef, Dec 4)")
     day = None
     try:
         day = datetime.date.fromisoformat(date)
