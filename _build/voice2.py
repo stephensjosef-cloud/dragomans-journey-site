@@ -635,6 +635,22 @@ t51_drop('index.html', " I sold insurance for years and learned to give the hone
 t48('local.html', "Not if it goes through me. You approve the style up front, and nothing goes out until a person has read it and you've said yes.",
     "Not if it goes through me. You approve the style up front, and every piece is checked against it.", ref='G4')
 
+# ---------------- T-62 (Dec 6, 2026, REAL-1): Local's results button goes to Studio, Deepcuts on the results card ----------------
+# Josef ruled Dec 4: "When you press see real work first it should take you to Studio, not just reroute you to somewhere
+# on the page youre already on" and "deepcuts isnt in the first showing of my projects, thats wrong".
+# T62-1: the hero's "See real results first" (plain.py words it) goes to the Studio page, root-relative like the menu's
+# links. Its words stay. The strip keeps id="proof", so start.html's "see the receipts" still lands on it.
+# T62-2: a fourth row on the REAL RESULTS card, after the birding league row and built from its markup (its value is not
+# nowrap, so it may wrap). Deepcuts' line is Studio's own ("In testing on iPhone"). Each edit checks first that it
+# hasn't run, then has to hit exactly once.
+t48('local.html', '<a href="#proof" class="ghost"', '<a href="/studio.html" class="ghost"', ref='T62-1')
+T62_ROW = ('<div style="display: flex; justify-content: space-between; gap: 16px; align-items: baseline"><span style="color: #3E4640">%s</span>'
+           '<span style="flex: 1; border-bottom: 1px dotted #A6AAA2; transform: translateY(-4px)"></span>'
+           '<strong style="font-weight: 700; color: #16201C; text-align: right">%s</strong></div>')
+T62_BIRD = T62_ROW % ('A birding league app, with real players in testing', 'In testing on iPhone and Android')
+t48('local.html', T62_BIRD,
+    T62_BIRD + T62_ROW % ('An app that matches indie games to how you play', 'In testing on iPhone'), ref='T62-2')
+
 # ---------------- write ----------------
 if problems:
     print('VOICE: %d edit(s) missed, nothing written:' % len(problems))

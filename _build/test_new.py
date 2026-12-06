@@ -5975,7 +5975,8 @@ T33_R3 = ("Hand me the work you never get to. If someone on your team does it by
           "AI tool that does it instead, and I'll walk you through it in plain English. Nothing reaches your customers until a person "
           "has checked it.")
 T33_R4_ROWS = [('A 40-reel series for a nonprofit', '~4 min a reel'), ('A teaching app, iPhone, iPad, Android and web', 'Over 700 tests'),   # T-43: was '535 tests'
-               ('A birding league app, with real players in testing', 'In testing on iPhone and Android')]   # T-57 L1: was 'zero lines of code to start'; the COBOL row is off Local's strip   # T-46 4d: was 'A birding league with real players'
+               ('A birding league app, with real players in testing', 'In testing on iPhone and Android'),
+               ('An app that matches indie games to how you play', 'In testing on iPhone')]   # T-62 T62-2 (Dec 6, 2026): the Deepcuts row, fourth   # T-57 L1: was 'zero lines of code to start'; the COBOL row is off Local's strip   # T-46 4d: was 'A birding league with real players'
 T33_R4_OLD = ("REAL RESULT KIDS' COOKING REELS A 40-reel series for a children's nonprofit, cut by one engine. Editing each reel, before "
               "An evening Now ~4 min Reels in the series 40 Posted without their yes 0 Client: a Sonoma County children's nonprofit")
 T33_R4 = 'REAL RESULTS BUILT WITH AI ' + ' '.join(k + ' ' + v for k, v in T33_R4_ROWS)
