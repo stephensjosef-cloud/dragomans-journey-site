@@ -336,6 +336,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-63 · Bird League launch switch · READY
+
+**Why:** Apple approved Bird League on Dec 6 (version 1.4.2, held for a manual release on Jan 1, 2027, 4 PM Pacific). The site says "in testing" in three places. On launch day those lines must turn true in one move, with no rebuild race against the nightly build. So this job adds a single switch, OFF until launch day. Built and pushed with the switch OFF, the site must come out byte-for-byte the same as today. When a call is close, favor the switch being impossible to half-flip.
+
+**Done when:** on branch trip/T-63 (pushed, main untouched): _build/studio.json's Bird League product has "launched": false and an "app_store" field holding https://apps.apple.com/app/id6778868680; with launched false the built site is identical to origin/main's build; with launched true (tested in a scratch copy only) the four edits below show the launch words exactly; every check below passed; the QUEUE.md receipt is filled in.
+
+**Receipt:**
+
+---
+
 ## T-62 · Local's results button goes to Studio, Deepcuts on the results card, site lines out of the build log · DONE (build)
 
 **Why:** Josef ruled Dec 4: "When you press see real work first it should take you to Studio, not just reroute you to somewhere on the page youre already on", "deepcuts isnt in the first showing of my projects, thats wrong", and "we shouldnt include dragomans journey updates" in the build log. The site shows his products; the site's own housekeeping is not news to a visitor. When a call is close, favor what a stranger landing on Local sees and does.
