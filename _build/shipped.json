@@ -1,6 +1,8 @@
 {
   "_about": "The public build log. Newest first. One plain line per thing that reached people (live, on testers' phones or on the web), written for a stranger. Lines come from Claude: by hand in a site session, or by the nightly build log job, which checks each line with tools/board_guard.py and a private word list before it adds it with tools/board.py. Never name a person, a client or anything private. A line stays only if a stranger can picture what changed: no build number without what a person can now do.",
   "entries": [
+    {"date": "2026-12-06", "project": "chucklefits", "line": "Four new bird and everyday shirts are now in the ChuckleFits shop."},
+    {"date": "2026-12-06", "project": "birdleague", "line": "Bird League's Android version opened a closed test on Google Play."},
     {"date": "2026-12-03", "project": "birdleague", "line": "Bird League updated 144 of the bird facts players read in the app."},
     {"date": "2026-11-30", "project": "birdsighted", "line": "A second Birdsighted case got the new field-guide drawing style."},
     {"date": "2026-11-26", "project": "tools", "line": "Fifty-four bugs found in a hunt through the free tools were fixed in one round."},
