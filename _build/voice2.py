@@ -651,6 +651,20 @@ T62_BIRD = T62_ROW % ('A birding league app, with real players in testing', 'In 
 t48('local.html', T62_BIRD,
     T62_BIRD + T62_ROW % ('An app that matches indie games to how you play', 'In testing on iPhone'), ref='T62-2')
 
+# ---------------- T-63 (Dec 6, 2026, LAUNCH-BL-1): the Bird League launch switch ----------------
+# The flag is studio.json's "launched" on the birdleague product, read through tools/studio.py's launch(), the same
+# check Studio's own card uses (one copy of the flag; a missing or non-boolean value, or a launched app whose
+# "app_store" isn't an App Store address, stops the build there). Off: nothing here runs, every page exactly as before.
+# On: T63-1, Local's REAL RESULTS birding row says Studio's launch words, and its label drops "in testing", which
+# would contradict them (LAUNCH-BL-1b); T63-2, the Work card's sentence says the app is out. Android stays out until
+# Google Play production is live (a later switch). Each edit checks first that it hasn't run, then has to hit
+# exactly once.
+if t57_studio.launch(t57_studio.load()[0]):
+    t48('local.html', T62_BIRD,
+        T62_ROW % ('A birding league app, with real players', t57_studio.LAUNCH_STATUS), ref='T63-1')
+    t48('work.html', 'It names birds from a photo or a song, has real players in testing, and sends sightings to eBird in one tap.',
+        'It names birds from a photo or a song, is out on the App Store, and sends sightings to eBird in one tap.', ref='T63-2')
+
 # ---------------- write ----------------
 if problems:
     print('VOICE: %d edit(s) missed, nothing written:' % len(problems))

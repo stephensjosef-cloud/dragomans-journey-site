@@ -91,6 +91,19 @@ SITE_LABEL = "dragomansjourney.com"      # label for project "site": the site's 
 ENDPOINT = "https://dj-intake.stephens-josef.workers.dev/"   # the intake Worker, same as start.html (T-10)
 JOINED = "You're on the list"            # a join box after the Worker says ok (T-10)
 
+# T-63 (Dec 6, 2026, LAUNCH-BL-1): Bird League's launch switch. The one copy of the flag is
+# "launched" on studio.json's birdleague product; voice2.py reads it through launched() too, for
+# Local's REAL RESULTS row and the Work card, so the three pages can't disagree. false: every word
+# and the join box exactly as before. true: the status pill says LAUNCH_STATUS and the join box
+# becomes one link, LAUNCH_LINK, to "app_store" (same tab, the site's outbound link, a.go and the
+# arrow). The build stops if the flag is missing or isn't true or false, or if it is true and
+# "app_store" isn't an App Store address. Flipped on launch day only after the App Store page
+# loads from outside; Android stays out until Google Play production is live (a later switch).
+LAUNCH_ID = "birdleague"
+LAUNCH_STATUS = "On the App Store for iPhone"
+LAUNCH_LINK = "Get it on the App Store"
+APP_STORE = "https://apps.apple.com/"
+
 
 def la_today():
     """Today in America/Los_Angeles, with or without a time zone database."""
@@ -429,10 +442,43 @@ def join_button(p):
     return out
 
 
+def launched(p):
+    """T-63: the launch switch on one product, checked. Only Bird League has one; any other
+    product is never launched here."""
+    if p["id"] != LAUNCH_ID:
+        return False
+    if "launched" not in p or not isinstance(p["launched"], bool):
+        got = json.dumps(p["launched"]) if "launched" in p else "missing"
+        raise SystemExit(f'studio.json: Bird League\'s "launched" must be true or false (the launch switch, T-63); it is {got}. '
+                         'Set it to false until launch day.')
+    if p["launched"] and not (isinstance(p.get("app_store"), str) and p["app_store"].startswith(APP_STORE)):
+        raise SystemExit(f'studio.json: Bird League is "launched" but its "app_store" is {json.dumps(p.get("app_store"))}, '
+                         f'not an App Store address ({APP_STORE}...). Put the App Store link in "app_store", or set "launched" back to false.')
+    return p["launched"]
+
+
+def launch(studio):
+    """T-63: Bird League's launch switch, from studio.json as load() read it. voice2.py calls this."""
+    found = [p for p in studio["products"] if p["id"] == LAUNCH_ID]
+    if len(found) != 1:
+        raise SystemExit(f'studio.json: {len(found)} products with the id "{LAUNCH_ID}", expected 1 (the launch switch, T-63)')
+    return launched(found[0])
+
+
+def status(p):
+    """T-63: a product's status pill words, the launch words once it's launched."""
+    return LAUNCH_STATUS if launched(p) else p["status"]
+
+
+def store_link(p):
+    """T-63: what takes the join box's place once Bird League is launched: one link, same tab."""
+    return f'<a class="go" href="{a(p["app_store"])}">{t(LAUNCH_LINK)} ↗</a>'
+
+
 def product_card(p, wide=False):
     feature = bool(p.get("image"))
     parts = [f'<h2>{t(p["name"])}</h2>',
-             f'<div class="meta"><span class="pill">{t(p["status"])}</span></div>']
+             f'<div class="meta"><span class="pill">{t(status(p))}</span></div>']
     # T-30: a product whose "what" is null prints no line here; its description lives on work.html.
     if p.get("what"):
         parts.append(f'<p>{t(p["what"])}</p>')
@@ -447,7 +493,9 @@ def product_card(p, wide=False):
             href = href.rstrip("/") + "/?" + p["link_tag"]
         arrow = "↗" if href.startswith("http") else "→"
         acts.append(f'<a class="go" href="{a(href)}">{t(p["link"]["label"])} {arrow}</a>')
-    if p.get("list"):
+    if launched(p):                                   # T-63: the store link in the join box's place
+        acts.append(store_link(p))
+    elif p.get("list"):
         acts += join_button(p)
     if acts:
         parts.append('<div class="acts">' + "".join(acts) + '</div>')
@@ -612,6 +660,7 @@ JS_ON = "<script>document.currentScript.parentNode.classList.add('js')</script>"
 def build(studio, shipped, today, holidays=()):
     """The page's body. holidays (T-61): load_holidays()'s list; main() passes it, and with none
     the page has no notes. Nothing counted here reads it."""
+    launch(studio)                                   # T-63: a bad switch stops the build, whatever shows
     rows = visible(studio, shipped, today)
     assert rows, "shipped.json: nothing to show in the last 120 days"
     n, since = count_since(rows, today)
@@ -711,13 +760,15 @@ def app_intro(p):
     """T-29: the card's words, inside the app's gallery block, after its h3: the status pill,
     the "what" line, the "proof" line (if any), then the join box,
     each exactly as the card wrote it (same markup, same join form)."""
-    text = [f'<div class="meta"><span class="pill">{t(p["status"])}</span></div>',
+    text = [f'<div class="meta"><span class="pill">{t(status(p))}</span></div>',
             f'<p>{t(p["what"])}</p>']
     if p.get("proof"):
         text.append(f'<p class="proof"><strong>{t(p["proof"])}</strong></p>')
     out = ('\n      <div class="gprod">\n        <div class="gtext">\n          '
            + "\n          ".join(text) + '\n        </div>')
-    if p.get("list"):
+    if launched(p):                                   # T-63: the store link in the join box's place
+        out += '\n        <div class="gjoin">' + store_link(p) + '</div>'
+    elif p.get("list"):
         out += '\n        <div class="gjoin">' + "".join(join_button(p)) + '</div>'
     return out + '\n      </div>'
 
@@ -811,6 +862,14 @@ APP_CSS = r"""
 @media (min-width:900px){.gprod{flex-direction:row;align-items:flex-start;gap:48px}
 .gtext{flex:0 1 34em}
 .gjoin{flex:1 1 0;min-width:0}}
+"""
+
+# T-63 (Dec 6, 2026): once Bird League is launched, its join box is one link (store_link()),
+# drawn like the outbound link beside it in .gtext and on the cards (.prod a.go). Only on a
+# launched page, so the page with the switch off is byte for byte as before.
+LAUNCH_CSS = r"""
+.gjoin a.go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;color:#16201C}
+.gjoin a.go:hover{color:#A93F17}
 """
 
 # T-30 (Nov 18, 2026): a card that spans its whole row (.prod.wide; today Free tools and
@@ -918,7 +977,7 @@ def main(out_dir):
           title=title,
           description=lede.replace('"', "&quot;"),
           kicker="", h1=hero["h1"], lede=t(hero["intro"]),
-          css=CSS + marks_css(shown) + note_css + LOG_PHONE_CSS + GALLERY_CSS + APP_CSS + WIDE_CSS + SHELF_CSS + zoom.CSS, body=stamp + body,
+          css=CSS + marks_css(shown) + note_css + LOG_PHONE_CSS + GALLERY_CSS + APP_CSS + (LAUNCH_CSS if launch(studio) else "") + WIDE_CSS + SHELF_CSS + zoom.CSS, body=stamp + body,
           script=SCRIPT + zoom.SCRIPT, more="")
 
 
