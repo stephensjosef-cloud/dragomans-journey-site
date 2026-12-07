@@ -138,11 +138,9 @@ text('mainframe.html', 'Start with the Survey · fixed fee', 'Start with the Sur
 text('start.html', " You don't pay anything today.", '', ref='L48')
 sub('briefing.html', r'\s*<span class="label"[^>]*>Correspondence</span>', '', ref='L50')
 text('briefing.html', ">The programs you're least sure about<", '>Which programs<', ref='L51')
-sub('work.html', r'\s*<span class="mono"[^>]*>THE WORK</span>', '', ref='L54')
-sub('work.html', r'\s*<p[^>]*>Every number here comes from real work I can show you\. Tap a card to see the details\.</p>', '', ref='L55')
-sub('work.html', r'\s*<span class="mono"[^>]*>SHOW</span>', '', ref='L56')
+# L54, L55, L56 and F2 (work.html: the THE WORK and SHOW labels, the old intro line, the cooking app's
+# headline) retired by T-64 (Dec 7, 2026): tools/studio.py writes work.html whole from work.json, with none of them.
 # F1 (work.html, '324 tests' to '535 tests') retired by T-22 K8: the headline is now in _build/work.html.
-text('work.html', '<h2>A seasonal cooking app for teachers and families</h2>', '<h2>A seasonal cooking app for teachers</h2>', ref='F2')
 # F2, T-16 N12 (work.html, the cooking app card's body) retired by T-22 K8: the body is now in _build/work.html.
 # F2 (case-reels.html, the app line in "What's next") retired by T-22 K3: that section is off case-reels.
 sub('comp3.html', r'\s*<span class="label"[^>]*>Why this exists</span>', '', ref='L59')

@@ -11,6 +11,11 @@ doesn't forward. publish.sh's 301 lines take over once the site is on Cloudflare
 final.py writes the stubs into out/ after its other work, so no menu, share card, sitemap line or llms.txt
 line reaches them; board.py (Studio's rebuild) leaves them where they are. The old templates and share cards
 are in _build/retired/, never deleted.
+
+T-64 (Dec 7, 2026, MERGE-1): Studio folded into Work, so studio.html is a stub that forwards to work.html, and the
+two old product pages forward to the same ids there. A meta refresh drops the part after "#", so studio.html's stub
+also carries it over with one line of script (studio.html#deepcuts lands on work.html#deepcuts); without script, the
+refresh still lands on the page.
 """
 import html
 
@@ -20,10 +25,14 @@ NAME = "Dragoman's Journey"
 # old address -> (new spot, the link's words on the stub)
 MOVED = {
     "case-reels.html": ("work.html#reels", "The work"),
-    "studio-birdleague.html": ("studio.html#birdleague", "Studio"),
-    "studio-deepcuts.html": ("studio.html#deepcuts", "Studio"),
+    "studio-birdleague.html": ("work.html#birdleague", "The work"),
+    "studio-deepcuts.html": ("work.html#deepcuts", "The work"),
+    "studio.html": ("work.html", "The work"),
     "sample-report.html": ("sample-blueprint.html#report", "The sample Blueprint"),
 }
+
+# Old addresses whose links came with an id after "#" (studio.html#birdleague and the like): the stub keeps it.
+KEEP_HASH = ("studio.html",)
 
 
 def stub(old):
@@ -38,7 +47,8 @@ def stub(old):
         f"<title>{html.escape(NAME)}</title>\n"
         '<meta name="robots" content="noindex">\n'
         f'<link rel="canonical" href="{SITE}{page}">\n'
-        f'<meta http-equiv="refresh" content="0; url={new}">\n'
+        + (f'<script>location.replace("{new}"+location.hash)</script>\n' if old in KEEP_HASH else "")
+        + f'<meta http-equiv="refresh" content="0; url={new}">\n'
         "</head>\n"
         "<body>\n"
         f'<p>This page moved: <a href="{new}">{html.escape(words)}</a></p>\n'

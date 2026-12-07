@@ -80,7 +80,7 @@ HEAD = """<!doctype html>
 <meta name="description" content="{description}">
 <link rel="canonical" href="https://dragomansjourney.com/{slug}">
 <meta property="og:title" content="{title} · Dragoman's Journey">
-<meta property="og:description" content="{description}">
+<meta property="og:description" content="{og_description}">
 <meta property="og:site_name" content="Dragoman's Journey">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dragomansjourney.com/{slug}">
@@ -139,19 +139,14 @@ textarea{{min-height:140px;resize:vertical;line-height:1.5}}
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:18px;font-size:15px">
         <a href="work.html" style="color:#C9D2CB;text-decoration:none">The work</a>
         <a href="local.html" style="color:#C9D2CB;text-decoration:none">Local Route</a>
-        <a href="studio.html" style="color:#C9D2CB;text-decoration:none"{studio_cur}>Studio</a>
         <a href="work.html#free" style="color:#C9D2CB;text-decoration:none">Free tools</a>
         <a href="call.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid #4C5F56;color:#E9EEE9;text-decoration:none;font-weight:600;border-radius:2px">Free 15-min call</a>
       </div>
     </nav>
-    <div style="padding:clamp(24px,4vw,52px) 0 clamp(36px,5vw,64px);display:flex;flex-direction:column;gap:16px;max-width:880px">
-      {kick}<h1 class="big" style="font-size:clamp(52px,7.4vw,104px)">{h1}</h1>{badge}
-      <p style="margin:0;max-width:56ch;font-size:clamp(18px,1.6vw,21px);color:#C9D2CB">{lede}</p>
-    </div>
-  </div>
+{hero}  </div>
 </header>
 
-<main class="wrap" style="padding-top:clamp(32px,4.5vw,56px);padding-bottom:clamp(64px,8vw,112px);display:flex;flex-direction:column;gap:24px">
+<main class="wrap" style="{main_style}">
 {body}
 {tail}</main>
 
@@ -174,6 +169,15 @@ function djCopy(text,label){{
 </body>
 </html>
 """
+
+# The hero band under the old header, and the main column's spacing: every page chrome.page() writes, unless it
+# passes its own hero= and main_style= (T-64: work.html, in Work's own spacing).
+HERO = """    <div style="padding:clamp(24px,4vw,52px) 0 clamp(36px,5vw,64px);display:flex;flex-direction:column;gap:16px;max-width:880px">
+      {kick}<h1 class="big" style="font-size:clamp(52px,7.4vw,104px)">{h1}</h1>{badge}
+      <p style="margin:0;max-width:56ch;font-size:clamp(18px,1.6vw,21px);color:#C9D2CB">{lede}</p>
+    </div>
+"""
+MAIN_STYLE = "padding-top:clamp(32px,4.5vw,56px);padding-bottom:clamp(64px,8vw,112px);display:flex;flex-direction:column;gap:24px"
 
 # The tools, by the names the work page gives them (T-02). Each tool page links the others.
 # Website checkup added Nov 12, 2026 (T-04).
@@ -285,9 +289,15 @@ def page(**k):
     k["mt_pad"] = MT_PAD
     k["tail"] = (TAIL.format(**k) if k.get("cta_h")
                  else MORE_LINE.format(**k) if k.pop("more_line", False) else "")
-    k["studio_cur"] = ' aria-current="page"' if k.get("slug") == "studio.html" else ""
+    # T-64 (Dec 7, 2026): the hero band, the main column's spacing and the share card's line can be the page's own
+    # (work.html keeps Work's); every other page gets exactly what it always had.
+    k.setdefault("og_description", k.get("description", ""))
+    k.setdefault("main_style", MAIN_STYLE)
+    k.setdefault("hero", None)
     # The small line over the title; a page without one (the Studio, T-16) gets no empty span.
     k["kick"] = f'<span class="kick">{k["kicker"]}</span>\n      ' if k.get("kicker") else ""
+    if k["hero"] is None:
+        k["hero"] = HERO.format(**k)
     return HEAD.format(**k)
 
 def write(out_dir, slug, **k):
@@ -324,8 +334,7 @@ NAV_GROUPS = (
         ("comp3.html", "COBOL Field Decoder", "Reads packed-decimal (COMP-3) fields"),   # T-60: one name per tool
         ("briefing.html", "Request a briefing", ""))),
     ("The work", (
-        ("work.html", "Things I've built", "Apps, reels and tools"),
-        ("studio.html", "Studio", "The live build log"))),
+        ("work.html", "Things I've built", "Everything I've built, and the live log"),)),   # T-64: Studio is on this page now
     ("Free tools", (
         ("receipt.html", "Busywork Receipt", ""),
         ("captions.html", "Caption Fitter", ""),
@@ -335,9 +344,9 @@ NAV_GROUPS = (
         ("voicecheck.html", "Voice Checker", ""))),
 )
 NAV_CONTACT = (("mailto:hello@dragomansjourney.com", "hello@dragomansjourney.com"), ("tel:+17073948719", "707-394-8719"))
-NAV_INLINE = (("local.html", "Local"), ("mainframe.html", "Mainframe"), ("work.html", "The work"), ("studio.html", "Studio"))
+NAV_INLINE = (("local.html", "Local"), ("mainframe.html", "Mainframe"), ("work.html", "The work"))   # T-64: Studio merged into Work
 _CALL, _BRIEF = ("call.html", "Free call"), ("briefing.html", "Briefing")
-NAV_ACTION = {p: _CALL for p in ("local.html", "sample-blueprint.html", "start.html", "work.html", "studio.html",
+NAV_ACTION = {p: _CALL for p in ("local.html", "sample-blueprint.html", "start.html", "work.html",
                                  "receipt.html", "captions.html", "scaler.html", "shotlist.html", "checkup.html",
                                  "voicecheck.html", "404.html")}
 NAV_ACTION.update({"mainframe.html": _BRIEF, "comp3.html": _BRIEF})   # none on index.html, call.html, briefing.html
@@ -408,8 +417,7 @@ NAV_JS = ("<script>(function(){var d=document,h=d.documentElement,m=d.getElement
 
 
 def nav_current(name):
-    """The menu item a page marks: its own, the Studio's for a Studio page, none for a page in no group."""
-    name = "studio.html" if name.startswith("studio") else name
+    """The menu item a page marks: its own, none for a page in no group."""
     return name if name in NAV_PAGES[2:] else ""
 
 
@@ -437,12 +445,12 @@ def nav_panel(name):
 
 def nav_bar(name):
     """The whole top of a page: the bar, its back line if any, the menu, and the script that opens it."""
-    if name not in NAV_PAGES and not name.startswith("studio"):
+    if name not in NAV_PAGES:
         raise ValueError(f"{name}: the menu does not know this page (tools/chrome.py NAV_GROUPS)")
     cur = nav_current(name)
     inline = "".join(f'<a href="{NAV_ROOT}{h}"{" class=" + chr(34) + "here" + chr(34) if h == cur else ""}>{w}</a>'
                      for h, w in NAV_INLINE)
-    act = NAV_ACTION.get("studio.html" if name.startswith("studio") else name)
+    act = NAV_ACTION.get(name)
     act = f'<a class="dj-act" href="{NAV_ROOT}{act[0]}">{act[1]}</a>' if act else ""
     back = NAV_BACK.get(name)
     back = f'  <p class="dj-back"><a href="{NAV_ROOT}{back[0]}">{back[1]}</a></p>\n' if back else ""

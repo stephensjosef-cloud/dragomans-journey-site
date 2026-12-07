@@ -453,7 +453,7 @@ def t57_cut(page, start, end, ref):
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'tools'))
-import studio as t57_studio                 # move 1's number and date: the same count studio.html shows today
+import studio as t57_studio                 # move 1's number and date: the same count work.html shows today (T-64)
 
 # Home. H1 (Josef's wording), H3, H4, H5.
 t48('index.html',
@@ -484,7 +484,7 @@ T57_N, T57_SINCE = t57_studio.log_count()
 t48('local.html', '<p style="margin: 0; font-family: \'JetBrains Mono\', monospace; font-size: 13px; color: #93A39A">Two weeks · fixed price · the $1,500 comes off the price if you go ahead</p>',
     '<p style="margin: 0; font-family: \'JetBrains Mono\', monospace; font-size: 13px; color: #93A39A">Two weeks · fixed price · the $1,500 comes off the price if you go ahead</p>\n'
     '        <p style="margin: 0; font-size: 16px; color: #C9D2CB">%d things shipped since %s, each with its date. '
-    '<a href="studio.html" style="color: #F07A4E; white-space: nowrap">See the build log →</a></p>' % (T57_N, T57_SINCE), ref='pull-1')
+    '<a href="work.html" style="color: #F07A4E; white-space: nowrap">See the build log →</a></p>' % (T57_N, T57_SINCE), ref='pull-1')   # T-64: the log is on work.html
 # L2.
 t48('local.html',
     "It works great in the demo. A few weeks later it has stopped working, or it sounds like nobody you know, and nobody can say what it does anymore. So I build it and test it on your real work, the way you'll use it every day. Everything I build is intended to keep working long after the demo. With support, every month you get a one-page report you can read in a minute.",
@@ -643,7 +643,7 @@ t48('local.html', "Not if it goes through me. You approve the style up front, an
 # T62-2: a fourth row on the REAL RESULTS card, after the birding league row and built from its markup (its value is not
 # nowrap, so it may wrap). Deepcuts' line is Studio's own ("In testing on iPhone"). Each edit checks first that it
 # hasn't run, then has to hit exactly once.
-t48('local.html', '<a href="#proof" class="ghost"', '<a href="/studio.html" class="ghost"', ref='T62-1')
+t48('local.html', '<a href="#proof" class="ghost"', '<a href="/work.html" class="ghost"', ref='T62-1')   # T-64: Studio is part of the Work page
 T62_ROW = ('<div style="display: flex; justify-content: space-between; gap: 16px; align-items: baseline"><span style="color: #3E4640">%s</span>'
            '<span style="flex: 1; border-bottom: 1px dotted #A6AAA2; transform: translateY(-4px)"></span>'
            '<strong style="font-weight: 700; color: #16201C; text-align: right">%s</strong></div>')
@@ -662,8 +662,8 @@ t48('local.html', T62_BIRD,
 if t57_studio.launch(t57_studio.load()[0]):
     t48('local.html', T62_BIRD,
         T62_ROW % ('A birding league app, with real players', t57_studio.LAUNCH_STATUS), ref='T63-1')
-    t48('work.html', 'It names birds from a photo or a song, has real players in testing, and sends sightings to eBird in one tap.',
-        'It names birds from a photo or a song, is out on the App Store, and sends sightings to eBird in one tap.', ref='T63-2')
+# T63-2 (the Work card's sentence) retired by T-64 (Dec 7, 2026): tools/studio.py writes work.html and swaps
+# "has real players in testing" for "is out on the App Store" itself, from the same switch (work.json's "launch").
 
 # ---------------- write ----------------
 if problems:

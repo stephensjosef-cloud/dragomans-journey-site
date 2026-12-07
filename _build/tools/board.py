@@ -18,18 +18,20 @@ remove takes one entry out of shipped.json (T-53, "pull it"): the one whose date
        file it wrote is put back, by the same keep-and-restore as add. A line taken down
        for good belongs in the nightly job's pulled file too, outside this repository
        (tools/board_guard.py --pulled), so it can't come back the next night.
-build  rebuilds studio.html and writes it into _build/ (what tools/studio.py writes)
+build  rebuilds work.html and writes it into _build/ (what tools/studio.py writes)
        and the repo root, byte for byte what the full pipeline in _build/README.md
-       would put there. It touches no other file. Since T-57 (Dec 1, 2026) no product
-       has a page of its own; the old studio-<id>.html addresses are stubs that forward
-       to Studio's cards (tools/moved.py), and build leaves them where they are.
+       would put there: the scoreboard, every card's latest line and the full log move
+       together. It touches no other file. Since T-64 (Dec 7, 2026, MERGE-1) Studio is
+       part of the Work page; studio.html and the old studio-<id>.html addresses are
+       stubs that forward to work.html (tools/moved.py), and build leaves them where
+       they are.
        Local's "things shipped since" line counts the same log, so it moves with the
        next full build, not with this one.
 
 How: the full build runs dump.js (Node) and build.py for every page, then the passes.
-A Studio page doesn't need the first two: tools/studio.py writes it whole. So this runs
+A Studio page (work.html since T-64) doesn't need the first two: tools/studio.py writes it whole. So this runs
 studio.py, then on each Studio page only, the same code the passes run, in their order:
-  enhance.py  studio_steps(): the client name (T-57 took the closing call box off), the
+  enhance.py  studio_steps(): the client name, the closing call box rule (back with T-64), the
               phone menu, the orange button contrast, the public email; its checks
   plain.py    apply(): every plain-words edit, in order
   intent.py, voice2.py   nothing (no edit names a Studio page; checked on every run)
@@ -84,14 +86,17 @@ def passes_leave_studio_alone():
     for name in ("intent.py", "voice2.py"):
         src = (HERE / name).read_text(encoding="utf-8")
         code = "\n".join(ln for ln in src.splitlines() if not ln.lstrip().startswith("#"))
-        if re.search(r"""\(\s*['"]studio""", code) or re.search(r"\bfor\s+\w+\s+in\s+pages\b", code):
+        if re.search(r"""\(\s*['"](?:studio|work\.html)""", code) or re.search(r"\bfor\s+\w+\s+in\s+pages\b", code):
             raise SystemExit(f"board.py: {name} edits a Studio page or every page now; add that step to "
                              "board.py, or run the full build (_build/README.md)")
 
 
 def studio_files(folder):
     import moved                       # T-57: the old product pages' stubs are not Studio pages
-    return sorted(p.name for p in pathlib.Path(folder).glob("studio*.html") if p.name not in moved.MOVED)
+    found = set(p.name for p in pathlib.Path(folder).glob("studio*.html"))
+    if (pathlib.Path(folder) / "work.html").exists():   # T-64: Studio's page is work.html; studio.html is a stub
+        found.add("work.html")
+    return sorted(f for f in found if f not in moved.MOVED)
 
 
 def kept_paths():
@@ -119,7 +124,7 @@ def build():
     if sorted(pages) != studio_files(HERE) or sorted(pages) != studio_files(ROOT):
         raise SystemExit("board.py: the Studio pages changed (now " + ", ".join(pages) + "); a new or closed "
                          "product page needs the full build, its sitemap line and share card (_build/README.md)")
-    studio.main(str(HERE))                    # writes _build/studio.html
+    studio.main(str(HERE))                    # writes _build/work.html (T-64)
     token = final.CF_BEACON_TOKEN
     if token and not re.fullmatch(r"[A-Za-z0-9]+", token):
         raise SystemExit("board.py: CF_BEACON_TOKEN in final.py must be the token only")

@@ -5,7 +5,7 @@
 
 (a) holidays.json holds the six holidays and their words; each one's day and window in 2026 and 2027.
 (b) With the real shipped.json and today 2026-12-02: exactly one note, Thanksgiving, dated Nov 26,
-    after the Nov 30 line and before the Nov 26 line, in a fresh build and in the built studio.html
+    after the Nov 30 line and before the Nov 26 line, in a fresh build and in the built work.html (studio.html until T-64)
     (the repo root's and _build/'s, when they were built on Dec 2, 2026).
 (c) A copy of shipped.json with a line on each day Nov 27, 28 and 29: no note.
 (d) Today 2026-11-29 (Thanksgiving's window not over): no note.
@@ -111,7 +111,7 @@ def check_b(hol):
     fresh = route(studio.build(st, sh, TODAY, hol))
     line(sum(1 for k, *_ in fresh if k == "h") == 1, "(b) a fresh build for 2026-12-02 draws one note")
     placed(fresh, "fresh build for 2026-12-02")
-    for f in (ROOT / "studio.html", HERE / "studio.html"):
+    for f in (ROOT / "work.html", HERE / "work.html"):   # T-64: the log is on work.html
         page = f.read_text(encoding="utf-8")
         built = re.search(r"<!-- studio\.py (\S+) ", page)
         if not built or built.group(1) != TODAY.isoformat():

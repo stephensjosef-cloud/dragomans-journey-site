@@ -26,14 +26,15 @@
    R1 board.py remove of an entry that isn't there exits 1 and changes no file; R2 build,
    remove the newest entry, add it back: shipped.json and every Studio page are byte for byte
    the build's; R3 between the two, the line is gone from shipped.json and the root
-   studio.html and every other entry is still there (since T-60b the page is searched as a reader
+   work.html (studio.html until T-64) and every other entry is still there (since T-60b the page is searched as a reader
    sees it: tags stripped, entities decoded, spaces collapsed, so a hyphenated word the build
    wraps in a no-wrap span still counts); R4 a failure forced inside build()
    during remove puts every file back. P1 to P5: board_guard.py --pulled, with a temp pulled
    file outside the repository holding made-up lines only, and nothing from it printed.
 5. The moved addresses (T-57, Dec 1, 2026): S1 board.py build leaves each stub that
    tools/moved.py lists at the repo root byte for byte, and each still forwards (meta refresh
-   0, canonical, noindex) to its new spot.
+   0, canonical, noindex) to its new spot. T-64 (Dec 7, 2026): studio.html is the fifth stub, and the
+   Studio page board.py writes is work.html.
 Prints one line per case and exits 1 if any differs from what T-42 states.
 """
 import html
@@ -184,9 +185,10 @@ def scratch_repo(dest):
 
 
 def snapshot(build_dir):
-    """shipped.json and every studio*.html in _build/ and the repo root, by bytes."""
+    """shipped.json, work.html (T-64: the Studio page) and every studio*.html in _build/ and the repo root, by bytes."""
     root = build_dir.parent
-    files = [build_dir / "shipped.json"] + sorted(build_dir.glob("studio*.html")) + sorted(root.glob("studio*.html"))
+    files = ([build_dir / "shipped.json", build_dir / "work.html", root / "work.html"]
+             + sorted(build_dir.glob("studio*.html")) + sorted(root.glob("studio*.html")))
     # T-61: as_posix(), so the keys read "_build/shipped.json" on Windows too (str() gave backslashes there).
     return {f.relative_to(root).as_posix(): f.read_bytes() for f in files}
 
@@ -222,7 +224,7 @@ def remove_cases(b):
         return
     base = snapshot(b)
     newest = json.loads((b / "shipped.json").read_text(encoding="utf-8"))["entries"][0]
-    page = lambda: (b.parent / "studio.html").read_text(encoding="utf-8")
+    page = lambda: (b.parent / "work.html").read_text(encoding="utf-8")   # T-64: the log is on work.html
     # T-60b: the page is searched as a reader sees it (plain_text()), so a hyphenated word the build wraps
     # in a no-wrap span, or a no-break space, doesn't hide the line.
     shown = lambda s: plain_text(s).count(plain_text(newest["line"]))
@@ -234,7 +236,7 @@ def remove_cases(b):
     in_json = sum(1 for e in after if e["line"] == newest["line"])
     r3 = (code == 0 and "board.py: removed" in out and on_page >= 1 and in_json == 0 and shown(page()) == 0
           and after == others,
-          f'R3 after remove: "{newest["line"]}" in shipped.json {in_json} times, in studio.html {shown(page())} '
+          f'R3 after remove: "{newest["line"]}" in shipped.json {in_json} times, in work.html {shown(page())} '
           f"(was {on_page}); other entries kept {after == others} ({len(after)} of {len(others)})  ->  exit {code}")
     code2, out2 = board(b, "add", *three)
     d = differs(base, snapshot(b))
@@ -295,7 +297,7 @@ def stub_cases(b):
     fwd = [f for f in kept if all(x in stubs[f].decode("utf-8") for x in (
         f'<meta http-equiv="refresh" content="0; url={moved.MOVED[f][0]}">', '<link rel="canonical" ',
         '<meta name="robots" content="noindex">'))]
-    line(code == 0 and len(kept) == len(stubs) == len(fwd) == 4,
+    line(code == 0 and len(kept) == len(stubs) == len(fwd) == 5,   # T-64: studio.html is the fifth
          f"S1 board.py build leaves the moved stubs: {len(kept)} of {len(stubs)} byte for byte, {len(fwd)} forward  ->  exit {code}")
 
 

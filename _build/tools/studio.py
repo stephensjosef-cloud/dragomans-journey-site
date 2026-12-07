@@ -1,13 +1,25 @@
 #!/usr/bin/env python3
-"""The Studio page and the public build log (trip item T-08, Nov 11, 2026).
+"""The Work page, with the public build log on it (trip item T-08, Nov 11, 2026; T-64, Dec 7, 2026).
 
     cd _build/tools && python3 studio.py ..
 
-Writes _build/studio.html from _build/studio.json (the products) and
-_build/shipped.json (the dated build log, newest first), with the shared
-header and footer from chrome.py. Every word on the page comes from those two
-files, and the holiday notes' words from _build/holidays.json (T-61); this script
-adds only numbers, dates and arrows.
+Writes _build/work.html from _build/work.json (the Work page's own words: its headline,
+filter buttons, cards and closing call), _build/studio.json (the products, the app
+pictures, the shelf) and _build/shipped.json (the dated build log, newest first), with
+the shared header and footer from chrome.py. Every word on the page comes from those
+files, and the holiday notes' words from _build/holidays.json (T-61); this script adds
+only numbers, dates and arrows. No later pass rewrites a word of it (plain.py, intent.py
+and voice2.py have no edit on work.html).
+
+T-64 (MERGE-1, Josef's ruling Dec 6, 2026): Studio and Work are one page, work.html, top to
+bottom: Work's headline; the scoreboard (the count, the weeks, the newest line and its date,
+"See the whole log" down to the log); Work's filter buttons and cards, Deepcuts right after
+Bird League, each app's pictures on its own card (app_groups()), each card whose project has
+a line showing carrying "Latest, <date>: <line>" under its sentence, and the free tools'
+Latest line before the free tools; the full log, "Shipped lately", under id="shipped"; the
+ChuckleFits shelf; Work's "Yours could be next". studio.html and the old studio-<id>.html
+addresses are stubs that forward to work.html (tools/moved.py). tools/board.py rebuilds
+work.html each night through this script.
 
 Rules:
 - A product with a non-null "gate" does not render, and neither do its log lines.
@@ -24,10 +36,8 @@ Rules:
   in its project's color (MARKS), the newest the front; above it a strip of lines per
   week from the oldest line's week (strip_svg(), no script) and a filter button per project (filters(), SCRIPT).
   tools/board.py rebuilds these pages alone for a new line.
-- The hero shows only "intro" (T-16). The meta description names the album
-  only while the album card shows: "lede" then, "lede_album_gated" while the
-  album has a gate. The kicker and each product's "kind" stay in the JSON but
-  aren't printed (T-16); the page title is the kicker's first part.
+- Since T-64 studio.json's "hero" (kicker, h1, intro, ledes) shows nowhere: the page's head and
+  headline are work.json's.
 - A join list is a small form (T-10): an email field and the list's button.
   It posts {form: "list", fields: {email, list}} to the intake Worker the same
   way start.html does (honeypot, time since load), says "You're on the list"
@@ -35,17 +45,14 @@ Rules:
   subject "List: <product name>". That mailto is also the form's action, so
   the box still works with scripts off. Its count shows only at 10 or more.
 
-Product pages (T-09) are gone (T-57, Dec 1, 2026): Bird League and Deepcuts live on
-studio.html alone, their gallery blocks carrying ids (#birdleague, #deepcuts), their join
-boxes kept. The old studio-<id>.html addresses are stubs that forward there (tools/moved.py).
-product_pages() stays, empty, so og.py, build.py (sitemap), enhance.py and board.py, which
-take the page list from it, need no change. Nothing here deletes a file.
+Product pages (T-09) are gone (T-57, Dec 1, 2026), and since T-64 so is studio.html: Bird
+League and Deepcuts are cards on work.html (#birdleague, #deepcuts), their join boxes kept;
+the old addresses are stubs that forward there (tools/moved.py). product_pages() stays,
+empty, so og.py, build.py (sitemap) and enhance.py, which take the page list from it, need
+no change. Nothing here deletes a file.
 
-Gallery (T-26): one section on studio.html, from studio.json's "gallery" and the
-images in _build/assets/gallery/ (see gallery()). T-29: it comes right after the
-build log, before the product cards. A gallery app with a "product" carries that
-product's card words at the top of its block (app_intro()), and the product gets no
-card on studio.html.
+Pictures (T-26): studio.json's "gallery" and the images in _build/assets/gallery/. Since
+T-64 a work.json card's "gallery" names the gallery app whose pictures sit on that card.
 
 Shelf (T-27): the ChuckleFits card's products, from that product's "shelf" in
 studio.json and the photos in _build/assets/shelf/ (see shelf()).
@@ -66,8 +73,8 @@ Holiday notes (T-61, Dec 2, 2026):
 - holidays.json is in fingerprint(), so enhance.py asks for a rerun when it changes.
   tools/board.py draws the notes too, because it runs this script.
 
-enhance.py copies studio.html into the site, and refuses to if either JSON
-file changed since this script last ran.
+enhance.py copies work.html into the site, and refuses to if any of the four JSON
+files changed since this script last ran.
 """
 import datetime
 import hashlib
@@ -83,6 +90,7 @@ HERE = pathlib.Path(__file__).resolve().parent.parent      # _build/
 STUDIO = HERE / "studio.json"
 SHIPPED = HERE / "shipped.json"
 HOLIDAYS = HERE / "holidays.json"        # T-61: the holiday notes' fixed words
+WORK = HERE / "work.json"                # T-64: the Work page's own words
 EMAIL = "hello@dragomansjourney.com"
 KEEP_DAYS = 120
 FIRST = 8
@@ -135,7 +143,7 @@ def load_holidays():
 
 def fingerprint():
     # Line endings don't count, so a Windows checkout and a Linux one agree.
-    data = "\0".join(f.read_text(encoding="utf-8").replace("\r\n", "\n") for f in (STUDIO, SHIPPED, HOLIDAYS))
+    data = "\0".join(f.read_text(encoding="utf-8").replace("\r\n", "\n") for f in (STUDIO, SHIPPED, HOLIDAYS, WORK))
     h = hashlib.sha256(data.encode("utf-8"))
     return h.hexdigest()[:16]
 
@@ -515,11 +523,6 @@ CSS = r"""
 @media (max-width:760px){.stats p{padding:14px 0}}
 .sec{display:flex;flex-direction:column;gap:18px;margin-top:24px}
 .sec h2.big{font-size:clamp(38px,4.6vw,60px)}
-.logsec{margin-top:0}
-.loghead{display:flex;flex-direction:column;gap:48px}
-@media (min-width:800px){.loghead{flex-direction:row-reverse;flex-wrap:wrap-reverse;justify-content:flex-end;align-items:baseline;gap:8px clamp(24px,3vw,40px)}
-.loghead .stats{border:0}.loghead .stats p{padding:0}
-.loghead .stats strong{display:inline;font-size:clamp(38px,4.6vw,60px);margin-right:.18em}}
 .log{list-style:none;margin:0;padding:0}
 .log li{position:relative;display:grid;grid-template-columns:5.5em 11em minmax(0,1fr);gap:2px 18px;align-items:baseline;padding:11px 0 11px 46px}
 .log li::before{content:"";position:absolute;left:15px;top:25px;bottom:-25px;width:3px;background:repeating-linear-gradient(to bottom,#E8592B 0 10px,transparent 10px 18px)}
@@ -535,7 +538,6 @@ CSS = r"""
 .log li::before{left:12px;top:24px;bottom:-24px}.log li::after{left:5px;top:15.5px}.log li.front::after{left:4px;top:14.5px}#log-all{margin-left:40px}}
 #log-all{align-self:flex-start;margin-left:46px}
 .log li:last-child::before,.log li.end::before{bottom:0}
-.logtop{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
 .wk{margin:0;flex:0 1 auto;min-width:0;max-width:100%;display:flex;flex-direction:column;gap:4px}
 .wk figcaption{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:600;font-size:17px;line-height:1.2;color:#3B4540}
 .wk-bars{display:block;max-width:100%;height:auto;overflow:visible}
@@ -657,18 +659,159 @@ sec.classList.add('js','ready');
 JS_ON = "<script>document.currentScript.parentNode.classList.add('js')</script>"
 
 
-def build(studio, shipped, today, holidays=()):
-    """The page's body. holidays (T-61): load_holidays()'s list; main() passes it, and with none
-    the page has no notes. Nothing counted here reads it."""
+def latest_rows(rows):
+    """{project: its newest line showing}, from visible()'s rows (newest first, so the first one met)."""
+    out = {}
+    for r in rows:
+        out.setdefault(r["project"], r)
+    return out
+
+
+def latest_line(work, r, today, cls="latest"):
+    """T-64: "Latest, <date>: <line>", the newest log line of a card's project, dated as the log dates it."""
+    return (f'<p class="{cls}"><strong>{t(work["latest"])}, <time datetime="{r["date"]}">{short_date(r["day"], today)}</time>:</strong> '
+            f'{t(r["line"])}</p>')
+
+
+def held(s, phrases):
+    """The figure's words with each phrase in "num_hold" kept on one line (chrome.py's no-wrap span)."""
+    out = t(s)
+    for ph in phrases:
+        assert out.count(t(ph)) == 1, f'work.json: "{ph}" is not once in "{s}"'
+        out = out.replace(t(ph), f'<span style="white-space: nowrap">{t(ph)}</span>')
+    return out
+
+
+def card_text(c, studio):
+    """A card's sentence; once Bird League is launched, its "launch" words swapped in (T-64: was voice2.py T63-2)."""
+    s = c["text"]
+    if c.get("launch"):
+        old, new = c["launch"]
+        p = by_id(studio)[c["product"]]
+        assert s.count(old) == 1, f'work.json: the launch words "{old}" are not once in {c.get("id")}\'s text'
+        if launched(p):
+            s = s.replace(old, new)
+    return s
+
+
+def by_id(studio):
+    return {p["id"]: p for p in studio["products"]}
+
+
+def plain_card(c, studio, latest, work, today, ind="    "):
+    """A card as Work wrote it (tags, figure, heading, sentence, links), with its Latest line under the sentence."""
+    i = ind + "  "
+    attrs = f' data-k="{a(c["k"])}"' + (f' data-also="{a(c["also"])}"' if c.get("also") else "") \
+        + (f' id="{a(c["id"])}"' if c.get("id") else "")
+    parts = [f'{ind}<article class="card"{attrs}>']
+    if c.get("tags"):
+        parts.append(i + '<div class="tags">' + "".join(f'<span class="tag">{t(x)}</span>' for x in c["tags"]) + '</div>')
+    if c.get("num"):
+        parts.append(f'{i}<p class="num">{held(c["num"], c.get("num_hold", ()))}</p>')
+    parts.append(f'{i}<h2>{t(c["h2"])}</h2>')
+    parts.append(f'{i}<p>{t(card_text(c, studio))}</p>')
+    r = latest.get(c.get("project"))
+    if r:
+        parts.append(i + latest_line(work, r, today))
+    for n, (href, words) in enumerate(c.get("links", ())):
+        parts.append(f'{i}<a class="go" href="{a(href)}"{"" if n == 0 else chr(32) + "style=" + chr(34) + "margin-top:0" + chr(34)}>{t(words)}</a>')
+    parts.append(f'{ind}</article>')
+    return "\n".join(parts)
+
+
+def app_card(c, studio, latest, work, today):
+    """T-64: an app's card across the whole row: Work's words (or, for an app Work had no card for, its studio.json
+    product's name and "what"), the product's status pill and join box (or the App Store link once launched), the
+    Latest line, then the app's pictures from studio.json's gallery, the viewer stepping through them together."""
+    p = by_id(studio).get(c.get("product"))
+    if p is not None:
+        assert p.get("gate") is None, f'work.json: {c.get("id")} shows the gated product {p["id"]}'
+    attrs = f' data-k="{a(c["k"])}"' + (f' id="{a(c["id"])}"' if c.get("id") else "")
+    text = ['        <div class="tags">' + "".join(f'<span class="tag">{t(x)}</span>' for x in c["tags"]) + '</div>'] if c.get("tags") else []
+    text.append(f'        <h2>{t(c.get("h2") or p["name"])}</h2>')
+    if p is not None:
+        text.append(f'        <div class="meta"><span class="pill">{t(status(p))}</span></div>')
+    text.append(f'        <p>{t(card_text(c, studio) if c.get("text") else p["what"])}</p>')
+    r = latest.get(c.get("project"))
+    if r:
+        text.append("        " + latest_line(work, r, today))
+    join = ""
+    if p is not None and launched(p):
+        join = '\n      <div class="cjoin">' + store_link(p) + '</div>'
+    elif p is not None and p.get("list"):
+        join = '\n      <div class="cjoin">' + "".join(join_button(p)) + '</div>'
+    out = (f'    <article class="card wide"{attrs}>\n      <div class="ctop">\n      <div class="ctext">\n'
+           + "\n".join(text) + '\n      </div>' + join + '\n      </div>')
+    if c.get("gallery"):
+        out += app_groups(gallery_app(studio, c["gallery"]))
+    return out + '\n    </article>'
+
+
+def gallery_app(studio, gid):
+    found = [x for x in (studio.get("gallery") or {}).get("apps", []) if x.get("id") == gid]
+    assert len(found) == 1, f'work.json: no one gallery app "{gid}" in studio.json'
+    return found[0]
+
+
+def work_cards(work, studio, latest, today):
+    """The cards in work.json's order. A free tool's card shows only while its tool is linked (chrome.linked_tools():
+    the Website Checkup waits for CHECKUP_URL, T-20 F2), as enhance.py's add_free_tools() did."""
+    from chrome import TOOLS, linked_tools
+    waiting = {h for h, _ in TOOLS} - {h for h, _ in linked_tools()}
+
+    def shown(c):
+        hrefs = [h for h, _ in c.get("links", ())]
+        return not (hrefs and hrefs[0] in waiting)
+
+    out = []
+    for c in work["cards"]:
+        if "latest" in c:
+            r = latest.get(c["latest"])
+            if r:
+                out.append(f'    {latest_line(work, r, today, cls="latest lrow").replace("<p ", "<p data-k=" + chr(34) + a(c["k"]) + chr(34) + " ", 1)}')
+        elif "group" in c:
+            g = c["group"]
+            cards = [plain_card(x, studio, latest, work, today, ind="        ") for x in g["cards"] if shown(x)]
+            out.append(f'    <div class="cardgroup" role="group" aria-labelledby="{a(g["id"])}">'
+                       f'\n      <p class="glabel" id="{a(g["id"])}">{t(g["label"])}</p>'
+                       f'\n      <p class="gline">{t(g["line"])}</p>'
+                       '\n      <div class="grid">\n' + "\n".join(cards) + '\n      </div>\n    </div>')
+        elif c.get("gallery") or c.get("product"):
+            out.append(app_card(c, studio, latest, work, today))
+        elif shown(c):
+            out.append(plain_card(c, studio, latest, work, today))
+    return "\n\n".join(out)
+
+
+def build(studio, shipped, today, holidays=(), work=None):
+    """T-64 (Dec 7, 2026): the body of work.html, the one page for the work and the build log. In order: the
+    scoreboard (the count, the weeks, the newest line, a link down to the log), Work's filter buttons and cards
+    (each app's pictures on its own card, a Latest line on each card whose project has one), the full log ("Shipped
+    lately"), the ChuckleFits shelf, and Work's closing call. holidays (T-61): load_holidays()'s list; main()
+    passes it, and with none the log has no notes. Nothing counted here reads it."""
     launch(studio)                                   # T-63: a bad switch stops the build, whatever shows
+    work = work if work is not None else load_work()
     rows = visible(studio, shipped, today)
     assert rows, "shipped.json: nothing to show in the last 120 days"
     n, since = count_since(rows, today)
-    strip = (f'\n  <div class="stats" id="stats" data-built="{today.isoformat()}">'
+    latest = latest_rows(rows)
+    front = rows[0]
+    board = ('\n  <div class="board">'
+             f'\n    <div class="stats" id="stats" data-built="{today.isoformat()}">'
              # T-48 E8 (Nov 24, 2026): "since" names the strip's first date, the Monday of the oldest line's week,
              # so the count and the chart's axis start on the same day.
-             f'\n    <p><strong>{n}</strong> {"thing" if n == 1 else "things"} finished since {since}</p>'
+             f'\n      <p><strong>{n}</strong> {"thing" if n == 1 else "things"} finished since {since}</p>'
+             '\n    </div>'
+             f'{strip_svg(rows, today)}'
+             f'\n    <p class="newest"><time class="mono" datetime="{front["date"]}">{short_date(front["day"], today)}</time> '
+             f'<span>{t(front["line"])}</span></p>'
+             f'\n    <p class="tolog"><a class="go" href="#shipped">{t(work["scoreboard_link"])}</a></p>'
              '\n  </div>')
+    btns = "\n".join(f'    <button type="button" class="filt" aria-pressed="{"true" if i == 0 else "false"}" data-f="{a(k)}">{t(w)}</button>'
+                     for i, (k, w) in enumerate(work["filters"]))
+    cards = (f'\n\n  <div role="group" aria-label="{a(work["filter_label"])}" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">'
+             f'\n{btns}\n  </div>'
+             f'\n\n  <div class="grid" id="cards">\n{work_cards(work, studio, latest, today)}\n  </div>')
     # T-42: every line is in the page and shows with scripts off; with scripts on, SCRIPT shows
     # the 8 newest (data-more marks the rest) and "See all" (hidden until then).
     # T-61: each holiday note sits above the lines of its own date; it is not one of the rows.
@@ -676,26 +819,15 @@ def build(studio, shipped, today, holidays=()):
     toggle = (f'\n    <button type="button" id="log-all" class="btn ghost" aria-controls="log" aria-expanded="false" hidden>See all {n}</button>'
               if n > FIRST else "")
     buttons, projects = filters(rows)
-    # T-23 L7: the count sits with "Shipped lately" in one head row. Phones: the band above
-    # the heading, as before. From 800 px: beside the heading, on its baseline. The count
-    # still comes first in the page, so a screen reader hears it in the same order as before.
-    # T-42: then the strip of weeks, the filter buttons, and the route.
-    log = (f'\n  <section class="sec logsec" aria-labelledby="log-h">{JS_ON}'
-           '\n    <div class="logtop">'
-           f'\n    <div class="loghead">{strip.replace(chr(10) + "  ", chr(10) + "      ")}'
-           f'\n      <h2 id="log-h" class="big">Shipped lately</h2>'
-           '\n    </div>'
-           f'{strip_svg(rows, today)}'
-           '\n    </div>'
+    log = (f'\n\n  <section class="sec logsec" id="shipped" aria-labelledby="log-h">{JS_ON}'
+           '\n    <h2 id="log-h" class="big">Shipped lately</h2>'
            f'{buttons}'
            f'\n    <ol class="log" id="log">{items}\n    </ol>{toggle}'
            '\n  </section>')
-    # T-29: a product named by a gallery app shows inside that app's gallery block, not as a card.
-    inside = set(gallery_products(studio))
-    shown = [p for p in studio["products"] if p.get("gate") is None and p["id"] not in inside]
-    # Two columns from 800 px (T-21 G4): a card alone on its row spans the whole row, so
-    # the grid never ends a row with an empty cell. A feature card always spans the row, and
-    # so does a card with a shelf (T-29: it spanned it at T-27, its shelf laid out for that).
+    # The products no card carries (ChuckleFits and its shelf), as Studio showed them. Two columns from 800 px
+    # (T-21 G4): a card alone on its row spans the whole row; a card with a shelf always spans it.
+    carried = {c.get("product") for c in work["cards"]}
+    shown = [p for p in studio["products"] if p.get("gate") is None and p["id"] not in carried]
     wide, run = set(), []
     for p in shown + [None]:
         if p is None or p.get("image") or p.get("shelf"):
@@ -706,18 +838,27 @@ def build(studio, shipped, today, holidays=()):
                 wide.add(p["id"])
         else:
             run.append(p)
-    cards = "".join(product_card(p, p["id"] in wide) for p in shown)
-    prods = f'\n  <div class="sec prods" id="products">{cards}\n  </div>'
-    # T-29: the gallery right after the build log, then the remaining cards.
-    return log + gallery(studio) + prods + "\n"
+    prods = ""
+    if shown:
+        prods = ('\n\n  <div class="sec prods" id="products">' + "".join(product_card(p, p["id"] in wide) for p in shown)
+                 + '\n  </div>')
+    nx = work["next"]
+    (h1, w1), (h2, w2) = nx["buttons"]
+    closing = (f'\n\n  <section aria-labelledby="next-h" style="margin-top:20px;background:#16201C;color:#E9EEE9;padding:clamp(26px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:20px 48px;align-items:center;border-radius:2px">'
+               '\n    <div style="display:flex;flex-direction:column;gap:12px">'
+               f'\n      <h2 id="next-h" class="big" style="font-size:clamp(36px,4.6vw,60px)">{t(nx["h2"])}</h2>'
+               f'\n      <p style="margin:0;font-size:18px;color:#C9D2CB">{t(nx["text"])}</p>'
+               '\n    </div>'
+               '\n    <div style="display:flex;flex-wrap:wrap;gap:12px">'
+               f'\n      <a href="{a(h1)}" style="display:inline-flex;align-items:center;min-height:56px;padding:0 24px;background:#E8592B;color:#0E1B17;text-decoration:none;font-weight:700;border-radius:2px">{t(w1)}</a>'
+               f'\n      <a href="{a(h2)}" style="display:inline-flex;align-items:center;min-height:56px;padding:0 22px;border:1.5px solid #4C5F56;color:#E9EEE9;text-decoration:none;font-weight:600;border-radius:2px">{t(w2)}</a>'
+               '\n    </div>'
+               '\n  </section>')
+    return board + cards + log + prods + closing + "\n"
 
 
-# T-26 (Nov 18, 2026): the gallery section, after the product cards and before the closing
-# call box (enhance.py adds that last in <main>). Every word is in studio.json's "gallery";
-# this adds only the step numbers of a group marked "numbered" ("1. ", "2. ", ...). The
-# images are _build/assets/gallery/ (enhance.py copies them to gallery/), each <img> with its
-# width and height read from the file. On phones each group is one row that scrolls sideways
-# inside the page (a focusable region named "<app>, <group>"); from 800 px it wraps into rows.
+# T-26 (Nov 18, 2026): the app pictures, from studio.json's "gallery" and _build/assets/gallery/; since T-64
+# each app's pictures sit on its own card on work.html (app_groups()).
 GALLERY_DIR = HERE / "assets" / "gallery"
 SOF = {0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF}
 
@@ -742,78 +883,40 @@ def jpeg_size(path):
     raise AssertionError(f"{path.name}: no JPEG frame header")
 
 
-def gallery_products(studio):
-    """T-29: {product id: product} for each open product a gallery app names with "product"."""
-    by_id = {p["id"]: p for p in studio["products"]}
-    out = {}
-    for app in (studio.get("gallery") or {}).get("apps", []):
-        pid = app.get("product")
-        if pid is None:
-            continue
-        assert pid in by_id, f'studio.json gallery: {app["name"]} names product "{pid}", which isn\'t in "products"'
-        if by_id[pid].get("gate") is None:              # a gated product's words stay off the page
-            out[pid] = by_id[pid]
-    return out
-
-
-def app_intro(p):
-    """T-29: the card's words, inside the app's gallery block, after its h3: the status pill,
-    the "what" line, the "proof" line (if any), then the join box,
-    each exactly as the card wrote it (same markup, same join form)."""
-    text = [f'<div class="meta"><span class="pill">{t(status(p))}</span></div>',
-            f'<p>{t(p["what"])}</p>']
-    if p.get("proof"):
-        text.append(f'<p class="proof"><strong>{t(p["proof"])}</strong></p>')
-    out = ('\n      <div class="gprod">\n        <div class="gtext">\n          '
-           + "\n          ".join(text) + '\n        </div>')
-    if launched(p):                                   # T-63: the store link in the join box's place
-        out += '\n        <div class="gjoin">' + store_link(p) + '</div>'
-    elif p.get("list"):
-        out += '\n        <div class="gjoin">' + "".join(join_button(p)) + '</div>'
-    return out + '\n      </div>'
-
-
 def zgroup(app):
-    """T-44: the viewer's group for one app's gallery block, from its id or its name."""
+    """T-44: the viewer's group for one app's pictures, from its id or its name."""
     return "".join(ch if ch.isalnum() else "-" for ch in (app.get("id") or app["name"]).lower()).strip("-")
 
 
-def gallery(studio):
-    g = studio.get("gallery")
-    if not g:
-        return ""
-    inside = gallery_products(studio)
-    out = ['\n  <section class="sec gal" aria-labelledby="gallery-h">',
-           f'\n    <h2 id="gallery-h" class="big">{t(g["heading"])}</h2>']
-    for app in g["apps"]:
-        gid = f' id="{a(app["id"])}"' if app.get("id") else ""   # T-33 R13: a block another page links to
-        out.append(f'\n    <div class="gapp"{gid}>\n      <h3>{t(app["name"])}</h3>')
-        if app.get("product") in inside:
-            out.append(app_intro(inside[app["product"]]))
-        for grp in app["groups"]:
-            cap = f'<p class="gcap">{t(grp["caption"])}</p>' if grp.get("caption") else ""
-            # T-34: Now in the accent; any other label but Then ("One case, start to finish") is "case", smaller than its h3
-            lab = "label now" if grp["label"] == "Now" else "label" if grp["label"] == "Then" else "label case"
-            name = f'{app["name"]}, {grp["label"].lower()}'
-            out.append(f'\n      <div class="ggroup">'
-                       f'\n        <div class="ghead"><p class="{lab}">{t(grp["label"])}</p>{cap}</div>'
-                       f'\n        <div class="grow" role="region" tabindex="0" aria-label="{a(name)}">')
-            for n, it in enumerate(grp["items"], 1):
-                f = GALLERY_DIR / it["file"]
-                assert f.is_file(), f"studio.json gallery: {it['file']} is not in assets/gallery"
-                w, h = jpeg_size(f)
-                for s in (it["alt"], it.get("caption") or ""):
-                    assert "—" not in s, "em dash in studio.json gallery: " + s
-                fc = ""
-                if it.get("caption"):
-                    fc = f'<figcaption>{f"{n}. " if grp.get("numbered") else ""}{t(it["caption"])}</figcaption>'
-                # T-44: each picture opens big; the pictures of one app's block step through together
-                pic = (f'<img src="gallery/{a(it["file"])}" width="{w}" height="{h}" '
-                       f'loading="lazy" decoding="async" alt="{a(it["alt"])}">')
-                out.append(f'\n          <figure>{zoom.link(pic, "gallery/" + a(it["file"]), zgroup(app))}{fc}</figure>')
-            out.append('\n        </div>\n      </div>')
-        out.append('\n    </div>')
-    out.append('\n  </section>')
+def app_groups(app):
+    """T-64: one app's pictures from studio.json's "gallery" (T-26), at the foot of its card: each group's label
+    (Then, Now, or a case's own words) and caption, then its pictures in a row. Every word is in studio.json; this
+    adds only the step numbers of a group marked "numbered" ("1. ", "2. ", ...). The images are
+    _build/assets/gallery/ (enhance.py copies them to gallery/), each <img> with its width and height read from
+    the file. On phones each group is one row that scrolls sideways (a focusable region named "<app>, <group>");
+    from 800 px it wraps into rows. Each picture opens big, and one app's pictures step through together (T-44)."""
+    out = []
+    for grp in app["groups"]:
+        cap = f'<p class="gcap">{t(grp["caption"])}</p>' if grp.get("caption") else ""
+        # T-34: Now in the accent; any other label but Then ("One case, start to finish") is "case", smaller
+        lab = "label now" if grp["label"] == "Now" else "label" if grp["label"] == "Then" else "label case"
+        name = f'{app["name"]}, {grp["label"].lower()}'
+        out.append(f'\n      <div class="ggroup">'
+                   f'\n        <div class="ghead"><p class="{lab}">{t(grp["label"])}</p>{cap}</div>'
+                   f'\n        <div class="grow" role="region" tabindex="0" aria-label="{a(name)}">')
+        for n, it in enumerate(grp["items"], 1):
+            f = GALLERY_DIR / it["file"]
+            assert f.is_file(), f"studio.json gallery: {it['file']} is not in assets/gallery"
+            w, h = jpeg_size(f)
+            for s in (it["alt"], it.get("caption") or ""):
+                assert "—" not in s, "em dash in studio.json gallery: " + s
+            fc = ""
+            if it.get("caption"):
+                fc = f'<figcaption>{f"{n}. " if grp.get("numbered") else ""}{t(it["caption"])}</figcaption>'
+            pic = (f'<img src="gallery/{a(it["file"])}" width="{w}" height="{h}" '
+                   f'loading="lazy" decoding="async" alt="{a(it["alt"])}">')
+            out.append(f'\n          <figure>{zoom.link(pic, "gallery/" + a(it["file"]), zgroup(app))}{fc}</figure>')
+        out.append('\n        </div>\n      </div>')
     return "".join(out)
 
 
@@ -826,9 +929,6 @@ def gallery(studio):
 # becoming padding inside it, so the next image shows at the edge and the last one still ends
 # on the section's edge when the row is scrolled to its end.
 GALLERY_CSS = r"""
-.gal{gap:28px}
-.gapp{display:flex;flex-direction:column;gap:16px}
-.gapp h3{margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(30px,3vw,40px);line-height:.95}
 .ggroup{display:flex;flex-direction:column;gap:10px;min-width:0}
 .ghead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:6px 0 10px}
 .ghead .label{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(34px,3.6vw,48px);line-height:1;letter-spacing:-0.01em;color:#16201C;margin:0}
@@ -844,33 +944,81 @@ GALLERY_CSS = r"""
 @media (min-width:800px){.grow{--h:calc(217px * 1349 / 660 + 3px);flex-wrap:wrap;overflow:visible;gap:18px 10px;padding-bottom:0}}
 """
 
-# T-29 (Nov 18, 2026): the top of an app block that carries its product's card words
-# (app_intro()). The pill, the join box (.jf, .jf-e, .btn.hot) and the link (.go) keep the
-# card's classes; these rules give the lines, the proof and the link outside a card what
-# .prod gave them inside one. Under 900 px the text, then the join box under it; from
-# 900 px the text on the left (at most 34em) and the join box on the right, top-aligned.
-# The block sits on the page's cream, not the card's paper, so the email label takes the
-# darker grey the gallery's labels use there (#676D66, T-20 F9: #6B716A fails on cream).
-APP_CSS = r"""
-.gprod{display:flex;flex-direction:column;gap:20px;margin-bottom:8px}
-.gtext{display:flex;flex-direction:column;gap:12px;max-width:34em}
-.gtext p{margin:0;font-size:16px;color:#3B4540}
-.gtext .proof strong{color:#16201C}
-.gtext a.go{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;color:#16201C}
-.gtext a.go:hover{color:#A93F17}
-.gjoin .jf-e span{color:#676D66}
-@media (min-width:900px){.gprod{flex-direction:row;align-items:flex-start;gap:48px}
-.gtext{flex:0 1 34em}
-.gjoin{flex:1 1 0;min-width:0}}
+# T-64 (Dec 7, 2026): Work's own card rules, as work.html's template had them (the filter buttons, the grid that
+# stretches the last row, the cards, the tags, the big figure, the reel engine's group), and the merged page's new
+# pieces: an app card across the whole row (.card.wide), its words beside its join box from 900 px (.ctop, as
+# Studio's app blocks laid them out), its pictures running to the card's edge on phones, the Latest line, and the
+# full-row Latest line among the free tools (.lrow).
+WORK_CSS = r"""
+.filt{font:inherit;cursor:pointer;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #B9B09C;background:transparent;color:#16201C;font-size:15px;font-weight:600}
+.filt:hover{border-color:#16201C}
+.filt[aria-pressed="true"]{background:#16201C;border-color:#16201C;color:#F2EDE1}
+.grid{display:flex;flex-wrap:wrap;gap:18px}
+.grid>.card{flex:1 1 min(360px,100%);min-width:0}
+.card{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.6vw,30px);background:#FBF8F1;border:1.5px solid #CFC6B2;border-radius:2px;transition:transform 200ms ease,border-color 200ms ease}
+.card:hover{transform:translateY(-3px);border-color:#16201C}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;padding:4px 10px;background:#EAE3D3;color:#3B4540;border-radius:2px}
+.card .num{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:clamp(44px,5vw,60px);line-height:.95;color:#C2461B;margin:4px 0 0}
+.card[data-k="mainframe"] .num{text-wrap:balance}
+.card h2{margin:0;font-size:22px;line-height:1.25;font-weight:700}
+.card p{margin:0;font-size:16px;color:#3B4540}
+.card a.go{margin-top:auto;padding-top:8px;font-weight:700;text-decoration:none;color:#16201C}
+.card a.go:hover{color:#A93F17}
+.cardgroup{flex:1 1 100%;min-width:0;display:flex;flex-direction:column;gap:12px}
+.cardgroup .glabel{margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.04em;color:#3B4540}
+.cardgroup .gline{margin:-6px 0 0;font-size:16px;color:#3B4540}
+.grid>.card.wide{flex-basis:100%}
+.card.wide{gap:20px}
+.ctop{display:flex;flex-direction:column;gap:20px}
+.ctext{display:flex;flex-direction:column;gap:12px;max-width:34em}
+.cjoin a.go{display:inline-flex;align-items:center;min-height:44px}
+@media (min-width:900px){.ctop{flex-direction:row;align-items:flex-start;gap:48px}
+.ctext{flex:0 1 34em}
+.cjoin{flex:1 1 0;min-width:0}}
+@media (max-width:799px){.card .grow{margin-right:calc(-1 * clamp(22px,2.6vw,30px));padding-right:clamp(22px,2.6vw,30px)}}
+.latest strong{font-weight:700;color:#16201C}
+.grid>.lrow{flex:1 1 100%;margin:0;font-size:16px;color:#3B4540}
+.board{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.board .stats{border:0}.board .stats p{padding:0}
+.board .stats strong{display:inline;font-size:clamp(38px,4.6vw,60px);margin-right:.18em}
+.board .newest{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;font-size:17px}
+.board .newest time{font-size:14px;color:#5A635D;white-space:nowrap}
+.board .tolog{margin:0}
+.board a.go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#16201C}
+.board a.go:hover{color:#A93F17}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 """
 
-# T-63 (Dec 6, 2026): once Bird League is launched, its join box is one link (store_link()),
-# drawn like the outbound link beside it in .gtext and on the cards (.prod a.go). Only on a
-# launched page, so the page with the switch off is byte for byte as before.
-LAUNCH_CSS = r"""
-.gjoin a.go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;color:#16201C}
-.gjoin a.go:hover{color:#A93F17}
+# T-64: Work's filter buttons (work.html's own script, T-33, T-46 3h), now over every [data-k] in #cards, so the
+# free tools' Latest line comes and goes with the free tools.
+WORK_SCRIPT = r"""
+(function () {
+  var btns = document.querySelectorAll('.filt');
+  var cards = document.querySelectorAll('#cards [data-k]');
+  btns.forEach(function (b) {
+    if (location.hash === '#' + b.getAttribute('data-f')) setTimeout(function () { b.click(); }, 0);
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-f');
+      btns.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      cards.forEach(function (c) { c.hidden = f !== 'all' && (' ' + c.getAttribute('data-k') + ' ' + (c.getAttribute('data-also') || '') + ' ').indexOf(' ' + f + ' ') < 0; });
+      document.querySelectorAll('#cards .cardgroup').forEach(function (g) { g.hidden = !g.querySelector('.card:not([hidden])'); });
+    });
+  });
+  window.addEventListener('hashchange', function () {
+    btns.forEach(function (b) { if (location.hash === '#' + b.getAttribute('data-f')) b.click(); });
+  });
+})();
 """
+
+# Work's hero band (work.html's template, its kicker and line gone since T-38/T-46): the headline alone.
+WORK_HERO = """    <div style="padding:clamp(28px,5vw,64px) 0 clamp(44px,6vw,80px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:24px 64px;align-items:end">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <h1 class="big" style="font-size:clamp(56px,8vw,112px)">{h1}</h1>
+      </div>
+    </div>
+"""
+WORK_MAIN = "padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(64px,8vw,112px);display:flex;flex-direction:column;gap:26px"
 
 # T-30 (Nov 18, 2026): a card that spans its whole row (.prod.wide; today Free tools and
 # ChuckleFits from 800 px) keeps its description line at most 34em wide, the measure of the
@@ -949,36 +1097,38 @@ SHELF_CSS = r"""
 """
 
 
-# T-25 F4: on phones the count was its own band (a dark rule over "11", a thin one under
-# it, then the heading and the log's rule), so it read apart from "Shipped lately". Under
-# 800 px it now sits the way T-23 L7 set it from 800 px: the heading, then the count on
-# the next line, no band rules, the log's rule under both. studio.html only (the product
-# pages have no count); the count and its words are untouched.
-LOG_PHONE_CSS = r"""
-@media (max-width:799px){.loghead{flex-direction:row-reverse;flex-wrap:wrap-reverse;justify-content:flex-end;align-items:baseline;gap:8px 24px}
-.loghead .stats{border:0}.loghead .stats p{padding:0}
-.loghead .stats strong{display:inline;font-size:clamp(38px,4.6vw,60px);margin-right:.18em}}
-"""
+def load_work():
+    """T-64: work.json, Work's own words."""
+    w = json.loads(WORK.read_text(encoding="utf-8"))
+    for c in w["cards"]:
+        for s in json.dumps(c, ensure_ascii=False).split('"'):
+            assert "—" not in s, "em dash in work.json: " + s
+    ids = [c["id"] for c in w["cards"] if c.get("id")]
+    assert len(ids) == len(set(ids)), "work.json: two cards share an id"
+    return w
+
 
 def main(out_dir):
+    """Writes work.html (T-64; studio.html before it). Every word on it is from work.json, studio.json,
+    shipped.json and holidays.json."""
     studio, shipped = load()
+    work = load_work()
     today = la_today()
-    hero = studio["hero"]
     holidays = load_holidays()                       # T-61
-    body = build(studio, shipped, today, holidays)
-    title = hero["kicker"].split(" · ")[0]          # "The studio"; the kicker itself isn't printed (T-16)
-    lede = hero_lede(studio)                         # the meta description, as before T-16
+    body = build(studio, shipped, today, holidays, work)
     stamp = f'<!-- studio.py {today.isoformat()} {fingerprint()} -->'
     rows = visible(studio, shipped, today)
     shown = list(dict.fromkeys(r["project"] for r in rows))   # the projects with lines showing, newest first
     note_css = NOTE_CSS if holiday_notes(rows, today, holidays) else ""
     from chrome import write
-    write(out_dir, "studio.html",
-          title=title,
-          description=lede.replace('"', "&quot;"),
-          kicker="", h1=hero["h1"], lede=t(hero["intro"]),
-          css=CSS + marks_css(shown) + note_css + LOG_PHONE_CSS + GALLERY_CSS + APP_CSS + (LAUNCH_CSS if launch(studio) else "") + WIDE_CSS + SHELF_CSS + zoom.CSS, body=stamp + body,
-          script=SCRIPT + zoom.SCRIPT, more="")
+    write(out_dir, "work.html",
+          title=t(work["title"]),
+          description=a(work["description"]), og_description=a(work["og_description"]),
+          kicker="", h1=work["h1"], lede="",
+          hero=WORK_HERO.format(h1=work["h1"]), main_style=WORK_MAIN,
+          css=CSS + WORK_CSS + marks_css(shown) + note_css + GALLERY_CSS + WIDE_CSS + SHELF_CSS + zoom.CSS,
+          body=stamp + body,
+          script=WORK_SCRIPT + SCRIPT + zoom.SCRIPT, more="")
 
 
 if __name__ == "__main__":

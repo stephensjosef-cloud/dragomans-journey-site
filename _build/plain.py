@@ -329,17 +329,9 @@ EDITS = [
     ('>Decode a packed field<', '>Try the field decoder<'),
 
     # ---------------- Work page ----------------
-    ('Built, shipped<br>and counted', "Things<br>I've built"),
-    ("Every number on this page comes from a run I can show you. If I can't show it, it isn't here.",
-     "Every number here comes from real work I can show you. Tap a card to see the details."),
-    ('<span class="tag">Reels Engine</span>', '<span class="tag">Reels</span>'),
-    ('<span class="tag">Program app</span>', '<span class="tag">App</span>'),
-    ('<span class="tag">In build</span>', '<span class="tag">In progress</span>'),
-    ('See Program Apps →', 'About custom apps →'),
-    ('>Packed-decimal decoder</h2>', '>COBOL Field Decoder</h2>'),   # T-60 (Dec 1, 2026): tool names are proper names in Title Case
-    # The COBOL field decoder card's line ("A free tool for COBOL teams. Paste a packed number and see what it really says.") is now written in work.html itself (T-38), so there is nothing here to replace.
-    ('Two weeks, $1,500, credited in full toward the build. Or start with a free 15-minute call.',
-     'Two weeks, $1,500, and it comes off the build price. Or start with a free 15-minute call.'),
+    # The Work page's eight edits (its headline, intro line, three tags, the custom apps link, the COBOL Field Decoder's
+    # name and the closing box's price line) retired by T-64 (Dec 7, 2026): tools/studio.py writes work.html whole from
+    # work.json, which holds the words these edits made, so there is nothing here to replace.
 
     # ---------------- Case study ----------------
     # 'CASE STUDY · REELS ENGINE · NONPROFIT': retired by T-57 P1 (case-reels.html moved into work.html's reel card).

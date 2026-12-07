@@ -1,0 +1,245 @@
+{
+ "_about": "The Work page's own words (T-64, Dec 7, 2026): tools/studio.py writes work.html from this file, studio.json (the products, the gallery, the shelf), shipped.json (the build log) and holidays.json. Every word here is the page's final word: no later pass rewrites it. A card's \"product\" takes its name, status pill, \"what\" line and join box from that studio.json product; its \"gallery\" takes that studio.json gallery app's pictures; its \"project\" gives it a Latest line, the newest build log line for that project if it is 120 days old or newer. \"num_hold\": phrases in \"num\" kept on one line. \"launch\": the words in \"text\" that change once studio.json's Bird League \"launched\" is true. {\"latest\": id} is the full-row Latest line for that project.",
+ "title": "The Work",
+ "description": "What I've built with AI: reels cut from an evening to about 4 minutes, a recipe app for teachers, two birding apps, a public COBOL check and free tools.",
+ "og_description": "An evening of editing, now about 4 minutes. Plus two apps, a birding game and a public COBOL check.",
+ "h1": "Things<br>I've built",
+ "filter_label": "Filter the work",
+ "filters": [
+  [
+   "all",
+   "All"
+  ],
+  [
+   "apps",
+   "Apps"
+  ],
+  [
+   "video",
+   "Video"
+  ],
+  [
+   "mainframe",
+   "Mainframe"
+  ],
+  [
+   "free",
+   "Free tools"
+  ]
+ ],
+ "scoreboard_link": "See the whole log",
+ "latest": "Latest",
+ "cards": [
+  {
+   "id": "reels",
+   "k": "video",
+   "tags": [
+    "Client",
+    "Reels"
+   ],
+   "num": "An evening of editing, now about 4 minutes.",
+   "num_hold": [
+    "of editing,",
+    "now about",
+    "4 minutes."
+   ],
+   "h2": "One engine for a planned 40-reel series.",
+   "text": "A children's nonprofit used to spend an evening editing each class. Now the clips and the recipe card go through an engine that finds the action and cuts the dead time. I choose the cuts, it captions every step in her style, and every mistake she has caught becomes a rule it checks on every reel after. Nothing posts until she says yes.",
+   "project": "reels"
+  },
+  {
+   "id": "birdleague",
+   "k": "apps",
+   "tags": [
+    "My own build",
+    "App"
+   ],
+   "h2": "Bird League",
+   "text": "A competitive birding app I built from zero lines of code. It names birds from a photo or a song, has real players in testing, and sends sightings to eBird in one tap.",
+   "launch": [
+    "has real players in testing",
+    "is out on the App Store"
+   ],
+   "product": "birdleague",
+   "project": "birdleague",
+   "gallery": "birdleague"
+  },
+  {
+   "id": "deepcuts",
+   "k": "apps",
+   "product": "deepcuts",
+   "project": "deepcuts",
+   "gallery": "deepcuts"
+  },
+  {
+   "k": "apps",
+   "also": "free",
+   "tags": [
+    "Client",
+    "App",
+    "In progress"
+   ],
+   "num": "Their recipe cards, now an app.",
+   "h2": "A seasonal cooking app for teachers",
+   "text": "The program's own recipes, in an app teachers cook from in class, with a grocery list that scales to the class and pages that print like their own cards. iPhone, iPad, Android and the web.",
+   "project": "kids",
+   "links": [
+    [
+     "local.html#engines",
+     "About custom apps →"
+    ],
+    [
+     "scaler.html",
+     "Try its Recipe Scaler →"
+    ]
+   ]
+  },
+  {
+   "id": "birdsighted",
+   "k": "apps",
+   "tags": [
+    "My own build",
+    "Game"
+   ],
+   "h2": "Birdsighted",
+   "text": "A detective game for birders. Twelve cases, each one a bird you work out from the clues.",
+   "project": "birdsighted",
+   "gallery": "birdsighted"
+  },
+  {
+   "k": "mainframe",
+   "tags": [
+    "My own build",
+    "COBOL",
+    "Public"
+   ],
+   "num": "2 AI translations of one bank program",
+   "h2": "A banking program, checked in public",
+   "text": "Two different AIs translated the same COBOL interest program. The code, the prompts and every miss are published for anyone to rerun.",
+   "links": [
+    [
+     "https://github.com/stephensjosef-cloud/cobol-behavioral-equivalence",
+     "Open the repo ↗"
+    ]
+   ]
+  },
+  {
+   "latest": "tools",
+   "k": "free"
+  },
+  {
+   "k": "free",
+   "tags": [
+    "Free tool",
+    "Websites"
+   ],
+   "h2": "Website Checkup",
+   "text": "Paste your site's address and get a plain report of what's broken, worst first, and whether a machine can read the facts AI tools need.",
+   "links": [
+    [
+     "checkup.html",
+     "Check your site →"
+    ]
+   ]
+  },
+  {
+   "k": "free",
+   "tags": [
+    "Free tool",
+    "Writing"
+   ],
+   "h2": "Voice Checker",
+   "text": "Paste words written with AI and see which sentences give it away, and why.",
+   "links": [
+    [
+     "voicecheck.html",
+     "Check your words →"
+    ]
+   ]
+  },
+  {
+   "k": "free",
+   "tags": [
+    "Free tool",
+    "Busywork"
+   ],
+   "h2": "Busywork Receipt",
+   "text": "Tap the chores that eat your week and get a receipt for a year of them, with an honest read on which ones could come back and which should stay human.",
+   "links": [
+    [
+     "receipt.html",
+     "Ring it up →"
+    ]
+   ]
+  },
+  {
+   "k": "free mainframe",
+   "tags": [
+    "Free tool",
+    "COBOL"
+   ],
+   "h2": "COBOL Field Decoder",
+   "text": "A free tool for COBOL teams. Paste a packed number and see what it really says.",
+   "links": [
+    [
+     "comp3.html",
+     "Try the decoder →"
+    ]
+   ]
+  },
+  {
+   "group": {
+    "id": "reel-tools",
+    "label": "From my reel engine",
+    "line": "The same rules my reel engine runs on.",
+    "cards": [
+     {
+      "k": "free",
+      "tags": [
+       "Free tool",
+       "Reels"
+      ],
+      "h2": "Reel Shot List",
+      "text": "Pick what you run and what the reel should do. Get the 10 clips to film, how long each lasts, and the order to shoot them in one lap of the room.",
+      "links": [
+       [
+        "shotlist.html",
+        "Plan your reel →"
+       ]
+      ]
+     },
+     {
+      "k": "free",
+      "tags": [
+       "Free tool",
+       "Reels"
+      ],
+      "h2": "Caption Fitter",
+      "text": "Type a caption once. It breaks the lines evenly, splits it into screens, checks it against each app's buttons, times it, and hands you a see-through PNG.",
+      "links": [
+       [
+        "captions.html",
+        "Fit a caption →"
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "shelf": "chucklefits",
+ "next": {
+  "h2": "Yours could be next",
+  "text": "Two weeks, $1,500, and it comes off the build price. Or start with a free 15-minute call.",
+  "buttons": [
+   [
+    "start.html",
+    "Start a Blueprint →"
+   ],
+   [
+    "call.html",
+    "Free 15-minute call"
+   ]
+  ]
+ }
+}

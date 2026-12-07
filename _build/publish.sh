@@ -17,7 +17,8 @@
 # others. On GitHub Pages their old addresses are stubs that forward
 # (_build/tools/moved.py); here each gets two 301 lines, for the .html and
 # the short address, in place of its 200 line. Keep this list and moved.py
-# the same.
+# the same. T-64 (MERGE-1, Dec 7, 2026): Studio folded into Work, so
+# studio.html and the two old product pages go to work.html.
 # Fails loudly if dist/ would be empty or if anything from _build/ lands in it.
 set -eu
 
@@ -60,8 +61,9 @@ while IFS= read -r f; do
   [ -f "dist/$f" ] || continue          # only pages that are published
   case "$f" in
     case-reels.html) to=/work.html ;;
-    studio-birdleague.html) to=/studio.html#birdleague ;;
-    studio-deepcuts.html) to=/studio.html#deepcuts ;;
+    studio-birdleague.html) to=/work.html#birdleague ;;
+    studio-deepcuts.html) to=/work.html#deepcuts ;;
+    studio.html) to=/work.html ;;       # T-64: a browser keeps the "#" part across a 301 with none of its own
     sample-report.html) to=/sample-blueprint.html#report ;;
     *) to= ;;
   esac

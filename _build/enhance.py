@@ -28,8 +28,11 @@ sys.path.insert(0, str(HERE / "tools"))
 import studio as STUDIO   # the Studio page and its build log (T-08)
 import chrome as CHROME   # the tools' shared page parts; the checkup switch (T-20 F2)
 import zoom as ZOOM       # the picture viewer (T-44), the same one the Studio pages use
-# One page per open product with a join list, written by tools/studio.py (T-09).
-STUDIO_PAGES = ("studio.html",) + tuple(slug for slug, _ in STUDIO.product_pages(STUDIO.load()[0]))
+# The pages tools/studio.py writes whole: since T-64 (Dec 7, 2026) work.html alone, the work and the build log on one
+# page (studio.html is a stub that forwards to it, tools/moved.py); product_pages() is empty since T-57.
+STUDIO_PAGES = ("work.html",) + tuple(slug for slug, _ in STUDIO.product_pages(STUDIO.load()[0]))
+# T-64: Local shows the outdoors photo (Josef's upload of Dec 6, 2026, 960 by 1200, no EXIF); Home keeps josef.jpg.
+PHOTO_OUTDOORS = HERE / "assets" / "josef-outdoors.jpg"
 PHOTO = HERE / "assets" / "josef.jpg"   # drop Josef's photo here and rebuild      # Josef's profile URL; until then the footer link is left out
 
 
@@ -302,7 +305,7 @@ def enhance_local():
     t = rep(t, 'href="#dropin" class="ghost"', 'href="call.html" class="ghost"')
     t = rep(t, '>Or come to drop-in hours</a>', '><span>Or grab a free <span style="white-space: nowrap">15-minute</span> call</span></a>')
     if PHOTO.exists():
-        t = rep(t, PHOTO_LOCAL, '<img src="josef.jpg" alt="Josef Stephens" style="aspect-ratio: 4 / 5; width: 100%; max-width: 420px; object-fit: cover; border: 2px solid #16201C; display: block">')
+        t = rep(t, PHOTO_LOCAL, '<img src="josef-outdoors.jpg" alt="Josef Stephens" style="aspect-ratio: 4 / 5; width: 100%; max-width: 420px; object-fit: cover; border: 2px solid #16201C; display: block">')
 
     # Every "start a Blueprint" button goes to the start page.
     for label in ("Start a Blueprint", "Start with a Blueprint"):
@@ -396,15 +399,7 @@ def client(t):
     return t.replace("CLIENT_LONG", CLIENT_LONG).replace("CLIENT_SHORT", CLIENT_SHORT)
 
 
-def add_zoom_work():
-    """T-44 (Nov 23, 2026): work.html's Bird League Then and Now opens big on a tap, with the Studio's own viewer
-    (tools/zoom.py, which tools/studio.py uses for the Studio pages). The picture stands alone: no counter, no arrows."""
-    p = OUT / "work.html"
-    t = p.read_text(encoding="utf-8")
-    imgs = re.findall(r'<img src="bird-league-then-now\.jpg"[^>]*>', t)
-    assert len(imgs) == 1, "work.html: expected one Then and Now picture"
-    t = rep(t, imgs[0], ZOOM.link(imgs[0], "bird-league-then-now.jpg"))
-    p.write_text(ZOOM.page(t), encoding="utf-8")
+# T-64: add_zoom_work() is gone with Work's template; tools/studio.py writes work.html with the viewer in it.
 
 
 def add_pages():
@@ -413,10 +408,10 @@ def add_pages():
         mark = re.search(r"<!-- studio\.py (\S+) (\S+) -->", src.read_text(encoding="utf-8")) if src.exists() else None
         assert mark and mark.group(2) == STUDIO.fingerprint(), \
             f"{f} is older than studio.json or shipped.json: run  cd tools && python3 studio.py ..  first"
-    for f in ("comp3.html", "start.html", "briefing.html", "work.html", "call.html", "shotlist.html", "captions.html", "receipt.html", "scaler.html", "checkup.html", "voicecheck.html", "sample-blueprint.html") + STUDIO_PAGES:   # T-47: the two samples
+    for f in ("comp3.html", "start.html", "briefing.html", "call.html", "shotlist.html", "captions.html", "receipt.html", "scaler.html", "checkup.html", "voicecheck.html", "sample-blueprint.html") + STUDIO_PAGES:   # T-47: the two samples
         (OUT / f).write_text(client((HERE / f).read_text(encoding="utf-8")), encoding="utf-8")
-    add_zoom_work()
     balance_closing_call()
+    shutil.copy(PHOTO_OUTDOORS, OUT / "josef-outdoors.jpg")   # T-64: Local's photo
     if PHOTO.exists():
         shutil.copy(PHOTO, OUT / "josef.jpg")
         shutil.copy(PHOTO.with_name("josef-bw.jpg"), OUT / "josef-bw.jpg")
@@ -534,25 +529,16 @@ def add_free_tools():
     p = OUT / "index.html"
     t = p.read_text(encoding="utf-8")
     t = rep(t, '>The work</a><a href="call.html"',
-            '>The work</a><a href="studio.html" style="color: #3A4252; text-decoration: none">Studio</a>'
-            '<a href="work.html#free" style="color: #3A4252; text-decoration: none">Free tools</a><a href="call.html"')
+            '>The work</a>'
+            '<a href="work.html#free" style="color: #3A4252; text-decoration: none">Free tools</a><a href="call.html"')   # T-64: no Studio link
     p.write_text(t, encoding="utf-8")
 
-    p = OUT / "work.html"
-    t = p.read_text(encoding="utf-8")
-    # While the checkup isn't live, its card comes off the work page (T-20 F2), and so
-    # off the local.html tools section, which is read from these cards.
-    if "checkup.html" not in LINKED_TOOLS:
-        t = rep_re(t, r'\n    <article class="card" data-k="free">(?:(?!</article>).)*?href="checkup\.html".*?</article>\n', '\n')
-    t = rep(t, '\n        <a href="call.html" style="display:inline-flex;align-items:center;min-height:44px;',
-            '\n        <a href="studio.html" style="color:#C9D2CB;text-decoration:none">Studio</a>'
-            '\n        <a href="work.html#free" style="color:#C9D2CB;text-decoration:none">Free tools</a>'
-            '\n        <a href="call.html" style="display:inline-flex;align-items:center;min-height:44px;')
-    p.write_text(t, encoding="utf-8")
+    # T-64: work.html comes whole from tools/studio.py, which leaves a tool's card off while the tool isn't
+    # linked (the checkup, T-20 F2), so off the local.html tools section too; its old header is gone.
 
     p = OUT / "local.html"
     t = p.read_text(encoding="utf-8")
-    t = rep(t, '<a href="work.html">The work</a>', '<a href="work.html">The work</a>\n        <a href="studio.html">Studio</a>\n        <a href="work.html#free">Free tools</a>')
+    t = rep(t, '<a href="work.html">The work</a>', '<a href="work.html">The work</a>\n        <a href="work.html#free">Free tools</a>')   # T-64: no Studio link
     t = rep(t, '<section id="contact"', f"""<!-- ============ FREE TOOLS ============ -->
 <section id="tools" aria-labelledby="tools-h" style="background: #F2EDE1">
   <div style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 7vw, 88px) clamp(16px, 4vw, 48px); display: flex; flex-direction: column; gap: clamp(22px, 3vw, 32px)">
@@ -571,7 +557,7 @@ def add_free_tools():
         p = OUT / f
         t = p.read_text(encoding="utf-8")
         t = nav_pair(t, r'<a href="[a-z]+\.html" style="' + re.escape(style) + r'">' + re.escape(last) + '</a>',
-                      f'<a href="studio.html" style="{style}">Studio</a><a href="work.html#free" style="{style}">Free tools</a>')
+                      f'<a href="work.html#free" style="{style}">Free tools</a>')   # T-64: no Studio link
         p.write_text(t, encoding="utf-8")
 
 
@@ -599,7 +585,7 @@ MENU_JS = ("<script>(function(n){n.classList.add('djm');var b=n.querySelector('.
            "n.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}})"
            "})(document.currentScript.previousElementSibling)</script>")
 DARK_NAV = '<nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:26px 0">'
-MENU_PAGES = ("index.html", "work.html", "call.html", "start.html") + FREE_TOOLS + STUDIO_PAGES + ("sample-blueprint.html",)   # T-47
+MENU_PAGES = ("index.html", "call.html", "start.html") + FREE_TOOLS + STUDIO_PAGES + ("sample-blueprint.html",)   # T-47; T-64: work.html is a STUDIO_PAGE
 
 
 def add_phone_menu():
@@ -639,7 +625,7 @@ def phone_menu(f, t):
 # No word alone on a line (T-20 F5): the same rules tools/chrome.py gives the pages it
 # writes, once on each pipeline page, 404 included.
 WRAP_PAGES = ("index.html", "local.html", "mainframe.html", "comp3.html", "start.html", "briefing.html",
-              "work.html", "call.html", "404.html")
+              "call.html", "404.html")   # T-64: work.html gets the rules from tools/chrome.py
 
 
 def add_wrap():
@@ -943,7 +929,7 @@ def use_hello():
 # Share cards (T-01, Nov 9, 2026). tools/og.py draws them into assets/og/;
 # the tool pages get their tags from tools/chrome.py.
 OG_PAGES = ("index.html", "local.html", "mainframe.html", "comp3.html", "start.html", "briefing.html",
-            "work.html", "call.html")
+            "call.html")   # T-64: work.html gets its tags from tools/chrome.py
 TOOL_PAGES = ("shotlist.html", "captions.html", "receipt.html", "scaler.html", "checkup.html", "voicecheck.html", "sample-blueprint.html") + STUDIO_PAGES   # T-47: the samples get their tags from chrome.py too   # tags from tools/chrome.py
 
 
@@ -978,6 +964,8 @@ def studio_steps(f, t):
     that does must be added here too (README step 4d says so)."""
     assert f in STUDIO_PAGES, f
     t = client(t)                                                 # add_pages()
+    if f in CALL_BOX_PAGES:                                       # add_pages(): balance_closing_call() (T-64: work.html)
+        t = balance(f, t)
     t = phone_menu(f, rep(t, "</head>", MENU_CSS + "</head>"))     # add_phone_menu()
     assert t.count(CHROME.WRAP_CSS) == 1, "wrap rules in " + f    # add_wrap()
     t = contrast(t)[0]                                            # fix_contrast()

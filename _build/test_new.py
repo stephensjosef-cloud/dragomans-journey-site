@@ -1478,8 +1478,10 @@ def s_studio_log():
     label_of = dict({x['id']: x['name'] for x in open_p}, site='dragomansjourney.com')
 
 
-    src = urlopen(BASE + 'studio.html').read().decode('utf-8')
-    check('sitemap lists studio.html', 'https://dragomansjourney.com/studio.html' in urlopen(BASE + 'sitemap.xml').read().decode('utf-8'))
+    src = urlopen(BASE + 'work.html').read().decode('utf-8')   # T-64 (Dec 7, 2026): the log is on work.html; studio.html is a stub
+    _sm = urlopen(BASE + 'sitemap.xml').read().decode('utf-8')
+    check('sitemap lists work.html, not the studio.html stub (T-64)', 'https://dragomansjourney.com/work.html' in _sm
+          and 'https://dragomansjourney.com/studio.html' not in _sm)
     check('studio has no long dash', '—' not in src and '–' not in src)
     built = _re.search(r'id="stats" data-built="(\d{4}-\d\d-\d\d)"', src)
     check('studio numbers strip says its build date', bool(built))
@@ -1613,9 +1615,11 @@ def s_studio_log():
     for w in (390, 1440):
         q = newpage(w); q.goto(BASE + 'index.html'); q.wait_for_timeout(300)
         check(f'home no overflow at {w}', q.evaluate('document.documentElement.scrollWidth - innerWidth') <= 0)
-        # T-59 (NAV-1): Studio is in the one menu, and inline in the bar from 1024 wide.
-        check(f'T-59: home keeps its Studio link at {w}', q.locator('#dj-menu a[href="/studio.html"]').count() == 1
-              and q.locator('.dj-inline a[href="/studio.html"]').is_visible() == (w >= 1024))
+        # T-59 (NAV-1): Studio is in the one menu, and inline in the bar from 1024 wide. T-64: Studio is part of the Work
+        # page, so the menu and the bar link work.html once each and studio.html nowhere.
+        check(f'T-64: home links the Work page, not Studio, at {w}', q.locator('#dj-menu a[href="/work.html"]').count() == 1
+              and q.locator('a[href="/studio.html"], a[href="studio.html"]').count() == 0
+              and q.locator('.dj-inline a[href="/work.html"]').is_visible() == (w >= 1024))
         q.screenshot(path=f'{SHOTS}/t16-home-top-{w}.png')
 
     # T-59 (NAV-1, Dec 1, 2026): Studio is in the one menu on every page, the Mainframe pages too (T-16 kept it off them),
@@ -1624,9 +1628,10 @@ def s_studio_log():
         src = urlopen(BASE + name + '.html').read().decode('utf-8')
         top = _re.search(r'<nav class="dj-nav" aria-label="Main">.*?</nav>', src, _re.S)
         top = top.group(0) if top else ''
-        links = _re.findall(r'<a href="/studio\.html"[^>]*><span class="dj-t">([^<]*)</span>', top)
-        check(f'T-59: {name} menu links Studio', links == ['Studio'], str(links))
-        check(f'T-59: {name} Studio sits before Free tools', -1 < top.find('href="/studio.html"') < top.find('>Free tools</p>'))
+        links = _re.findall(r'<a href="/work\.html"[^>]*><span class="dj-t">([^<]*)</span><span class="dj-d">([^<]*)</span>', top)
+        check(f'T-64: {name} menu has one item for the Work page, its second line under 45 characters', len(links) == 1
+              and links[0][0] == "Things I've built" and len(_html.unescape(links[0][1])) < 45 and 'href="/studio.html"' not in top, str(links))
+        check(f'T-64: {name} the Work page sits before Free tools', -1 < top.find('href="/work.html"') < top.find('>Free tools</p>'))
 
     # enhance.py refuses a studio.html that is older than its JSON.
     tmp = _tmp.mkdtemp()
@@ -1968,9 +1973,10 @@ def s_intent_pass_2():
         mixed = lined_up(q, f'{f_} filter at 1440')
         check(f'N10: the {f_} filter puts cards with and without a figure in one row', len(mixed) == 1, str(mixed))
         q.screenshot(path=f'{SHOTS}/t16-work-{f_}-1440.png', full_page=True)
-    bl = q.locator('#cards .card.feature a.go')
-    check('N11: the Bird League card links "See Bird League →" to studio.html#birdleague (T-57 P2)', bl.count() == 1 and bl.inner_text().strip() == 'See Bird League →'
-          and bl.get_attribute('href') == 'studio.html#birdleague')
+    bl = q.locator('#cards #birdleague')
+    check('N11 (T-64): the Bird League card is on work.html with its pill and join box, and no link to itself',
+          bl.count() == 1 and bl.locator('.pill').count() == 1 and bl.locator('.cjoin').count() == 1
+          and bl.locator('a.go').count() == 0 and 'See Bird League' not in bl.inner_text())
     check('N11: "More about how I work" is gone', 'More about how I work' not in site['work'])
     check('N12: the cooking app card says "iPhone, iPad, Android and the web."', 'iPhone, iPad, Android and the web.</p>' in site['work']
           and 'iPhone, iPad and Android.</p>' not in site['work'])
@@ -2411,7 +2417,7 @@ def s_t_18():
     # one action button and "Menu"; "Menu" opens the same full-screen panel everywhere, in the same order.
     NAV_WANT = [['/local.html', 'The Local route'], ['/sample-blueprint.html', 'A sample Blueprint'], ['/start.html', 'Start a Blueprint'],
                 ['/call.html', 'Free 15-minute call'], ['/mainframe.html', 'The Mainframe route'], ['/comp3.html', 'COBOL Field Decoder'],
-                ['/briefing.html', 'Request a briefing'], ['/work.html', "Things I've built"], ['/studio.html', 'Studio'],
+                ['/briefing.html', 'Request a briefing'], ['/work.html', "Things I've built"],   # T-64: Studio folded into the Work page
                 ['/receipt.html', 'Busywork Receipt'], ['/captions.html', 'Caption Fitter'], ['/scaler.html', 'Recipe Scaler'],
                 ['/shotlist.html', 'Reel Shot List'], ['/checkup.html', 'Website Checkup'], ['/voicecheck.html', 'Voice Checker'],
                 ['mailto:hello@dragomansjourney.com', 'hello@dragomansjourney.com'], ['tel:+17073948719', '707-394-8719']]
@@ -2462,14 +2468,14 @@ def s_t_18():
     for n in ('index', 'local', 'work', 'comp3'):
         q = newpage(1440); q.goto(BASE + n + '.html'); q.wait_for_timeout(300)
         inline = q.locator('.dj-bar .dj-inline a').evaluate_all('es => es.filter(a => a.getBoundingClientRect().width > 0).map(a => [a.getAttribute("href"), a.textContent.trim()])')
-        check(f'T-59 A3: {n} at 1440: Local, Mainframe, The work and Studio inline, and "Menu" still there',
-              inline == [['/local.html', 'Local'], ['/mainframe.html', 'Mainframe'], ['/work.html', 'The work'], ['/studio.html', 'Studio']]
+        check(f'T-59 A3: {n} at 1440: Local, Mainframe and The work inline (T-64: no Studio), and "Menu" still there',
+              inline == [['/local.html', 'Local'], ['/mainframe.html', 'Mainframe'], ['/work.html', 'The work']]
               and q.locator('.dj-bar .dj-menubtn').is_visible(), str(inline))
         q.locator('.dj-bar .dj-menubtn').click(); q.wait_for_timeout(80)
         check(f'T-59 A4: {n} at 1440: the menu opens as a panel under the bar', q.evaluate(
               "(() => { const p = document.getElementById('dj-menu').getBoundingClientRect(), b = document.querySelector('.dj-bar .dj-row').getBoundingClientRect(); return p.top >= b.bottom - 1 })()"))
-        q.locator('#dj-menu a[href="/studio.html"]').click(); q.wait_for_timeout(300)
-        check(f'T-59 A4: {n}: a link inside the menu goes there', q.url.endswith('/studio.html'))
+        q.locator('#dj-menu a[href="/receipt.html"]').click(); q.wait_for_timeout(300)   # T-64: Studio's item is gone
+        check(f'T-59 A4: {n}: a link inside the menu goes there', q.url.endswith('/receipt.html'))
     for n in ('local', 'index'):
         # Without JavaScript nothing adds dj-js, so the menu's links show as a plain list under the bar.
         src_ = urlopen(BASE + n + '.html').read().decode('utf-8')
@@ -6002,6 +6008,7 @@ T33_R11_OLD_TABS = ['All', 'Nonprofits', 'Banking', 'My own builds', 'Free tools
 # Work's cards by their headings, in R12's order, with their tags.
 T33_CARDS = [('A 40-reel series on one engine.', ['Client', 'Reels']),
              ('Bird League', ['My own build', 'App']),
+             ('Deepcuts', []),   # T-64: Deepcuts' card, right after Bird League, no tags
              ('A seasonal cooking app for teachers', ['Client', 'App', 'In progress']),
              ('Birdsighted', ['My own build', 'Game']),
              ('A banking program, checked in public', ['My own build', 'COBOL', 'Public']),
@@ -6010,12 +6017,12 @@ T33_CARDS = [('A 40-reel series on one engine.', ['Client', 'Reels']),
              ('Reel Shot List', ['Free tool', 'Reels']),
              ('Caption Fitter', ['Free tool', 'Reels'])]
 T33_TABS_SHOW = {'All': [c for c, _t in T33_CARDS],
-                 'Apps': ['Bird League', 'A seasonal cooking app for teachers', 'Birdsighted'],
+                 'Apps': ['Bird League', 'Deepcuts', 'A seasonal cooking app for teachers', 'Birdsighted'],   # T-64: Deepcuts
                  'Video': ['A 40-reel series on one engine.'],
                  'Mainframe': ['A banking program, checked in public', 'COBOL Field Decoder'],
                  'Free tools': ['Busywork Receipt', 'COBOL Field Decoder', 'Reel Shot List', 'Caption Fitter']}
-T33_R13 = ('Birdsighted', 'A detective game for birders. Twelve cases, each one a bird you work out from the clues.', 'See it on Studio →',
-           'studio.html#birdsighted')
+T33_R13 = ('Birdsighted', 'A detective game for birders. Twelve cases, each one a bird you work out from the clues.')   # T-64: its link to
+# Studio ('See it on Studio →', studio.html#birdsighted) is gone: the pictures and the Latest line are on the card itself
 T33_R14_KEEP = ("I taught myself to build software with AI. Bird League, a competitive birding app, went from zero lines of code to real "
                 "users and an App Store submission.")
 T33_R14 = "This year a Sonoma County children's nonprofit became my first client. On my own time I've built a birding league, an indie game matchmaker and a detective game for birders."
@@ -6399,9 +6406,9 @@ def _t33_checks(TB):
     check('T-33 R21: the kids\' app card links its recipe scaler, under "About custom apps →"',
           kid['links'] == [['local.html#engines', 'About custom apps →'], [T33_R21[1], T33_R21[0]]], str(kid['links']))
     bs = next((c_ for c_ in W['cards'] if c_['h'] == 'Birdsighted'), None)
-    check('T-33 R13: the Birdsighted card: tags, heading, line and link, no number and no picture',
-          bs and bs['tags'] == ['My own build', 'Game'] and bs['links'] == [[T33_R13[3], T33_R13[2]]]
-          and t33_ws(bs['text']) == t33_ws('My own build Game ' + ' '.join(T33_R13[:3])), str(bs))
+    check('T-33 R13 (T-64): the Birdsighted card: tags, heading and line, no link to itself (its pictures follow)',
+          bs and bs['tags'] == ['My own build', 'Game'] and bs['links'] == []
+          and t33_ws(bs['text']).startswith(t33_ws('My own build Game ' + ' '.join(T33_R13[:2]))), str(bs))
     n_img = q.evaluate('() => { const c = [...document.querySelectorAll("#cards .card")].find(c => c.querySelector("h2").textContent.trim() == "Birdsighted"); '
                        'return [c.querySelectorAll("img").length, c.querySelectorAll(".num").length, c.className] }')
     check('T-33 R13: the Birdsighted card has no picture and no number, and is a card like Bird League\'s', n_img[:2] == [0, 0] and 'card' in n_img[2].split(), str(n_img))
