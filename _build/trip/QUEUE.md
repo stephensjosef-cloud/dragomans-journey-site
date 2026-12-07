@@ -336,6 +336,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-65 · HEADER-360: the header stays on one row up to 374 px · READY
+
+**Why:** at 360 to 374 px the header wraps to two rows on every page with a "Free call" button; T-64b's narrow rule stopped at 359.98 px.
+
+**Done when:** every page's header is one row at 320, 360, 375 and 390 px with the real fonts, no sideways scroll, and nothing else on any page changed.
+
+**Receipt:**
+
+---
+
 ## T-64 · Work and Studio, one page · DONE (build)
 
 **Why:** Josef, Dec 6: "Studio and the work are essentially the same thing though, right? Studio just has the live scoreboard, which is amazing. They need to be combined, enhanced". And: use his new photo "instead of having the same one twice" (Home and Local both show josef.jpg today). The merged page is where his Jan 5 "open for business" post sends strangers, so it reads buyer-first: proof that is visibly alive. Enhanced means each piece of work shows its own newest ships from the build log, which neither page can do today. Nothing is cut: every card, picture, tool, log line, filter, holiday note, join box, shop item and the Bird League launch switch survives, each in one place. When a call is close, favor the stranger who skims the first two screens on a phone, then the one place each word lives.
