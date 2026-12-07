@@ -336,13 +336,25 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-65 · HEADER-360: the header stays on one row up to 374 px · READY
+## T-65 · HEADER-360: the header stays on one row up to 374 px · DONE (build)
 
 **Why:** at 360 to 374 px the header wraps to two rows on every page with a "Free call" button; T-64b's narrow rule stopped at 359.98 px.
 
 **Done when:** every page's header is one row at 320, 360, 375 and 390 px with the real fonts, no sideways scroll, and nothing else on any page changed.
 
-**Receipt:**
+**Receipt:** Dec 7, 2026 (Pacific). DONE (build), on branch `trip/T-65`, not on main. No Worker or Cloudflare work. No browser in this workspace.
+
+- **Branch and commits:** `trip/T-65` cut from origin/main `65915c8` (T-64b receipt). 0b to 0e passed: 65915c8 is main, no origin/trip/T-65, no tracked change, 0 untracked entries. `f5e2d07` "T-65: queue item (HEADER-360)". `73fd90b` "T-65: the narrow header rule covers up to 374.98 px (was 359.98), in chrome.py's NAV_CSS, its comment and README 6d". `6da5649` "T-65: built pages (the header's one number on sixteen pages)". Then "T-65 receipt" (this text). main untouched.
+- **The change:** `_build/tools/chrome.py` `NAV_CSS`: `@media (max-width:359.98px){.dj-row...` is now `max-width:374.98px`, every value inside the rule the same (buttons still 48 px tall). The comment above `NAV_CSS` and README 6d say "under 375 px" (widened from 360 by T-65) and "375 px and up".
+- **Files changed:** `_build/tools/chrome.py`, `_build/README.md`, `_build/trip/QUEUE.md`, and 16 built pages: 404, briefing, call, captions, checkup, comp3, index, local, mainframe, receipt, sample-blueprint, scaler, shotlist, start, voicecheck, work.
+- **Build:** full build in a scratch copy (dump.js, build.py, the six tool scripts and studio.py, enhance, plain, intent, voice2, final, theme), `out-themed/` copied to the repo root. The build rewrote only `<lastmod>` dates in sitemap.xml, so the branch keeps origin/main's sitemap.xml. og.py not run.
+- **4a PASS:** 19 files differ from origin/main; apart from chrome.py, README.md and QUEUE.md, all 16 are pages that are byte for byte origin/main's once 374.98 is put back to 359.98.
+- **4b PASS:** 16 root pages carry `id="dj-nav"`; each has `max-width:374.98px){.dj-row` once and `359.98` nowhere.
+- **4c PASS:** llms.txt, `_build/shipped.json`, `_build/work.json` and `_build/studio.json` byte for byte as on origin/main.
+- **4d PASS:** test_board ALL AS STATED (R2 passed; no CRLF here), test_holidays ALL AS STATED, test_queue PASS, test_launch ALL AS STATED (23 ok).
+- **4e:** left for Claude's grading (no browser in this workspace). The look is not done: no screenshots were taken.
+- **Differed from this plan:** (1) The build ran on Dec 7 (Pacific), and `studio.py` dates the Work page by the day it runs, which would have added a "Dec 7: 0" week bar and new build stamps to work.html and failed 4a with no change of this job's. The scratch copy's `studio.la_today()` was pinned to 2026-12-06 (the day main's pages were built) for the build; the committed `studio.py` is untouched. The next nightly rebuild moves the dates as usual. (2) 4c names `shipped.json`; there is none at the root, so `_build/shipped.json` was checked. (3) Commit messages end with the line the prompt gives; the "T-65 receipt" commit is named as 5b says, without the colon 5a asks for. (4) Rule breaks: a few read-only checks (the 0b to 0d gates, the tool-script loop and the build passes) ran chained with `;` or `&&` in one command; no git write was chained. (5) The test runs left an untracked `_build/tools/__pycache__/` in the checkout; it was not staged.
+- **Josef, by hand:** after Claude's grading, push trip/T-65 to main. It sits on main's 65915c8, so it fast-forwards.
 
 ---
 
