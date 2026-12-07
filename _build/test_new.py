@@ -6007,9 +6007,9 @@ T33_R11_TABS = ['All', 'Apps', 'Video', 'Mainframe', 'Free tools']
 T33_R11_OLD_TABS = ['All', 'Nonprofits', 'Banking', 'My own builds', 'Free tools']
 # Work's cards by their headings, in R12's order, with their tags.
 T33_CARDS = [('A 40-reel series on one engine.', ['Client', 'Reels']),
+             ('A seasonal cooking app for teachers', ['Client', 'App', 'In progress']),   # T-64b F2: client work first
              ('Bird League', ['My own build', 'App']),
-             ('Deepcuts', []),   # T-64: Deepcuts' card, right after Bird League, no tags
-             ('A seasonal cooking app for teachers', ['Client', 'App', 'In progress']),
+             ('Deepcuts', ['My own build', 'App']),   # T-64: Deepcuts' card, right after Bird League; T-64b F3: Bird League's two tags
              ('Birdsighted', ['My own build', 'Game']),
              ('A banking program, checked in public', ['My own build', 'COBOL', 'Public']),
              ('Busywork Receipt', ['Free tool', 'Busywork']),   # T-60: Title Case names
@@ -6017,7 +6017,7 @@ T33_CARDS = [('A 40-reel series on one engine.', ['Client', 'Reels']),
              ('Reel Shot List', ['Free tool', 'Reels']),
              ('Caption Fitter', ['Free tool', 'Reels'])]
 T33_TABS_SHOW = {'All': [c for c, _t in T33_CARDS],
-                 'Apps': ['Bird League', 'Deepcuts', 'A seasonal cooking app for teachers', 'Birdsighted'],   # T-64: Deepcuts
+                 'Apps': ['A seasonal cooking app for teachers', 'Bird League', 'Deepcuts', 'Birdsighted'],   # T-64: Deepcuts; T-64b F2 order
                  'Video': ['A 40-reel series on one engine.'],
                  'Mainframe': ['A banking program, checked in public', 'COBOL Field Decoder'],
                  'Free tools': ['Busywork Receipt', 'COBOL Field Decoder', 'Reel Shot List', 'Caption Fitter']}

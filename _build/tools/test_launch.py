@@ -93,7 +93,9 @@ check("on: same tab", "target=" not in on_card)
 check("on: only the pill, the sentence and the join box differ",
       off_top.replace("In testing on iPhone and Android", "On the App Store for iPhone")
       .replace("has real players in testing", "is out on the App Store") == on_top
-      and off_card.split("</div>\n      </div>", 1)[1] == on_card.split("</div>\n      </div>", 1)[1])
+      # T-64b F4: the join box is last, under the pictures, so the pictures are what lies between the words and it
+      and off_card.split("</div>\n      </div>", 1)[1].split('<div class="cjoin">')[0]
+      == on_card.split("</div>\n      </div>", 1)[1].split('<div class="cjoin">')[0])
 check("the pictures stay with the switch either way", off_card.count("<img") == on_card.count("<img") > 0)
 bad_data = copy.deepcopy(data)
 for p in bad_data["products"]:

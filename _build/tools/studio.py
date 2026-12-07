@@ -80,6 +80,7 @@ import datetime
 import hashlib
 import html
 import json
+import math
 import pathlib
 import sys
 from urllib.parse import quote
@@ -721,8 +722,8 @@ def plain_card(c, studio, latest, work, today, ind="    "):
 
 def app_card(c, studio, latest, work, today):
     """T-64: an app's card across the whole row: Work's words (or, for an app Work had no card for, its studio.json
-    product's name and "what"), the product's status pill and join box (or the App Store link once launched), the
-    Latest line, then the app's pictures from studio.json's gallery, the viewer stepping through them together."""
+    product's name and "what"), the product's status pill, the Latest line, then the app's pictures from studio.json's
+    gallery, the viewer stepping through them together, and last the join box (or the App Store link once launched)."""
     p = by_id(studio).get(c.get("product"))
     if p is not None:
         assert p.get("gate") is None, f'work.json: {c.get("id")} shows the gated product {p["id"]}'
@@ -740,11 +741,13 @@ def app_card(c, studio, latest, work, today):
         join = '\n      <div class="cjoin">' + store_link(p) + '</div>'
     elif p is not None and p.get("list"):
         join = '\n      <div class="cjoin">' + "".join(join_button(p)) + '</div>'
+    # T-64b F4 (Dec 6, 2026): the join box (or the App Store link) comes last, under the pictures: a buyer reads
+    # the work first; the sign-ups are for the app's fans.
     out = (f'    <article class="card wide"{attrs}>\n      <div class="ctop">\n      <div class="ctext">\n'
-           + "\n".join(text) + '\n      </div>' + join + '\n      </div>')
+           + "\n".join(text) + '\n      </div>\n      </div>')
     if c.get("gallery"):
         out += app_groups(gallery_app(studio, c["gallery"]))
-    return out + '\n    </article>'
+    return out + join + '\n    </article>'
 
 
 def gallery_app(studio, gid):
@@ -795,7 +798,14 @@ def build(studio, shipped, today, holidays=(), work=None):
     assert rows, "shipped.json: nothing to show in the last 120 days"
     n, since = count_since(rows, today)
     latest = latest_rows(rows)
-    front = rows[0]
+    # T-64b F1 (Dec 6, 2026): the scoreboard's newest line is the newest line of a project this page shows as work
+    # (a card's "project", or the free tools' {"latest": id} line), never a shirt or an album line: the first news a
+    # business owner reads is work. The full log below is unchanged. None showing: no newest line.
+    work_projects = {c.get("project") for c in work["cards"]} | {c.get("latest") for c in work["cards"]}
+    work_projects.discard(None)
+    front = next((r for r in rows if r["project"] in work_projects), None)
+    newest = (f'\n    <p class="newest"><time class="mono" datetime="{front["date"]}">{short_date(front["day"], today)}</time> '
+              f'<span>{t(front["line"])}</span></p>') if front else ""
     board = ('\n  <div class="board">'
              f'\n    <div class="stats" id="stats" data-built="{today.isoformat()}">'
              # T-48 E8 (Nov 24, 2026): "since" names the strip's first date, the Monday of the oldest line's week,
@@ -803,8 +813,7 @@ def build(studio, shipped, today, holidays=(), work=None):
              f'\n      <p><strong>{n}</strong> {"thing" if n == 1 else "things"} finished since {since}</p>'
              '\n    </div>'
              f'{strip_svg(rows, today)}'
-             f'\n    <p class="newest"><time class="mono" datetime="{front["date"]}">{short_date(front["day"], today)}</time> '
-             f'<span>{t(front["line"])}</span></p>'
+             f'{newest}'
              f'\n    <p class="tolog"><a class="go" href="#shipped">{t(work["scoreboard_link"])}</a></p>'
              '\n  </div>')
     btns = "\n".join(f'    <button type="button" class="filt" aria-pressed="{"true" if i == 0 else "false"}" data-f="{a(k)}">{t(w)}</button>'
@@ -901,9 +910,12 @@ def app_groups(app):
         # T-34: Now in the accent; any other label but Then ("One case, start to finish") is "case", smaller
         lab = "label now" if grp["label"] == "Now" else "label" if grp["label"] == "Then" else "label case"
         name = f'{app["name"]}, {grp["label"].lower()}'
+        # T-64b F7: --r, the widest picture's width over its height, so on phones the row's height leaves at least
+        # 40 px of the next picture showing (GALLERY_CSS)
+        r = max(w / h for w, h in (jpeg_size(GALLERY_DIR / it["file"]) for it in grp["items"]))
         out.append(f'\n      <div class="ggroup">'
                    f'\n        <div class="ghead"><p class="{lab}">{t(grp["label"])}</p>{cap}</div>'
-                   f'\n        <div class="grow" role="region" tabindex="0" aria-label="{a(name)}">')
+                   f'\n        <div class="grow" role="region" tabindex="0" aria-label="{a(name)}" style="--r:{math.ceil(r * 10000) / 10000}">')
         for n, it in enumerate(grp["items"], 1):
             f = GALLERY_DIR / it["file"]
             assert f.is_file(), f"studio.json gallery: {it['file']} is not in assets/gallery"
@@ -925,30 +937,33 @@ def app_groups(app):
 # image in a row gets that same height and keeps its own shape (the spreadsheet and the
 # Figma photo come out wider). Border and radius as the Bird League card's image. The
 # row's focus ring is the page's standard one (chrome.py), since it's a tab stop too.
-# Under 800 px a row runs on to the screen's right edge, the page gutter (chrome.py's .wrap)
-# becoming padding inside it, so the next image shows at the edge and the last one still ends
-# on the section's edge when the row is scrolled to its end.
+# T-64b F7 (Dec 6, 2026): under 800 px a row stays inside the card's padding on both sides and
+# snaps one picture at a time; its height is held down (--r, the row's widest picture, and the
+# row's own width, 100cqw) so at least 40 px of the next picture always shows at its right
+# edge, and STRIP_SCRIPT's arrow ("Next picture") shows while there is more to the right.
+# 8 px of padding on the right keeps the last picture's zoom tap area (zoom.py) in the row.
 GALLERY_CSS = r"""
-.ggroup{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ggroup{position:relative;display:flex;flex-direction:column;gap:10px;min-width:0}
 .ghead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:6px 0 10px}
 .ghead .label{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(34px,3.6vw,48px);line-height:1;letter-spacing:-0.01em;color:#16201C;margin:0}
 .ghead .label.now{color:#A93F17}
 .ghead .label.case{font-size:clamp(24px,2.4vw,30px)}
 .ghead .gcap{margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.06em;color:#5A635D}
 .grow{--h:calc(197px * 1349 / 660 + 3px);display:flex;align-items:flex-start;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
-.grow figure{flex:none;margin:0;display:flex;flex-direction:column;gap:8px;scroll-snap-align:start}
+.grow figure{flex:none;margin:0;display:flex;flex-direction:column;gap:8px;scroll-snap-align:start;scroll-snap-stop:always}
 .grow img{display:block;height:var(--h);width:auto;max-width:none;border:1.5px solid #CFC6B2;border-radius:2px;background:#F4EFE6}
 .grow figcaption{contain:inline-size;font-size:14px;line-height:1.4;color:#3B4540}
 .dj .grow:focus-visible{outline:3px solid #E8592B;outline-offset:3px}
-@media (max-width:799px){.grow{margin-right:calc(-1 * clamp(16px,4vw,48px));padding-right:clamp(16px,4vw,48px)}}
+@media (max-width:799px){.ggroup{container-type:inline-size}.grow{padding-right:8px}
+.grow img{height:min(var(--h),calc((100cqw - 55px) / var(--r) + 3px))}}
 @media (min-width:800px){.grow{--h:calc(217px * 1349 / 660 + 3px);flex-wrap:wrap;overflow:visible;gap:18px 10px;padding-bottom:0}}
 """
 
 # T-64 (Dec 7, 2026): Work's own card rules, as work.html's template had them (the filter buttons, the grid that
 # stretches the last row, the cards, the tags, the big figure, the reel engine's group), and the merged page's new
-# pieces: an app card across the whole row (.card.wide), its words beside its join box from 900 px (.ctop, as
-# Studio's app blocks laid them out), its pictures running to the card's edge on phones, the Latest line, and the
-# full-row Latest line among the free tools (.lrow).
+# pieces: an app card across the whole row (.card.wide), its words (.ctop), its pictures, then its join box last
+# (.cjoin, T-64b F4), the Latest line, and the full-row Latest line among the free tools (.lrow). T-64b F7: the
+# pictures stay inside the card's padding (GALLERY_CSS).
 WORK_CSS = r"""
 .filt{font:inherit;cursor:pointer;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #B9B09C;background:transparent;color:#16201C;font-size:15px;font-weight:600}
 .filt:hover{border-color:#16201C}
@@ -973,10 +988,6 @@ WORK_CSS = r"""
 .ctop{display:flex;flex-direction:column;gap:20px}
 .ctext{display:flex;flex-direction:column;gap:12px;max-width:34em}
 .cjoin a.go{display:inline-flex;align-items:center;min-height:44px}
-@media (min-width:900px){.ctop{flex-direction:row;align-items:flex-start;gap:48px}
-.ctext{flex:0 1 34em}
-.cjoin{flex:1 1 0;min-width:0}}
-@media (max-width:799px){.card .grow{margin-right:calc(-1 * clamp(22px,2.6vw,30px));padding-right:clamp(22px,2.6vw,30px)}}
 .latest strong{font-weight:700;color:#16201C}
 .grid>.lrow{flex:1 1 100%;margin:0;font-size:16px;color:#3B4540}
 .board{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
@@ -1012,13 +1023,15 @@ WORK_SCRIPT = r"""
 """
 
 # Work's hero band (work.html's template, its kicker and line gone since T-38/T-46): the headline alone.
-WORK_HERO = """    <div style="padding:clamp(28px,5vw,64px) 0 clamp(44px,6vw,80px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:24px 64px;align-items:end">
+# T-64b F11 (Dec 6, 2026): no padding under the headline and 26 px over the scoreboard, the column's own gap, so the
+# space from the headline to the scoreboard is never larger than the space from the scoreboard to the filter buttons.
+WORK_HERO = """    <div style="padding:clamp(28px,5vw,64px) 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:24px 64px;align-items:end">
       <div style="display:flex;flex-direction:column;gap:16px">
         <h1 class="big" style="font-size:clamp(56px,8vw,112px)">{h1}</h1>
       </div>
     </div>
 """
-WORK_MAIN = "padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(64px,8vw,112px);display:flex;flex-direction:column;gap:26px"
+WORK_MAIN = "padding-top:26px;padding-bottom:clamp(64px,8vw,112px);display:flex;flex-direction:column;gap:26px"
 
 # T-30 (Nov 18, 2026): a card that spans its whole row (.prod.wide; today Free tools and
 # ChuckleFits from 800 px) keeps its description line at most 34em wide, the measure of the
@@ -1071,18 +1084,18 @@ def shelf(p):
             f'\n          <ul>{"".join(items)}\n          </ul>\n        </div>')
 
 
-# Phones (under 800 px): one row that scrolls sideways inside the card, snapping at each
-# product's start, and running on into the card's right padding so the next product shows at
-# the edge; scrolled to its end, the last one ends on the card's content edge. Each product is
+# Phones (under 800 px): one row that scrolls sideways inside the card's padding on both sides
+# (T-64b F7), snapping one product at a time, with STRIP_SCRIPT's arrow ("Next shirt") while
+# there is more to the right. Each product is
 # sized from the screen width so about 1.6 show under 480 px and 2.6 from 480 px: the next one
 # is always cut partway, never hidden and never almost whole. 6 px of room
 # round the list keeps the links' focus rings in view. From 800 px three across, from 1200 px
 # six. Photo border and radius as the card images; name in the page's sans at 700, kind and
 # price smaller in #5A635D. The row is a tab stop with the page's standard focus ring.
 SHELF_CSS = r"""
-.shelf{margin:-6px calc(-1 * clamp(22px,2.6vw,30px)) 0 -6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:6px;scrollbar-width:thin}
-.shelf ul{list-style:none;margin:0;display:flex;gap:12px;width:max-content;padding:6px clamp(22px,2.6vw,30px) 10px 6px}
-.shelf li{flex:none;width:calc((100vw - 2 * clamp(16px,4vw,48px) - 37px) / 1.6);margin:0;scroll-snap-align:start}
+.shelf{margin:-6px 0 0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:6px;scrollbar-width:thin}
+.shelf ul{list-style:none;margin:0;display:flex;gap:12px;width:max-content;padding:6px 6px 10px}
+.shelf li{flex:none;width:calc((100vw - 2 * clamp(16px,4vw,48px) - 37px) / 1.6);margin:0;scroll-snap-align:start;scroll-snap-stop:always}
 @media (min-width:480px){.shelf li{width:calc((100vw - 2 * clamp(16px,4vw,48px) - 49px) / 2.6)}}
 .shelf a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:#16201C}
 .shelf img{display:block;width:100%;height:auto;margin-bottom:8px;border:1.5px solid #CFC6B2;border-radius:2px;background:#F4EFE6}
@@ -1094,6 +1107,43 @@ SHELF_CSS = r"""
 .shelf ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px;width:auto;padding:6px}
 .shelf li{width:auto}}
 @media (min-width:1200px){.shelf ul{grid-template-columns:repeat(6,minmax(0,1fr))}}
+"""
+
+# T-64b F7 (Dec 6, 2026): a swipe strip shows that it scrolls without words. While a row of pictures (.grow) or the
+# shelf (.shelf) has more to its right, a small arrow sits on its right edge over the next item's visible part: a
+# 44 px button, labelled "Next picture" or "Next shirt", that scrolls one item on. It is made by the script, so with
+# scripts off there is no arrow and the row scrolls as before. Colors as the zoom mark's (zoom.py).
+STRIP_CSS = r"""
+.snh{position:relative}
+.snx{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:0;border:0;background:transparent;color:#16201C;cursor:pointer}
+.snx span{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#FBF8F1;border:1px solid #CFC6B2}
+.snx svg{display:block}
+.snx:hover span{border-color:#16201C}
+"""
+STRIP_SCRIPT = r"""
+(function(){
+var D=document,RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function arm(strip,label,sel){
+  var host=strip.parentNode,b=D.createElement('button');
+  host.classList.add('snh');
+  b.type='button';b.className='snx';b.hidden=true;b.setAttribute('aria-label',label);
+  b.innerHTML='<span aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  host.appendChild(b);
+  function items(){return strip.querySelectorAll(sel)}
+  function place(){var f=items()[0],i=f&&f.querySelector('img');if(!i)return;var h=host.getBoundingClientRect(),s=strip.getBoundingClientRect(),r=i.getBoundingClientRect();
+    b.style.top=Math.round(r.top-h.top+r.height/2-22)+'px';b.style.right=Math.round(h.right-s.right)+'px'}
+  function upd(){var more=strip.scrollWidth-strip.clientWidth-strip.scrollLeft>4;
+    if(!more&&D.activeElement===b)strip.focus();b.hidden=!more;if(more)place()}
+  b.addEventListener('click',function(){var s=strip.getBoundingClientRect(),pad=parseFloat(getComputedStyle(strip).scrollPaddingLeft)||0,k=items();
+    for(var j=0;j<k.length;j++){var d=k[j].getBoundingClientRect().left-s.left-pad;if(d>4){strip.scrollBy({left:d,behavior:RM?'auto':'smooth'});return}}});
+  strip.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',upd);
+  window.addEventListener('load',upd);
+  upd();
+}
+D.querySelectorAll('.grow').forEach(function(s){arm(s,'Next picture',':scope > figure')});
+D.querySelectorAll('.shelf').forEach(function(s){arm(s,'Next shirt','li')});
+})();
 """
 
 
@@ -1126,9 +1176,9 @@ def main(out_dir):
           description=a(work["description"]), og_description=a(work["og_description"]),
           kicker="", h1=work["h1"], lede="",
           hero=WORK_HERO.format(h1=work["h1"]), main_style=WORK_MAIN,
-          css=CSS + WORK_CSS + marks_css(shown) + note_css + GALLERY_CSS + WIDE_CSS + SHELF_CSS + zoom.CSS,
+          css=CSS + WORK_CSS + marks_css(shown) + note_css + GALLERY_CSS + WIDE_CSS + SHELF_CSS + STRIP_CSS + zoom.CSS,
           body=stamp + body,
-          script=WORK_SCRIPT + SCRIPT + zoom.SCRIPT, more="")
+          script=WORK_SCRIPT + SCRIPT + STRIP_SCRIPT + zoom.SCRIPT, more="")
 
 
 if __name__ == "__main__":

@@ -5,8 +5,10 @@ product page's picture) and enhance.py (the Bird League Then and Now on work.htm
 Studio pages through studio.py, so it carries the viewer too.
 
 - link(img, href, group): the picture wrapped in a link to its own file, with the zoom mark (a magnifier, no words)
-  on its bottom right corner, mostly outside the picture (T-44: no corner is empty in every screenshot; this one
-  reaches about 8px in, under the tab bars' labels). With scripts off a tap opens the file and the browser's back returns. Pictures with the
+  in its bottom right corner (T-44). T-64b F6 (Dec 6, 2026): the mark's tap area is 44 by 44 px, centered on the
+  24 px mark, part of the link; the mark sits 2 px in from the corner so that area ends 8 px past the picture's
+  bottom and right edges, inside the 8 px gap above the caption and the gap to the next picture, never over the
+  caption. With scripts off a tap opens the file and the browser's back returns. Pictures with the
   same group (one app's gallery block) are stepped through together; a picture with no group stands alone (no
   counter, no arrows).
 - CSS: the link, the mark (written in the old palette, so theme.py maps it by role like every light-page color) and
@@ -43,7 +45,8 @@ def link(img, href, group=None):
 
 CSS = r"""
 a.zm{position:relative;display:block;cursor:zoom-in;color:inherit;-webkit-tap-highlight-color:transparent}
-.zm-i{position:absolute;right:-8px;bottom:-8px;z-index:1;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#FBF8F1;color:#16201C;border:1px solid #CFC6B2;opacity:.9;pointer-events:none}
+.zm-i{position:absolute;right:2px;bottom:2px;z-index:1;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#FBF8F1;color:#16201C;border:1px solid #CFC6B2;opacity:.9}
+.zm-i::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px}
 .zm-i svg{display:block}
 a.zm:hover .zm-i{opacity:1}
 .dj a.zm:focus-visible{outline:3px solid #E8592B;outline-offset:3px}

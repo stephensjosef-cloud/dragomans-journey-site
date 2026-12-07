@@ -44,8 +44,31 @@
     "4 minutes."
    ],
    "h2": "One engine for a planned 40-reel series.",
-   "text": "A children's nonprofit used to spend an evening editing each class. Now the clips and the recipe card go through an engine that finds the action and cuts the dead time. I choose the cuts, it captions every step in her style, and every mistake she has caught becomes a rule it checks on every reel after. Nothing posts until she says yes.",
+   "text": "A children's nonprofit used to edit each class's video by hand. Now the clips and the recipe card go through an engine that finds the action and cuts the dead time. I choose the cuts, it captions every step in her style, and every mistake she has caught becomes a rule it checks on every reel after. Nothing posts until she says yes.",
    "project": "reels"
+  },
+  {
+   "k": "apps",
+   "also": "free",
+   "tags": [
+    "Client",
+    "App",
+    "In progress"
+   ],
+   "num": "Their recipe cards, now an app.",
+   "h2": "A seasonal cooking app for teachers",
+   "text": "The program's own recipes, for teachers to cook from in class, with a grocery list that scales to the class and pages that print like their own cards. iPhone, iPad, Android and the web.",
+   "project": "kids",
+   "links": [
+    [
+     "local.html#engines",
+     "About custom apps →"
+    ],
+    [
+     "scaler.html",
+     "Try its Recipe Scaler →"
+    ]
+   ]
   },
   {
    "id": "birdleague",
@@ -67,32 +90,13 @@
   {
    "id": "deepcuts",
    "k": "apps",
+   "tags": [
+    "My own build",
+    "App"
+   ],
    "product": "deepcuts",
    "project": "deepcuts",
    "gallery": "deepcuts"
-  },
-  {
-   "k": "apps",
-   "also": "free",
-   "tags": [
-    "Client",
-    "App",
-    "In progress"
-   ],
-   "num": "Their recipe cards, now an app.",
-   "h2": "A seasonal cooking app for teachers",
-   "text": "The program's own recipes, in an app teachers cook from in class, with a grocery list that scales to the class and pages that print like their own cards. iPhone, iPad, Android and the web.",
-   "project": "kids",
-   "links": [
-    [
-     "local.html#engines",
-     "About custom apps →"
-    ],
-    [
-     "scaler.html",
-     "Try its Recipe Scaler →"
-    ]
-   ]
   },
   {
    "id": "birdsighted",
@@ -230,7 +234,7 @@
  "shelf": "chucklefits",
  "next": {
   "h2": "Yours could be next",
-  "text": "Two weeks, $1,500, and it comes off the build price. Or start with a free 15-minute call.",
+  "text": "The Blueprint is two weeks: I watch how the job gets done, build a sample from your material, and give you a fixed price. $1,500, and it comes off the build price.",
   "buttons": [
    [
     "start.html",

@@ -316,7 +316,9 @@ def write(out_dir, slug, **k):
 # "i dont want to lose any features"). The links are root-relative, so the menu is the same bytes on every page,
 # 404.html included; only the current page's item carries aria-current="page". No price in the menu.
 # The bar: the wordmark (to the home page), the page's one action button (ACTION), the Menu button; at 1024px and
-# wider, also the four INLINE links. Under the bar, on the four pages that belong to a route, one back line (BACK).
+# wider, also the four INLINE links. T-64b F12 (Dec 6, 2026): under 360 px the wordmark, the action button and "Menu"
+# stay on one row (smaller mark, wordmark and button padding, tighter gaps; the 48 px button height kept); 360 px
+# and up are as they were. Under the bar, on the four pages that belong to a route, one back line (BACK).
 # The open menu: full screen on phones, a panel under the bar from 760px; closes on its Close button, Escape, a
 # link inside it or a tap outside; holds keyboard focus while open and gives it back to the Menu button; stops
 # the page behind it from scrolling. Without scripts the menu is a plain list under the bar. Colors are
@@ -334,7 +336,7 @@ NAV_GROUPS = (
         ("comp3.html", "COBOL Field Decoder", "Reads packed-decimal (COMP-3) fields"),   # T-60: one name per tool
         ("briefing.html", "Request a briefing", ""))),
     ("The work", (
-        ("work.html", "Things I've built", "Everything I've built, and the live log"),)),   # T-64: Studio is on this page now
+        ("work.html", "Things I've built", "Apps, reels, tools and the live log"),)),   # T-64: Studio is on this page now
     ("Free tools", (
         ("receipt.html", "Busywork Receipt", ""),
         ("captions.html", "Caption Fitter", ""),
@@ -371,6 +373,7 @@ NAV_CSS = """<style id="dj-nav">
 .dj-act{background:#17212B;color:#F7F9F3}.dj-act:hover{background:#2E3A47;color:#F7F9F3}
 .dj-menubtn,.dj-close{background:transparent;color:#17212B}.dj-menubtn:hover,.dj-close:hover{color:#A93F17;border-color:#A93F17}
 .dj-menubtn,.dj-close{display:none}
+@media (max-width:359.98px){.dj-row{column-gap:8px}.dj-mark{gap:6px}.dj-logo{width:26px;height:26px}.dj-word{font-size:20px;letter-spacing:.04em}.dj-acts{gap:6px}.dj-act,.dj-menubtn{padding:0 9px;font-size:15px}}
 .dj-back{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px) 4px}
 .dj-back a{display:inline-flex;align-items:center;min-height:44px;color:#17212B;font-weight:600;text-decoration:none}.dj-back a:hover{color:#A93F17}
 .dj-menu{background:#F7F9F3;border-top:1px solid #9BAA90}
