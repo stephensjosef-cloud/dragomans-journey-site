@@ -336,6 +336,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-64 · Work and Studio, one page
+
+**Why:** Josef, Dec 6: "Studio and the work are essentially the same thing though, right? Studio just has the live scoreboard, which is amazing. They need to be combined, enhanced". And: use his new photo "instead of having the same one twice" (Home and Local both show josef.jpg today). The merged page is where his Jan 5 "open for business" post sends strangers, so it reads buyer-first: proof that is visibly alive. Enhanced means each piece of work shows its own newest ships from the build log, which neither page can do today. Nothing is cut: every card, picture, tool, log line, filter, holiday note, join box, shop item and the Bird League launch switch survives, each in one place. When a call is close, favor the stranger who skims the first two screens on a phone, then the one place each word lives.
+
+**Done when:** on branch trip/T-64 (pushed, main untouched): work.html is the one merged page in the order below; studio.html is a forwarding stub to work.html like the T-57 stubs, with #birdleague, #deepcuts and #birdsighted landing on the same ids on work.html; tools/board.py's nightly rebuild (board.py build) regenerates the whole merged work.html, so the scoreboard, every card's latest ships and the full log move together each night; the menu has one entry for the page; Local's "See real results first" goes to /work.html; Local shows josef-outdoors.jpg and Home keeps josef.jpg; the launch switch still flips Studio's old three places (now the Work page's Bird League card, Local's row, and wherever the Bird League sentence ends up) in one move; every check below passed; the QUEUE.md receipt is filled in.
+
+**Receipt:**
+
+---
+
 ## T-63 · Bird League launch switch · DONE (build)
 
 **Why:** Apple approved Bird League on Dec 6 (version 1.4.2, held for a manual release on Jan 1, 2027, 4 PM Pacific). The site says "in testing" in three places. On launch day those lines must turn true in one move, with no rebuild race against the nightly build. So this job adds a single switch, OFF until launch day. Built and pushed with the switch OFF, the site must come out byte-for-byte the same as today. When a call is close, favor the switch being impossible to half-flip. LAUNCH-BL-1 stopped at check 2b on 12-06 because studio.py stamps a fingerprint of studio.json into a hidden comment in studio.html, and step 1a must edit studio.json: that one comment line is expected to change, and this run says so.
