@@ -338,9 +338,9 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ## T-63 · Bird League launch switch · READY
 
-**Why:** Apple approved Bird League on Dec 6 (version 1.4.2, held for a manual release on Jan 1, 2027, 4 PM Pacific). The site says "in testing" in three places. On launch day those lines must turn true in one move, with no rebuild race against the nightly build. So this job adds a single switch, OFF until launch day. Built and pushed with the switch OFF, the site must come out byte-for-byte the same as today. When a call is close, favor the switch being impossible to half-flip.
+**Why:** Apple approved Bird League on Dec 6 (version 1.4.2, held for a manual release on Jan 1, 2027, 4 PM Pacific). The site says "in testing" in three places. On launch day those lines must turn true in one move, with no rebuild race against the nightly build. So this job adds a single switch, OFF until launch day. Built and pushed with the switch OFF, the site must come out byte-for-byte the same as today. When a call is close, favor the switch being impossible to half-flip. LAUNCH-BL-1 stopped at check 2b on 12-06 because studio.py stamps a fingerprint of studio.json into a hidden comment in studio.html, and step 1a must edit studio.json: that one comment line is expected to change, and this run says so.
 
-**Done when:** on branch trip/T-63 (pushed, main untouched): _build/studio.json's Bird League product has "launched": false and an "app_store" field holding https://apps.apple.com/app/id6778868680; with launched false the built site is identical to origin/main's build; with launched true (tested in a scratch copy only) the four edits below show the launch words exactly; every check below passed; the QUEUE.md receipt is filled in.
+**Done when:** on branch trip/T-63 (pushed, main untouched): _build/studio.json's Bird League product has "launched": false and an "app_store" field holding https://apps.apple.com/app/id6778868680; with launched false the built site is identical to origin/main's build; with launched true (tested in a scratch copy only) the five edits below show the launch words exactly; every check below passed; the QUEUE.md receipt is filled in.
 
 **Receipt:**
 
