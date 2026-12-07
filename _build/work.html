@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Work · Dragoman's Journey</title>
+<meta name="description" content="What I've built with AI: reels cut from an evening to about 4 minutes, a recipe app for teachers, two birding apps, a public COBOL check and free tools.">
+<link rel="canonical" href="https://dragomansjourney.com/work.html">
+<meta property="og:title" content="The Work · Dragoman's Journey">
+<meta property="og:description" content="An evening of editing, now about 4 minutes. Plus two apps, a birding game and a public COBOL check.">
+<meta property="og:site_name" content="Dragoman's Journey">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dragomansjourney.com/work.html">
+<meta property="og:image" content="https://dragomansjourney.com/og/work.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#F2EDE1}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+a{color:#A93F17}a:hover{color:#16201C}
+::selection{background:#E8592B;color:#0E1B17}
+.dj{font-family:'Instrument Sans','Helvetica Neue',system-ui,sans-serif;color:#16201C;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.dj a:focus-visible,.dj button:focus-visible,.dj input:focus-visible,.dj textarea:focus-visible,.dj select:focus-visible{outline:3px solid #E8592B;outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px)}
+.big{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;text-transform:uppercase;line-height:.9;margin:0}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.kick{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.1em;color:#F07A4E;text-transform:uppercase}
+.panel{background:#FBF8F1;border:1.5px solid #CFC6B2;border-radius:2px;padding:clamp(18px,2.4vw,28px)}
+.label{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6B716A;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;cursor:pointer;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #B9B09C;background:transparent;color:#16201C;font-size:15px;font-weight:600}
+.chip:hover{border-color:#16201C}
+.chip[aria-pressed="true"]{background:#16201C;border-color:#16201C;color:#F2EDE1}
+.btn{font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:2px;border:1.5px solid #16201C;background:#16201C;color:#F2EDE1;font-weight:700;font-size:16px;text-decoration:none}
+.btn:hover{background:#0E1B17;color:#F2EDE1}
+.btn.hot{background:#E8592B;border-color:#E8592B;color:#0E1B17}
+.btn.ghost{background:transparent;color:#16201C}
+.btn.ghost:hover{background:#EAE3D3;color:#16201C}
+input,textarea,select{font:inherit;color:#16201C;background:#fff;border:1.5px solid #B9B09C;border-radius:2px;padding:10px 12px;min-height:46px;width:100%}
+textarea{min-height:140px;resize:vertical;line-height:1.5}
+.private{font-size:14px;color:#5A635D;margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16201C;color:#F2EDE1;padding:10px 18px;border-radius:2px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+p,li,dd,dt,td,th,span,strong,figcaption{text-wrap:pretty}:is(h1,h2,h3,h4,button,.btn,.chip,.iq,.filt,label,.label,.lab,.mono,span[style*="JetBrains Mono"]),:is(h1,h2,h3,h4,button,.btn,.chip,.iq,.filt,label,.label,.lab) :is(span,strong){text-wrap:balance}
+
+
+.stats{border-top:2px solid #16201C;border-bottom:1px solid #CFC6B2}
+.stats p{margin:0;padding:18px 0;font-size:17px;color:#3B4540}
+.stats strong{display:block;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:clamp(48px,5.4vw,68px);line-height:.9;color:#C2461B}
+@media (max-width:760px){.stats p{padding:14px 0}}
+.sec{display:flex;flex-direction:column;gap:18px;margin-top:24px}
+.sec h2.big{font-size:clamp(38px,4.6vw,60px)}
+.log{list-style:none;margin:0;padding:0}
+.log li{position:relative;display:grid;grid-template-columns:5.5em 11em minmax(0,1fr);gap:2px 18px;align-items:baseline;padding:11px 0 11px 46px}
+.log li::before{content:"";position:absolute;left:15px;top:25px;bottom:-25px;width:3px;background:repeating-linear-gradient(to bottom,#E8592B 0 10px,transparent 10px 18px)}
+.log li::after{content:"";position:absolute;left:8px;top:16.5px;width:17px;height:17px;box-sizing:border-box;border-radius:50%;background:currentColor;color:#5A635D}
+.log li.front::after{left:7px;top:15.5px;width:19px;height:19px;outline:2.5px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){.log li.front::after{animation:djpulse 1.6s ease-out .6s 1}}
+@keyframes djpulse{from{box-shadow:0 0 0 0 currentColor}to{box-shadow:0 0 0 18px transparent}}
+.log time{font-size:14px;color:#5A635D;white-space:nowrap}
+.log .proj{justify-self:start;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:700;font-size:16px;color:#3B4540}
+.log .line{font-size:17px}
+.log li.front .line{font-size:20px;line-height:1.35;font-weight:500}
+@media (max-width:760px){.log li{grid-template-columns:auto minmax(0,1fr);gap:0 14px;padding-left:40px}.log .line{grid-column:1/-1}
+.log li::before{left:12px;top:24px;bottom:-24px}.log li::after{left:5px;top:15.5px}.log li.front::after{left:4px;top:14.5px}#log-all{margin-left:40px}}
+#log-all{align-self:flex-start;margin-left:46px}
+.log li:last-child::before,.log li.end::before{bottom:0}
+.wk{margin:0;flex:0 1 auto;min-width:0;max-width:100%;display:flex;flex-direction:column;gap:4px}
+.wk figcaption{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:600;font-size:17px;line-height:1.2;color:#3B4540}
+.wk-bars{display:block;max-width:100%;height:auto;overflow:visible}
+.wk-bars text{font-family:'JetBrains Mono',monospace;font-size:12px}
+.wk-bars .d{font-size:10px}
+.wk-bars .now{font-family:inherit;font-size:11px;font-weight:700}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.lf{display:none;flex-wrap:wrap;gap:8px}
+.logsec.js .lf{display:flex}
+.lf .chip{display:inline-flex;align-items:center;gap:8px;padding:0 14px;border-radius:2px}
+@media (max-width:760px){.logsec.js .lf{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:6px clamp(16px,4vw,48px) 8px 6px;margin:-6px calc(-1*clamp(16px,4vw,48px)) -8px -6px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
+.lf .chip{flex:none;white-space:nowrap}}
+.lf .n{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:400}
+.lf .dot{flex:none;width:12px;height:12px;box-sizing:border-box;border-radius:50%;background:currentColor}
+.logsec.js:not(.ready) #log>li[data-more]{display:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.jf{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px}
+.jf-e{flex:1 1 220px;max-width:340px;display:flex;flex-direction:column;gap:6px}
+.jf-e span{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6B716A}
+.jf-e input{min-height:48px}
+.jf-ok{flex:1 1 100%;font-weight:700;color:#16201C}
+.jf-ok:empty{display:none}
+.jf.done .jf-e,.jf.done button{display:none}
+.prods{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media (min-width:800px){.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.prod{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.6vw,30px);background:#FBF8F1;border:1.5px solid #CFC6B2;border-radius:2px}
+.prod h2{margin:0;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(34px,3.4vw,44px);line-height:.95}
+.prod p{margin:0;font-size:16px;color:#3B4540}
+.prod .proof strong{color:#16201C}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.pill{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border-radius:999px;background:#16201C;color:#F2EDE1;font-size:13px;font-weight:600}
+.acts{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.prod a.go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;color:#16201C}
+.prod a.go:hover{color:#A93F17}
+.count{font-size:14px;color:#5A635D}
+.prod.wide{grid-column:1/-1}
+.prod.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);gap:20px 36px;align-items:center}
+.prod.feature .fb{display:flex;flex-direction:column;gap:12px}
+.prod.feature .acts{margin-top:8px}
+.prod.feature img{width:100%;height:auto;display:block;border:1.5px solid #CFC6B2;border-radius:2px;background:#F4EFE6}
+@media (min-width:800px){.prod.feature{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+
+.filt{font:inherit;cursor:pointer;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #B9B09C;background:transparent;color:#16201C;font-size:15px;font-weight:600}
+.filt:hover{border-color:#16201C}
+.filt[aria-pressed="true"]{background:#16201C;border-color:#16201C;color:#F2EDE1}
+.grid{display:flex;flex-wrap:wrap;gap:18px}
+.grid>.card{flex:1 1 min(360px,100%);min-width:0}
+.card{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.6vw,30px);background:#FBF8F1;border:1.5px solid #CFC6B2;border-radius:2px;transition:transform 200ms ease,border-color 200ms ease}
+.card:hover{transform:translateY(-3px);border-color:#16201C}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;padding:4px 10px;background:#EAE3D3;color:#3B4540;border-radius:2px}
+.card .num{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:clamp(44px,5vw,60px);line-height:.95;color:#C2461B;margin:4px 0 0}
+.card[data-k="mainframe"] .num{text-wrap:balance}
+.card h2{margin:0;font-size:22px;line-height:1.25;font-weight:700}
+.card p{margin:0;font-size:16px;color:#3B4540}
+.card a.go{margin-top:auto;padding-top:8px;font-weight:700;text-decoration:none;color:#16201C}
+.card a.go:hover{color:#A93F17}
+.cardgroup{flex:1 1 100%;min-width:0;display:flex;flex-direction:column;gap:12px}
+.cardgroup .glabel{margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.04em;color:#3B4540}
+.cardgroup .gline{margin:-6px 0 0;font-size:16px;color:#3B4540}
+.grid>.card.wide{flex-basis:100%}
+.card.wide{gap:20px}
+.ctop{display:flex;flex-direction:column;gap:20px}
+.ctext{display:flex;flex-direction:column;gap:12px;max-width:34em}
+.cjoin a.go{display:inline-flex;align-items:center;min-height:44px}
+@media (min-width:900px){.ctop{flex-direction:row;align-items:flex-start;gap:48px}
+.ctext{flex:0 1 34em}
+.cjoin{flex:1 1 0;min-width:0}}
+@media (max-width:799px){.card .grow{margin-right:calc(-1 * clamp(22px,2.6vw,30px));padding-right:clamp(22px,2.6vw,30px)}}
+.latest strong{font-weight:700;color:#16201C}
+.grid>.lrow{flex:1 1 100%;margin:0;font-size:16px;color:#3B4540}
+.board{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.board .stats{border:0}.board .stats p{padding:0}
+.board .stats strong{display:inline;font-size:clamp(38px,4.6vw,60px);margin-right:.18em}
+.board .newest{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;font-size:17px}
+.board .newest time{font-size:14px;color:#5A635D;white-space:nowrap}
+.board .tolog{margin:0}
+.board a.go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#16201C}
+.board a.go:hover{color:#A93F17}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+.log li[data-p="chucklefits"]::after,.lf .dot[data-p="chucklefits"]{color:#5A635D}
+.log li[data-p="chucklefits"]::after,.lf .dot[data-p="chucklefits"]{background:#F2EDE1;border:3px solid currentColor}
+.log li[data-p="chucklefits"] .proj{color:#5A635D}
+.log li[data-p="birdleague"]::after,.lf .dot[data-p="birdleague"]{color:#1C5FA8}
+.log li[data-p="birdleague"] .proj{color:#1C5FA8}
+.log li[data-p="birdsighted"]::after,.lf .dot[data-p="birdsighted"]{color:#1C5FA8}
+.log li[data-p="birdsighted"]::after,.lf .dot[data-p="birdsighted"]{background:#F2EDE1;border:3px solid currentColor}
+.log li[data-p="birdsighted"] .proj{color:#1C5FA8}
+.log li[data-p="tools"]::after,.lf .dot[data-p="tools"]{color:#A93F17}
+.log li[data-p="tools"] .proj{color:#A93F17}
+.log li[data-p="kids"]::after,.lf .dot[data-p="kids"]{color:#5A635D}
+.log li[data-p="kids"] .proj{color:#5A635D}
+.log li[data-p="deepcuts"]::after,.lf .dot[data-p="deepcuts"]{color:#16201C}
+.log li[data-p="deepcuts"] .proj{color:#16201C}
+.log li[data-h]::after{content:none}.log li[data-h] .line{color:#5A635D}@media (min-width:761px){.log li[data-h] .line{grid-column:3}}
+
+.ggroup{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ghead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:6px 0 10px}
+.ghead .label{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(34px,3.6vw,48px);line-height:1;letter-spacing:-0.01em;color:#16201C;margin:0}
+.ghead .label.now{color:#A93F17}
+.ghead .label.case{font-size:clamp(24px,2.4vw,30px)}
+.ghead .gcap{margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.06em;color:#5A635D}
+.grow{--h:calc(197px * 1349 / 660 + 3px);display:flex;align-items:flex-start;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.grow figure{flex:none;margin:0;display:flex;flex-direction:column;gap:8px;scroll-snap-align:start}
+.grow img{display:block;height:var(--h);width:auto;max-width:none;border:1.5px solid #CFC6B2;border-radius:2px;background:#F4EFE6}
+.grow figcaption{contain:inline-size;font-size:14px;line-height:1.4;color:#3B4540}
+.dj .grow:focus-visible{outline:3px solid #E8592B;outline-offset:3px}
+@media (max-width:799px){.grow{margin-right:calc(-1 * clamp(16px,4vw,48px));padding-right:clamp(16px,4vw,48px)}}
+@media (min-width:800px){.grow{--h:calc(217px * 1349 / 660 + 3px);flex-wrap:wrap;overflow:visible;gap:18px 10px;padding-bottom:0}}
+
+.prod.wide>p:not(.proof){max-width:34em}
+
+.shelf{margin:-6px calc(-1 * clamp(22px,2.6vw,30px)) 0 -6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:6px;scrollbar-width:thin}
+.shelf ul{list-style:none;margin:0;display:flex;gap:12px;width:max-content;padding:6px clamp(22px,2.6vw,30px) 10px 6px}
+.shelf li{flex:none;width:calc((100vw - 2 * clamp(16px,4vw,48px) - 37px) / 1.6);margin:0;scroll-snap-align:start}
+@media (min-width:480px){.shelf li{width:calc((100vw - 2 * clamp(16px,4vw,48px) - 49px) / 2.6)}}
+.shelf a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:#16201C}
+.shelf img{display:block;width:100%;height:auto;margin-bottom:8px;border:1.5px solid #CFC6B2;border-radius:2px;background:#F4EFE6}
+.shelf .sn{font-family:'Instrument Sans','Helvetica Neue',system-ui,sans-serif;font-weight:700;font-size:16px;line-height:1.25;overflow-wrap:break-word}
+.shelf .sk,.shelf .sp{font-size:14px;line-height:1.35;color:#5A635D}
+.shelf a:hover .sn{color:#A93F17}
+.dj .shelf:focus-visible{outline:3px solid #E8592B;outline-offset:3px}
+@media (min-width:800px){.shelf{margin:-6px -6px 0;overflow:visible}
+.shelf ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px;width:auto;padding:6px}
+.shelf li{width:auto}}
+@media (min-width:1200px){.shelf ul{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+a.zm{position:relative;display:block;cursor:zoom-in;color:inherit;-webkit-tap-highlight-color:transparent}
+.zm-i{position:absolute;right:-8px;bottom:-8px;z-index:1;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#FBF8F1;color:#16201C;border:1px solid #CFC6B2;opacity:.9;pointer-events:none}
+.zm-i svg{display:block}
+a.zm:hover .zm-i{opacity:1}
+.dj a.zm:focus-visible{outline:3px solid #E8592B;outline-offset:3px}
+html.zv-lock{overflow:hidden}
+.zv{position:fixed;inset:0;z-index:9999;font-family:'Instrument Sans','Helvetica Neue',system-ui,sans-serif;-webkit-font-smoothing:antialiased;opacity:0;transition:opacity .2s ease;touch-action:none;overscroll-behavior:contain;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.zv[hidden]{display:none}
+.zv.on{opacity:1}
+.zv-bg{position:absolute;inset:0;background:rgba(23,33,43,.98)}
+.zv-img{position:absolute;max-width:none;transform-origin:0 0;transition:transform .2s ease,opacity .2s ease;border-radius:2px;-webkit-user-drag:none;cursor:zoom-out}
+.zv-cap{position:absolute;left:0;right:0;margin:0 auto;max-width:36em;padding:0 16px;text-align:center;color:#F7F9F3;font-size:15px;line-height:1.45}
+.zv-n{position:absolute;left:max(16px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));margin:0;line-height:48px;font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.06em;color:#B9C3CC}
+.zv button{position:absolute;display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:0;padding:0;border:0;border-radius:50%;cursor:pointer;font:inherit}
+.zv-x{top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));background:#F7F9F3;color:#17212B;box-shadow:0 1px 6px rgba(0,0,0,0.45)}
+.zv .zv-p,.zv .zv-nx{display:none;top:50%;margin-top:-24px;background:rgba(247,249,243,.14);color:#F7F9F3}
+.zv-p{left:max(12px,env(safe-area-inset-left))}
+.zv-nx{right:max(12px,env(safe-area-inset-right))}
+@media (hover:hover) and (pointer:fine){.zv .zv-p,.zv .zv-nx{display:flex}.zv .zv-p:hover,.zv .zv-nx:hover{background:rgba(247,249,243,.26)}}
+.zv.zv-solo .zv-p,.zv.zv-solo .zv-nx,.zv.zv-solo .zv-n{display:none}
+.zv [aria-disabled=true]{opacity:.3;cursor:default}
+.zv-cap,.zv-n{transition:opacity .2s ease}
+.zv.zv-z .zv-cap,.zv.zv-z .zv-n{opacity:0}
+.zv button:focus-visible{outline:3px solid #E8592B;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.zv,.zv-img,.zv-cap,.zv-n{transition:none}}
+
+</style>
+</head>
+<body>
+<div class="dj">
+
+<header style="background:#0E1B17;color:#E9EEE9" class="noprint">
+  <div class="wrap">
+    <nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:26px 0">
+      <a href="index.html" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#E9EEE9;text-decoration:none">
+        <svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 28 L13 10 L19 20 L23 14 L30 28 Z" fill="none" stroke="#E9EEE9" stroke-width="1.8" stroke-linejoin="round"/><circle cx="23" cy="7" r="2.4" fill="#E8592B"/></svg>
+        <span style="font-weight:700;font-size:18px">Dragoman's Journey</span>
+      </a>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:18px;font-size:15px">
+        <a href="work.html" style="color:#C9D2CB;text-decoration:none">The work</a>
+        <a href="local.html" style="color:#C9D2CB;text-decoration:none">Local Route</a>
+        <a href="work.html#free" style="color:#C9D2CB;text-decoration:none">Free tools</a>
+        <a href="call.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid #4C5F56;color:#E9EEE9;text-decoration:none;font-weight:600;border-radius:2px">Free 15-min call</a>
+      </div>
+    </nav>
+    <div style="padding:clamp(28px,5vw,64px) 0 clamp(44px,6vw,80px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:24px 64px;align-items:end">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <h1 class="big" style="font-size:clamp(56px,8vw,112px)">Things<br>I've built</h1>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(64px,8vw,112px);display:flex;flex-direction:column;gap:26px">
+<!-- studio.py 2026-12-06 809ba04dc81c64e2 -->
+  <div class="board">
+    <div class="stats" id="stats" data-built="2026-12-06">
+      <p><strong>37</strong> things finished since Oct 5</p>
+    </div>
+    <figure class="wk">
+      <figcaption>Finished each week</figcaption>
+      <svg class="wk-bars" viewBox="0 0 144 106" width="216" height="159" aria-hidden="true" focusable="false"><line x1="0" y1="62.75" x2="144" y2="62.75" stroke="#CFC6B2" stroke-width="1.5"/><path d="M0.5 63.5v4M16.5 63.5v4M32.5 63.5v4M48.5 63.5v4M64.5 63.5v4M80.5 63.5v4M96.5 63.5v4M112.5 63.5v4M128.5 63.5v4M144.5 63.5v4" stroke="#CFC6B2" stroke-width="1"/><rect x="3" y="47" width="10" height="15" fill="#5A635D"/><text x="8" y="43" text-anchor="middle" fill="#3B4540">3</text><rect x="19" y="52" width="10" height="10" fill="#5A635D"/><text x="24" y="48" text-anchor="middle" fill="#3B4540">2</text><text x="40" y="58" text-anchor="middle" fill="#3B4540">0</text><rect x="51" y="52" width="10" height="10" fill="#5A635D"/><text x="56" y="48" text-anchor="middle" fill="#3B4540">2</text><rect x="67" y="42" width="10" height="20" fill="#5A635D"/><text x="72" y="38" text-anchor="middle" fill="#3B4540">4</text><rect x="83" y="28" width="10" height="34" fill="#5A635D"/><text x="88" y="24" text-anchor="middle" fill="#3B4540">7</text><rect x="99" y="18" width="10" height="44" fill="#5A635D"/><text x="104" y="14" text-anchor="middle" fill="#3B4540">9</text><rect x="115" y="33" width="10" height="29" fill="#5A635D"/><text x="120" y="29" text-anchor="middle" fill="#3B4540">6</text><rect x="131" y="42" width="10" height="20" fill="#A93F17"/><text x="136" y="38" text-anchor="middle" fill="#A93F17" font-weight="700">4</text><path d="M131 75 L136 67 L141 75 Z" fill="#A93F17"/><text class="now" x="144" y="88" text-anchor="end" fill="#A93F17">This week</text><text class="d" x="0" y="102" fill="#5A635D">Oct 5</text><text class="d" x="144" y="102" text-anchor="end" fill="#5A635D">Nov 30</text></svg>
+      <ol class="sr"><li>Oct 5: 3</li><li>Oct 12: 2</li><li>Oct 19: 0</li><li>Oct 26: 2</li><li>Nov 2: 4</li><li>Nov 9: 7</li><li>Nov 16: 9</li><li>Nov 23: 6</li><li>Nov 30: 4</li></ol>
+    </figure>
+    <p class="newest"><time class="mono" datetime="2026-12-06">Dec 6</time> <span>Four new bird and everyday shirts are now in the ChuckleFits shop.</span></p>
+    <p class="tolog"><a class="go" href="#shipped">See the whole log</a></p>
+  </div>
+
+  <div role="group" aria-label="Filter the work" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <button type="button" class="filt" aria-pressed="true" data-f="all">All</button>
+    <button type="button" class="filt" aria-pressed="false" data-f="apps">Apps</button>
+    <button type="button" class="filt" aria-pressed="false" data-f="video">Video</button>
+    <button type="button" class="filt" aria-pressed="false" data-f="mainframe">Mainframe</button>
+    <button type="button" class="filt" aria-pressed="false" data-f="free">Free tools</button>
+  </div>
+
+  <div class="grid" id="cards">
+    <article class="card" data-k="video" id="reels">
+      <div class="tags"><span class="tag">Client</span><span class="tag">Reels</span></div>
+      <p class="num">An evening <span style="white-space: nowrap">of editing,</span> <span style="white-space: nowrap">now about</span> <span style="white-space: nowrap">4 minutes.</span></p>
+      <h2>One engine for a planned 40-reel series.</h2>
+      <p>A children's nonprofit used to spend an evening editing each class. Now the clips and the recipe card go through an engine that finds the action and cuts the dead time. I choose the cuts, it captions every step in her style, and every mistake she has caught becomes a rule it checks on every reel after. Nothing posts until she says yes.</p>
+    </article>
+
+    <article class="card wide" data-k="apps" id="birdleague">
+      <div class="ctop">
+      <div class="ctext">
+        <div class="tags"><span class="tag">My own build</span><span class="tag">App</span></div>
+        <h2>Bird League</h2>
+        <div class="meta"><span class="pill">In testing on iPhone and Android</span></div>
+        <p>A competitive birding app I built from zero lines of code. It names birds from a photo or a song, has real players in testing, and sends sightings to eBird in one tap.</p>
+        <p class="latest"><strong>Latest, <time datetime="2026-12-06">Dec 6</time>:</strong> Bird League's Android version opened a closed test on Google Play.</p>
+      </div>
+      <div class="cjoin"><form class="jf" data-list="birdleague" action="mailto:hello@dragomansjourney.com?subject=List%3A%20Bird%20League" method="post" enctype="text/plain"><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div><label class="jf-e"><span>Email</span><input name="email" type="email" autocomplete="email" required></label><button type="submit" class="btn hot">Get the launch email</button><div class="jf-ok" role="status"></div></form></div>
+      </div>
+      <div class="ggroup">
+        <div class="ghead"><p class="label">Then</p></div>
+        <div class="grow" role="region" tabindex="0" aria-label="Bird League, then">
+          <figure><a class="zm" href="gallery/birdleague-then-sketch.jpg" data-zg="birdleague"><img src="gallery/birdleague-then-sketch.jpg" width="660" height="762" loading="lazy" decoding="async" alt="A photo of the first Bird League sketch in Figma: a green header, a gray map box and four tabs."><span class="zm-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.6 15.6L20.5 20.5M10.5 7.6v5.8M7.6 10.5h5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a><figcaption>A Figma sketch</figcaption></figure>
+          <figure><a class="zm" href="gallery/birdleague-then-firstbuild.jpg" data-zg="birdleague"><img src="gallery/birdleague-then-firstbuild.jpg" width="501" height="1014" loading="lazy" decoding="async" alt="An early Bird League screen that names birds by sound and still says mock data."><span class="zm-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.6 15.6L20.5 20.5M10.5 7.6v5.8M7.6 10.5h5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a><figcaption>The first build</figcaption></figure>
+        </div>
+      </div>
+      <div class="ggroup">
+        <div class="ghead"><p class="label now">Now</p><p class="gcap">November 2026</p></div>
+        <div class="grow" role="region" tabindex="0" aria-label="Bird League, now">
+          <figure><a class="zm" href="gallery/birdleague-now-home.jpg" data-zg="birdleague"><img src="gallery/birdleague-now-home.jpg" width="660" height="1349" loading="lazy" decoding="async" alt="Bird League's home screen: a countdown to the Winter Big Day, the trophy case and recent sightings."><span class="zm-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.6 15.6L20.5 20.5M10.5 7.6v5.8M7.6 10.5h5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a></figure>
+          <figure><a class="zm" href="gallery/birdleague-now-log.jpg" data-zg="birdleague"><img src="gallery/birdleague-now-log.jpg" width="660" height="1349" loading="lazy" decoding="async" alt="The Log screen: type a bird's name or identify it by sound or photo, then log it to your leagues or your life list."><span class="zm-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.6 15.6L20.5 20.5M10.5 7.6v5.8M7.6 10.5h5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a></figure>
+          <figure><a class="zm" href="gallery/birdleague-now-leagues.jpg" data-zg="birdleague"><img src="gallery/birdleague-now-leagues.jpg" width="660" height="1349" loading="lazy" decoding="async" alt="A league card: this week's matchup, your rank, your points and the days left in the season."><span class="zm-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.6 15.6L20.5 20.5M10.5 7.6v5.8M7.6 10.5h5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a></figure>
+          <figure><a class="zm" href="gallery/birdleague-now-wall.jpg" data-zg="birdleague"><img src="gallery/birdleague-now-wall.jpg" width="660" height="1349" loading="lazy" decoding="async" alt="The life list wall: birds grouped by family, with the ones you've seen in color."><span class="zm-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.6 15.6L20.5 20.5M10.5 7.6v5.8M7.6 10.5h5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a></figure>
+          <figure><a class="zm" href="gallery/birdleague-now-lifelist.jpg" data-zg="birdleague"><img src="gallery/birdleague-now-lifelist.jpg" width="660" height="1349" loading="lazy" decoding="async" alt="The life list: 141 species, and how many of the birds reported near home you've seen."><span class="zm-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.6 15.6L20.5 20.5M10.5 7.6v5.8M7.6 10.5h5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a></figure>
+          <figure><a class="zm" href="gallery/birdleague-now-records.jpg" data-zg="birdleague"><img src="gallery/birdleague-now-records.jpg" width="660" height="1349" loading="lazy" decoding="async" alt="Life list records: the heaviest, lightest and widest-winged birds seen, and a size parade."><span class="zm-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.6 15.6L20.5 20.5M10.5 7.6v5.8M7.6 10.5h5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a></figure>
+          <figure><a class="zm" href="gallery/birdleague-now-profile.jpg" data-zg="birdleague"><img src="gallery/birdleague-now-profile.jpg" width="660" height="1349" loading="lazy" decoding="async" alt="A player profile: lifetime points, species, sightings, leagues and the next goals."><span class="zm-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.6 15.6L20.5 20.5M10.5 7.6v5.8M7.6 10.5h5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a></figure>
+          <figure><a class="zm" href="gallery/birdleague-now-badges.jpg" data-zg="birdleague"><img src="gallery/birdleague-now-badges.jpg" width="660" height="1349" loading="lazy" decoding="async" alt="The badge case: earned badges in color and locked ones in gray."><span class="zm-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.6 15.6L20.5 20.5M10.5 7.6v5.8M7.6 10.5h5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="card wide" data-k="apps" id="deepcuts">
+      <div class="ctop">
+      <div class="ctext">
+        <h2>Deepcuts</h2>
+        <div class="meta"><span class="pill">In testing on iPhone</span></div>
+        <p>Indie games matched by how they actually play.</p>
+        <p class="latest"><strong>Latest, <time datetime="2026-11-13">Nov 13</time>:</strong> Deepcuts' Gift Room went live: describe a friend and get up to three indie games to send them.</p>
+      </div>
+      <div class="cjoin"><form class="jf" data-list="deepcuts" action="mailto:hello@dragomansjourney.com?subject=List%3A%20Deepcuts" method="post" enctype="text/plain"><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div><label class="jf-e"><span>Email</span><input name="email" type="email" autocomplete="email" required></label><button type="submit" class="btn hot">Join the beta</button><div class="jf-ok" role="status"></div></form></div>
+      </div>
+      <div class="ggroup">
+        <div class="ghead"><p class="label">Then</p></div>
+        <div class="grow" role="region" tabindex="0" aria-label="Deepcuts, then">
+          <figure><a class="zm" href="gallery/deepcuts-then-spreadsheet.jpg" data-zg="deepcuts"><img src="gallery/deepcuts-then-spreadsheet.jpg" width="660" height="1233" loading="lazy" decoding="async" alt="Deepcuts as a spreadsheet: indie games ranked by match score, each with its developer."><span class="zm-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.6 15.6L20.5 20.5M10.5 7.6v5.8M7.6 10.5h5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a><figcaption>A spreadsheet</figcaption></figure>
+        </div>
+      </div>
+      <div class="ggroup">
+        <div class="ghead"><p class="label now">Now</p><p class="gcap">November 2026</p></div>
+        <div class="grow" role="region" tabindex="0" aria-label="Deepcuts, now">
+          <figure><a class="zm" href="gallery/deepcuts-now-dig.jpg" data-zg="deepcuts"><img src="gallery/deepcuts-now-dig.jpg" width="660" height="1349" loading="lazy" decoding="async" alt="Today's Dig in the Deepcuts app: one game picked for you, with its fit score and why it was picked."><span class="zm-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.6 15.6L20.5 20.5M10.5 7.6v5.8M7.6 10.5h5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a></figure>
+          <figure><a class="zm" href="gallery/deepcuts-now-keeps.jpg" data-zg="deepcuts"><img src="gallery/deepcuts-now-keeps.jpg" width="660" height="1349" loading="lazy" decoding="async" alt="Your Keeps: the games you saved, each with Started, Finished and Bounced buttons."><span class="zm-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.6 15.6L20.5 20.5M10.5 7.6v5.8M7.6 10.5h5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a></figure>
+          <figure><a class="zm" href="gallery/deepcuts-now-rooms.jpg" data-zg="deepcuts"><img src="gallery/deepcuts-now-rooms.jpg" width="660" height="1349" loading="lazy" decoding="async" alt="The Rooms screen: rooms for games, gifts, records and books, each marked open."><span class="zm-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.6 15.6L20.5 20.5M10.5 7.6v5.8M7.6 10.5h5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a></figure>
+          <figure><a class="zm" href="gallery/deepcuts-now-taste.jpg" data-zg="deepcuts"><img src="gallery/deepcuts-now-taste.jpg" width="660" height="1349" loading="lazy" decoding="async" alt="A taste profile, The Grand Strategist, with sliders from Depth to Breadth and Solo to Social."><span class="zm-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.6 15.6L20.5 20.5M10.5 7.6v5.8M7.6 10.5h5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-k="apps" data-also="free">
+      <div class="tags"><span class="tag">Client</span><span class="tag">App</span><span class="tag">In progress</span></div>
+      <p class="num">Their recipe cards, now an app.</p>
+      <h2>A seasonal cooking app for teachers</h2>
+      <p>The program's own recipes, in an app teachers cook from in class, with a grocery list that scales to the class and pages that print like their own cards. iPhone, iPad, Android and the web.</p>
+      <p class="latest"><strong>Latest, <time datetime="2026-11-18">Nov 18</time>:</strong> The cooking app finds the recipes you can make with what's in the fridge.</p>
+      <a class="go" href="local.html#engines">About custom apps →</a>
+      <a class="go" href="scaler.html" style="margin-top:0">Try its Recipe Scaler →</a>
+    </article>
+
+    <article class="card wide" data-k="apps" id="birdsighted">
+      <div class="ctop">
+      <div class="ctext">
+        <div class="tags"><span class="tag">My own build</span><span class="tag">Game</span></div>
+        <h2>Birdsighted</h2>
+        <p>A detective game for birders. Twelve cases, each one a bird you work out from the clues.</p>
+        <p class="latest"><strong>Latest, <time datetime="2026-11-30">Nov 30</time>:</strong> A second Birdsighted case got the new field-guide drawing style.</p>
+      </div>
+      </div>
+      <div class="ggroup">
+        <div class="ghead"><p class="label case">One case, start to finish</p></div>
+        <div class="grow" role="region" tabindex="0" aria-label="Birdsighted, one case, start to finish">
+          <figure><a class="zm" href="gallery/birdsighted-1-cases.jpg" data-zg="birdsighted"><img src="gallery/birdsighted-1-cases.jpg" width="660" height="1349" loading="lazy" decoding="async" alt="Birdsighted's case files: twelve cases, two marked solved, plus a training case and an eye test."><span class="zm-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.6 15.6L20.5 20.5M10.5 7.6v5.8M7.6 10.5h5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a><figcaption>1. Pick a case</figcaption></figure>
+          <figure><a class="zm" href="gallery/birdsighted-2-read.jpg" data-zg="birdsighted"><img src="gallery/birdsighted-2-read.jpg" width="660" height="1349" loading="lazy" decoding="async" alt="Case 01, Creek at First Light: a question about jays diving at one pine, with two answers to choose from."><span class="zm-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.6 15.6L20.5 20.5M10.5 7.6v5.8M7.6 10.5h5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a><figcaption>2. Read the clues</figcaption></figure>
+          <figure><a class="zm" href="gallery/birdsighted-3-results.jpg" data-zg="birdsighted"><img src="gallery/birdsighted-3-results.jpg" width="660" height="1349" loading="lazy" decoding="async" alt="The case's results: rings on the scene mark each clue found or missed, a lookalike, the hidden bird and a secret."><span class="zm-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.6 15.6L20.5 20.5M10.5 7.6v5.8M7.6 10.5h5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a><figcaption>3. See what you missed</figcaption></figure>
+          <figure><a class="zm" href="gallery/birdsighted-4-lesson.jpg" data-zg="birdsighted"><img src="gallery/birdsighted-4-lesson.jpg" width="660" height="1349" loading="lazy" decoding="async" alt="A clue's lesson: whitewash on a cliff ledge, and what it says about the birds that perch there."><span class="zm-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.6 15.6L20.5 20.5M10.5 7.6v5.8M7.6 10.5h5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a><figcaption>4. Learn why</figcaption></figure>
+          <figure><a class="zm" href="gallery/birdsighted-5-rank.jpg" data-zg="birdsighted"><img src="gallery/birdsighted-5-rank.jpg" width="660" height="1349" loading="lazy" decoding="async" alt="The marks earned on a case and the field rank they add up to."><span class="zm-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.6 15.6L20.5 20.5M10.5 7.6v5.8M7.6 10.5h5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a><figcaption>5. Earn your rank</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-k="mainframe">
+      <div class="tags"><span class="tag">My own build</span><span class="tag">COBOL</span><span class="tag">Public</span></div>
+      <p class="num">2 AI translations of one bank program</p>
+      <h2>A banking program, checked in public</h2>
+      <p>Two different AIs translated the same COBOL interest program. The code, the prompts and every miss are published for anyone to rerun.</p>
+      <a class="go" href="https://github.com/stephensjosef-cloud/cobol-behavioral-equivalence">Open the repo ↗</a>
+    </article>
+
+    <p data-k="free" class="latest lrow"><strong>Latest, <time datetime="2026-11-26">Nov 26</time>:</strong> Fifty-four bugs found in a hunt through the free tools were fixed in one round.</p>
+
+    <article class="card" data-k="free">
+      <div class="tags"><span class="tag">Free tool</span><span class="tag">Websites</span></div>
+      <h2>Website Checkup</h2>
+      <p>Paste your site's address and get a plain report of what's broken, worst first, and whether a machine can read the facts AI tools need.</p>
+      <a class="go" href="checkup.html">Check your site →</a>
+    </article>
+
+    <article class="card" data-k="free">
+      <div class="tags"><span class="tag">Free tool</span><span class="tag">Writing</span></div>
+      <h2>Voice Checker</h2>
+      <p>Paste words written with AI and see which sentences give it away, and why.</p>
+      <a class="go" href="voicecheck.html">Check your words →</a>
+    </article>
+
+    <article class="card" data-k="free">
+      <div class="tags"><span class="tag">Free tool</span><span class="tag">Busywork</span></div>
+      <h2>Busywork Receipt</h2>
+      <p>Tap the chores that eat your week and get a receipt for a year of them, with an honest read on which ones could come back and which should stay human.</p>
+      <a class="go" href="receipt.html">Ring it up →</a>
+    </article>
+
+    <article class="card" data-k="free mainframe">
+      <div class="tags"><span class="tag">Free tool</span><span class="tag">COBOL</span></div>
+      <h2>COBOL Field Decoder</h2>
+      <p>A free tool for COBOL teams. Paste a packed number and see what it really says.</p>
+      <a class="go" href="comp3.html">Try the decoder →</a>
+    </article>
+
+    <div class="cardgroup" role="group" aria-labelledby="reel-tools">
+      <p class="glabel" id="reel-tools">From my reel engine</p>
+      <p class="gline">The same rules my reel engine runs on.</p>
+      <div class="grid">
+        <article class="card" data-k="free">
+          <div class="tags"><span class="tag">Free tool</span><span class="tag">Reels</span></div>
+          <h2>Reel Shot List</h2>
+          <p>Pick what you run and what the reel should do. Get the 10 clips to film, how long each lasts, and the order to shoot them in one lap of the room.</p>
+          <a class="go" href="shotlist.html">Plan your reel →</a>
+        </article>
+        <article class="card" data-k="free">
+          <div class="tags"><span class="tag">Free tool</span><span class="tag">Reels</span></div>
+          <h2>Caption Fitter</h2>
+          <p>Type a caption once. It breaks the lines evenly, splits it into screens, checks it against each app's buttons, times it, and hands you a see-through PNG.</p>
+          <a class="go" href="captions.html">Fit a caption →</a>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec logsec" id="shipped" aria-labelledby="log-h"><script>document.currentScript.parentNode.classList.add('js')</script>
+    <h2 id="log-h" class="big">Shipped lately</h2>
+    <div class="lf" id="log-f" role="group" aria-labelledby="log-h">
+      <button type="button" class="chip" data-f="all" aria-pressed="true" aria-controls="log">All <span class="n">37</span></button>
+      <button type="button" class="chip" data-f="birdleague" aria-pressed="false" aria-controls="log"><span class="dot" data-p="birdleague" aria-hidden="true"></span>Bird League <span class="n">17</span></button>
+      <button type="button" class="chip" data-f="birdsighted" aria-pressed="false" aria-controls="log"><span class="dot" data-p="birdsighted" aria-hidden="true"></span>Birdsighted <span class="n">5</span></button>
+      <button type="button" class="chip" data-f="tools" aria-pressed="false" aria-controls="log"><span class="dot" data-p="tools" aria-hidden="true"></span>Free tools <span class="n">5</span></button>
+      <button type="button" class="chip" data-f="kids" aria-pressed="false" aria-controls="log"><span class="dot" data-p="kids" aria-hidden="true"></span>A kids' cooking app <span class="n">5</span></button>
+      <button type="button" class="chip" data-f="deepcuts" aria-pressed="false" aria-controls="log"><span class="dot" data-p="deepcuts" aria-hidden="true"></span>Deepcuts <span class="n">4</span></button>
+      <button type="button" class="chip" data-f="chucklefits" aria-pressed="false" aria-controls="log"><span class="dot" data-p="chucklefits" aria-hidden="true"></span>ChuckleFits <span class="n">1</span></button>
+    </div>
+    <ol class="log" id="log">
+      <li data-p="chucklefits" class="front"><time class="mono" datetime="2026-12-06">Dec 6</time><span class="proj">ChuckleFits</span><span class="line">Four new bird and everyday shirts are now in the ChuckleFits shop.</span></li>
+      <li data-p="birdleague"><time class="mono" datetime="2026-12-06">Dec 6</time><span class="proj">Bird League</span><span class="line">Bird League's Android version opened a closed test on Google Play.</span></li>
+      <li data-p="birdleague"><time class="mono" datetime="2026-12-03">Dec 3</time><span class="proj">Bird League</span><span class="line">Bird League updated 144 of the bird facts players read in the app.</span></li>
+      <li data-p="birdsighted"><time class="mono" datetime="2026-11-30">Nov 30</time><span class="proj">Birdsighted</span><span class="line">A second Birdsighted case got the new field-guide drawing style.</span></li>
+      <li data-h="thanksgiving"><time class="mono" datetime="2026-11-26">Nov 26</time><span class="line">Off for Thanksgiving!</span></li>
+      <li data-p="tools"><time class="mono" datetime="2026-11-26">Nov 26</time><span class="proj">Free tools</span><span class="line">Fifty-four bugs found in a hunt through the free tools were fixed in one round.</span></li>
+      <li data-p="birdsighted"><time class="mono" datetime="2026-11-25">Nov 25</time><span class="proj">Birdsighted</span><span class="line">Birdsighted's eleventh case got more clues to find, and they're easier to spot.</span></li>
+      <li data-p="birdsighted"><time class="mono" datetime="2026-11-23">Nov 23</time><span class="proj">Birdsighted</span><span class="line">One Birdsighted case was redrawn in a new field-guide drawing style.</span></li>
+      <li data-p="birdleague"><time class="mono" datetime="2026-11-23">Nov 23</time><span class="proj">Bird League</span><span class="line">Bird League added a set of field notes with six painted bird plates.</span></li>
+      <li data-p="birdleague" data-more><time class="mono" datetime="2026-11-23">Nov 23</time><span class="proj">Bird League</span><span class="line">Bird League's sound ID now counts a bird as sure when you add a photo of it.</span></li>
+      <li data-p="birdleague" data-more><time class="mono" datetime="2026-11-23">Nov 23</time><span class="proj">Bird League</span><span class="line">Bird League's score card now shows the points you earned in every league at once.</span></li>
+      <li data-p="tools" data-more><time class="mono" datetime="2026-11-22">Nov 22</time><span class="proj">Free tools</span><span class="line">The Voice Checker stopped marking a person's own plain writing as AI.</span></li>
+      <li data-p="birdleague" data-more><time class="mono" datetime="2026-11-21">Nov 21</time><span class="proj">Bird League</span><span class="line">Bird League players can add a photo to any bird they've already logged.</span></li>
+      <li data-p="tools" data-more><time class="mono" datetime="2026-11-21">Nov 21</time><span class="proj">Free tools</span><span class="line">The Website Checkup is live: paste your site's address and get a plain report of what's broken, worst first.</span></li>
+      <li data-p="tools" data-more><time class="mono" datetime="2026-11-21">Nov 21</time><span class="proj">Free tools</span><span class="line">A new free tool: paste words written with AI and see which sentences give it away.</span></li>
+      <li data-p="birdleague" data-more><time class="mono" datetime="2026-11-20">Nov 20</time><span class="proj">Bird League</span><span class="line">New Bird League players get a short welcome and land in a league near them.</span></li>
+      <li data-p="birdsighted" data-more><time class="mono" datetime="2026-11-20">Nov 20</time><span class="proj">Birdsighted</span><span class="line">Birdsighted got a 20-picture Eye Test and its own icon.</span></li>
+      <li data-p="kids" data-more><time class="mono" datetime="2026-11-18">Nov 18</time><span class="proj">A kids' cooking app</span><span class="line">The cooking app finds the recipes you can make with what's in the fridge.</span></li>
+      <li data-p="birdleague" data-more><time class="mono" datetime="2026-11-18">Nov 18</time><span class="proj">Bird League</span><span class="line">Bird League added safety settings for its teen players.</span></li>
+      <li data-p="birdleague" data-more><time class="mono" datetime="2026-11-16">Nov 16</time><span class="proj">Bird League</span><span class="line">Bird League runs on Android now, as well as iPhone.</span></li>
+      <li data-p="birdleague" data-more><time class="mono" datetime="2026-11-14">Nov 14</time><span class="proj">Bird League</span><span class="line">New Bird League players see the birds near them first.</span></li>
+      <li data-p="deepcuts" data-more><time class="mono" datetime="2026-11-13">Nov 13</time><span class="proj">Deepcuts</span><span class="line">Deepcuts' Gift Room went live: describe a friend and get up to three indie games to send them.</span></li>
+      <li data-p="birdleague" data-more><time class="mono" datetime="2026-11-12">Nov 12</time><span class="proj">Bird League</span><span class="line">Bird League players can submit their best photos to a shared gallery.</span></li>
+      <li data-p="birdsighted" data-more><time class="mono" datetime="2026-11-12">Nov 12</time><span class="proj">Birdsighted</span><span class="line">Birdsighted, a detective game for birders, went onto testers' phones.</span></li>
+      <li data-p="tools" data-more><time class="mono" datetime="2026-11-09">Nov 9</time><span class="proj">Free tools</span><span class="line">Four free tools went live, including the Recipe Scaler and the Reel Shot List for phone video.</span></li>
+      <li data-p="birdleague" data-more><time class="mono" datetime="2026-11-09">Nov 9</time><span class="proj">Bird League</span><span class="line">Open Leagues went live in Bird League: anyone can join a league and play.</span></li>
+      <li data-p="kids" data-more><time class="mono" datetime="2026-11-09">Nov 9</time><span class="proj">A kids' cooking app</span><span class="line">The kids' cooking app got the nonprofit's logo on every screen and a font that's easier to read.</span></li>
+      <li data-p="kids" data-more><time class="mono" datetime="2026-11-07">Nov 7</time><span class="proj">A kids' cooking app</span><span class="line">The nonprofit's leaders started testing the kids' cooking app on their own phones.</span></li>
+      <li data-p="deepcuts" data-more><time class="mono" datetime="2026-11-04">Nov 4</time><span class="proj">Deepcuts</span><span class="line">Deepcuts got its new look.</span></li>
+      <li data-p="birdleague" data-more><time class="mono" datetime="2026-11-02">Nov 2</time><span class="proj">Bird League</span><span class="line">Bird League's bird map stopped crashing when you zoom in, and its bird pages got new stats cards.</span></li>
+      <li data-p="deepcuts" data-more><time class="mono" datetime="2026-11-02">Nov 2</time><span class="proj">Deepcuts</span><span class="line">The first Deepcuts build went up to TestFlight, Apple's testing app.</span></li>
+      <li data-p="kids" data-more><time class="mono" datetime="2026-10-27">Oct 27</time><span class="proj">A kids' cooking app</span><span class="line">The nonprofit's own recipes went into the kids' cooking app, ready to print.</span></li>
+      <li data-p="birdleague" data-more><time class="mono" datetime="2026-10-26">Oct 26</time><span class="proj">Bird League</span><span class="line">Bird League fixed 320 problems from a full audit in one round of updates.</span></li>
+      <li data-p="birdleague" data-more><time class="mono" datetime="2026-10-15">Oct 15</time><span class="proj">Bird League</span><span class="line">Bird League players now earn a medal for every head-to-head win, kept in their trophy case.</span></li>
+      <li data-p="birdleague" data-more><time class="mono" datetime="2026-10-14">Oct 14</time><span class="proj">Bird League</span><span class="line">Bird League players can now send their sightings to eBird in one tap.</span></li>
+      <li data-p="deepcuts" data-more><time class="mono" datetime="2026-10-08">Oct 8</time><span class="proj">Deepcuts</span><span class="line">Deepcuts' iPhone app got its game-matching engine, the same one behind the website.</span></li>
+      <li data-p="birdleague" data-more><time class="mono" datetime="2026-10-08">Oct 8</time><span class="proj">Bird League</span><span class="line">Bird League got a monthly almanac for its players and a trophy ceremony for league champions.</span></li>
+      <li data-p="kids" data-more><time class="mono" datetime="2026-10-06">Oct 6</time><span class="proj">A kids' cooking app</span><span class="line">The kids' cooking app runs on Android as well as iPhone and iPad.</span></li>
+    </ol>
+    <button type="button" id="log-all" class="btn ghost" aria-controls="log" aria-expanded="false" hidden>See all 37</button>
+  </section>
+
+  <div class="sec prods" id="products">
+    <article class="prod wide" data-id="chucklefits">
+        <h2>ChuckleFits</h2>
+        <div class="meta"><span class="pill">Live</span></div>
+        <p>My humor shirt shop.</p>
+        <div class="shelf" role="region" aria-label="ChuckleFits shirts" tabindex="0">
+          <ul>
+            <li><a href="https://chucklefits.com/products/thats-coo-womens-baby-tee?utm_source=dragomansjourney&amp;utm_medium=studio&amp;utm_campaign=shelf"><img src="images/shelf/thats-coo-womens-baby-tee.jpg" width="480" height="480" loading="lazy" decoding="async" alt="That's Coo baby tee: a white baby tee with black sleeves, printed with a painting of a pigeon on a city street and the words that's coo under it."><span class="sn">That's Coo</span><span class="sk">Baby tee</span><span class="sp">From $28</span></a></li>
+            <li><a href="https://chucklefits.com/products/i-hold-a-grudge-womens-t-shirt?utm_source=dragomansjourney&amp;utm_medium=studio&amp;utm_campaign=shelf"><img src="images/shelf/i-hold-a-grudge-womens-t-shirt.jpg" width="480" height="480" loading="lazy" decoding="async" alt="I Hold A Grudge women's tee: a white tee printed with a painting of a crow on a branch at sunset and the words I hold a grudge under it."><span class="sn">I Hold A Grudge</span><span class="sk">Women's tee</span><span class="sp">From $28</span></a></li>
+            <li><a href="https://chucklefits.com/products/bird-watchin-buddies-unisex-classic-tee?utm_source=dragomansjourney&amp;utm_medium=studio&amp;utm_campaign=shelf"><img src="images/shelf/bird-watchin-buddies-unisex-classic-tee.jpg" width="480" height="480" loading="lazy" decoding="async" alt="Bird Watchin Buddies tee: a white tee printed with two small birds in a pink circle and the words Bird Watchin Buddies around them."><span class="sn">Bird Watchin Buddies</span><span class="sk">Tee</span><span class="sp">From $26</span></a></li>
+            <li><a href="https://chucklefits.com/products/easy-tiger-unisex-classic-tee?utm_source=dragomansjourney&amp;utm_medium=studio&amp;utm_campaign=shelf"><img src="images/shelf/easy-tiger-unisex-classic-tee.jpg" width="480" height="480" loading="lazy" decoding="async" alt="Easy Tiger tee: a white tee printed with a black drawing of a tiger lying down and the word Easy above its back."><span class="sn">Easy Tiger</span><span class="sk">Tee</span><span class="sp">From $26</span></a></li>
+            <li><a href="https://chucklefits.com/products/as-far-as-i-know-im-delightful?utm_source=dragomansjourney&amp;utm_medium=studio&amp;utm_campaign=shelf"><img src="images/shelf/as-far-as-i-know-im-delightful.jpg" width="480" height="480" loading="lazy" decoding="async" alt="As Far As I Know, I'm Delightful tee: a white tee printed with the words As far as I know over a snarling wolf's head, and the words I'm delightful under it."><span class="sn">As Far As I Know, I'm Delightful</span><span class="sk">Tee</span><span class="sp">From $26</span></a></li>
+            <li><a href="https://chucklefits.com/products/love-your-mother-5-panel-cap?utm_source=dragomansjourney&amp;utm_medium=studio&amp;utm_campaign=shelf"><img src="images/shelf/love-your-mother-5-panel-cap.jpg" width="480" height="480" loading="lazy" decoding="async" alt="Love Your Mother cap: a cream cap with a royal blue brim, embroidered with an outline of the Earth and the words Love your mother."><span class="sn">Love Your Mother</span><span class="sk">Cap</span><span class="sp">From $26</span></a></li>
+          </ul>
+        </div>
+        <div class="acts"><a class="go" href="https://chucklefits.com/?utm_source=dragomansjourney&amp;utm_medium=studio&amp;utm_campaign=shelf">Visit the shop ↗</a></div>
+    </article>
+  </div>
+
+  <section aria-labelledby="next-h" style="margin-top:20px;background:#16201C;color:#E9EEE9;padding:clamp(26px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:20px 48px;align-items:center;border-radius:2px">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <h2 id="next-h" class="big" style="font-size:clamp(36px,4.6vw,60px)">Yours could be next</h2>
+      <p style="margin:0;font-size:18px;color:#C9D2CB">Two weeks, $1,500, and it comes off the build price. Or start with a free 15-minute call.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <a href="start.html" style="display:inline-flex;align-items:center;min-height:56px;padding:0 24px;background:#E8592B;color:#0E1B17;text-decoration:none;font-weight:700;border-radius:2px">Start a Blueprint →</a>
+      <a href="call.html" style="display:inline-flex;align-items:center;min-height:56px;padding:0 22px;border:1.5px solid #4C5F56;color:#E9EEE9;text-decoration:none;font-weight:600;border-radius:2px">Free 15-minute call</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap noprint" style="padding-top:28px;padding-bottom:40px;border-top:1px solid #C9C1AE;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:#5A635D">
+  <span>Dragoman's Journey · Santa Rosa, California</span>
+  <span style="white-space:nowrap"><a href="mailto:hello@dragomansjourney.com" style="color:#3B4540;display:inline-flex;align-items:center;min-height:44px">hello@dragomansjourney.com</a> · <a href="tel:+17073948719" style="color:#3B4540;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap">707-394-8719</a></span>
+</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+function djToast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(djToast.t);djToast.t=setTimeout(function(){e.classList.remove('on')},1600)}
+function djCopy(text,label){
+  var done=function(){djToast((label||'Text')+' copied')};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback)}else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){djToast('Select it and copy by hand')}ta.remove()}
+}
+function djNw(s){return String(s).replace(/(^|[\s(“"'‘])([A-Za-z0-9]+-[A-Za-z0-9]+)(?=$|[\s).,;:!?…”"'’])/g,function(m,a,b){return b.length>24?m:a+'<span style="white-space: nowrap">'+b+'</span>'})}
+
+(function () {
+  var btns = document.querySelectorAll('.filt');
+  var cards = document.querySelectorAll('#cards [data-k]');
+  btns.forEach(function (b) {
+    if (location.hash === '#' + b.getAttribute('data-f')) setTimeout(function () { b.click(); }, 0);
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-f');
+      btns.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      cards.forEach(function (c) { c.hidden = f !== 'all' && (' ' + c.getAttribute('data-k') + ' ' + (c.getAttribute('data-also') || '') + ' ').indexOf(' ' + f + ' ') < 0; });
+      document.querySelectorAll('#cards .cardgroup').forEach(function (g) { g.hidden = !g.querySelector('.card:not([hidden])'); });
+    });
+  });
+  window.addEventListener('hashchange', function () {
+    btns.forEach(function (b) { if (location.hash === '#' + b.getAttribute('data-f')) b.click(); });
+  });
+})();
+
+(function(){
+var ol=document.getElementById('log');
+if(!ol)return;
+var sec=ol.closest('section'),lis=[].slice.call(ol.children),b=document.getElementById('log-all');
+var cs=[].slice.call(document.querySelectorAll('#log-f .chip')),f='all',open=false;
+function draw(){
+  var n=0;
+  var end=null;
+  var up=true;
+  lis.forEach(function(li){
+    li.classList.remove('end');
+    if(li.hasAttribute('data-h')){li.hidden=!(f==='all'&&up);if(!li.hidden)end=li;return;}
+    var m=f==='all'||li.getAttribute('data-p')===f;if(m)n++;li.hidden=!(m&&(open||n<=8));up=!li.hidden;if(!li.hidden)end=li;
+  });
+  if(end)end.classList.add('end');
+  if(b){b.hidden=n<=8;b.textContent=open?"Show fewer":'See all '+n;b.setAttribute('aria-expanded',String(open));}
+  cs.forEach(function(c){c.setAttribute('aria-pressed',String(c.getAttribute('data-f')===f));});
+}
+cs.forEach(function(c){c.addEventListener('click',function(){f=c.getAttribute('data-f');draw();});});
+if(b)b.addEventListener('click',function(){open=!open;draw();if(!open){var r=b.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)b.scrollIntoView({block:'center'});}});
+draw();
+sec.classList.add('js','ready');
+})();
+
+(function(){
+var ENDPOINT='https://dj-intake.stephens-josef.workers.dev/';
+var loaded=Date.now();
+document.querySelectorAll('form.jf').forEach(function(f){
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var em=f.querySelector('input[name="email"]');
+    em.value=em.value.trim();
+    if(!f.reportValidity())return;
+    var btn=f.querySelector('button');
+    var label=btn.textContent;
+    btn.disabled=true;
+    btn.textContent='Sending…';
+    fetch(ENDPOINT,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({form:'list',fields:{email:em.value,list:f.getAttribute('data-list')},website:f.querySelector('input[name="website"]').value,ms:Date.now()-loaded})
+    }).then(function(r){return r.json().then(function(j){return{ok:r.ok&&j.ok};});})
+      .catch(function(){return{ok:false};})
+      .then(function(res){
+        btn.disabled=false;
+        btn.textContent=label;
+        if(res.ok){f.classList.add('done');f.querySelector('.jf-ok').textContent="You're on the list";return;}
+        var m=document.createElement('a');
+        m.href=f.getAttribute('action');
+        m.hidden=true;
+        document.body.appendChild(m);
+        m.click();
+        m.remove();
+      });
+  });
+});
+})();
+
+(function(){
+var D=document,R=D.documentElement;
+if(!D.querySelector('a.zm')||!window.history||!history.pushState)return;
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var SVG='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="';
+var box,bg,img,cap,cnt,bP,bN,bX,list=[],i=0,opener=null,sx=0,sy=0,open=false,backWait=0,openedAt=0,closedAt=0,inerted=[];
+var nw=1,nh=1,FX=0,FY=0,W=0,H=0,z={s:1,x:0,y:0},ptrs={},g=null,tapT=0;
+function el(t,c,a){var e=D.createElement(t);if(c)e.className=c;for(var k in a)e.setAttribute(k,a[k]);return e}
+function btn(c,label,d,fn){var b=el('button',c,{type:'button','aria-label':label});b.innerHTML=SVG+d+'"/></svg>';b.addEventListener('click',function(e){e.stopPropagation();fn(e)});return b}
+var shield={t:0,x:-99,y:-99};
+function shieldAt(x,y){shield={t:Date.now(),x:x,y:y}}
+D.addEventListener('click',function(e){var dt=Date.now()-shield.t;if(open||dt>800)return;
+  if(dt<300||(Math.abs(e.clientX-shield.x)<64&&Math.abs(e.clientY-shield.y)<64)){e.preventDefault();e.stopPropagation()}},true);
+function build(){
+  box=el('div','zv',{role:'dialog','aria-modal':'true','aria-labelledby':'zv-img'});box.hidden=true;
+  bg=el('div','zv-bg');img=el('img','zv-img',{id:'zv-img',alt:'',draggable:'false'});cap=el('p','zv-cap');cnt=el('p','zv-n');
+  bP=btn('zv-p','Previous picture','M15 5l-7 7 7 7',function(){go(-1)});
+  bN=btn('zv-nx','Next picture','M9 5l7 7-7 7',function(){go(1)});
+  bX=btn('zv-x','Close','M6 6l12 12M18 6L6 18',function(){var r=bX.getBoundingClientRect();shieldAt(r.left+r.width/2,r.top+r.height/2);hide()});
+  [bg,img,cap,cnt,bP,bN,bX].forEach(function(e){box.appendChild(e)});
+  D.body.appendChild(box);
+  box.addEventListener('pointerdown',down);box.addEventListener('pointermove',move);
+  box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+  box.addEventListener('click',tap);
+  box.addEventListener('wheel',wheel,{passive:false});
+  box.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false});
+  ['gesturestart','gesturechange'].forEach(function(n){box.addEventListener(n,function(e){e.preventDefault()})});
+  addEventListener('resize',function(){if(open){reset(true);fit()}});
+}
+function group(a){var k=a.getAttribute('data-zg');return k?[].filter.call(D.querySelectorAll('a.zm'),function(x){return x.getAttribute('data-zg')===k}):[a]}
+function show(a){
+  if(open||backWait)return;
+  if(!box)build();
+  list=group(a);i=list.indexOf(a);opener=a;sx=scrollX;sy=scrollY;open=true;openedAt=Date.now();
+  history.pushState({zv:1},'');
+  R.classList.add('zv-lock');
+  [].forEach.call(D.body.children,function(c){if(c!==box&&c.tagName!=='SCRIPT'&&!c.hasAttribute('inert')){c.setAttribute('inert','');inerted.push(c)}});
+  box.classList.toggle('zv-solo',list.length<2);box.classList.remove('on');box.hidden=false;
+  load(0);void box.offsetWidth;box.classList.add('on');
+  bX.focus({preventScroll:true});
+}
+function hide(pop){
+  if(!open)return;
+  open=false;closedAt=Date.now();clearTimeout(tapT);tapT=0;ptrs={};
+  inerted.forEach(function(c){c.removeAttribute('inert')});inerted=[];
+  box.classList.remove('on');
+  R.classList.remove('zv-lock');
+  if(scrollX!==sx||scrollY!==sy)scrollTo(sx,sy);
+  if(opener)opener.focus({preventScroll:true});
+  var done=function(){if(!open){box.hidden=true;img.removeAttribute('src');reset(true)}};
+  if(RM)done();else setTimeout(done,200);
+  if(!pop){backWait=1;history.back();setTimeout(function(){backWait=0},1000)}
+}
+addEventListener('popstate',function(){
+  if(backWait){backWait=0;if(scrollX!==sx||scrollY!==sy)scrollTo(sx,sy);return}
+  if(open){hide(true);if(scrollX!==sx||scrollY!==sy)scrollTo(sx,sy)}
+});
+D.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a.zm');
+  if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();show(a);
+});
+function load(d){
+  var a=list[i],t=a.querySelector('img'),f=a.closest('figure'),fc=f&&f.querySelector('figcaption');
+  reset(true);
+  nw=+t.getAttribute('width')||t.naturalWidth||1;nh=+t.getAttribute('height')||t.naturalHeight||1;
+  img.src=a.getAttribute('href');img.alt=t.alt;
+  cap.innerHTML=fc?fc.innerHTML:'';cap.hidden=!fc;
+  cnt.textContent=list.length>1?(i+1)+' of '+list.length:'';
+  bP.setAttribute('aria-disabled',String(i===0));bN.setAttribute('aria-disabled',String(i===list.length-1));
+  fit();
+  if(d&&!RM){img.style.transition='none';img.style.opacity='0';img.style.transform='translate('+(d*48)+'px,0)';void img.offsetWidth;img.style.transition='';img.style.opacity='';img.style.transform=''}
+  [i-1,i+1].forEach(function(k){if(list[k])(new Image()).src=list[k].getAttribute('href')});
+}
+function fit(){
+  var vw=box.clientWidth,vh=box.clientHeight,side=bP.getClientRects().length?72:vw<600?0:12;
+  var top=bX.offsetTop+bX.offsetHeight+8,bot=16;
+  cap.style.top='0px';var ch=cap.hidden?0:cap.offsetHeight+12;
+  var s=Math.min((vw-2*side)/nw,(vh-top-bot-ch)/nh,1);
+  W=Math.round(nw*s);H=Math.round(nh*s);
+  FX=Math.round((vw-W)/2);FY=Math.round(top+Math.max(0,(vh-top-bot-ch-H)/2));
+  img.style.width=W+'px';img.style.height=H+'px';img.style.left=FX+'px';img.style.top=FY+'px';
+  cap.style.top=(FY+H+12)+'px';
+}
+function apply(){box.classList.toggle('zv-z',z.s>1);img.style.transform=z.s===1&&!z.x&&!z.y?'':'translate('+z.x+'px,'+z.y+'px) scale('+z.s+')'}
+function reset(now){z={s:1,x:0,y:0};if(now)img.style.transition='none';apply();bg.style.opacity='';if(now){void img.offsetWidth;img.style.transition=''}}
+function clamp(){
+  var vw=box.clientWidth,vh=box.clientHeight,sw=W*z.s,sh=H*z.s;
+  z.x=sw<=vw?(vw-sw)/2-FX:Math.min(-FX,Math.max(vw-sw-FX,z.x));
+  z.y=sh<=vh?(vh-sh)/2-FY:Math.min(-FY,Math.max(vh-sh-FY,z.y));
+}
+function zoomAt(cx,cy,s){
+  var qx=(cx-FX-z.x)/z.s,qy=(cy-FY-z.y)/z.s;
+  z.s=Math.max(1,Math.min(4,s));z.x=cx-FX-qx*z.s;z.y=cy-FY-qy*z.s;
+  if(z.s<=1.02)z={s:1,x:0,y:0};else clamp();
+  apply();
+}
+function go(d){var k=i+d;if(!open||k<0||k>=list.length)return;i=k;load(d)}
+function onImg(x,y){var r=img.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom}
+function tap(e){
+  if(e.target.closest('button'))return;
+  if((g&&g.moved)||!open||Date.now()-openedAt<400)return;
+  if(z.s>1&&onImg(e.clientX,e.clientY)){zoomAt(e.clientX,e.clientY,1);return}
+  shieldAt(e.clientX,e.clientY);hide();
+}
+function pts(){var k=Object.keys(ptrs);return k.map(function(id){return ptrs[id]})}
+function pinch(){var p=pts();return {d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)||1,x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2}}
+function down(e){
+  if(e.button>0||e.target.closest('button'))return;
+  if(e.pointerType==='mouse')e.preventDefault();
+  try{box.setPointerCapture(e.pointerId)}catch(_){}
+  ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+  var n=pts().length;
+  if(n===1)g={mode:'',x0:e.clientX,y0:e.clientY,t0:Date.now(),moved:false,zx:z.x,zy:z.y,dx:0,dy:0};
+  else if(n===2&&g){var p=pinch();g.mode='pinch';g.moved=true;g.p=p;g.s0=z.s;g.zx=z.x;g.zy=z.y;img.style.transition='none'}
+}
+function move(e){
+  if(!ptrs[e.pointerId]||!g)return;
+  ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+  if(g.mode==='pinch'){
+    if(pts().length<2)return;
+    var p=pinch(),s=Math.max(.8,Math.min(5,g.s0*p.d/g.p.d)),qx=(g.p.x-FX-g.zx)/g.s0,qy=(g.p.y-FY-g.zy)/g.s0;
+    z.s=s;z.x=p.x-FX-qx*s;z.y=p.y-FY-qy*s;apply();return;
+  }
+  var dx=e.clientX-g.x0,dy=e.clientY-g.y0;
+  if(!g.mode){
+    if(Math.abs(dx)<8&&Math.abs(dy)<8)return;
+    g.moved=true;clearTimeout(tapT);tapT=0;
+    g.mode=z.s>1?'pan':Math.abs(dy)>Math.abs(dx)?'down':'side';img.style.transition='none';
+  }
+  if(g.mode==='pan'){z.x=g.zx+dx;z.y=g.zy+dy;apply()}
+  else if(g.mode==='down'){g.dy=dy;img.style.transform='translate(0,'+dy+'px)';bg.style.opacity=String(1-Math.min(.6,Math.abs(dy)/360))}
+  else{g.edge=list.length<2||(dx>0&&i===0)||(dx<0&&i===list.length-1);g.dx=g.edge?dx/3:dx;img.style.transform='translate('+g.dx+'px,0)'}
+}
+function up(e){
+  if(!ptrs[e.pointerId])return;
+  delete ptrs[e.pointerId];
+  var left=pts();
+  if(!g)return;
+  if(g.mode==='pinch'){
+    if(left.length===1){g.mode='pan';g.x0=left[0].x;g.y0=left[0].y;g.zx=z.x;g.zy=z.y;return}
+    if(left.length)return;
+    img.style.transition='';settle();return;
+  }
+  if(left.length)return;
+  img.style.transition='';
+  var dt=Math.max(1,Date.now()-g.t0);
+  if(g.mode==='down'){
+    if(Math.abs(g.dy)>64||(Math.abs(g.dy)>24&&Math.abs(g.dy)/dt>.3)){hide();return}
+    img.style.transform='';bg.style.opacity='';
+  }else if(g.mode==='side'){
+    if(!g.edge&&(Math.abs(g.dx)>60||(Math.abs(g.dx)>25&&Math.abs(g.dx)/dt>.5)))go(g.dx<0?1:-1);else img.style.transform='';
+  }else if(g.mode==='pan'){settle()}
+}
+function settle(){if(z.s<=1.02)z={s:1,x:0,y:0};else{if(z.s>4)zoomAt(box.clientWidth/2,box.clientHeight/2,4);clamp()}apply()}
+function wheel(e){
+  e.preventDefault();
+  if(e.ctrlKey){img.style.transition='none';zoomAt(e.clientX,e.clientY,z.s*Math.exp(-e.deltaY*.01));void img.offsetWidth;img.style.transition=''}
+}
+D.addEventListener('keydown',function(e){
+  if(!open)return;
+  var k=e.key;
+  if(k==='Escape'||k==='Esc'){e.preventDefault();hide()}
+  else if(e.altKey||e.ctrlKey||e.metaKey)return;
+  else if(k==='ArrowRight'){e.preventDefault();go(1)}
+  else if(k==='ArrowLeft'){e.preventDefault();go(-1)}
+  else if(k==='Tab'){
+    var f=[bP,bN,bX].filter(function(b){return b.getClientRects().length}),a=D.activeElement,first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&(a===first||!box.contains(a))){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&(a===last||!box.contains(a))){e.preventDefault();first.focus()}
+  }
+  else if(/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End)$/.test(k)||(k===' '&&!(e.target.closest&&e.target.closest('button')))){e.preventDefault()}
+});
+})();
+
+</script>
+</body>
+</html>

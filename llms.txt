@@ -14,5 +14,4 @@
 - [Recipe Scaler · Dragoman's Journey](https://dragomansjourney.com/scaler.html): A free recipe scaler for classrooms, kitchens and events: paste any ingredient list, set grown-ups and kids, and get amounts you can actually measure.
 - [Website Checkup · Dragoman's Journey](https://dragomansjourney.com/checkup.html): A free check for small businesses: paste your site's address and get a plain report of what's broken, and whether a machine can read your facts.
 - [Voice Checker · Dragoman's Journey](https://dragomansjourney.com/voicecheck.html): Paste words written with AI and see which sentences give it away, and what to put there instead.
-- [The studio · Dragoman's Journey](https://dragomansjourney.com/studio.html): Everything I'm building and the date each piece shipped: apps, free tools and shirts, made with AI and tested on real phones. Get on the list to hear first.
 - [Sample Blueprint · Dragoman's Journey](https://dragomansjourney.com/sample-blueprint.html): A sample of the plan you get on Day 14 of a Blueprint, for a made-up bakery.
