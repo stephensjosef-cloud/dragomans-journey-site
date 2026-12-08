@@ -106,7 +106,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
 <header class="dj-bar">
   <div class="dj-row">
     <a class="dj-mark" href="/"><svg class="dj-logo" aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 34 34"><path d="M4 28 L13 10 L19 20 L23 14 L30 28 Z"></path><circle cx="23" cy="7" r="2.4"></circle></svg><span class="dj-word">Dragoman's Journey</span></a>
-    <div class="dj-inline"><a href="/local.html">Local</a><a href="/mainframe.html">Mainframe</a><a href="/work.html">The work</a></div>
+    <nav class="dj-inline" aria-label="Site"><a href="/local.html">Local</a><a href="/mainframe.html">Mainframe</a><a href="/work.html">The work</a></nav>
     <div class="dj-acts"><a class="dj-act" href="/call.html">Free call</a><button type="button" class="dj-menubtn" aria-expanded="false" aria-controls="dj-menu">Menu</button></div>
   </div>
   <p class="dj-back"><a href="/local.html">← The Local route</a></p>
@@ -123,7 +123,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
     </div>
   </div>
 </header>
-<script>(function(){var d=document,h=d.documentElement,m=d.getElementById('dj-menu'),b=d.querySelector('.dj-menubtn');if(!m||!b)return;h.classList.add('dj-js');var c=m.querySelector('.dj-close');function on(){return m.classList.contains('open')}function set(o,back){m.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));h.classList.toggle('dj-lock',o);if(o)c.focus();else if(back)b.focus()}b.addEventListener('click',function(){set(!on(),true)});c.addEventListener('click',function(){set(false,true)});m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))set(false,false)});d.addEventListener('keydown',function(e){if(!on())return;if(e.key==='Escape'){e.preventDefault();set(false,true)}else if(e.key==='Tab'){var f=m.querySelectorAll('a[href],button'),a=f[0],z=f[f.length-1];if(!m.contains(d.activeElement)){e.preventDefault();a.focus()}else if(e.shiftKey&&d.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&d.activeElement===z){e.preventDefault();a.focus()}}});d.addEventListener('click',function(e){if(on()&&!m.contains(e.target)&&!b.contains(e.target))set(false,true)})})()</script>
+<script>(function(){var d=document,h=d.documentElement,m=d.getElementById('dj-menu'),b=d.querySelector('.dj-menubtn');if(!m||!b)return;h.classList.add('dj-js');var c=m.querySelector('.dj-close');function on(){return m.classList.contains('open')}m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Menu');var held=[];function hold(o){if(!o){held.forEach(function(s){s.removeAttribute('inert')});held=[];return}for(var n=m;n&&n!==d.body&&n.parentNode;n=n.parentNode){for(var s=n.parentNode.firstElementChild;s;s=s.nextElementSibling){if(s!==n&&!s.hasAttribute('inert')&&!/^(SCRIPT|STYLE)$/.test(s.tagName)){s.setAttribute('inert','');held.push(s)}}}}function set(o,back){m.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));h.classList.toggle('dj-lock',o);hold(o);if(o)c.focus();else if(back)b.focus()}b.addEventListener('click',function(){set(!on(),true)});c.addEventListener('click',function(){set(false,true)});m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))set(false,false)});d.addEventListener('keydown',function(e){if(!on())return;if(e.key==='Escape'){e.preventDefault();set(false,true)}else if(e.key==='Tab'){var f=m.querySelectorAll('a[href],button'),a=f[0],z=f[f.length-1];if(!m.contains(d.activeElement)){e.preventDefault();a.focus()}else if(e.shiftKey&&d.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&d.activeElement===z){e.preventDefault();a.focus()}}});d.addEventListener('click',function(e){if(on()&&!m.contains(e.target)&&!b.contains(e.target))set(false,true)})})()</script>
 
 <main id="main">
 <div style="background:#E4ECD8;color:#17212B;position:relative;overflow:hidden">
@@ -186,7 +186,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
       <div>
         <h2 id="s3">The part that never gets done</h2>
         <p class="hint">A sentence or two is plenty. Something like "every Friday someone spends three hours copying orders into a spreadsheet."</p>
-        <label class="field"><span class="hp">The part that never gets done</span><textarea id="never" name="never" aria-labelledby="s3"></textarea></label>
+        <label class="field"><span class="hp">The part that never gets done</span><textarea id="never" name="never" maxlength="2000" aria-labelledby="s3"></textarea></label>
       </div>
     </section>
 
@@ -325,12 +325,36 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
     var labels = [['name', 'Name'], ['email', 'Email'], ['phone', 'Phone'], ['org', 'Business or program'], ['run', 'What I run'], ['pile', 'What I\'d hand off'], ['never', 'The part that never gets done'], ['yes', 'Who says yes'], ['when', 'When'], ['days', 'Good days for Day 1'], ['heard', 'How I found you']];
     return labels.filter(function (l) { return f[l[0]]; }).map(function (l) { return l[1] + ': ' + f[l[0]]; }).join('\n');
   }
+  // T-66 (H2-01, H2-03): the Worker drops a send made under 2.5 s after the page loaded, so a quick Send waits
+  // out the rest of the 2.5 s first; a send with no answer in 20 s counts as failed.
+  var GAP = 2500, LIMIT = 20000;
+  function ready() {
+    var left = GAP - (Date.now() - loaded);
+    return left > 0 ? new Promise(function (go) { setTimeout(go, left); }).then(ready) : Promise.resolve();
+  }
+  function post(body) {
+    return ready().then(function () {
+      var ctl = window.AbortController ? new AbortController() : null, timer;
+      body.ms = Date.now() - loaded;
+      var late = new Promise(function (go) { timer = setTimeout(function () { if (ctl) ctl.abort(); go({ ok: false, error: 'timeout' }); }, LIMIT); });
+      var answer = fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok, error: j.error }; }); })
+        .catch(function () { return { ok: false, error: 'network' }; });
+      return Promise.race([answer, late]).then(function (res) { clearTimeout(timer); return res; });
+    });
+  }
+  // T-66 (H2-05): spaces and one pair of surrounding < > come off the email, the way the Worker's check needs it.
+  function clean(e) { e = e.trim(); if (/^<[^<>]*>$/.test(e)) e = e.slice(1, -1).trim(); return e; }
+  // T-66 (H2-04): a box takes at most its maxlength; a longer answer put there by a script (the hand-off from
+  // another page included) is never sent cut short.
+  function tooLong(form) { return Array.prototype.some.call(form.querySelectorAll('[maxlength]'), function (el) { return el.value.length > el.maxLength; }); }
   var err = document.getElementById('bp-err');
   function showErr(html) { err.innerHTML = html; err.hidden = false; err.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
 
   document.getElementById('bp').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var f = fields();
+    f.email = clean(f.email);
     var missing = [];
     if (!f.pile) missing.push('what you\'d hand me (step 1)');
     if (!f.name) missing.push('your name');
@@ -338,14 +362,16 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
     if (missing.length) { showErr('Almost there. I still need ' + missing.join(', ') + '.'); return; }
     err.hidden = true;
     var btn = document.getElementById('bp-send');
+    function failed() {
+      btn.disabled = false;
+      btn.textContent = 'Send my answers →';
+      var body = encodeURIComponent('Hi Josef,\n\n' + summary(f) + '\n');
+      showErr('That didn\'t go through, but your answers are still here. Try again, or <a href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Blueprint request') + '&body=' + body + '">send them by email</a> to ' + EMAIL + '.');
+    }
+    if (tooLong(ev.target)) { failed(); return; }
     btn.disabled = true;
     btn.textContent = 'Sending…';
-    fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ form: 'blueprint', fields: f, website: document.getElementById('website').value, ms: Date.now() - loaded })
-    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok }; }); })
-      .catch(function () { return { ok: false }; })
+    post({ form: 'blueprint', fields: f, website: document.getElementById('website').value })
       .then(function (res) {
         if (res.ok) {
           document.getElementById('bp').hidden = true;
@@ -355,10 +381,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
           done.scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
         }
-        btn.disabled = false;
-        btn.textContent = 'Send my answers →';
-        var body = encodeURIComponent('Hi Josef,\n\n' + summary(f) + '\n');
-        showErr('That didn\'t go through, but your answers are still here. Try again, or <a href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Blueprint request') + '&body=' + body + '">send them by email</a> to ' + EMAIL + '.');
+        failed();
       });
   });
 })();

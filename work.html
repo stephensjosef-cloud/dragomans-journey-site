@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Work · Dragoman's Journey</title>
-<meta name="description" content="What I've built with AI: reels cut from an evening to about 4 minutes, a recipe app for teachers, two birding apps, a public COBOL check and free tools.">
+<meta name="description" content="What I've built with AI: reels cut from an evening to about 4 minutes, a recipe app for teachers, two apps and a birding game, a public COBOL check and free tools.">
 <link rel="canonical" href="https://dragomansjourney.com/work.html">
 <meta property="og:title" content="The Work · Dragoman's Journey">
-<meta property="og:description" content="An evening of editing, now about 4 minutes. Plus two apps, a birding game and a public COBOL check.">
+<meta property="og:description" content="An evening of editing, now about 4 minutes. Plus two apps and a birding game and a public COBOL check.">
 <meta property="og:site_name" content="Dragoman's Journey">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dragomansjourney.com/work.html">
@@ -131,6 +131,7 @@ p,li,dd,dt,td,th,span,strong,figcaption{text-wrap:pretty}:is(h1,h2,h3,h4,button,
 .card a.go:hover{color:#A93F17}
 .cardgroup{flex:1 1 100%;min-width:0;display:flex;flex-direction:column;gap:12px}
 .cardgroup .glabel{margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.04em;color:#2E3A47}
+.grid>.glabel{flex:1 1 100%;margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:400;line-height:1.6;letter-spacing:.04em;text-transform:none;color:#2E3A47;scroll-margin-top:16px}
 .cardgroup .gline{margin:-6px 0 0;font-size:16px;color:#2E3A47}
 .grid>.card.wide{flex-basis:100%}
 .card.wide{gap:20px}
@@ -282,7 +283,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
 <header class="dj-bar">
   <div class="dj-row">
     <a class="dj-mark" href="/"><svg class="dj-logo" aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 34 34"><path d="M4 28 L13 10 L19 20 L23 14 L30 28 Z"></path><circle cx="23" cy="7" r="2.4"></circle></svg><span class="dj-word">Dragoman's Journey</span></a>
-    <div class="dj-inline"><a href="/local.html">Local</a><a href="/mainframe.html">Mainframe</a><a href="/work.html" class="here">The work</a></div>
+    <nav class="dj-inline" aria-label="Site"><a href="/local.html">Local</a><a href="/mainframe.html">Mainframe</a><a href="/work.html" class="here" aria-current="page">The work</a></nav>
     <div class="dj-acts"><a class="dj-act" href="/call.html">Free call</a><button type="button" class="dj-menubtn" aria-expanded="false" aria-controls="dj-menu">Menu</button></div>
   </div>
   <div class="dj-menu" id="dj-menu">
@@ -298,7 +299,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
     </div>
   </div>
 </header>
-<script>(function(){var d=document,h=d.documentElement,m=d.getElementById('dj-menu'),b=d.querySelector('.dj-menubtn');if(!m||!b)return;h.classList.add('dj-js');var c=m.querySelector('.dj-close');function on(){return m.classList.contains('open')}function set(o,back){m.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));h.classList.toggle('dj-lock',o);if(o)c.focus();else if(back)b.focus()}b.addEventListener('click',function(){set(!on(),true)});c.addEventListener('click',function(){set(false,true)});m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))set(false,false)});d.addEventListener('keydown',function(e){if(!on())return;if(e.key==='Escape'){e.preventDefault();set(false,true)}else if(e.key==='Tab'){var f=m.querySelectorAll('a[href],button'),a=f[0],z=f[f.length-1];if(!m.contains(d.activeElement)){e.preventDefault();a.focus()}else if(e.shiftKey&&d.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&d.activeElement===z){e.preventDefault();a.focus()}}});d.addEventListener('click',function(e){if(on()&&!m.contains(e.target)&&!b.contains(e.target))set(false,true)})})()</script>
+<script>(function(){var d=document,h=d.documentElement,m=d.getElementById('dj-menu'),b=d.querySelector('.dj-menubtn');if(!m||!b)return;h.classList.add('dj-js');var c=m.querySelector('.dj-close');function on(){return m.classList.contains('open')}m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Menu');var held=[];function hold(o){if(!o){held.forEach(function(s){s.removeAttribute('inert')});held=[];return}for(var n=m;n&&n!==d.body&&n.parentNode;n=n.parentNode){for(var s=n.parentNode.firstElementChild;s;s=s.nextElementSibling){if(s!==n&&!s.hasAttribute('inert')&&!/^(SCRIPT|STYLE)$/.test(s.tagName)){s.setAttribute('inert','');held.push(s)}}}}function set(o,back){m.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));h.classList.toggle('dj-lock',o);hold(o);if(o)c.focus();else if(back)b.focus()}b.addEventListener('click',function(){set(!on(),true)});c.addEventListener('click',function(){set(false,true)});m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))set(false,false)});d.addEventListener('keydown',function(e){if(!on())return;if(e.key==='Escape'){e.preventDefault();set(false,true)}else if(e.key==='Tab'){var f=m.querySelectorAll('a[href],button'),a=f[0],z=f[f.length-1];if(!m.contains(d.activeElement)){e.preventDefault();a.focus()}else if(e.shiftKey&&d.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&d.activeElement===z){e.preventDefault();a.focus()}}});d.addEventListener('click',function(e){if(on()&&!m.contains(e.target)&&!b.contains(e.target))set(false,true)})})()</script>
 
 <main id="main">
 <div style="background:#E4ECD8;color:#17212B" class="noprint">
@@ -312,7 +313,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
 </div>
 
 <div class="wrap" style="padding-top:26px;padding-bottom:clamp(64px,8vw,112px);display:flex;flex-direction:column;gap:26px">
-<!-- studio.py 2026-12-06 cbae4d02ffdbe291 -->
+<!-- studio.py 2026-12-06 783a6cae46184681 -->
   <div class="board">
     <div class="stats" id="stats" data-built="2026-12-06">
       <p><strong>37</strong> things finished since Oct 5</p>
@@ -442,6 +443,8 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
       <a class="go" href="https://github.com/stephensjosef-cloud/cobol-behavioral-equivalence">Open the repo ↗</a>
     </article>
 
+    <h2 class="glabel" id="free" data-k="free">Free tools</h2>
+
     <p data-k="free" class="latest lrow"><strong>Latest, <time datetime="2026-11-26">Nov 26</time>:</strong> <span style="white-space: nowrap">Fifty-four</span> bugs found in a hunt through the free tools were fixed in one round.</p>
 
     <article class="card" data-k="free">
@@ -508,7 +511,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
       <li data-p="birdleague"><time class="mono" datetime="2026-12-06">Dec 6</time><span class="proj">Bird League</span><span class="line">Bird League's Android version opened a closed test on Google Play.</span></li>
       <li data-p="birdleague"><time class="mono" datetime="2026-12-03">Dec 3</time><span class="proj">Bird League</span><span class="line">Bird League updated 144 of the bird facts players read in the app.</span></li>
       <li data-p="birdsighted"><time class="mono" datetime="2026-11-30">Nov 30</time><span class="proj">Birdsighted</span><span class="line">A second Birdsighted case got the new <span style="white-space: nowrap">field-guide</span> drawing style.</span></li>
-      <li data-h="thanksgiving"><time class="mono" datetime="2026-11-26">Nov 26</time><span class="line">Off for Thanksgiving!</span></li>
+      <li data-h="thanksgiving"><time class="mono" datetime="2026-11-27">Nov 27</time><span class="line">Off for Thanksgiving!</span></li>
       <li data-p="tools"><time class="mono" datetime="2026-11-26">Nov 26</time><span class="proj">Free tools</span><span class="line"><span style="white-space: nowrap">Fifty-four</span> bugs found in a hunt through the free tools were fixed in one round.</span></li>
       <li data-p="birdsighted"><time class="mono" datetime="2026-11-25">Nov 25</time><span class="proj">Birdsighted</span><span class="line">Birdsighted's eleventh case got more clues to find, and they're easier to spot.</span></li>
       <li data-p="birdsighted"><time class="mono" datetime="2026-11-23">Nov 23</time><span class="proj">Birdsighted</span><span class="line">One Birdsighted case was redrawn in a new <span style="white-space: nowrap">field-guide</span> drawing style.</span></li>
@@ -553,12 +556,12 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
         <p>My humor shirt shop.</p>
         <div class="shelf" role="region" aria-label="ChuckleFits shirts" tabindex="0">
           <ul>
-            <li><a href="https://chucklefits.com/products/thats-coo-womens-baby-tee?utm_source=dragomansjourney&amp;utm_medium=studio&amp;utm_campaign=shelf"><img src="images/shelf/thats-coo-womens-baby-tee.jpg" width="480" height="480" loading="lazy" decoding="async" alt="That's Coo baby tee: a white baby tee with black sleeves, printed with a painting of a pigeon on a city street and the words that's coo under it."><span class="sn">That's Coo</span><span class="sk">Baby tee</span><span class="sp">From $28</span></a></li>
-            <li><a href="https://chucklefits.com/products/i-hold-a-grudge-womens-t-shirt?utm_source=dragomansjourney&amp;utm_medium=studio&amp;utm_campaign=shelf"><img src="images/shelf/i-hold-a-grudge-womens-t-shirt.jpg" width="480" height="480" loading="lazy" decoding="async" alt="I Hold A Grudge women's tee: a white tee printed with a painting of a crow on a branch at sunset and the words I hold a grudge under it."><span class="sn">I Hold A Grudge</span><span class="sk">Women's tee</span><span class="sp">From $28</span></a></li>
-            <li><a href="https://chucklefits.com/products/bird-watchin-buddies-unisex-classic-tee?utm_source=dragomansjourney&amp;utm_medium=studio&amp;utm_campaign=shelf"><img src="images/shelf/bird-watchin-buddies-unisex-classic-tee.jpg" width="480" height="480" loading="lazy" decoding="async" alt="Bird Watchin Buddies tee: a white tee printed with two small birds in a pink circle and the words Bird Watchin Buddies around them."><span class="sn">Bird Watchin Buddies</span><span class="sk">Tee</span><span class="sp">From $26</span></a></li>
-            <li><a href="https://chucklefits.com/products/easy-tiger-unisex-classic-tee?utm_source=dragomansjourney&amp;utm_medium=studio&amp;utm_campaign=shelf"><img src="images/shelf/easy-tiger-unisex-classic-tee.jpg" width="480" height="480" loading="lazy" decoding="async" alt="Easy Tiger tee: a white tee printed with a black drawing of a tiger lying down and the word Easy above its back."><span class="sn">Easy Tiger</span><span class="sk">Tee</span><span class="sp">From $26</span></a></li>
-            <li><a href="https://chucklefits.com/products/as-far-as-i-know-im-delightful?utm_source=dragomansjourney&amp;utm_medium=studio&amp;utm_campaign=shelf"><img src="images/shelf/as-far-as-i-know-im-delightful.jpg" width="480" height="480" loading="lazy" decoding="async" alt="As Far As I Know, I'm Delightful tee: a white tee printed with the words As far as I know over a snarling wolf's head, and the words I'm delightful under it."><span class="sn">As Far As I Know, I'm Delightful</span><span class="sk">Tee</span><span class="sp">From $26</span></a></li>
-            <li><a href="https://chucklefits.com/products/love-your-mother-5-panel-cap?utm_source=dragomansjourney&amp;utm_medium=studio&amp;utm_campaign=shelf"><img src="images/shelf/love-your-mother-5-panel-cap.jpg" width="480" height="480" loading="lazy" decoding="async" alt="Love Your Mother cap: a cream cap with a royal blue brim, embroidered with an outline of the Earth and the words Love your mother."><span class="sn">Love Your Mother</span><span class="sk">Cap</span><span class="sp">From $26</span></a></li>
+            <li><a href="https://chucklefits.com/products/thats-coo-womens-baby-tee?utm_source=dragomansjourney&amp;utm_medium=studio&amp;utm_campaign=shelf"><img src="images/shelf/thats-coo-womens-baby-tee.jpg" width="480" height="480" loading="lazy" decoding="async" alt="That's Coo baby tee: a white baby tee with black sleeves, printed with a painting of a pigeon on a city street and the words that's coo under it."><span class="sn">That's Coo</span><span class="sk">Baby tee</span><span class="sp">From $32</span></a></li>
+            <li><a href="https://chucklefits.com/products/i-hold-a-grudge-womens-t-shirt?utm_source=dragomansjourney&amp;utm_medium=studio&amp;utm_campaign=shelf"><img src="images/shelf/i-hold-a-grudge-womens-t-shirt.jpg" width="480" height="480" loading="lazy" decoding="async" alt="I Hold A Grudge women's tee: a white tee printed with a painting of a crow on a branch at sunset and the words I hold a grudge under it."><span class="sn">I Hold A Grudge</span><span class="sk">Women's tee</span><span class="sp">From $30</span></a></li>
+            <li><a href="https://chucklefits.com/products/bird-watchin-buddies-unisex-classic-tee?utm_source=dragomansjourney&amp;utm_medium=studio&amp;utm_campaign=shelf"><img src="images/shelf/bird-watchin-buddies-unisex-classic-tee.jpg" width="480" height="480" loading="lazy" decoding="async" alt="Bird Watchin Buddies tee: a white tee printed with two small birds in a pink circle and the words Bird Watchin Buddies around them."><span class="sn">Bird Watchin Buddies</span><span class="sk">Tee</span><span class="sp">From $28</span></a></li>
+            <li><a href="https://chucklefits.com/products/easy-tiger-unisex-classic-tee?utm_source=dragomansjourney&amp;utm_medium=studio&amp;utm_campaign=shelf"><img src="images/shelf/easy-tiger-unisex-classic-tee.jpg" width="480" height="480" loading="lazy" decoding="async" alt="Easy Tiger tee: a white tee printed with a black drawing of a tiger lying down and the word Easy above its back."><span class="sn">Easy Tiger</span><span class="sk">Tee</span><span class="sp">From $28</span></a></li>
+            <li><a href="https://chucklefits.com/products/as-far-as-i-know-im-delightful?utm_source=dragomansjourney&amp;utm_medium=studio&amp;utm_campaign=shelf"><img src="images/shelf/as-far-as-i-know-im-delightful.jpg" width="480" height="480" loading="lazy" decoding="async" alt="As Far As I Know, I'm Delightful tee: a white tee printed with the words As far as I know over a snarling wolf's head, and the words I'm delightful under it."><span class="sn">As Far As I Know, I'm Delightful</span><span class="sk">Tee</span><span class="sp">From $28</span></a></li>
+            <li><a href="https://chucklefits.com/products/love-your-mother-5-panel-cap?utm_source=dragomansjourney&amp;utm_medium=studio&amp;utm_campaign=shelf"><img src="images/shelf/love-your-mother-5-panel-cap.jpg" width="480" height="480" loading="lazy" decoding="async" alt="Love Your Mother cap: a cream cap with a royal blue brim, embroidered with an outline of the Earth and the words Love your mother."><span class="sn">Love Your Mother</span><span class="sk">Cap</span><span class="sp">From $28</span></a></li>
           </ul>
         </div>
         <div class="acts"><a class="go" href="https://chucklefits.com/?utm_source=dragomansjourney&amp;utm_medium=studio&amp;utm_campaign=shelf">Visit the shop ↗</a></div>
@@ -571,8 +574,8 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
       <p style="margin:0;font-size:18px;color:#B9C3CC">The Blueprint is two weeks: I watch how the job gets done, build a sample from your material, and give you a fixed price. $1,500, and it comes off the build price.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:12px">
-      <a href="start.html" style="display:inline-flex;align-items:center;min-height:56px;padding:0 24px;background:#E8592B;color:#17212B;text-decoration:none;font-weight:700;border-radius:2px">Start a Blueprint →</a>
-      <a href="call.html" style="display:inline-flex;align-items:center;min-height:56px;padding:0 22px;border:1.5px solid #3A4654;color:#F7F9F3;text-decoration:none;font-weight:600;border-radius:2px"><span>Free <span style="white-space: nowrap">15-minute</span> call</span></a>
+      <a href="call.html" style="display:inline-flex;align-items:center;min-height:56px;padding:0 24px;background:#E8592B;color:#17212B;text-decoration:none;font-weight:700;border-radius:2px"><span>Free <span style="white-space: nowrap">15-minute</span> call</span></a>
+      <a href="start.html" style="display:inline-flex;align-items:center;min-height:56px;padding:0 4px;color:#F7F9F3;font-weight:600">Start a Blueprint →</a>
     </div>
   </section>
 
@@ -598,7 +601,8 @@ function djNw(s){return String(s).replace(/(^|[\s(“"'‘])([A-Za-z0-9]+-[A-Za-
   var btns = document.querySelectorAll('.filt');
   var cards = document.querySelectorAll('#cards [data-k]');
   btns.forEach(function (b) {
-    if (location.hash === '#' + b.getAttribute('data-f')) setTimeout(function () { b.click(); }, 0);
+    // T-66 (H2-06): an address like work.html#free turns the filter on, then shows its heading (the filter moves it up).
+    if (location.hash === '#' + b.getAttribute('data-f')) setTimeout(function () { b.click(); var to = document.getElementById(b.getAttribute('data-f')); if (to) to.scrollIntoView(); }, 0);
     b.addEventListener('click', function () {
       var f = b.getAttribute('data-f');
       btns.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
@@ -638,26 +642,38 @@ sec.classList.add('js','ready');
 (function(){
 var ENDPOINT='https://dj-intake.stephens-josef.workers.dev/';
 var loaded=Date.now();
+var GAP=2500,LIMIT=20000;
+function ready(){var left=GAP-(Date.now()-loaded);return left>0?new Promise(function(go){setTimeout(go,left);}).then(ready):Promise.resolve();}
 document.querySelectorAll('form.jf').forEach(function(f){
   f.addEventListener('submit',function(ev){
     ev.preventDefault();
     var em=f.querySelector('input[name="email"]');
-    em.value=em.value.trim();
-    if(!f.reportValidity())return;
+    var ok=f.querySelector('.jf-ok');
+    var e=em.value.trim();
+    if(/^<[^<>]*>$/.test(e))e=e.slice(1,-1).trim();
+    em.value=e;
+    ok.textContent='';
+    if(!f.reportValidity()){if(e)ok.textContent="That email didn't go through. Check it and try again.";return;}
     var btn=f.querySelector('button');
     var label=btn.textContent;
     btn.disabled=true;
     btn.textContent='Sending…';
-    fetch(ENDPOINT,{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({form:'list',fields:{email:em.value,list:f.getAttribute('data-list')},website:f.querySelector('input[name="website"]').value,ms:Date.now()-loaded})
-    }).then(function(r){return r.json().then(function(j){return{ok:r.ok&&j.ok};});})
-      .catch(function(){return{ok:false};})
-      .then(function(res){
+    ready().then(function(){
+      var ctl=window.AbortController?new AbortController():null,timer;
+      var late=new Promise(function(go){timer=setTimeout(function(){if(ctl)ctl.abort();go({ok:false});},LIMIT);});
+      var answer=fetch(ENDPOINT,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({form:'list',fields:{email:e,list:f.getAttribute('data-list')},website:f.querySelector('input[name="website"]').value,ms:Date.now()-loaded}),
+        signal:ctl?ctl.signal:undefined
+      }).then(function(r){return r.json().then(function(j){return{ok:r.ok&&j.ok,error:j.error};});})
+        .catch(function(){return{ok:false};});
+      return Promise.race([answer,late]).then(function(res){clearTimeout(timer);return res;});
+    }).then(function(res){
         btn.disabled=false;
         btn.textContent=label;
-        if(res.ok){f.classList.add('done');f.querySelector('.jf-ok').textContent="You're on the list";return;}
+        if(res.ok){f.classList.add('done');ok.textContent="You're on the list";return;}
+        if(res.error==='email'){ok.textContent="That email didn't go through. Check it and try again.";em.focus();return;}
         var m=document.createElement('a');
         m.href=f.getAttribute('action');
         m.hidden=true;

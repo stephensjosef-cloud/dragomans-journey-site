@@ -140,7 +140,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
 <header class="dj-bar">
   <div class="dj-row">
     <a class="dj-mark" href="/"><svg class="dj-logo" aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 34 34"><path d="M4 28 L13 10 L19 20 L23 14 L30 28 Z"></path><circle cx="23" cy="7" r="2.4"></circle></svg><span class="dj-word">Dragoman's Journey</span></a>
-    <div class="dj-inline"><a href="/local.html">Local</a><a href="/mainframe.html">Mainframe</a><a href="/work.html">The work</a></div>
+    <nav class="dj-inline" aria-label="Site"><a href="/local.html">Local</a><a href="/mainframe.html">Mainframe</a><a href="/work.html">The work</a></nav>
     <div class="dj-acts"><a class="dj-act" href="/call.html">Free call</a><button type="button" class="dj-menubtn" aria-expanded="false" aria-controls="dj-menu">Menu</button></div>
   </div>
   <div class="dj-menu" id="dj-menu">
@@ -156,7 +156,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
     </div>
   </div>
 </header>
-<script>(function(){var d=document,h=d.documentElement,m=d.getElementById('dj-menu'),b=d.querySelector('.dj-menubtn');if(!m||!b)return;h.classList.add('dj-js');var c=m.querySelector('.dj-close');function on(){return m.classList.contains('open')}function set(o,back){m.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));h.classList.toggle('dj-lock',o);if(o)c.focus();else if(back)b.focus()}b.addEventListener('click',function(){set(!on(),true)});c.addEventListener('click',function(){set(false,true)});m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))set(false,false)});d.addEventListener('keydown',function(e){if(!on())return;if(e.key==='Escape'){e.preventDefault();set(false,true)}else if(e.key==='Tab'){var f=m.querySelectorAll('a[href],button'),a=f[0],z=f[f.length-1];if(!m.contains(d.activeElement)){e.preventDefault();a.focus()}else if(e.shiftKey&&d.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&d.activeElement===z){e.preventDefault();a.focus()}}});d.addEventListener('click',function(e){if(on()&&!m.contains(e.target)&&!b.contains(e.target))set(false,true)})})()</script>
+<script>(function(){var d=document,h=d.documentElement,m=d.getElementById('dj-menu'),b=d.querySelector('.dj-menubtn');if(!m||!b)return;h.classList.add('dj-js');var c=m.querySelector('.dj-close');function on(){return m.classList.contains('open')}m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Menu');var held=[];function hold(o){if(!o){held.forEach(function(s){s.removeAttribute('inert')});held=[];return}for(var n=m;n&&n!==d.body&&n.parentNode;n=n.parentNode){for(var s=n.parentNode.firstElementChild;s;s=s.nextElementSibling){if(s!==n&&!s.hasAttribute('inert')&&!/^(SCRIPT|STYLE)$/.test(s.tagName)){s.setAttribute('inert','');held.push(s)}}}}function set(o,back){m.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));h.classList.toggle('dj-lock',o);hold(o);if(o)c.focus();else if(back)b.focus()}b.addEventListener('click',function(){set(!on(),true)});c.addEventListener('click',function(){set(false,true)});m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))set(false,false)});d.addEventListener('keydown',function(e){if(!on())return;if(e.key==='Escape'){e.preventDefault();set(false,true)}else if(e.key==='Tab'){var f=m.querySelectorAll('a[href],button'),a=f[0],z=f[f.length-1];if(!m.contains(d.activeElement)){e.preventDefault();a.focus()}else if(e.shiftKey&&d.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&d.activeElement===z){e.preventDefault();a.focus()}}});d.addEventListener('click',function(e){if(on()&&!m.contains(e.target)&&!b.contains(e.target))set(false,true)})})()</script>
 
 <main id="main">
 <div style="background:#E4ECD8;color:#17212B" class="noprint">
@@ -267,11 +267,11 @@ function renderLines(){
   document.getElementById('rows').innerHTML=lines.map(function(l,i){
     return '<div class="row2" data-i="'+i+'"><div class="rl"><span data-o="name"></span><span data-o="money"></span></div><p class="rs"><span data-o="hrs"></span>&nbsp;·&nbsp;<span data-o="v"></span></p>'+
       '<button type="button" class="fold noprint" aria-expanded="'+(!!l.open)+'" aria-controls="ed-'+l.id+'" data-o="change">Change</button>'+
-      '<div class="ed noprint" id="ed-'+l.id+'"'+(l.open?'':' hidden')+'><p class="private">Guess. Close is good enough.</p><input aria-label="Chore" data-f="name" value="'+esc(l.name)+'">'+
-      '<input aria-label="Minutes" type="number" min="0" step="5" data-f="min" value="'+l.min+'">'+
-      '<select class="per" aria-label="How often" data-f="per">'+Object.keys(PER).map(function(k){return '<option value="'+k+'"'+(l.per===k?' selected':'')+'>min '+PER[k][0]+'</option>'}).join('')+'</select>'+
+      '<div class="ed noprint" id="ed-'+l.id+'"'+(l.open?'':' hidden')+'><p class="private">Guess. Close is good enough.</p><input aria-label="Chore, '+esc(l.name)+'" data-f="name" value="'+esc(l.name)+'">'+
+      '<input aria-label="Minutes, '+esc(l.name)+'" type="number" min="0" step="5" data-f="min" value="'+l.min+'">'+
+      '<select class="per" aria-label="How often, '+esc(l.name)+'" data-f="per">'+Object.keys(PER).map(function(k){return '<option value="'+k+'"'+(l.per===k?' selected':'')+'>min '+PER[k][0]+'</option>'}).join('')+'</select>'+
       '<button type="button" class="x" data-del="'+i+'" aria-label="Remove '+esc(l.name)+'">×</button>'+
-      (l.pi==null?'<span class="v"><label>What fixes it? <select data-f="v" aria-label="What fixes it">'+Object.keys(V).map(function(k){return '<option value="'+k+'"'+(l.v===k?' selected':'')+'>'+V[k][0]+'</option>'}).join('')+'</select></label></span>':'')+'</div></div>';
+      (l.pi==null?'<span class="v"><label>What fixes it? <select data-f="v" aria-label="What fixes it, '+esc(l.name)+'">'+Object.keys(V).map(function(k){return '<option value="'+k+'"'+(l.v===k?' selected':'')+'>'+V[k][0]+'</option>'}).join('')+'</select></label></span>':'')+'</div></div>';
   }).join('');
 }
 function calc(){
@@ -312,6 +312,8 @@ function renderReceipt(){
     var v=el.querySelector('[data-o=v]');v.className='t-'+r.l.v;v.textContent=V[r.l.v][0];
     el.querySelector('[data-o=change]').setAttribute('aria-label','Change '+r.l.name);
     el.querySelector('[data-del]').setAttribute('aria-label','Remove '+r.l.name);
+    /* T-66 H2-38: each edit field's name carries its chore, so a screen reader can tell the rows apart */
+    el.querySelectorAll('[data-f]').forEach(function(x){var k={name:'Chore',min:'Minutes',per:'How often',v:'What fixes it'}[x.getAttribute('data-f')];if(k)x.setAttribute('aria-label',k+', '+r.l.name)});
   });
   if(!c.rows.length){f.innerHTML='<p class="c" style="padding:24px 0">Nothing rung up yet.</p>';updateBring(c);return}
   var weeks=c.tot/40, fin=finishDate(c.tot);
