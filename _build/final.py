@@ -411,7 +411,7 @@ T46_INDEX_CSS = ('<style>.t46-cta{display:none}@media (max-width:759px){.t46-cta
                  '.route .t46-go{text-align:center;justify-content:center}' + T58_INDEX_CSS + '</style>\n')
 T46_SKIP = '<a class="t46-skip" href="#main">Skip to content</a>\n'
 DARK_PAGES = ('call.html', 'captions.html', 'checkup.html', 'receipt.html', 'scaler.html',
-              'shotlist.html', 'start.html', 'voicecheck.html', 'work.html',
+              'shotlist.html', 'start.html', 'voicecheck.html', 'ai-key.html', 'work.html',   # T-67: the AI Key
               'sample-blueprint.html')   # T-57: case-reels and sample-report are stubs now   # T-47   # and every Studio page
 
 
@@ -500,6 +500,12 @@ def t46_index(t, bar):
     t = t46_one(name, t, p[0], p[0] + '\n    <div class="t46-cta" style="flex-wrap: wrap; justify-content: center; align-items: center; '
                 'gap: 12px; width: 100%; max-width: 520px">' + go % ('local.html', 'I run a small business →')
                 + go % ('mainframe.html', "I'm moving off COBOL →") + '</div>')
+    # T67-2 (T-67, Dec 8, 2026, AIKEY-1): on its own line directly under the two route buttons, the way in for a reader
+    # new to AI, styled as the site's small text links (voice2.py's "See a sample plan →"), 44 px tall to tap. It shows
+    # at every width (the buttons show under 760 px). Josef's approved words.
+    t = t46_one(name, t, "I'm moving off COBOL →</a></div>",
+                "I'm moving off COBOL →</a></div>\n    <p style=\"margin: 0\"><a href=\"/ai-key.html\" style=\"display: inline-flex; "
+                "align-items: center; min-height: 44px; color: #A93F17; font-weight: 600\">New to AI? Start with the AI Key →</a></p>")
     # 3d: each route card's title is a heading; only its button is a link, stretched over the card.
     for href in ('local.html', 'mainframe.html'):
         cards = re.findall(r'<a href="%s" class="route" style="[^"]*">.*?\n    </a>' % re.escape(href), t, flags=re.S)

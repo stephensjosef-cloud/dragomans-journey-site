@@ -684,6 +684,16 @@ if t57_studio.launch(t57_studio.load()[0]):
 # T63-2 (the Work card's sentence) retired by T-64 (Dec 7, 2026): tools/studio.py writes work.html and swaps
 # "has real players in testing" for "is out on the App Store" itself, from the same switch (work.json's "launch").
 
+# ---------------- T-67 (Dec 8, 2026, AIKEY-1): Home says what COBOL is ----------------
+# Josef, Dec 8: a friend reading Home tripped on "COBOL" in its second sentence. T67-1: the hero sentence says what it
+# is, Josef's approved words exactly. T67-2, the "New to AI? Start with the AI Key" link under the two route buttons,
+# is in final.py's T-46 step, which is where those buttons are written. Checks first that it hasn't run, then has to
+# hit exactly once.
+t48('index.html',
+    "I build AI tools for small businesses around Sonoma County, and for banks moving off COBOL.",
+    "I build AI tools for small businesses around Sonoma County, and for banks moving off COBOL, "
+    "the decades-old code a lot of them still run on.", ref='T67-1')
+
 # ---------------- write ----------------
 if problems:
     print('VOICE: %d edit(s) missed, nothing written:' % len(problems))
