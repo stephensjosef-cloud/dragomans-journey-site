@@ -22,7 +22,7 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - `QUEUE-archive-1.md`: T-01, T-02, T-11, T-08, T-09, T-16, T-17, T-18, T-19, T-20, T-21
 - `QUEUE-archive-2.md`: T-22, T-23, T-24, T-25, T-26, T-27, T-29, T-30, T-31, T-32, T-33, T-34
 - `QUEUE-archive-3.md`: T-35, T-36, T-37, T-38, T-39, T-40, T-41, T-42, T-43, T-44, T-45, T-52, T-51
-- `QUEUE-archive-4.md`: T-50, T-49, T-48, T-47, T-46, T-53, T-54, T-55, T-56, T-57, T-58, T-59, T-60
+- `QUEUE-archive-4.md`: T-50, T-49, T-48, T-47, T-46, T-53, T-54, T-55, T-56, T-57, T-58, T-59, T-60, T-61
 
 ---
 
@@ -336,13 +336,30 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-67 · The AI Key page, its menu entry, and Home's plain-words fix
+## T-67 · The AI Key page, its menu entry, and Home's plain-words fix · DONE (build)
 
 **Why:** Josef, Dec 8: "my site offers even more things to confuse them about AI, where I should be adding an 'oasis' of some kind ... an 'AI key' that simplifies any terms they may keep seeing about AI ... Also something that keeps an up to date eye on common AI scams so it can help some people."
 
 **Done when:** on branch trip/T-67 (pushed, main untouched): /ai-key.html exists with exactly the approved words, built from _build/aikey.json by _build/tools/aikey.py; the menu on every page has "AI Key" in its Free tools group; Home has the new hero sentence and the new link; the page is in the sitemap and has a share card; every check passed; the QUEUE.md receipt is filled in.
 
-**Receipt:**
+**Receipt:** Dec 8, 2026 (Pacific). DONE (build), on branch `trip/T-67`, not on main. No Worker touched. No browser in this workspace, and no direct web access (the proxy refused curl to the agency sites).
+
+- **Branch and commits:** `trip/T-67` cut from origin/main `61319ec`. `9131082` queue item. `1b5545c` the words file and its page script. `0333746` the wiring (menu, sitemap, share card, page lists, README 4f). `361ef9a` Home. `ba0b398` the menu check in test_new.py. `c43b39d` built pages. `18764e7` sitemap dates. Then "T-67 receipt". main untouched.
+- **Where each change is:** the words in `_build/aikey.json`; the page from `_build/tools/aikey.py` (generated `_build/ai-key.html`); the menu item in `tools/chrome.py` NAV_GROUPS (first in Free tools) and NAV_ACTION; page lists in `enhance.py` (add_pages, em-dash list, MENU_PAGES, TOOL_PAGES), `final.py` DARK_PAGES; sitemap in `build.py`; share card in `tools/og.py` PAGES; Home's sentence in `voice2.py` (T67-1); Home's link in `final.py` t46_index (T67-2); README 4f.
+- **Build:** full build in an LF scratch clone, Work's day pinned to 2026-12-07 as T-65 and T-66 did. A build of origin/main the same way matched main's root but for Local's count (37 to 39 things shipped, from the log) and sitemap dates. og.py run; only `ai-key.png` taken (1200x630). Sitemap dates set as build.py writes them in the repo (each page's last commit, Dec 8).
+- **5a PASS:** the page's main text is exactly the approved words, in order, nothing else; 1 h1, 2 h2, 6 h3, 11 terms; every Source link as given.
+- **5b PASS:** Home's new sentence once, the old one nowhere, one link to /ai-key.html, right under the two route buttons.
+- **5c PASS:** all 17 pages with the menu have "AI Key" once, first in Free tools. The five stubs have no menu.
+- **5d PASS:** in the sitemap once, share card 1200x630, og:image and description right, one llms.txt line.
+- **5e (links):** this workspace can't reach outside sites (the proxy refused curl), so every address is left for Claude's link check. WebFetch saw stored copies with no status codes: each page named its warning; the IC3 report gives $893,346,472 for AI-related losses. FTC address used for the "AI business" source: `https://consumer.ftc.gov/node/86367` (the operation-ai-comply page's title could not be read). reportfraud.ftc.gov's stored copy showed a shutdown notice of unknown date.
+- **5f PASS:** every other page differs from the baseline build only by the menu item; Home only by T67-1 and T67-2; llms.txt and the sitemap only by the new line.
+- **5g PASS:** test_board ALL AS STATED (66 ok), test_holidays ALL AS STATED (43 ok), test_launch 23 ok. test_queue PASS.
+- **5h:** left for Claude's grading (no browser in this workspace). The look is not done.
+- **House rules:** no em dash, no new name, no phone number but 707-394-8719, no CR in any committed file.
+- **Older asserts updated:** `_build/test_new.py` NAV_WANT (line 2421) adds AI Key first in Free tools. The og-listing counts at about lines 3708, 3984, 4250, 4429 were already off on main and are left.
+- **Added, not visible:** `aria-labelledby` on each scam card and the two sections, pointing at their own visible headings. No new visible words.
+- **Differed from this plan:** (1) Home's link is written in final.py, where the route buttons are written, not voice2.py. (2) The page gets the header's Free call button, as Voice Checker does (NAV_ACTION). (3) FTC node address used, per the link rule's "Otherwise". (4) Links left for Claude's link check (no network). (5) Work's day pinned in scratch only. (6) Local's count reads 39 and sitemap dates moved, both from the build. (7) Some read-only commands ran chained with `&&`; no git write was chained. (8) Untracked `_build/tools/__pycache__/` left in place. (9) Rule 8: this receipt took QUEUE.md past 120,000 bytes, so T-61, the oldest finished item, moved word for word to the end of `QUEUE-archive-4.md` and its Archive line.
+- **Josef, by hand:** after Claude's grading, push trip/T-67 to main (it sits on main's 61319ec).
 
 ---
 
@@ -475,35 +492,6 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - **Older asserts updated:** `_build/test_new.py` line 5978 to 5979, T33_R4_ROWS gains the fourth row (not run: no full test_new.py run). `_build/tools/test_board.py` lines 86 to 93, T-42's approved "site" line (2026-11-20) now expects the site refusal, not PASS. `_build/tools/test_board.py` line 165, the 2026-11-23 catch-up count 5 to 4. New: three guard cases at line 116 (site on 2026-11-22 refused for that reason only, site on 2026-11-23 refused with the future-date reason beside it, kids PASS).
 - **Not looked at: everything visual.** The look is done by Claude when grading trip/T-62; Local's results card is one row taller and Studio's filters, strip and list changed.
 - **Differed from this plan:** (1) REAL-1 (same job) stopped at 5d on Dec 6 for want of a browser; this run reused its work under REAL-1b's 0d exception: every changed file was on 0d's list. (2) REAL-1 had added a clause to `_build/README.md` about the site refusal; README is not on 0d's list, so it was restored to origin/main and the clause is not in this job. (3) Rule 8: the queue item took QUEUE.md past 120,000 bytes, so T-57, the oldest finished item, moved word for word to the end of `QUEUE-archive-4.md` and its Archive line (in `c95cf62`). (4) The baseline was built the same day, so dates outside this job's pages match. (5) Holiday notes did not move: Thanksgiving shows as in the baseline. (6) The build's `out/`, `out-themed/`, `vals.json` and `__pycache__` were moved outside the repo before committing, never deleted. (7) Commits are authored "Claude", as on main.
-- **Josef, by hand:** none. Claude looks before Josef says push it.
-
----
-
-## T-61 · HOLIDAY-1: Nov 23 to 30 build log lines and holiday notes · DONE (build)
-
-**Why:** the Studio build log skips Nov 23 to 30 (before the nightly job started), and Josef wants a short celebratory note in the log when he was clearly off for a holiday, like Thanksgiving. Principle: the build log counts only things that reached people, so a holiday note is never a log entry: it is drawn at build time from a fixed file of approved words, never counted, never written by the nightly job.
-
-**Done when:** trip/T-61 holds the 9 approved lines in shipped.json, the holiday notes from _build/holidays.json drawn on the Studio pages by tools/studio.py, checks C1 to C9 pass, the receipt is filled in, trip/T-61 is pushed. main does not move.
-
-**Receipt:** Dec 2, 2026 (Pacific). DONE (build), on branch `trip/T-61`, not on main. No Worker or Cloudflare work. No browser.
-
-- **Branch and commits:** `trip/T-61` cut from origin/main `73905ec` (T-60b receipt), checked in 0a: a fresh clone in an empty folder, origin/main exactly `73905ec`, no origin/trip/T-61. `bcd8fba` "T-61 queue item". `0ccd485` "T-61: build log Nov 23 to 30". `b695041` "T-61: holiday notes". `d77d30c` "T-61: the em dash guard written as an escape". Then "T-61 receipt" (this text). main still `73905ec`.
-- **The 9 lines:** each added with `tools/board.py add`, words as approved; none was in shipped.json before.
-- **Holiday notes:** `_build/holidays.json`, the six holidays and their words, the `_about` line as given. Each `day` is a fixed date (`month`, `date`) or the nth weekday of a month (`month`, `weekday`, `nth` 1 to 4 or `last`); each `window` is `days_before` and `days_after` the day. `tools/studio.py`: `load_holidays()`, `holiday_day()`, `holiday_window()`, `holiday_notes()` (the three rules), `note_item()` and `log_items()` (each note above the lines of its date; never the front), `NOTE_CSS` beside `marks_css()`, the filter script's note rule, holidays.json in `fingerprint()`, the docstring (T-61, Dec 2, 2026). Today one note shows: "Off for Thanksgiving!", Nov 26, between the Nov 30 line and the Nov 26 line. board.py and board_guard.py are unchanged; board.py draws the notes because it runs studio.py, and board_guard.py never reads holidays.json.
-- **C1 PASS:** `tools/test_holidays.py` 47 ok, ALL AS STATED: (a) the six holidays and words, each day and window for 2026 and 2027 (Thanksgiving 2026 Nov 26 to 29, Labor Day 2026 Sep 5 to 7, Memorial Day 2027 May 29 to 31); (b) the real shipped.json on 2026-12-02 gives exactly Thanksgiving, dated Nov 26, after the Nov 30 line and before the Nov 26 line, in a fresh build and in both studio.html files; (c) a copy with a line on Nov 27, 28 and 29: no note; (d) today 2026-11-29: no note; (e) the count, every filter button, "See all", the week strip, the 8 newest, the front and Local's line are the same with and without the notes, and the page with the note's li taken out is the page without notes, byte for byte; (f) the filter script in node: under All a note shows when the line above it shows and with the list open, never under a project's filter, never counted.
-- **C2 PASS:** studio.html and _build/studio.html each hold one note, `data-h="thanksgiving"`, no `data-p`, no label, not the front, the same `<time class="mono">` as a line, words equal to holidays.json. "Off for Thanksgiving!" shows once on studio.html.
-- **C3 PASS:** n = 30 visible lines on origin/main + 9 added = 39. studio.html "39 things finished since Oct 5", the All button 39, "See all 39", local.html "39 things shipped since Oct 5".
-- **C4 PASS:** each of the 9 lines once on studio.html (as a reader sees it; the build wraps hyphenated words in no-wrap spans) and once in shipped.json, as written.
-- **C5 PASS:** `tools/test_board.py` 63 ok, ALL AS STATED. `tools/test_queue.py` PASS.
-- **C6 PASS:** a baseline built from origin/main with the same steps (a git worktree in a scratch folder, so the sitemap's dates could read history; it reproduced main's committed root exactly). 72 root files each, none only on one side. Differ: `studio.html` (the 9 lines, the note and its CSS, the count, filters, strip, the script), `local.html` (its count line, 30 to 39), `sitemap.xml` (lastmod of local.html and studio.html, 2026-12-01 to 2026-12-02). Under `_build/`: shipped.json, studio.html, README.md, holidays.json, tools/studio.py, tools/test_board.py, tools/test_holidays.py, trip/QUEUE.md, trip/QUEUE-archive-4.md.
-- **C7 PASS:** no em dash in holidays.json or in any line added since origin/main. Grep of the changed files: only `tools/studio.py` holds the character, 3 times, all on lines from before T-61.
-- **C8 PASS:** a second full build after the work commits: `out-themed/` equals the root on 71 of 71 files.
-- **C9 PASS:** origin/main is an ancestor of trip/T-61.
-- **Lines added (reader, job):** "Off for Thanksgiving!" (a visitor reading the Studio build log; says the empty days after Nov 26 were a holiday, not a stall). The other five notes' words are in holidays.json and show only when their holiday qualifies; none shows today. The 9 build log lines (a stranger scanning the log; says what reached people Nov 23 to 30).
-- **Lines removed:** none.
-- **test_board.py edits:** 2026-11-23 is a catch-up day with five approved lines, past the guard's three a day: a line on it passes the additions check when the guard's only reason is that day's count, and a new check counts the day's 5 lines. `snapshot()` keys its paths with `as_posix()`: on Windows `str()` gave backslashes and R2 stopped with KeyError `_build/shipped.json` before checking anything (no change on Linux).
-- **Not looked at: everything visual.** Layout moved on studio.html (9 more lines, the note, the strip's last two bars, the filter buttons' order and numbers) and local.html (its count, 30 to 39).
-- **Differed from this plan:** (1) `python3` is the Microsoft Store stub on this machine; every Python step ran as `python` (3.14.3). (2) The first clone (`C:\Users\Josef\t61-holiday`) checked out with CRLF line endings; it was left unused. The work clone (`C:\Users\Josef\t61-lf`) was made with `core.autocrlf=false`, then set to `input` once board.py wrote CRLF files (Windows Python), so every commit keeps LF as main does. (3) Commits are authored "Claude", as every commit on main, from the clone's own config, not this machine's personal identity. (4) The branch's link to origin/main was removed, so a bare push can't reach main. (5) The full build ran twice before the commit: a page's sitemap date is today only once the root copy differs from its commit, so the second pass gave local.html the date a later build gives. (6) `NOTE_CSS` is three short rules in one constant (no dot, muted ink, the lines' column from 761 px), written only on a page with a note. (7) A note under a line past the 8 newest carries `data-more`, so it waits with that line; a note with no line above it shows under All. (8) README 4d got a holiday notes paragraph (it said every word comes from two files). (9) An extra commit, `d77d30c`: studio.py's guard against an em dash in holidays.json held the character itself; C7 caught it, and it is now the escape. (10) Rule breaks: the first `board.py add` ran as `cd ...; python ...`, and one test_board run saved its output with `; echo`. No git command was chained. (11) The old `out/` and `out-themed/` were moved aside to the scratch folder before each build, never deleted; the baseline worktree `C:\Users\Josef\t61-base` is left in place. (12) Rule 8: this receipt took QUEUE.md past 120,000 bytes, so T-56, the oldest finished item, moved word for word to the end of `QUEUE-archive-4.md` and its Archive line.
 - **Josef, by hand:** none. Claude looks before Josef says push it.
 
 ---
