@@ -75,7 +75,7 @@
  "words": [
   [
    "AI",
-   "Software that learned from huge piles of examples, so it can write and talk a bit like a person."
+   "Software that learns by finding patterns in huge amounts of examples. Older software only did what a programmer spelled out step by step. The AI tools in the news learned from text, pictures and recordings, which is how they can write like a person or imitate a voice."
   ],
   [
    "ChatGPT, Claude, Gemini",
@@ -115,7 +115,7 @@
   ],
   [
    "COBOL",
-   "A programming language from 1959 that still runs a lot of the systems at banks and government agencies."
+   "A programming language from 1959. It still runs much of banking, insurance and government, often on big central computers called mainframes."
   ]
  ]
 }

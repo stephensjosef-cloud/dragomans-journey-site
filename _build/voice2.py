@@ -689,10 +689,11 @@ if t57_studio.launch(t57_studio.load()[0]):
 # is, Josef's approved words exactly. T67-2, the "New to AI? Start with the AI Key" link under the two route buttons,
 # is in final.py's T-46 step, which is where those buttons are written. Checks first that it hasn't run, then has to
 # hit exactly once.
+# Dec 8, T-67b: Josef made it general ("The COBOL needs to be much more general").
 t48('index.html',
     "I build AI tools for small businesses around Sonoma County, and for banks moving off COBOL.",
-    "I build AI tools for small businesses around Sonoma County, and for banks moving off COBOL, "
-    "the decades-old code a lot of them still run on.", ref='T67-1')
+    "I build AI tools for small businesses around Sonoma County, and for organizations moving off COBOL, "
+    "the decades-old code still running much of banking, insurance and government.", ref='T67-1')
 
 # ---------------- write ----------------
 if problems:
