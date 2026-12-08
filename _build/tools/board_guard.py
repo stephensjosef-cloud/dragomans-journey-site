@@ -15,14 +15,18 @@ It refuses:
 - a date that isn't YYYY-MM-DD, is in the future, or is more than 3 days old
   (today in America/Los_Angeles);
 - a 4th line on one date;
-- a line under 25 or over 120 characters, or not one sentence ending in a period;
+- a line under 25 or over 120 characters, or not one sentence ending in a period, or a
+  line break inside it (T-66);
 - an em or en dash;
 - anything the voice checker's HARD rules mark (its rules a to e, read from
   voicecheck.py), and its "what matters" phrasing;
 - a web address (the site's own, dragomansjourney.com, is allowed), an email address,
-  an @ handle, a phone number, a dollar amount or any price;
+  an @ handle, a phone number, a dollar amount or any price; since T-66 (Dec 7, 2026,
+  H-02) any address-like "name.tld" whatever its ending, any "name@host" with or
+  without a dot, a phone number written with slashes, and a price with no sign (a
+  number with two decimals, like "4.99");
 - a hex string of 7 or more characters, an OTA or a commit id, or a version or build
-  number with no "can" after it (what a person can now do);
+  number with no "can" after it (what a person can now do), "build number 412" too;
 - any word or phrase in the --deny file (one per line, whole words, any case; blank
   lines and lines starting with # skipped). The file must be outside this repository,
   and nothing from it is ever printed;
@@ -34,6 +38,9 @@ It refuses:
   lines and lines starting with # skipped; an empty file is fine). Like --deny, it must
   be outside this repository, a file that can't be read or a line that can't be read
   fails, and nothing from it is ever printed. Without --pulled, nothing here changes.
+
+Every check reads the line with its soft hyphens and zero-width characters taken out
+(T-66), so a hidden character can't hide a word the checks would catch.
 
 --today and --shipped are for tests: the day to count from, and the build log to
 check against.
@@ -68,15 +75,22 @@ def js_rules():
 WHY = {"a": "a long dash", "b": 'the "not this, it\'s that" shape', "c": "a word AI reaches for",
        "d": "a warm-up opening", "e": "a reveal set-up"}
 
-URL = re.compile(r"https?://|\bwww\.|\b[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|edu|gov|io|co|us|biz|info|shop|app|dev|studio|ai|me|ly|gg|tv|xyz|site|online|store)\b", re.I)
-EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
+# T-66 (Dec 7, 2026, H2-26, H2-27, H2-24, H2-23): any "name.tld" whatever its ending, any "name@host" with or
+# without a dot, a phone number written with slashes, and a price with no sign (a number with two decimals).
+URL = re.compile(r"https?://|\bwww\.|\b[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b", re.I)
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+")
 HANDLE = re.compile(r"(?<![\w.])@\w")
-PHONE = re.compile(r"(?:\+?\d[\s().-]*){7,}")
+PHONE = re.compile(r"(?:\+?\d[\s()./-]*){7,}")
 MONEY = re.compile(r"[$€£¥]|\b\d+(?:[.,]\d+)?\s*(?:dollars?|usd|eur|euros?|cents?|bucks|pounds?)\b"
-                   r"|\b(?:price[sd]?|pricing|costs?|costing|per month|a month|per year|a year|/mo|/yr|discount\w*|\d+% off)\b", re.I)
+                   r"|\b(?:price[sd]?|pricing|costs?|costing|per month|a month|per year|a year|/mo|/yr|discount\w*|\d+% off)\b"
+                   r"|\b\d+[.,]\d{2}\b(?![.,]\d)", re.I)
+# T-66 (H2-21, H2-22, H2-28): soft hyphens and zero-width characters come out before every check, and a line
+# break inside the line is refused.
+INVISIBLE = re.compile("[­᠎​-‏⁠-⁤﻿]")
+BREAK = re.compile("[\r\n\x0b\x0c\x85  ]")
 HEX = re.compile(r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,}\b", re.I)
 OTA = re.compile(r"\b(?:OTA|commit|sha|hash|changeset)\b", re.I)
-VERSION = re.compile(r"\b(?:build|version|release|beta|patch|update)\s*#?\s*\d+|\bv\d+(?:\.\d+)*\b|\b\d+\.\d+(?:\.\d+)+\b", re.I)
+VERSION = re.compile(r"\b(?:build|version|release|beta|patch|update)\s*(?:number|no\.?|num\.?)?\s*#?\s*\d+|\bv\d+(?:\.\d+)*\b|\b\d+\.\d+(?:\.\d+)+\b", re.I)
 CAN = re.compile(r"\bcan\b", re.I)
 
 
@@ -147,6 +161,7 @@ def pulled_entries(path):
 def check(date, project, line, deny, today=None, shipped=None, pulled=None):
     """Every reason the line can't go in; an empty list means PASS."""
     why = []
+    line = INVISIBLE.sub("", line)
     st, log = studio.load()
     if shipped is not None:
         log = json.loads(pathlib.Path(shipped).read_text(encoding="utf-8"))
@@ -174,6 +189,8 @@ def check(date, project, line, deny, today=None, shipped=None, pulled=None):
         why.append(f"the line is {len(line)} characters; it must be {MIN_LEN} to {MAX_LEN}")
     if not line.endswith(".") or re.search(r"[.!?][\"')”’]*\s", line) or re.search(r"[!?]", line):
         why.append("the line must be one sentence ending in a period")
+    if BREAK.search(line):
+        why.append("a line break inside the line")
     if re.search("[–—]", line):
         why.append("an em or en dash")
     plain = line.replace("‘", "'").replace("’", "'").replace("“", '"').replace("”", '"')

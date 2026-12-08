@@ -167,6 +167,9 @@ def add(date, project, line):
         raise SystemExit(f"board.py: --date must be YYYY-MM-DD, not {date!r}")
     if day.isoformat() != date:
         raise SystemExit(f"board.py: --date must be YYYY-MM-DD, not {date!r}")
+    today = studio.la_today()
+    if day > today:   # T-66 (H2-30, Dec 7, 2026): the guard's rule, for a hand run too
+        raise SystemExit(f"board.py: the date {date} is in the future (today is {today.isoformat()} in Los Angeles)")
     st, data = studio.load()
     if project not in studio.labels(st):
         raise SystemExit(f'board.py: no label for project "{project}" (a product in studio.json, or its "labels")')
