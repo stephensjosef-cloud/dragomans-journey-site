@@ -336,6 +336,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-66 · FIX-H2: what the H-02 hunt found, and the free call for the unsure · READY
+
+**Why:** H-02 found requests that vanish, wrong prices, an overstated claim, and unsure readers sent to the $1,500 step instead of the free call.
+
+**Done when:** every H-02 repro named in check 3a exits 0, the words on the pages are exactly the ones Josef approved, and nothing else on any page changed.
+
+**Receipt:**
+
+---
+
 ## T-65 · HEADER-360: the header stays on one row up to 374 px · DONE (build)
 
 **Why:** at 360 to 374 px the header wraps to two rows on every page with a "Free call" button; T-64b's narrow rule stopped at 359.98 px.
