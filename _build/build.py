@@ -97,6 +97,24 @@ def js(template, data):
     return template.replace("/*DATA*/null", json.dumps(data, ensure_ascii=False)).replace("/*NBJS*/", chrome.NB_JS)
 
 
+def off_days():
+    """T-66 (H2-08, Dec 7, 2026): the days holidays.json marks as off, for Local's status line: each
+    holiday's day rule and the window around it, read as written. The page works out the dates itself,
+    in Los Angeles, for any year."""
+    hol = json.loads((Path(__file__).resolve().parent / "holidays.json").read_text(encoding="utf-8"))
+    out = []
+    for h in hol["holidays"]:
+        d = h["day"]
+        rule = {"m": d["month"], "before": h["window"]["days_before"], "after": h["window"]["days_after"]}
+        if "date" in d:
+            rule["d"] = d["date"]
+        else:
+            rule["wd"] = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"].index(d["weekday"])
+            rule["nth"] = d["nth"]
+        out.append(rule)
+    return out
+
+
 # ---------------------------------------------------------------- Fork / index
 def build_index():
     helmet, body = split_source("Fork.dc.html")
@@ -221,6 +239,9 @@ def build_local():
         f'<span style="font-size: 19px; font-weight: 600; line-height: 1.3">{esc(o["label"])}</span></button>'
         for i, o in enumerate(v0["options"])
     )
+    # T-66 (H2-37, Dec 7, 2026): the five choices sit in a group named by their heading, as start.html's chips do.
+    body = rep(body, '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px">\n      <sc-for list="{{options}}"',
+               '<div role="group" aria-labelledby="start" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px">\n      <sc-for list="{{options}}"')
     body = rep_re(body, r'<sc-for list="\{\{options\}\}".*?</sc-for>', opts)
     msg = ('<div id="pick-msg" role="status" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 18px 22px; border: 1.5px solid #F07A4E; border-radius: 2px" hidden="">'
            '<span id="pick-text" style="font-size: 18px; color: #E9EEE9"></span>'
@@ -273,9 +294,8 @@ def build_local():
 
     data = {
         "picks": {},
-        "tabs": {},
         "faqIcon": {"open": v0["faqs"][0]["iconStyle"], "closed": V["closed"]["faqs"][0]["iconStyle"]},
-        "row": RC_ROW,
+        "off": off_days(),
     }
     for k in pick_ids:
         v = V[k]
@@ -285,9 +305,6 @@ def build_local():
             "cards": [v["cardReels"], v["cardApp"], v["cardFlow"]],
             "match": [v["isReels"], v["isApp"], v["isFlow"]],
         }
-    for k, sk in (("reels", "none"), ("app", "tab_app"), ("method", "tab_method")):
-        v = V[sk]
-        data["tabs"][k] = {"tabs": [{"on": t["on"], "style": t["style"]} for t in v["tabs"]], "rc": v["rc"]}
 
     # T-25 T1: djNb() sits just outside the tabs' function, the one copy on the page, so the
     # tap-to-see sources (enhance.py's LOCAL_JS) write their notes through it too.
@@ -317,26 +334,7 @@ def build_local():
   }
   opts.forEach(function (btn) { btn.addEventListener('click', function () { pick(btn.getAttribute('data-pick')); }); });
 
-  // Receipts tabs.
-  var tabs = document.querySelectorAll('button[data-tab]');
-  function tab(id) {
-    var v = D.tabs[id], rc = v.rc;
-    tabs.forEach(function (btn, i) {
-      btn.setAttribute('aria-selected', v.tabs[i].on);
-      btn.setAttribute('style', v.tabs[i].style);
-    });
-    // T-25 T1: redrawn text gets final.py's spans and held dots (djNb), so switching tabs
-    // and back gives the markup the page was built with (T-21 G2 did this for the values only).
-    $('rc-head').innerHTML = djNb(esc(rc.head));
-    $('rc-date').innerHTML = djNb(esc(rc.date));
-    $('rc-title').innerHTML = djNb(esc(rc.title));
-    $('rc-rows').innerHTML = rc.rows.map(function (r) { return D.row.replace('{k}', djNb(esc(r.k))).replace('{v}', djNb(esc(r.v))); }).join('');
-    $('rc-note').innerHTML = djNb(esc(rc.note));
-    var link = $('rc-link');
-    if (rc.hasLink) { link.setAttribute('href', rc.link); link.textContent = rc.linkLabel + ' →'; }
-    link.hidden = !rc.hasLink;
-  }
-  tabs.forEach(function (btn) { btn.addEventListener('click', function () { tab(btn.getAttribute('data-tab')); }); });
+  // T-66 (H2-12, Dec 7, 2026): the receipts tabs' script and data are gone; no button opened them since the panel came out.
 
   // FAQ: one open at a time.
   var faqBtns = document.querySelectorAll('button[data-faq]');
@@ -352,15 +350,35 @@ def build_local():
   }
   faqBtns.forEach(function (btn, i) { btn.addEventListener('click', function () { setFaq(open === i ? -1 : i); }); });
 
+  // T-66 (H2-08): a day holidays.json marks as off (a holiday's day or its window) is never a work block.
+  // Dates are built from their parts with Date.UTC, never parsed from a string.
+  function holiday(h, y) {
+    if (h.d) return Date.UTC(y, h.m - 1, h.d);
+    if (h.nth === 'last') {
+      var end = new Date(Date.UTC(y, h.m, 0));
+      return Date.UTC(y, h.m - 1, end.getUTCDate() - (end.getUTCDay() - h.wd + 7) % 7);
+    }
+    var first = new Date(Date.UTC(y, h.m - 1, 1));
+    return Date.UTC(y, h.m - 1, 1 + (h.wd - first.getUTCDay() + 7) % 7 + 7 * (h.nth - 1));
+  }
+  function offDay(y, m, d) {
+    var t = Date.UTC(y, m - 1, d), DAY = 86400000;
+    return (D.off || []).some(function (h) {
+      return [y - 1, y, y + 1].some(function (yy) { var c = holiday(h, yy); return t >= c - h.before * DAY && t <= c + h.after * DAY; });
+    });
+  }
   // Santa Rosa clock and status.
   function tick() {
     try {
       var now = new Date();
       var clock = now.toLocaleTimeString('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit' });
-      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', hour: 'numeric', hour12: false }).formatToParts(now);
-      var wd = '', hr = 0;
-      parts.forEach(function (p) { if (p.type === 'weekday') wd = p.value; if (p.type === 'hour') hr = parseInt(p.value, 10); });
-      var working = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].indexOf(wd) !== -1 && hr >= 13 && hr < 18;
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', hour: 'numeric', hour12: false, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(now);
+      var wd = '', hr = 0, y = 0, mo = 0, dd = 0;
+      parts.forEach(function (p) {
+        if (p.type === 'weekday') wd = p.value; if (p.type === 'hour') hr = parseInt(p.value, 10);
+        if (p.type === 'year') y = parseInt(p.value, 10); if (p.type === 'month') mo = parseInt(p.value, 10); if (p.type === 'day') dd = parseInt(p.value, 10);
+      });
+      var working = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].indexOf(wd) !== -1 && hr >= 13 && hr < 18 && !offDay(y, mo, dd);
       $('sr-clock').textContent = clock;
       $('sr-status').textContent = working ? "I'm in a work block, so you'll likely hear back today." : "Expect a reply the next weekday afternoon.";   // T-46 2c (Nov 23, 2026)
       $('sr-dot').style.background = working ? '#7BD389' : '#93A39A';
@@ -412,7 +430,8 @@ def build_mainframe():
 
     ex_ids = ["b", "c", "d"]
     tabs = "".join(
-        f'<button type="button" role="tab" aria-selected="{t["on"]}" aria-controls="xb-panel" data-ex="{ex_ids[i]}" style="{t["style"]}">{esc(t["label"])}</button>'
+        # T-66 (H2-35): only the selected tab is a Tab stop; the arrow keys move between the tabs (the script below).
+        f'<button type="button" role="tab" aria-selected="{t["on"]}" tabindex="{"0" if t["on"] == "true" else "-1"}" aria-controls="xb-panel" data-ex="{ex_ids[i]}" style="{t["style"]}">{esc(t["label"])}</button>'
         for i, t in enumerate(v0["exTabs"])
     )
     body = rep_re(body, r'<sc-for list="\{\{exTabs\}\}".*?</sc-for>', tabs)
@@ -485,6 +504,7 @@ def build_mainframe():
     var v = D.ex[id], x = v.xb;
     tabs.forEach(function (btn, i) {
       btn.setAttribute('aria-selected', v.tabs[i].on);
+      btn.setAttribute('tabindex', v.tabs[i].on === 'true' ? '0' : '-1');
       btn.setAttribute('style', v.tabs[i].style);
     });
     // T-25 T1: redrawn text gets final.py's spans (djNb), so Exhibit B after a round trip
@@ -496,6 +516,17 @@ def build_mainframe():
     $('xb-rows').innerHTML = x.rows.map(function (r) { return D.row.replace('{k}', djNb(esc(r.k))).replace('{v}', djNb(esc(r.v))); }).join('');
   }
   tabs.forEach(function (btn) { btn.addEventListener('click', function () { exhibit(btn.getAttribute('data-ex')); }); });
+  // T-66 (H2-35): the tabs pattern, activated by hand: Left and Right (and Home, End) move between the tabs,
+  // Enter or Space opens the one in focus.
+  tabs.forEach(function (btn, i) {
+    btn.addEventListener('keydown', function (e) {
+      var n = tabs.length, to = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i + n - 1) % n
+        : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+      if (to < 0) return;
+      e.preventDefault();
+      tabs[to].focus();
+    });
+  });
 
   // Dossier table of contents: one open at a time.
   var toc = document.querySelectorAll('button[data-toc]');
@@ -577,6 +608,8 @@ def build_extras(fork_helmet):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · Dragoman's Journey</title>
+<meta name="description" content="The page you asked for isn't here.">
+<meta property="og:image" content="https://dragomansjourney.com/og/index.png">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {fork_helmet}

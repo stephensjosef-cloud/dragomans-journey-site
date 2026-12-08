@@ -298,6 +298,7 @@ def enhance_local():
     assert n == 1, "pick-msg"
 
 
+    # T-66 (H2-18): both photos carry width and height (960 by 1200, the files' own size).
     # Receipts rule in one line, plus a way into the full Work page.
     t = rep(t, "Real numbers from real runs, every one tied to a log. Pick a tab, tap a number, and ask me to open the log on a call.",
             "Every number here comes from a run I can show you. If I can't show it, it isn't on this site. Pick a tab and tap a number to see where it came from. <a href=\"work.html\" style=\"color: #F07A4E; white-space: nowrap\">See all the work →</a>")
@@ -305,13 +306,13 @@ def enhance_local():
     t = rep(t, 'href="#dropin" class="ghost"', 'href="call.html" class="ghost"')
     t = rep(t, '>Or come to drop-in hours</a>', '><span>Or grab a free <span style="white-space: nowrap">15-minute</span> call</span></a>')
     if PHOTO.exists():
-        t = rep(t, PHOTO_LOCAL, '<img src="josef-outdoors.jpg" alt="Josef Stephens" style="aspect-ratio: 4 / 5; width: 100%; max-width: 420px; object-fit: cover; border: 2px solid #16201C; display: block">')
+        t = rep(t, PHOTO_LOCAL, '<img src="josef-outdoors.jpg" alt="Josef Stephens" width="960" height="1200" style="aspect-ratio: 4 / 5; width: 100%; max-width: 420px; object-fit: cover; border: 2px solid #16201C; display: block">')
 
     # Every "start a Blueprint" button goes to the start page.
     for label in ("Start a Blueprint", "Start with a Blueprint"):
         t, k = re.subn(r'href="#blueprint"([^>]*>' + label + ')', lambda m: 'href="start.html"' + m.group(1), t)
         assert k == 1, label
-    t = rep(t, 'href="mailto:stephens.josef@gmail.com?subject=Blueprint%20for%20%5Byour%20business%5D"', 'href="start.html"')
+    t = rep(t, 'href="mailto:hello@dragomansjourney.com?subject=Blueprint%20for%20%5Byour%20business%5D"', 'href="start.html"')
 
     # Drop-in hours before the contact band.
     t = rep(t, '<section id="contact"', DROPIN + '<section id="contact"')
@@ -335,7 +336,7 @@ def enhance_mainframe():
     p = OUT / "mainframe.html"
     t = p.read_text(encoding="utf-8")
     t = rep_re(t, r'<div role="img" aria-label="Portrait of Josef Stephens goes here".*?\[PORTRAIT, BLACK AND WHITE\]</div>',
-               '<img src="josef-bw.jpg" alt="Josef Stephens" style="margin-top: 8px; aspect-ratio: 4 / 5; width: 100%; object-fit: cover; border: 1px solid #12161F; display: block">' if PHOTO.exists() else PHOTO_MF)
+               '<img src="josef-bw.jpg" alt="Josef Stephens" width="960" height="1200" style="margin-top: 8px; aspect-ratio: 4 / 5; width: 100%; object-fit: cover; border: 1px solid #12161F; display: block">' if PHOTO.exists() else PHOTO_MF)
     t = rep_re(t, r'\s*<div style="[^"]*"><dt[^>]*>CREDENTIALS</dt><dd[^>]*>\[IBM Z XPLORE BADGE, ONCE EARNED\]</dd></div>', "")
     t = rep(t, "The job is finding that answer and proving the new system honors it.</p>",
             'The job is finding that answer and proving the new system honors it. <a href="comp3.html" style="color: #F07A4E; white-space: nowrap">Decode your own bytes →</a></p>')
@@ -345,8 +346,8 @@ def enhance_mainframe():
     t = t[:j] + ('\n      <a href="comp3.html" class="quiet" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 76px; padding: 0 4px; border-bottom: 1px solid #12161F; color: #12161F; text-decoration: none; transition: background 160ms ease, color 160ms ease">'
                  '<span style="font-family: \'Newsreader\', Georgia, serif; font-size: 26px">Decode a packed field</span>'
                  '<span aria-hidden="true" style="font-family: \'JetBrains Mono\', monospace">→</span></a>') + t[j:]
-    t = rep(t, 'href="mailto:stephens.josef@gmail.com?subject=Briefing%20request%3A%20%5Binstitution%5D"', 'href="briefing.html#ask=briefing"')
-    t = rep(t, 'href="mailto:stephens.josef@gmail.com?subject=Survey%3A%20one%20program%20family"', 'href="briefing.html#ask=survey"')
+    t = rep(t, 'href="mailto:hello@dragomansjourney.com?subject=Briefing%20request%3A%20%5Binstitution%5D"', 'href="briefing.html#ask=briefing"')
+    t = rep(t, 'href="mailto:hello@dragomansjourney.com?subject=Survey%3A%20one%20program%20family"', 'href="briefing.html#ask=survey"')
     # The lone section numbers over "What this does not prove." and the section about Josef
     # are gone (T-16, Nov 12, 2026). The first sat alone in its column, so the column goes too.
     t = rep_re(t, r'<div style="flex: 1 1 200px; max-width: 260px;[^"]*">\s*<span[^>]*>§5</span>\s*</div>\s*', '')
@@ -918,7 +919,9 @@ def fix_contrast():
 
 def hello(t):
     # The site's public address is hello@, which forwards to Josef's Gmail.
-    return t.replace("stephens.josef@gmail.com", EMAIL)
+    # T-66 (Dec 7, 2026): the sources carry hello@ now; this keeps any personal address off the pages.
+    assert "@gmail" not in t, "a personal email address in a page"
+    return t
 
 
 def use_hello():

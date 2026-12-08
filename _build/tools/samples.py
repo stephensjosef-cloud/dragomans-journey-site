@@ -79,7 +79,7 @@ REPORT = '<section class="panel" id="report"><p class="day">THE ORDER TOOL · FI
         ("Orders read", "212"), ("Sundays the bake sheet was ready by 6 PM", "4 of 4"),
         ("Invoices drafted", "44"),   # T-51 WORDS-1b: "Invoices sent without her yes" off the scorecard
         ("Missed orders (2 the month before)", "1"),
-        ("Brought in: orders that used to slip through", "4, about $310"),
+        ("Brought in: orders that used to slip through", "2, about $310"),   # T-66 (H2-19): 2, as Day 1 says
     ]),
     "<h3>Held for her</h3>", p(
         "9 orders. Six were photos of handwritten notes, two asked for an item that isn't on the list yet, and one cafe wanted to change its standing order.",

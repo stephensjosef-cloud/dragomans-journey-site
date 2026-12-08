@@ -72,14 +72,10 @@ sub('local.html', r'\s*<span[^>]*>Dragoman \(n\.\): a guide and interpreter for 
 sub('local.html', r'\s*<span[^>]*>Made by Josef Stephens in Santa Rosa, California</span>', '', ref='L31')
 # T-43 (Nov 23, 2026): the kids' app has over 700 tests now (the Studio card says so since T-42),
 # so the Apps result card's value and its date move with it (Josef's words, approved Nov 23).
-text('local.html', '{"k": "Automatic checks on the latest version", "v": "324"}',
-     '{"k": "Automatic checks on the latest version", "v": "Over 700"}', ref='F1')
-text('local.html', '"head": "RESULT · APPS", "date": "OCT 2026"',
-     '"head": "RESULT · APPS", "date": "NOV 2026"', ref='F1')
+# T-66 (H2-12, Dec 7, 2026): the Apps result card's value and date edits (F1) and the child data row's (F3) hit only
+# the old receipts tabs' data, which is gone from local.html; they are retired. The source note's date edit stays.
 text('local.html', '"The app\'s automatic checks on the latest version, Oct 7, 2026."',
      '"The app\'s automatic checks on the latest version, Oct 27, 2026."', ref='F1')
-text('local.html', '{"k": "Accounts or child data collected", "v": "None"}',
-     '{"k": "Child accounts or child data collected", "v": "None"}', ref='F3')
 
 
 def drop_faq(page, drop_questions, ref):

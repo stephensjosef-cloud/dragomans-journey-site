@@ -163,11 +163,11 @@ K5_NOTE_OLD = ('Those three were uneven caption boxes, square corners and single
                'The tool now checks for all three on every reel, so nobody has to catch them twice.')
 K5_NOTE = 'Every note she gives becomes a rule the engine checks on every reel after, so nobody catches the same thing twice.'
 text('local.html', '>One shoot, one finished reel</h3>', '>Forty reels, one engine.</h3>', ref='K5')
-text('local.html', '"title": "One shoot, one finished reel"', '"title": "Forty reels, one engine."', ref='K5')
+# T-66 (H2-12): retired, it hit only the removed receipts tabs' data: text('local.html', '"title": "One shoot, one finished reel"', '"title": "Forty reels, one engine."', ref='K5')
 text('local.html', ''.join(RC_ROW % r for r in K5_OLD), ''.join(RC_ROW % r for r in K5_NEW), ref='K5')
-text('local.html', rc_json(K5_OLD), rc_json(K5_NEW), ref='K5')
+# T-66 (H2-12): retired, it hit only the removed receipts tabs' data: text('local.html', rc_json(K5_OLD), rc_json(K5_NEW), ref='K5')
 text('local.html', '>' + K5_NOTE_OLD + '</p>', '>' + K5_NOTE + '</p>', ref='K5')
-text('local.html', '"note": "' + K5_NOTE_OLD + '"', '"note": "' + K5_NOTE + '"', ref='K5')
+# T-66 (H2-12): retired, it hit only the removed receipts tabs' data: text('local.html', '"note": "' + K5_NOTE_OLD + '"', '"note": "' + K5_NOTE + '"', ref='K5')
 # K5: a tap-to-see source per orange number, in row order. "3 of 3" and "0" keep theirs.
 text('local.html',
      '''    reels: [
@@ -201,7 +201,7 @@ text('local.html',
 K5B_NOTE = ('She caught three things in the first rounds: uneven caption boxes, square corners and words left '
             'alone on a line. The engine now checks for all three on every reel.')
 text('local.html', '>' + K5_NOTE + '</p>', '>' + K5B_NOTE + '</p>', ref='K5b')
-text('local.html', '"note": "' + K5_NOTE + '"', '"note": "' + K5B_NOTE + '"', ref='K5b')
+# T-66 (H2-12): retired, it hit only the removed receipts tabs' data: text('local.html', '"note": "' + K5_NOTE + '"', '"note": "' + K5B_NOTE + '"', ref='K5b')
 # K7b: the app offer, "HOW YOU KNOW IT WORKS".
 text('local.html',
      '>Your staff try every update before any family sees it.<',
@@ -251,7 +251,7 @@ text('index.html',
 # rows as the card's second block now (enhance.py, T-33), and above 420px keeps each dotted
 # leader at least 24px wide, as these longer labels wrap beside their values there. The rows
 # take the 14px the line under the labels used to leave.
-R4_ROWS = [('A 40-reel series for a nonprofit', '~4 min a reel'),
+R4_ROWS = [('A planned 40-reel series for a nonprofit', '~4 min a reel'),   # T-66 (H2-10): was 'A 40-reel series for a nonprofit'
            ('A teaching app, iPhone, iPad, Android and web', 'Over 700 tests'),   # T-43 (Nov 23, 2026): was '535 tests'
            ('A birding league app, with real players in testing', 'zero lines of code to start'),   # T-46 (Nov 23, 2026): was 'A birding league with real players'
            ('A banking COBOL program, checked in public', '2 AIs compared')]
@@ -406,7 +406,7 @@ t48('local.html', 'I come to you, anywhere in Sonoma County, and watch',
 # R2b-1: the Results tab for reels, the row label, both in the rendered row and in the tab's embedded data,
 # so the tab shows the same words after a tap.
 t48('local.html', '>Reels in the series<', '>Reels planned in the series<', ref='R2b-1')
-t48('local.html', '"k": "Reels in the series"', '"k": "Reels planned in the series"', ref='R2b-1')
+# T-66 (H2-12): retired, it hit only the removed receipts tabs' data: t48('local.html', '"k": "Reels in the series"', '"k": "Reels planned in the series"', ref='R2b-1')
 # R2b-2: the busywork card, HOW YOU KNOW IT WORKS.
 t48('local.html', 'Each month you get one page showing what it did and anything it held for a person to check.',
     'With support, each month you get one page showing what it did and anything it held for a person to check.', ref='R2b-2')
@@ -420,7 +420,7 @@ t48('local.html', '>One page you can read in a minute. It shows',
 # aren't already on the page (t48 above). The Exhibit D title and the Mainframe description change in plain.py
 # (W1-1, W1-3), the Mainframe bio in canvas/Mainframe.dc.html (W1-2), the case study in its template.
 t48('local.html', '>Forty reels, one engine.</h3>', '>One engine, built for forty reels.</h3>', ref='W1-4')
-t48('local.html', '"title": "Forty reels, one engine."', '"title": "One engine, built for forty reels."', ref='W1-5')
+# T-66 (H2-12): retired, it hit only the removed receipts tabs' data: t48('local.html', '"title": "Forty reels, one engine."', '"title": "One engine, built for forty reels."', ref='W1-5')
 
 # ---------------- T-51 (Nov 30, 2026, WORDS-1b): the "without her yes" row off the reels scorecard ----------------
 # Josef, Nov 29: a scorecard shows results a reader cares about; the promise that she approves every reel stays
@@ -434,7 +434,7 @@ def t51_drop(page, old, ref):
 
 
 t51_drop('local.html', RC_ROW % ('Posted without her yes', '0'), ref='W1b-1')
-t51_drop('local.html', ', {"k": "Posted without her yes", "v": "0"}', ref='W1b-1')
+# T-66 (H2-12): retired, it hit only the removed receipts tabs' data: t51_drop('local.html', ', {"k": "Posted without her yes", "v": "0"}', ref='W1b-1')
 
 # ---------------- T-57 (Dec 1, 2026, CONSOLIDATE-2): R-03's plan, as Josef ruled it ----------------
 # The words are R-03's (origin/review/R-03, _build/review/R-03.md, section 3d), word for word, except H1, which is
@@ -462,6 +462,9 @@ t48('index.html',
     ref='H1')
 t48('index.html', '>The first step is small and the price is fixed.<',
     '>The first step is small and the price is agreed before it starts.<', ref='H3')
+# T-66 (G2, Dec 7, 2026): the first step is the free call, linked.
+t48('index.html', '>The first step is small and the price is agreed before it starts.<',
+    '>The first step is <a href="/call.html" style="color: #A93F17">a free 15-minute call</a>, and any price is agreed before work starts.<', ref='T66-2p')
 t51_drop('index.html', ' Videos nobody edits, follow-ups nobody sends, the spreadsheet everyone avoids, the app you keep meaning to make.', ref='H4')
 t57_cut('index.html', '\n      <div style="display: flex; flex-direction: column; gap: 10px; max-width: 620px">\n        <span style="font-family: \'Newsreader\', Georgia, serif; font-weight: 300; font-size: clamp(28px, 3vw, 40px); line-height: 1.15; color: #E6E2D8">Dragoman <span class="pen">(n.)</span></span>',
         '\n      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">', ref='H5')
@@ -591,6 +594,22 @@ def t58_notes(page, ref):
 
 
 t58_notes('mainframe.html', ref='N1')
+
+
+# ---------------- T-66 (Dec 7, 2026, H2-36): each note marker's link says which note it opens ----------------
+# A screen reader heard only "1" to "5". Each marker link gets the name "Note N"; the visible number stays.
+def t66_note_names(page, ref):
+    t = pages[page]
+    rx = re.compile(r'<a href="#note-(\d)" style="color: inherit">(\d)</a>')
+    found = rx.findall(t)
+    if len(found) != 6 or any(a != b for a, b in found):
+        problems.append('%s %s: expected 6 note links, found %d' % (ref, page, len(found)))
+        return
+    pages[page] = rx.sub(lambda m: '<a href="#note-%s" aria-label="Note %s" style="color: inherit">%s</a>'
+                         % (m.group(1), m.group(1), m.group(2)), t)
+
+
+t66_note_names('mainframe.html', ref='T66-2aa')
 
 # ---------------- T-59 (Dec 1, 2026, NAV-1): Josef's fixes on Local (he ruled them "Agreed", 1:41 PM) ----------------
 # B2: the hero no longer opens on his name (Home's "Hey, I'm Josef" and Mainframe's "I'm Josef Stephens." stay).

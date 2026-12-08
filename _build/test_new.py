@@ -1075,7 +1075,7 @@ def s_start_briefing_dropin():
     pg = newpage(1440); pg.route('**/dj-intake.stephens-josef.workers.dev/**', mock_ok)
     pg.goto(BASE + 'local.html'); pg.wait_for_timeout(300)
     check('all Blueprint buttons go to start.html', pg.locator('a[href="start.html"]').count() == 3, str(pg.locator('a[href="start.html"]').count()))
-    check('no gmail anywhere on local', 'stephens.josef@gmail.com' not in pg.content())
+    check('no gmail anywhere on local', '@gmail' not in pg.content())
     pg.fill('#dl-email', 'list@example.com'); pg.wait_for_timeout(2700); pg.click('#dl-send'); pg.wait_for_timeout(400)
     check('drop-in posts form=dropin', posts and posts[-1].get('form') == 'dropin' and posts[-1]['fields']['email'] == 'list@example.com', str(posts[-1:]))
     check('drop-in confirms', "on the list" in pg.inner_text('#dl-msg'))

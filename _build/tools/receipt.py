@@ -106,11 +106,11 @@ function renderLines(){
   document.getElementById('rows').innerHTML=lines.map(function(l,i){
     return '<div class="row2" data-i="'+i+'"><div class="rl"><span data-o="name"></span><span data-o="money"></span></div><p class="rs"><span data-o="hrs"></span>&nbsp;·&nbsp;<span data-o="v"></span></p>'+
       '<button type="button" class="fold noprint" aria-expanded="'+(!!l.open)+'" aria-controls="ed-'+l.id+'" data-o="change">Change</button>'+
-      '<div class="ed noprint" id="ed-'+l.id+'"'+(l.open?'':' hidden')+'><p class="private">Guess. Close is good enough.</p><input aria-label="Chore" data-f="name" value="'+esc(l.name)+'">'+
-      '<input aria-label="Minutes" type="number" min="0" step="5" data-f="min" value="'+l.min+'">'+
-      '<select class="per" aria-label="How often" data-f="per">'+Object.keys(PER).map(function(k){return '<option value="'+k+'"'+(l.per===k?' selected':'')+'>min '+PER[k][0]+'</option>'}).join('')+'</select>'+
+      '<div class="ed noprint" id="ed-'+l.id+'"'+(l.open?'':' hidden')+'><p class="private">Guess. Close is good enough.</p><input aria-label="Chore, '+esc(l.name)+'" data-f="name" value="'+esc(l.name)+'">'+
+      '<input aria-label="Minutes, '+esc(l.name)+'" type="number" min="0" step="5" data-f="min" value="'+l.min+'">'+
+      '<select class="per" aria-label="How often, '+esc(l.name)+'" data-f="per">'+Object.keys(PER).map(function(k){return '<option value="'+k+'"'+(l.per===k?' selected':'')+'>min '+PER[k][0]+'</option>'}).join('')+'</select>'+
       '<button type="button" class="x" data-del="'+i+'" aria-label="Remove '+esc(l.name)+'">×</button>'+
-      (l.pi==null?'<span class="v"><label>What fixes it? <select data-f="v" aria-label="What fixes it">'+Object.keys(V).map(function(k){return '<option value="'+k+'"'+(l.v===k?' selected':'')+'>'+V[k][0]+'</option>'}).join('')+'</select></label></span>':'')+'</div></div>';
+      (l.pi==null?'<span class="v"><label>What fixes it? <select data-f="v" aria-label="What fixes it, '+esc(l.name)+'">'+Object.keys(V).map(function(k){return '<option value="'+k+'"'+(l.v===k?' selected':'')+'>'+V[k][0]+'</option>'}).join('')+'</select></label></span>':'')+'</div></div>';
   }).join('');
 }
 function calc(){
@@ -151,6 +151,8 @@ function renderReceipt(){
     var v=el.querySelector('[data-o=v]');v.className='t-'+r.l.v;v.textContent=V[r.l.v][0];
     el.querySelector('[data-o=change]').setAttribute('aria-label','Change '+r.l.name);
     el.querySelector('[data-del]').setAttribute('aria-label','Remove '+r.l.name);
+    /* T-66 H2-38: each edit field's name carries its chore, so a screen reader can tell the rows apart */
+    el.querySelectorAll('[data-f]').forEach(function(x){var k={name:'Chore',min:'Minutes',per:'How often',v:'What fixes it'}[x.getAttribute('data-f')];if(k)x.setAttribute('aria-label',k+', '+r.l.name)});
   });
   if(!c.rows.length){f.innerHTML='<p class="c" style="padding:24px 0">Nothing rung up yet.</p>';updateBring(c);return}
   var weeks=c.tot/40, fin=finishDate(c.tot);

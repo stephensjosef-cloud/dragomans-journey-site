@@ -80,7 +80,7 @@ EDITS = [
     ("That's the Reels Engine: your footage in, a month of reels out.", "That's reels. Send me your clips and you get a month of finished reels back."),
     ("That's a Program App: your content, as an app you own.", "That's a custom app: your lessons or recipes, in an app with your name on it."),
     ("That's a Built-to-Prove Workflow: one task, rebuilt to run on its own.", "That's busywork, automated: one task, set up to run on its own."),
-    ("Then we start with the Blueprint. Two weeks from now, you'll have a map.", "Then start with the Blueprint. In two weeks you'll know exactly what's worth building."),
+    # T-66 (G1, Dec 7, 2026): the "Not sure yet" answer now points at the free call, written in the canvas, so its edit is retired.
     ('See Engine A', 'See reels'),
     ('See Engine B', 'See custom apps'),
     ('See Engine C', 'See automation'),
@@ -121,16 +121,13 @@ EDITS = [
     ('>Program apps<', '>Apps<'),
     ('>Proof method<', '>COBOL checking<'),
     ('RECEIPT · REELS ENGINE', 'RESULT · REELS'),
-    ('RECEIPT · PROGRAM APPS', 'RESULT · APPS'),
-    ('RECEIPT · PROOF METHOD', 'RESULT · COBOL CHECKING'),
+    # T-66 (H2-12, Dec 7, 2026): six edits here hit only the old receipts tabs' data, which is gone from local.html;
+    # each is retired where it stood: 'RECEIPT · PROGRAM APPS', 'RECEIPT · PROOF METHOD',
+    # 'A cooking-program app, in build', 'Automated tests on the latest release', 'Build gates passed' and the
+    # database "never" rows line.
     ('Defects the client reviewer caught in the first three rounds', 'Mistakes the client caught in the first three rounds'),
     ('Those three catches were ragged caption boxes, square corners and orphaned words. Each one is now a rule the machine checks on every reel, so nobody has to catch it twice.',
      'Those three were uneven caption boxes, square corners and single words stranded on their own line. The tool now checks for all three on every reel, so nobody has to catch them twice.'),
-    ('A cooking-program app, in build', "A kids' cooking app, in progress"),
-    ('Automated tests on the latest release', 'Automatic checks on the latest version'),
-    ('Build gates passed', 'Release checks passed'),
-    ('The database enforces those "never" rows itself. A careless edit at midnight gets refused instead of published.',
-     'The app itself enforces those "never" rows. A rushed edit at midnight gets refused instead of published.'),
     ("One caption for each recipe step in the finished 1080×1920 reel.", "One caption for each recipe step in the finished reel."),
     ("Machine time from the run log, scan through render. The people reviewing it come on top of this.",
      "Computer time from the log, from the first scan to the finished file. Time people spend reviewing comes on top of this."),
@@ -170,6 +167,8 @@ EDITS = [
     # T-33 R14 (Nov 20, 2026): from the comma on, Josef's new words.
     ('became my first client, and the tools I built for them are the engines on this page.',
      "became my first client. On my own time I've built a birding league, an indie game matchmaker and a detective game for birders."),
+    # T-66 (H2-07, Dec 7, 2026): the year, so the line stays true after Jan 1.
+    ("This year a Sonoma County children's nonprofit became my first client.", "In 2026 a Sonoma County children's nonprofit became my first client."),
     ("All of it runs on a setup I built for myself: written rules the AI can't argue with, and tests that have to pass before anything ships. It's the least glamorous thing I've made, and it's why the reels come out right.",
      'Behind all of it is a simple system I built for myself: written rules the AI has to follow, and checks that have to pass before anything goes out. That system is why the work comes out right.'),
     ('Fair questions, straight answers', 'Questions people ask'),
@@ -214,7 +213,7 @@ EDITS = [
      'Translating COBOL is nearly free now. Getting it wrong still costs what it always did.'),
     ("What changed is how migrations fail. A hand migration usually broke where everyone could see it, in code that wouldn't compile. An AI migration compiles, passes the tests the AI wrote for itself, and can still drop a rule the business depends on. It can also add one nobody asked for, which is harder to spot (Exhibit B).",
      "What changed is how it goes wrong. When people translated by hand, mistakes usually showed up right away because the code wouldn't run. AI-translated code runs fine and passes the tests the AI wrote for itself, and it can still drop a rule your business depends on. It can also add a rule nobody asked for, which is even harder to spot (Exhibit B)."),
-    ('of failed COBOL attempts where the AI agent believed it had succeeded', 'of failed COBOL tasks where the AI thought it had succeeded'),
+    ('of failed COBOL attempts where the AI agent believed it had succeeded', 'of failed legacy-code tasks where the AI thought it had succeeded'),   # T-66: legacy code, as the source says (H-02's claim check)
     ('the best score any agent posted on the same COBOL benchmark', 'the best score any AI got on the same COBOL test'),
     ('of 2026 mainframe exits forecast to miss their goals by overestimating gen AI',
      'of 2026 mainframe moves expected to miss their goals by counting on AI too much'),
@@ -354,7 +353,7 @@ EDITS = [
     ('>The estate<', '>Your system<'),
     ("The program family you're least sure about", "The programs you're least sure about"),
     ('>What keeps you up<', '>What worries you<'),
-    ('It comes straight to me. No newsletter, no sequence.', 'It comes straight to me. No mailing list.'),
+    # T-66 (H2-14, Dec 7, 2026): the "It comes straight to me" line is gone from briefing.html, so its edit is retired.
     ("I'll read this myself and reply with what I'd look at first in your estate.", "I'll read this myself and reply with what I'd look at first in your system."),
     ('Parallel run underway', 'Running old and new side by side'),
     ('Try the packed-decimal decoder →', 'Try the COBOL Field Decoder →'),   # T-60: the tool's one name

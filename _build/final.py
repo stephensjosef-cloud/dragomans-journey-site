@@ -550,8 +550,9 @@ def t46_page(name, t):
         t = t46_one(name, t, '<main', '<main id="main"') if t.count('<main') == 1 else t
     if t.count('<main id="main"') != 1:
         raise ValueError('%s: T-46 expected one <main id="main">' % name)
-    if t.count('class="dj-bar"') != 1 or t.count('<nav ') != 1 or 'djm-' in t:
-        raise ValueError('%s: T-59 expected the one bar, one <nav> and nothing left of the old menu' % name)
+    # T-66 (H2-32, Dec 7, 2026): the bar has two navs now, the menu's ("Main") and the inline links' ("Site").
+    if t.count('class="dj-bar"') != 1 or t.count('<nav ') != 2 or t.count('<nav class="dj-inline" aria-label="Site">') != 1 or 'djm-' in t:
+        raise ValueError('%s: T-59 expected the one bar, its two <nav>s and nothing left of the old menu' % name)
     b = t.index('<body>\n') + len('<body>\n')
     w = t.index('>\n', b) + 2                      # the page's wrapper, the first element in <body>
     if not t[b:w].startswith('<div class="'):

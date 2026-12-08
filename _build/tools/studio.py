@@ -25,7 +25,8 @@ Rules:
 - A product with a non-null "gate" does not render, and neither do its log lines.
 - A product whose "what" is null prints no description line on its card (T-30): its
   description lives on work.html, and the card keeps its name, pill, proof and links.
-- Log lines older than 120 days (America/Los_Angeles) drop off at build time.
+- Log lines older than 120 days (America/Los_Angeles) drop off at build time, by whole
+  weeks since T-66: a line stays while its week's Monday is within the 120 days.
   The count over the log ("<n> things finished since <date>") counts the lines
   that are left, so it always agrees with the list under it.
 - "Shipped lately" shows the 8 newest; "See all <N>" reveals the rest in place.
@@ -99,6 +100,7 @@ COUNT_FROM = 10
 SITE_LABEL = "dragomansjourney.com"      # label for project "site": the site's own address
 ENDPOINT = "https://dj-intake.stephens-josef.workers.dev/"   # the intake Worker, same as start.html (T-10)
 JOINED = "You're on the list"            # a join box after the Worker says ok (T-10)
+REFUSED = "That email didn't go through. Check it and try again."   # T-66 (H2-02): a join box whose email is refused
 
 # T-63 (Dec 6, 2026, LAUNCH-BL-1): Bird League's launch switch. The one copy of the flag is
 # "launched" on studio.json's birdleague product; voice2.py reads it through launched() too, for
@@ -173,8 +175,10 @@ def hero_lede(studio):
 
 
 def visible(studio, shipped, today):
-    """Log lines that show: not from a gated product, not older than 120 days. Newest first."""
-    cut = today - datetime.timedelta(days=KEEP_DAYS)
+    """Log lines that show: not from a gated product, not older than 120 days. Newest first.
+    T-66 (H2-29, Dec 7, 2026): the cut falls on the Monday of the week 120 days back, the same Monday the count's
+    "since" date and the week strip start from, so the count always matches the lines since its date."""
+    cut = monday(today - datetime.timedelta(days=KEEP_DAYS))
     hide = gated(studio)
     names = labels(studio)
     rows = []
@@ -261,7 +265,9 @@ def holiday_window(h, year):
 def holiday_notes(rows, today, holidays):
     """The notes that show for today's build, newest first: a holiday, in any year, whose window
     ended before today, whose day is on or after the oldest line showing, and whose window holds
-    two or more days in a row with no line showing. A note's date is the holiday's day."""
+    two or more days in a row with no line showing. A note's date is the holiday's day; since T-66 (H2-20,
+    Dec 7, 2026), when that day has a line of its own, the first day of the first such stretch, so a note is
+    never dated a day something shipped."""
     if not rows or not holidays:
         return []
     oldest = min(r["day"] for r in rows)
@@ -274,13 +280,17 @@ def holiday_notes(rows, today, holidays):
             if end >= today or day < oldest:
                 continue
             run = longest = 0
+            first = None
             d = start
             while d <= end:
                 run = 0 if d in logged else run + 1
+                if run == 2 and first is None:
+                    first = d - datetime.timedelta(days=1)
                 longest = max(longest, run)
                 d += datetime.timedelta(days=1)
             if longest >= 2:
-                out.append({"id": h["id"], "note": h["note"], "day": day, "date": day.isoformat()})
+                at = first if day in logged else day
+                out.append({"id": h["id"], "note": h["note"], "day": at, "date": at.isoformat()})
     out.sort(key=lambda n: n["day"], reverse=True)
     return out
 
@@ -295,10 +305,11 @@ def note_item(n, today, more=False):
 
 
 def log_items(rows, notes, today):
-    """The route's items: every line, and each note above the lines of its own date (T-61)."""
+    """The route's items: every line, and each note above the lines of its own date (T-61); since T-66 (H2-20,
+    Dec 7, 2026) below them, so a note never sits directly above a line from its own day."""
     out, k = [], 0
     for i, r in enumerate(rows):
-        while k < len(notes) and notes[k]["day"] >= r["day"]:
+        while k < len(notes) and notes[k]["day"] > r["day"]:
             out.append(note_item(notes[k], today, more=i > FIRST))   # the line above it is rows[i - 1]
             k += 1
         out.append(log_item(r, today, i >= FIRST, front=i == 0))
@@ -584,30 +595,46 @@ CSS = r"""
 
 # The join boxes (T-10): post to the intake Worker the way start.html does, with
 # its honeypot and its time since load; on any failure, open the box's mailto.
+# T-66: a quick press waits out the Worker's 2.5 s check before sending (H2-01), a send with no
+# answer in 20 s counts as failed (H2-03), spaces and one pair of < > come off the email (H2-05),
+# and a refused email (by the page's check or the Worker's) stays in the box with REFUSED under
+# it, no mailto (H2-02).
 JOIN_SCRIPT = r"""
 (function(){
 var ENDPOINT='%s';
 var loaded=Date.now();
+var GAP=2500,LIMIT=20000;
+function ready(){var left=GAP-(Date.now()-loaded);return left>0?new Promise(function(go){setTimeout(go,left);}).then(ready):Promise.resolve();}
 document.querySelectorAll('form.jf').forEach(function(f){
   f.addEventListener('submit',function(ev){
     ev.preventDefault();
     var em=f.querySelector('input[name="email"]');
-    em.value=em.value.trim();
-    if(!f.reportValidity())return;
+    var ok=f.querySelector('.jf-ok');
+    var e=em.value.trim();
+    if(/^<[^<>]*>$/.test(e))e=e.slice(1,-1).trim();
+    em.value=e;
+    ok.textContent='';
+    if(!f.reportValidity()){if(e)ok.textContent=%s;return;}
     var btn=f.querySelector('button');
     var label=btn.textContent;
     btn.disabled=true;
     btn.textContent='Sending…';
-    fetch(ENDPOINT,{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({form:'list',fields:{email:em.value,list:f.getAttribute('data-list')},website:f.querySelector('input[name="website"]').value,ms:Date.now()-loaded})
-    }).then(function(r){return r.json().then(function(j){return{ok:r.ok&&j.ok};});})
-      .catch(function(){return{ok:false};})
-      .then(function(res){
+    ready().then(function(){
+      var ctl=window.AbortController?new AbortController():null,timer;
+      var late=new Promise(function(go){timer=setTimeout(function(){if(ctl)ctl.abort();go({ok:false});},LIMIT);});
+      var answer=fetch(ENDPOINT,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({form:'list',fields:{email:e,list:f.getAttribute('data-list')},website:f.querySelector('input[name="website"]').value,ms:Date.now()-loaded}),
+        signal:ctl?ctl.signal:undefined
+      }).then(function(r){return r.json().then(function(j){return{ok:r.ok&&j.ok,error:j.error};});})
+        .catch(function(){return{ok:false};});
+      return Promise.race([answer,late]).then(function(res){clearTimeout(timer);return res;});
+    }).then(function(res){
         btn.disabled=false;
         btn.textContent=label;
-        if(res.ok){f.classList.add('done');f.querySelector('.jf-ok').textContent=%s;return;}
+        if(res.ok){f.classList.add('done');ok.textContent=%s;return;}
+        if(res.error==='email'){ok.textContent=%s;em.focus();return;}
         var m=document.createElement('a');
         m.href=f.getAttribute('action');
         m.hidden=true;
@@ -618,7 +645,7 @@ document.querySelectorAll('form.jf').forEach(function(f){
   });
 });
 })();
-""" % (ENDPOINT, json.dumps(JOINED))
+""" % (ENDPOINT, json.dumps(REFUSED), json.dumps(JOINED), json.dumps(REFUSED))
 
 # The build log with scripts on (T-42): the filter buttons show one project's lines or All;
 # "See all <N>" shows the rest of whatever the filter shows, N counted from it; the 8 newest
@@ -769,6 +796,10 @@ def work_cards(work, studio, latest, today):
     out = []
     for c in work["cards"]:
         if "latest" in c:
+            # T-66 (H2-09, H2-06, Dec 7, 2026): the free tools open with their own group heading, which carries the id
+            # Local's "Try a free tool first" lands on; it comes and goes with the free tools' filter (data-k).
+            if c.get("heading"):
+                out.append(f'    <h2 class="glabel" id="{a(c["id"])}" data-k="{a(c["k"])}">{t(c["heading"])}</h2>')
             r = latest.get(c["latest"])
             if r:
                 out.append(f'    {latest_line(work, r, today, cls="latest lrow").replace("<p ", "<p data-k=" + chr(34) + a(c["k"]) + chr(34) + " ", 1)}')
@@ -860,7 +891,8 @@ def build(studio, shipped, today, holidays=(), work=None):
                '\n    </div>'
                '\n    <div style="display:flex;flex-wrap:wrap;gap:12px">'
                f'\n      <a href="{a(h1)}" style="display:inline-flex;align-items:center;min-height:56px;padding:0 24px;background:#E8592B;color:#0E1B17;text-decoration:none;font-weight:700;border-radius:2px">{t(w1)}</a>'
-               f'\n      <a href="{a(h2)}" style="display:inline-flex;align-items:center;min-height:56px;padding:0 22px;border:1.5px solid #4C5F56;color:#E9EEE9;text-decoration:none;font-weight:600;border-radius:2px">{t(w2)}</a>'
+               # T-66 (G3, Dec 7, 2026): the free call is the button (work.json lists it first), the Blueprint a plain link beside it.
+               f'\n      <a href="{a(h2)}" style="display:inline-flex;align-items:center;min-height:56px;padding:0 4px;color:#E9EEE9;font-weight:600">{t(w2)}</a>'
                '\n    </div>'
                '\n  </section>')
     return board + cards + log + prods + closing + "\n"
@@ -982,6 +1014,7 @@ WORK_CSS = r"""
 .card a.go:hover{color:#A93F17}
 .cardgroup{flex:1 1 100%;min-width:0;display:flex;flex-direction:column;gap:12px}
 .cardgroup .glabel{margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.04em;color:#3B4540}
+.grid>.glabel{flex:1 1 100%;margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:400;line-height:1.6;letter-spacing:.04em;text-transform:none;color:#3B4540;scroll-margin-top:16px}
 .cardgroup .gline{margin:-6px 0 0;font-size:16px;color:#3B4540}
 .grid>.card.wide{flex-basis:100%}
 .card.wide{gap:20px}
@@ -1008,7 +1041,8 @@ WORK_SCRIPT = r"""
   var btns = document.querySelectorAll('.filt');
   var cards = document.querySelectorAll('#cards [data-k]');
   btns.forEach(function (b) {
-    if (location.hash === '#' + b.getAttribute('data-f')) setTimeout(function () { b.click(); }, 0);
+    // T-66 (H2-06): an address like work.html#free turns the filter on, then shows its heading (the filter moves it up).
+    if (location.hash === '#' + b.getAttribute('data-f')) setTimeout(function () { b.click(); var to = document.getElementById(b.getAttribute('data-f')); if (to) to.scrollIntoView(); }, 0);
     b.addEventListener('click', function () {
       var f = b.getAttribute('data-f');
       btns.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });

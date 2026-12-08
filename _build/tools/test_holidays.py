@@ -92,12 +92,14 @@ def notes_for(shipped, today, hol):
 
 
 def placed(items, where):
-    """The note sits after the Nov 30 line and before the Nov 26 line, with nothing else between."""
+    """The note sits after the Nov 30 line and before the Nov 26 line, with nothing else between.
+    T-66 (H2-20, Dec 7, 2026): Nov 26 has a line of its own, so the note is dated Nov 27, the first day of the stretch
+    with no line (it was Nov 26, the holiday's day)."""
     dates = [(k, d) for k, _, _, d in items]
-    if ("h", "2026-11-26") not in dates:
-        line(False, f"(b) {where}: no Thanksgiving note dated 2026-11-26")
+    if ("h", "2026-11-27") not in dates:
+        line(False, f"(b) {where}: no Thanksgiving note dated 2026-11-27")
         return
-    i = dates.index(("h", "2026-11-26"))
+    i = dates.index(("h", "2026-11-27"))
     ok = 0 < i < len(dates) - 1 and dates[i - 1] == ("p", "2026-11-30") and dates[i + 1] == ("p", "2026-11-26")
     line(ok, f"(b) {where}: the note sits after the Nov 30 line and before the Nov 26 line "
              f"({dates[i - 1] if i else None} / {dates[i + 1] if i + 1 < len(dates) else None})")
@@ -106,7 +108,7 @@ def placed(items, where):
 def check_b(hol):
     st, sh = studio.load()
     notes = notes_for(sh, TODAY, hol)
-    line([(n["id"], n["date"]) for n in notes] == [("thanksgiving", "2026-11-26")],
+    line([(n["id"], n["date"]) for n in notes] == [("thanksgiving", "2026-11-27")],   # T-66: was 2026-11-26
          f"(b) today 2026-12-02, the real shipped.json: notes {[(n['id'], n['date']) for n in notes]}")
     fresh = route(studio.build(st, sh, TODAY, hol))
     line(sum(1 for k, *_ in fresh if k == "h") == 1, "(b) a fresh build for 2026-12-02 draws one note")

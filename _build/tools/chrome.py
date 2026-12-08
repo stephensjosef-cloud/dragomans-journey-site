@@ -321,7 +321,9 @@ def write(out_dir, slug, **k):
 # and up are as they were. Under the bar, on the four pages that belong to a route, one back line (BACK).
 # The open menu: full screen on phones, a panel under the bar from 760px; closes on its Close button, Escape, a
 # link inside it or a tap outside; holds keyboard focus while open and gives it back to the Menu button; stops
-# the page behind it from scrolling. Without scripts the menu is a plain list under the bar. Colors are
+# the page behind it from scrolling. T-66 (Dec 7, 2026, H2-32 to H2-34): with scripts on it is a modal dialog named
+# "Menu" (role, aria-modal) and everything outside it is inert while it is open; the inline links sit in a nav named
+# "Site", the current page's with aria-current="page". Without scripts the menu is a plain list under the bar. Colors are
 # DESIGN.md's, written here as they ship: theme.py leaves the <style id="dj-nav"> block as it is, so the mark
 # stays #A93F17 on the Mainframe pages too.
 NAV_ROOT = "/"
@@ -405,8 +407,12 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
 NAV_JS = ("<script>(function(){var d=document,h=d.documentElement,m=d.getElementById('dj-menu'),"
           "b=d.querySelector('.dj-menubtn');if(!m||!b)return;h.classList.add('dj-js');var c=m.querySelector('.dj-close');"
           "function on(){return m.classList.contains('open')}"
+          "m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Menu');var held=[];"
+          "function hold(o){if(!o){held.forEach(function(s){s.removeAttribute('inert')});held=[];return}"
+          "for(var n=m;n&&n!==d.body&&n.parentNode;n=n.parentNode){for(var s=n.parentNode.firstElementChild;s;s=s.nextElementSibling){"
+          "if(s!==n&&!s.hasAttribute('inert')&&!/^(SCRIPT|STYLE)$/.test(s.tagName)){s.setAttribute('inert','');held.push(s)}}}}"
           "function set(o,back){m.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));"
-          "h.classList.toggle('dj-lock',o);if(o)c.focus();else if(back)b.focus()}"
+          "h.classList.toggle('dj-lock',o);hold(o);if(o)c.focus();else if(back)b.focus()}"
           "b.addEventListener('click',function(){set(!on(),true)});"
           "c.addEventListener('click',function(){set(false,true)});"
           "m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))set(false,false)});"
@@ -451,7 +457,8 @@ def nav_bar(name):
     if name not in NAV_PAGES:
         raise ValueError(f"{name}: the menu does not know this page (tools/chrome.py NAV_GROUPS)")
     cur = nav_current(name)
-    inline = "".join(f'<a href="{NAV_ROOT}{h}"{" class=" + chr(34) + "here" + chr(34) if h == cur else ""}>{w}</a>'
+    # T-66 (H2-33): the current page's inline link says so to a screen reader too.
+    inline = "".join(f'<a href="{NAV_ROOT}{h}"{" class=" + chr(34) + "here" + chr(34) + " aria-current=" + chr(34) + "page" + chr(34) if h == cur else ""}>{w}</a>'
                      for h, w in NAV_INLINE)
     act = NAV_ACTION.get(name)
     act = f'<a class="dj-act" href="{NAV_ROOT}{act[0]}">{act[1]}</a>' if act else ""
@@ -459,7 +466,7 @@ def nav_bar(name):
     back = f'  <p class="dj-back"><a href="{NAV_ROOT}{back[0]}">{back[1]}</a></p>\n' if back else ""
     return ('<header class="dj-bar">\n  <div class="dj-row">\n'
             f'    <a class="dj-mark" href="{NAV_ROOT}">{NAV_MARK}<span class="dj-word">Dragoman\'s Journey</span></a>\n'
-            f'    <div class="dj-inline">{inline}</div>\n'
+            f'    <nav class="dj-inline" aria-label="Site">{inline}</nav>\n'
             f'    <div class="dj-acts">{act}<button type="button" class="dj-menubtn" aria-expanded="false" '
             'aria-controls="dj-menu">Menu</button></div>\n  </div>\n'
             + back + nav_panel(name) + '</header>\n' + NAV_JS + '\n')

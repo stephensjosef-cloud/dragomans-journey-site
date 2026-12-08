@@ -1,8 +1,8 @@
 {
  "_about": "The Work page's own words (T-64, Dec 7, 2026): tools/studio.py writes work.html from this file, studio.json (the products, the gallery, the shelf), shipped.json (the build log) and holidays.json. Every word here is the page's final word: no later pass rewrites it. A card's \"product\" takes its name, status pill, \"what\" line and join box from that studio.json product; its \"gallery\" takes that studio.json gallery app's pictures; its \"project\" gives it a Latest line, the newest build log line for that project if it is 120 days old or newer. \"num_hold\": phrases in \"num\" kept on one line. \"launch\": the words in \"text\" that change once studio.json's Bird League \"launched\" is true. {\"latest\": id} is the full-row Latest line for that project.",
  "title": "The Work",
- "description": "What I've built with AI: reels cut from an evening to about 4 minutes, a recipe app for teachers, two birding apps, a public COBOL check and free tools.",
- "og_description": "An evening of editing, now about 4 minutes. Plus two apps, a birding game and a public COBOL check.",
+ "description": "What I've built with AI: reels cut from an evening to about 4 minutes, a recipe app for teachers, two apps and a birding game, a public COBOL check and free tools.",
+ "og_description": "An evening of editing, now about 4 minutes. Plus two apps and a birding game and a public COBOL check.",
  "h1": "Things<br>I've built",
  "filter_label": "Filter the work",
  "filters": [
@@ -129,7 +129,9 @@
   },
   {
    "latest": "tools",
-   "k": "free"
+   "k": "free",
+   "heading": "Free tools",
+   "id": "free"
   },
   {
    "k": "free",
@@ -237,12 +239,12 @@
   "text": "The Blueprint is two weeks: I watch how the job gets done, build a sample from your material, and give you a fixed price. $1,500, and it comes off the build price.",
   "buttons": [
    [
-    "start.html",
-    "Start a Blueprint →"
-   ],
-   [
     "call.html",
     "Free 15-minute call"
+   ],
+   [
+    "start.html",
+    "Start a Blueprint →"
    ]
   ]
  }
