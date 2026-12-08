@@ -409,7 +409,7 @@ def add_pages():
         mark = re.search(r"<!-- studio\.py (\S+) (\S+) -->", src.read_text(encoding="utf-8")) if src.exists() else None
         assert mark and mark.group(2) == STUDIO.fingerprint(), \
             f"{f} is older than studio.json or shipped.json: run  cd tools && python3 studio.py ..  first"
-    for f in ("comp3.html", "start.html", "briefing.html", "call.html", "shotlist.html", "captions.html", "receipt.html", "scaler.html", "checkup.html", "voicecheck.html", "sample-blueprint.html") + STUDIO_PAGES:   # T-47: the two samples
+    for f in ("comp3.html", "start.html", "briefing.html", "call.html", "shotlist.html", "captions.html", "receipt.html", "scaler.html", "checkup.html", "voicecheck.html", "ai-key.html", "sample-blueprint.html") + STUDIO_PAGES:   # T-47: the two samples   # T-67: the AI Key
         (OUT / f).write_text(client((HERE / f).read_text(encoding="utf-8")), encoding="utf-8")
     balance_closing_call()
     shutil.copy(PHOTO_OUTDOORS, OUT / "josef-outdoors.jpg")   # T-64: Local's photo
@@ -586,7 +586,7 @@ MENU_JS = ("<script>(function(n){n.classList.add('djm');var b=n.querySelector('.
            "n.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}})"
            "})(document.currentScript.previousElementSibling)</script>")
 DARK_NAV = '<nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:26px 0">'
-MENU_PAGES = ("index.html", "call.html", "start.html") + FREE_TOOLS + STUDIO_PAGES + ("sample-blueprint.html",)   # T-47; T-64: work.html is a STUDIO_PAGE
+MENU_PAGES = ("index.html", "call.html", "start.html") + FREE_TOOLS + STUDIO_PAGES + ("sample-blueprint.html", "ai-key.html")   # T-47; T-64: work.html is a STUDIO_PAGE; T-67: the AI Key (not a tool)
 
 
 def add_phone_menu():
@@ -933,7 +933,7 @@ def use_hello():
 # the tool pages get their tags from tools/chrome.py.
 OG_PAGES = ("index.html", "local.html", "mainframe.html", "comp3.html", "start.html", "briefing.html",
             "call.html")   # T-64: work.html gets its tags from tools/chrome.py
-TOOL_PAGES = ("shotlist.html", "captions.html", "receipt.html", "scaler.html", "checkup.html", "voicecheck.html", "sample-blueprint.html") + STUDIO_PAGES   # T-47: the samples get their tags from chrome.py too   # tags from tools/chrome.py
+TOOL_PAGES = ("shotlist.html", "captions.html", "receipt.html", "scaler.html", "checkup.html", "voicecheck.html", "ai-key.html", "sample-blueprint.html") + STUDIO_PAGES   # T-67: the AI Key is not a tool, but its tags come from chrome.py too   # T-47: the samples get their tags from chrome.py too   # tags from tools/chrome.py
 
 
 def add_og():
@@ -997,6 +997,6 @@ if __name__ == "__main__":
     fix_contrast()
     use_hello()
     add_og()
-    for f in ("index.html", "local.html", "mainframe.html", "comp3.html", "start.html", "briefing.html", "work.html", "call.html", "shotlist.html", "captions.html", "receipt.html", "scaler.html", "checkup.html", "voicecheck.html", "sample-blueprint.html") + STUDIO_PAGES:
+    for f in ("index.html", "local.html", "mainframe.html", "comp3.html", "start.html", "briefing.html", "work.html", "call.html", "shotlist.html", "captions.html", "receipt.html", "scaler.html", "checkup.html", "voicecheck.html", "ai-key.html", "sample-blueprint.html") + STUDIO_PAGES:   # T-67
         assert "—" not in (OUT / f).read_text(encoding="utf-8"), "em dash in " + f
     print("enhanced")

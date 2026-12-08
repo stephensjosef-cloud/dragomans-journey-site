@@ -340,6 +340,7 @@ NAV_GROUPS = (
     ("The work", (
         ("work.html", "Things I've built", "Apps, reels, tools and the live log"),)),   # T-64: Studio is on this page now
     ("Free tools", (
+        ("ai-key.html", "AI Key", ""),   # T-67: the AI Key, first in the group (not a tool)
         ("receipt.html", "Busywork Receipt", ""),
         ("captions.html", "Caption Fitter", ""),
         ("scaler.html", "Recipe Scaler", ""),
@@ -352,7 +353,7 @@ NAV_INLINE = (("local.html", "Local"), ("mainframe.html", "Mainframe"), ("work.h
 _CALL, _BRIEF = ("call.html", "Free call"), ("briefing.html", "Briefing")
 NAV_ACTION = {p: _CALL for p in ("local.html", "sample-blueprint.html", "start.html", "work.html",
                                  "receipt.html", "captions.html", "scaler.html", "shotlist.html", "checkup.html",
-                                 "voicecheck.html", "404.html")}
+                                 "voicecheck.html", "ai-key.html", "404.html")}   # T-67: the AI Key gets the Free call button, as the Voice Checker does
 NAV_ACTION.update({"mainframe.html": _BRIEF, "comp3.html": _BRIEF})   # none on index.html, call.html, briefing.html
 _LOCAL_BACK, _MF_BACK = ("local.html", "← The Local route"), ("mainframe.html", "← The Mainframe route")
 NAV_BACK = {"start.html": _LOCAL_BACK, "sample-blueprint.html": _LOCAL_BACK, "call.html": _LOCAL_BACK,
