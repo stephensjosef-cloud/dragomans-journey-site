@@ -1,0 +1,121 @@
+{
+ "_note": "Every visible word of /ai-key.html (T-67, approved by Josef Dec 8, 2026). tools/aikey.py reads this file and writes ai-key.html. The scam list is refreshed only by a job Josef approves, never on its own.",
+ "title": "The AI Key",
+ "h1": "The AI Key",
+ "intro": "The AI scams going around right now, and the AI words you keep hearing, in plain English.",
+ "checked": "Last checked December 8, 2026, against FTC and FBI warnings.",
+ "scams_h": "Scams to know",
+ "scams_intro": "Americans reported losing $893 million to AI scams in 2025, according to the FBI.",
+ "labels": [
+  "How it works:",
+  "The giveaway:",
+  "What to do:"
+ ],
+ "source_label": "Source:",
+ "scams": [
+  {
+   "title": "A voice that sounds like family",
+   "how": "A scammer copies someone's voice from a short clip online, then calls you in a panic. Something has gone wrong and they need money now.",
+   "giveaway": "The rush, and a payment that's hard to undo: a wire, gift cards or crypto.",
+   "todo": "Hang up and call your family member yourself, on the number you already have for them.",
+   "source": "FTC",
+   "url": "https://consumer.ftc.gov/scams/family-emergency-scams"
+  },
+  {
+   "title": "The boss or supplier who needs a payment",
+   "how": "A call or email that sounds like your boss, or a supplier with new bank details. AI can copy the voice and the writing style.",
+   "giveaway": "It's urgent, and the account number is new.",
+   "todo": "Before any money moves, call your boss or supplier on a number you already have for them.",
+   "source": "FBI, 2025 Internet Crime Report",
+   "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf"
+  },
+  {
+   "title": "A famous face selling an investment",
+   "how": "A fake video of a celebrity or business leader praising an \"AI trading\" app that can't lose.",
+   "giveaway": "Guaranteed returns, and pressure to buy today.",
+   "todo": "Never invest through an ad. Check the platform is registered at investor.gov.",
+   "source": "SEC",
+   "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/artificial-intelligence-fraud"
+  },
+  {
+   "title": "An \"AI business\" that runs itself",
+   "how": "A program promises its AI will run an online store that earns you thousands a month. You pay for training or a \"done for you\" store, and the money never comes.",
+   "giveaway": "Big passive income, paid for up front.",
+   "todo": "Ask for the one-page disclosure document the law requires. If they can't give it to you, walk away.",
+   "source": "FTC",
+   "url": "https://consumer.ftc.gov/node/86367"
+  },
+  {
+   "title": "Someone offering to get your lost money back",
+   "how": "After you've lost money to a scam, a \"recovery\" service reaches out, sometimes with a fake video of an FBI official. They'll get it back, for a fee.",
+   "giveaway": "Any fee to recover money you lost.",
+   "todo": "The FBI never charges to recover money and never reaches out on social media. Type ic3.gov into your browser yourself.",
+   "source": "FBI",
+   "url": "https://www.ic3.gov/PSA/2026/PSA260720"
+  }
+ ],
+ "habit_h": "One habit beats all of these",
+ "habit": "When a call or message pushes you to pay fast, hang up. Reach the person yourself, on a number you already have.",
+ "report": {
+  "before": "Report a scam at ",
+  "links": [
+   [
+    "ReportFraud.ftc.gov",
+    "https://reportfraud.ftc.gov/"
+   ],
+   [
+    "ic3.gov",
+    "https://www.ic3.gov/"
+   ]
+  ],
+  "between": " or ",
+  "after": "."
+ },
+ "words_h": "The words",
+ "words": [
+  [
+   "AI",
+   "Software that learned from huge piles of examples, so it can write and talk a bit like a person."
+  ],
+  [
+   "ChatGPT, Claude, Gemini",
+   "AI assistants you type or talk to, made by three different companies."
+  ],
+  [
+   "Chatbot",
+   "A program you type to that types back. Some run on AI and some follow a script."
+  ],
+  [
+   "LLM (large language model)",
+   "The kind of AI behind ChatGPT and Claude, built by reading an enormous amount of writing."
+  ],
+  [
+   "Prompt",
+   "What you type or say to an AI to tell it what you want."
+  ],
+  [
+   "Hallucination",
+   "When an AI says something false and sounds completely sure. It's why a person checks the work."
+  ],
+  [
+   "Deepfake",
+   "A fake video or voice recording made by AI to pass as a real person."
+  ],
+  [
+   "Voice clone",
+   "A copy of someone's voice made from a short recording."
+  ],
+  [
+   "AI agent",
+   "An AI that takes steps on its own, like sorting email or filling out a form."
+  ],
+  [
+   "Automation",
+   "A computer doing a repeat task the same way every time, without anyone asking."
+  ],
+  [
+   "COBOL",
+   "A programming language from 1959 that still runs a lot of the systems at banks and government agencies."
+  ]
+ ]
+}
