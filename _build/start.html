@@ -121,7 +121,7 @@ a{color:#A93F17}a:hover{color:#16201C}
       <div>
         <h2 id="s3">The part that never gets done</h2>
         <p class="hint">A sentence or two is plenty. Something like "every Friday someone spends three hours copying orders into a spreadsheet."</p>
-        <label class="field"><span class="hp">The part that never gets done</span><textarea id="never" name="never" aria-labelledby="s3"></textarea></label>
+        <label class="field"><span class="hp">The part that never gets done</span><textarea id="never" name="never" maxlength="2000" aria-labelledby="s3"></textarea></label>
       </div>
     </section>
 
@@ -259,12 +259,36 @@ a{color:#A93F17}a:hover{color:#16201C}
     var labels = [['name', 'Name'], ['email', 'Email'], ['phone', 'Phone'], ['org', 'Business or program'], ['run', 'What I run'], ['pile', 'What I\'d hand off'], ['never', 'The part that never gets done'], ['yes', 'Who says yes'], ['when', 'When'], ['days', 'Good days for Day 1'], ['heard', 'How I found you']];
     return labels.filter(function (l) { return f[l[0]]; }).map(function (l) { return l[1] + ': ' + f[l[0]]; }).join('\n');
   }
+  // T-66 (H2-01, H2-03): the Worker drops a send made under 2.5 s after the page loaded, so a quick Send waits
+  // out the rest of the 2.5 s first; a send with no answer in 20 s counts as failed.
+  var GAP = 2500, LIMIT = 20000;
+  function ready() {
+    var left = GAP - (Date.now() - loaded);
+    return left > 0 ? new Promise(function (go) { setTimeout(go, left); }).then(ready) : Promise.resolve();
+  }
+  function post(body) {
+    return ready().then(function () {
+      var ctl = window.AbortController ? new AbortController() : null, timer;
+      body.ms = Date.now() - loaded;
+      var late = new Promise(function (go) { timer = setTimeout(function () { if (ctl) ctl.abort(); go({ ok: false, error: 'timeout' }); }, LIMIT); });
+      var answer = fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok, error: j.error }; }); })
+        .catch(function () { return { ok: false, error: 'network' }; });
+      return Promise.race([answer, late]).then(function (res) { clearTimeout(timer); return res; });
+    });
+  }
+  // T-66 (H2-05): spaces and one pair of surrounding < > come off the email, the way the Worker's check needs it.
+  function clean(e) { e = e.trim(); if (/^<[^<>]*>$/.test(e)) e = e.slice(1, -1).trim(); return e; }
+  // T-66 (H2-04): a box takes at most its maxlength; a longer answer put there by a script (the hand-off from
+  // another page included) is never sent cut short.
+  function tooLong(form) { return Array.prototype.some.call(form.querySelectorAll('[maxlength]'), function (el) { return el.value.length > el.maxLength; }); }
   var err = document.getElementById('bp-err');
   function showErr(html) { err.innerHTML = html; err.hidden = false; err.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
 
   document.getElementById('bp').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var f = fields();
+    f.email = clean(f.email);
     var missing = [];
     if (!f.pile) missing.push('what you\'d hand me (step 1)');
     if (!f.name) missing.push('your name');
@@ -272,14 +296,16 @@ a{color:#A93F17}a:hover{color:#16201C}
     if (missing.length) { showErr('Almost there. I still need ' + missing.join(', ') + '.'); return; }
     err.hidden = true;
     var btn = document.getElementById('bp-send');
+    function failed() {
+      btn.disabled = false;
+      btn.textContent = 'Send my answers →';
+      var body = encodeURIComponent('Hi Josef,\n\n' + summary(f) + '\n');
+      showErr('That didn\'t go through, but your answers are still here. Try again, or <a href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Blueprint request') + '&body=' + body + '">send them by email</a> to ' + EMAIL + '.');
+    }
+    if (tooLong(ev.target)) { failed(); return; }
     btn.disabled = true;
     btn.textContent = 'Sending…';
-    fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ form: 'blueprint', fields: f, website: document.getElementById('website').value, ms: Date.now() - loaded })
-    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok }; }); })
-      .catch(function () { return { ok: false }; })
+    post({ form: 'blueprint', fields: f, website: document.getElementById('website').value })
       .then(function (res) {
         if (res.ok) {
           document.getElementById('bp').hidden = true;
@@ -289,10 +315,7 @@ a{color:#A93F17}a:hover{color:#16201C}
           done.scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
         }
-        btn.disabled = false;
-        btn.textContent = 'Send my answers →';
-        var body = encodeURIComponent('Hi Josef,\n\n' + summary(f) + '\n');
-        showErr('That didn\'t go through, but your answers are still here. Try again, or <a href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Blueprint request') + '&body=' + body + '">send them by email</a> to ' + EMAIL + '.');
+        failed();
       });
   });
 })();

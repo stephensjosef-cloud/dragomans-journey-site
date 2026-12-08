@@ -97,7 +97,7 @@ a{color:#A93F17}a:hover{color:#16201C}
       </div>
     </div>
 
-    <label class="field"><span class="lab">Anything I should know first? (optional)</span><textarea id="note"></textarea></label>
+    <label class="field"><span class="lab">Anything I should know first? (optional)</span><textarea id="note" maxlength="2000"></textarea></label>
 
     <div style="display:flex;flex-direction:column;gap:14px;border-top:1.5px solid #16201C;padding-top:24px">
       <p id="cl-err" class="err" role="alert" hidden></p>
@@ -111,6 +111,8 @@ a{color:#A93F17}a:hover{color:#16201C}
   <section id="cl-done" hidden tabindex="-1" aria-labelledby="cld-h" style="max-width:880px;margin:0 auto;border:2px solid #16201C;background:#FBF8F1;padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:16px">
     <span class="mono" style="font-size:13px;letter-spacing:.1em;color:#A93F17">RECEIVED</span>
     <h2 id="cld-h" class="big" style="font-size:clamp(44px,6vw,80px)">Talk soon</h2>
+    <p style="margin:0;font-size:19px;color:#16201C;max-width:56ch">I'll reply to <span id="cl-to" style="font-weight:700;overflow-wrap:anywhere"></span>.</p>
+    <button type="button" id="cl-edit" style="align-self:flex-start;font:inherit;font-size:17px;font-weight:600;min-height:44px;padding:0;border:0;background:none;color:#A93F17;text-decoration:underline;cursor:pointer">Wrong email? Edit it.</button>
     <p style="margin:0;font-size:19px;color:#3B4540;max-width:56ch">I'll reply with a time by the next weekday afternoon. In the meantime, here's what I've been building.</p>
     <a href="work.html" style="align-self:flex-start;display:inline-flex;align-items:center;min-height:52px;padding:0 22px;background:#16201C;color:#F2EDE1;text-decoration:none;font-weight:700;border-radius:2px">See the work →</a>
   </section>
@@ -139,43 +141,75 @@ a{color:#A93F17}a:hover{color:#16201C}
       });
     });
   });
+  // T-66 (H2-01, H2-03): the Worker drops a send made under 2.5 s after the page loaded, so a quick Send waits
+  // out the rest of the 2.5 s first; a send with no answer in 20 s counts as failed.
+  var GAP = 2500, LIMIT = 20000;
+  function ready() {
+    var left = GAP - (Date.now() - loaded);
+    return left > 0 ? new Promise(function (go) { setTimeout(go, left); }).then(ready) : Promise.resolve();
+  }
+  function post(body) {
+    return ready().then(function () {
+      var ctl = window.AbortController ? new AbortController() : null, timer;
+      body.ms = Date.now() - loaded;
+      var late = new Promise(function (go) { timer = setTimeout(function () { if (ctl) ctl.abort(); go({ ok: false, error: 'timeout' }); }, LIMIT); });
+      var answer = fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok, error: j.error }; }); })
+        .catch(function () { return { ok: false, error: 'network' }; });
+      return Promise.race([answer, late]).then(function (res) { clearTimeout(timer); return res; });
+    });
+  }
+  // T-66 (H2-05): spaces and one pair of surrounding < > come off the email, the way the Worker's check needs it.
+  function clean(e) { e = e.trim(); if (/^<[^<>]*>$/.test(e)) e = e.slice(1, -1).trim(); return e; }
+  // T-66 (H2-04): a box takes at most its maxlength; a longer answer put there by a script is never sent cut short.
+  function tooLong(form) { return Array.prototype.some.call(form.querySelectorAll('[maxlength]'), function (el) { return el.value.length > el.maxLength; }); }
   var err = document.getElementById('cl-err');
+  var btn = document.getElementById('cl-send');
   document.getElementById('cl').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var f = {};
     ['name', 'email', 'phone', 'org', 'note'].forEach(function (id) { f[id] = document.getElementById(id).value.trim(); });
     ['topic', 'days'].forEach(function (k) { if (picks[k]) f[k] = picks[k]; });
+    f.email = clean(f.email);
     var missing = [];
     if (!f.name) missing.push('your name');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) missing.push('an email I can reply to');
     if (missing.length) { err.textContent = 'I still need ' + missing.join(' and ') + '.'; err.hidden = false; return; }
     err.hidden = true;
-    var btn = document.getElementById('cl-send');
-    btn.disabled = true; btn.textContent = 'Sending…';
-    function post(form, fields) {
-      return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ form: form, fields: fields, website: document.getElementById('website').value, ms: Date.now() - loaded }) })
-        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok, error: j.error }; }); })
-        .catch(function () { return { ok: false, error: 'network' }; });
+    function failed() {
+      btn.disabled = false; btn.textContent = 'Request my call →';
+      var lines = Object.keys(f).filter(function (k) { return f[k]; }).map(function (k) { return k + ': ' + f[k]; }).join('\n');
+      err.innerHTML = 'That didn\'t go through, but your answers are still here. Try again, or <a href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Call request') + '&body=' + encodeURIComponent(lines) + '">send them by email</a> to ' + EMAIL + '.';
+      err.hidden = false;
     }
+    if (tooLong(ev.target)) { failed(); return; }
+    btn.disabled = true; btn.textContent = 'Sending…';
+    function send(form, fields) { return post({ form: form, fields: fields, website: document.getElementById('website').value }); }
     // If the intake script doesn't know the 'call' form yet, send it through the Blueprint channel, clearly labeled.
-    post('call', f).then(function (res) {
+    send('call', f).then(function (res) {
       if (res.ok || res.error !== 'form') return res;
-      return post('blueprint', { name: f.name, email: f.email, phone: f.phone, org: f.org, pile: f.topic, days: f.days, never: f.note,
+      return send('blueprint', { name: f.name, email: f.email, phone: f.phone, org: f.org, pile: f.topic, days: f.days, never: f.note,
         heard: 'FREE 15-MIN CALL REQUEST (not a Blueprint)' });
     }).then(function (res) { return res.ok; })
       .then(function (ok) {
         if (ok) {
+          // T-66 (G4): the done screen names the email the reply goes to, as text.
+          document.getElementById('cl-to').textContent = f.email;
           document.getElementById('cl').hidden = true;
           var done = document.getElementById('cl-done');
           done.hidden = false; done.focus(); done.scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
         }
-        btn.disabled = false; btn.textContent = 'Request my call →';
-        var lines = Object.keys(f).filter(function (k) { return f[k]; }).map(function (k) { return k + ': ' + f[k]; }).join('\n');
-        err.innerHTML = 'That didn\'t go through, but your answers are still here. Try again, or <a href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Call request') + '&body=' + encodeURIComponent(lines) + '">send them by email</a> to ' + EMAIL + '.';
-        err.hidden = false;
+        failed();
       });
+  });
+  // T-66 (G4): "Wrong email? Edit it." brings the form back with every answer still in it.
+  document.getElementById('cl-edit').addEventListener('click', function () {
+    btn.disabled = false; btn.textContent = 'Request my call →';
+    document.getElementById('cl-done').hidden = true;
+    document.getElementById('cl').hidden = false;
+    var e = document.getElementById('email');
+    e.focus(); e.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 })();
 </script>
