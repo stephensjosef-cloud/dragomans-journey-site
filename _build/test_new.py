@@ -2418,6 +2418,7 @@ def s_t_18():
     NAV_WANT = [['/local.html', 'The Local route'], ['/sample-blueprint.html', 'A sample Blueprint'], ['/start.html', 'Start a Blueprint'],
                 ['/call.html', 'Free 15-minute call'], ['/mainframe.html', 'The Mainframe route'], ['/comp3.html', 'COBOL Field Decoder'],
                 ['/briefing.html', 'Request a briefing'], ['/work.html', "Things I've built"],   # T-64: Studio folded into the Work page
+                ['/ai-key.html', 'AI Key'],   # T-67: the AI Key, first in the Free tools group
                 ['/receipt.html', 'Busywork Receipt'], ['/captions.html', 'Caption Fitter'], ['/scaler.html', 'Recipe Scaler'],
                 ['/shotlist.html', 'Reel Shot List'], ['/checkup.html', 'Website Checkup'], ['/voicecheck.html', 'Voice Checker'],
                 ['mailto:hello@dragomansjourney.com', 'hello@dragomansjourney.com'], ['tel:+17073948719', '707-394-8719']]
