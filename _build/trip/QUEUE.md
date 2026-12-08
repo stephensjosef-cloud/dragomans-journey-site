@@ -336,6 +336,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-67 · The AI Key page, its menu entry, and Home's plain-words fix
+
+**Why:** Josef, Dec 8: "my site offers even more things to confuse them about AI, where I should be adding an 'oasis' of some kind ... an 'AI key' that simplifies any terms they may keep seeing about AI ... Also something that keeps an up to date eye on common AI scams so it can help some people."
+
+**Done when:** on branch trip/T-67 (pushed, main untouched): /ai-key.html exists with exactly the approved words, built from _build/aikey.json by _build/tools/aikey.py; the menu on every page has "AI Key" in its Free tools group; Home has the new hero sentence and the new link; the page is in the sitemap and has a share card; every check passed; the QUEUE.md receipt is filled in.
+
+**Receipt:**
+
+---
+
 ## T-66 · FIX-H2: what the H-02 hunt found, and the free call for the unsure · DONE (build)
 
 **Why:** H-02 found requests that vanish, wrong prices, an overstated claim, and unsure readers sent to the $1,500 step instead of the free call.
