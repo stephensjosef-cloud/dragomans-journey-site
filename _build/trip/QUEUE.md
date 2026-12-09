@@ -336,6 +336,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-68 · Five touches from the 12-08 capture list (AIKEY-2)
+
+**Why:** a fresh reviewer read the new AI Key page as a worried, non-technical shop owner. Josef, Dec 8: "The COBOL needs to be much more general" (COBOL work is never described as banks only). He approved the five changes on Dec 8: "approved". The AI Key is a page that earns trust; when a call is close, favor the worried reader over the sale.
+
+**Done when:** on branch trip/T-68 (pushed, main untouched): the five changes are in the build sources and the built site, Home's share card is redrawn, every check passed, and the T-68 receipt in _build/trip/QUEUE.md is filled in.
+
+**Receipt:**
+
+---
+
 ## T-67 · The AI Key page, its menu entry, and Home's plain-words fix · DONE (build)
 
 **Why:** Josef, Dec 8: "my site offers even more things to confuse them about AI, where I should be adding an 'oasis' of some kind ... an 'AI key' that simplifies any terms they may keep seeing about AI ... Also something that keeps an up to date eye on common AI scams so it can help some people."
