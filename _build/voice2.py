@@ -491,7 +491,7 @@ t48('local.html', '<p style="margin: 0; font-family: \'JetBrains Mono\', monospa
 # L2.
 t48('local.html',
     "It works great in the demo. A few weeks later it has stopped working, or it sounds like nobody you know, and nobody can say what it does anymore. So I build it and test it on your real work, the way you'll use it every day. Everything I build is intended to keep working long after the demo. With support, every month you get a one-page report you can read in a minute.",
-    "A few weeks after the demo, it has stopped working, or it sounds like nobody you know. So I build it and test it on your real work, the way you'll use it every day.",
+    "A few weeks after the demo, it has stopped working, or what it writes no longer sounds like your business. So I build it and test it on your real work, the way you'll use it every day.",
     ref='L2')
 # L3 and L4 (ruling 13: no Busywork project runs for a client today).
 t48('local.html',
