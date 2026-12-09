@@ -21,18 +21,21 @@ def a(url, words, cls=""):
     return f'<a href="{html.escape(url)}"{c}>{e(words)}</a>'
 
 
+# T-68 (AIKEY-2, Dec 8, 2026): the habit is a boxed callout like the scam cards, its top border in place of a left one,
+# its heading the size of the section heading; margin-top -2px keeps its gap from the last card at the cards' 16px.
 CSS = r"""
 .aksec{display:flex;flex-direction:column;gap:18px}
 .aksec h2{font-size:clamp(34px,4.4vw,56px)}
 .aksec>p{margin:0;max-width:62ch;font-size:18px}
 .akcards{display:flex;flex-direction:column;gap:16px}
 .akcard{background:#FBF8F1;border:1.5px solid #CFC6B2;border-left:4px solid #C2461B;border-radius:2px;padding:clamp(16px,2.4vw,24px)}
-.akcard h3,.akhabit h3{margin:0 0 10px;font-size:22px;line-height:1.25}
+.akcard h3{margin:0 0 10px;font-size:22px;line-height:1.25}
+.akhabit h3{margin:0 0 10px;font-size:clamp(34px,4.4vw,56px);line-height:.9}
 .akparts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-width:66ch}
 .akparts li{margin:0}
 .aksrc{margin:6px 0 0;font-size:15px;color:#5A635D}
 .aksrc a{display:inline-flex;align-items:center;min-height:44px}
-.akhabit{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.akhabit{display:flex;flex-direction:column;gap:10px;margin-top:-2px;background:#FBF8F1;border:1.5px solid #CFC6B2;border-top:6px solid #C2461B;border-radius:2px;padding:clamp(16px,2.4vw,24px)}
 .akhabit p{margin:0;max-width:62ch;font-size:18px}
 .akwords{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0;max-width:72ch;border-top:1px solid #CFC6B2}
 .akwords>div{padding:14px 0;border-bottom:1px solid #CFC6B2}
@@ -61,12 +64,14 @@ for i, s in enumerate(D["scams"], 1):
 """)
 r = D["report"]
 report = e(r["before"]) + e(r["between"]).join(a(u, w) for w, u in r["links"]) + e(r["after"])
+si = D["scams_intro"]
+scams_intro = e(si["before"]) + a(si["link"][1], si["link"][0]) + e(si["after"])   # T-68: the FBI figure links to its report, as the Source links do
 words = "".join(f'    <div><dt>{e(t)}</dt><dd>{e(m)}</dd></div>\n' for t, m in D["words"])
 
 BODY = f"""
   <section class="aksec" aria-labelledby="ak-scams">
     <h2 id="ak-scams" class="big">{e(D["scams_h"])}</h2>
-    <p>{e(D["scams_intro"])}</p>
+    <p>{scams_intro}</p>
     <div class="akcards">
 {"".join(cards)}    </div>
     <div class="akhabit">

@@ -353,7 +353,7 @@ NAV_INLINE = (("local.html", "Local"), ("mainframe.html", "Mainframe"), ("work.h
 _CALL, _BRIEF = ("call.html", "Free call"), ("briefing.html", "Briefing")
 NAV_ACTION = {p: _CALL for p in ("local.html", "sample-blueprint.html", "start.html", "work.html",
                                  "receipt.html", "captions.html", "scaler.html", "shotlist.html", "checkup.html",
-                                 "voicecheck.html", "ai-key.html", "404.html")}   # T-67: the AI Key gets the Free call button, as the Voice Checker does
+                                 "voicecheck.html", "404.html")}   # T-68: not on the AI Key, a page about pushy calls (Josef, Dec 8)
 NAV_ACTION.update({"mainframe.html": _BRIEF, "comp3.html": _BRIEF})   # none on index.html, call.html, briefing.html
 _LOCAL_BACK, _MF_BACK = ("local.html", "← The Local route"), ("mainframe.html", "← The Mainframe route")
 NAV_BACK = {"start.html": _LOCAL_BACK, "sample-blueprint.html": _LOCAL_BACK, "call.html": _LOCAL_BACK,

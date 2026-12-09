@@ -5,7 +5,14 @@
  "intro": "The AI scams going around right now, and the AI words you keep hearing, in plain English.",
  "checked": "Last checked December 8, 2026, against FTC and FBI warnings.",
  "scams_h": "Scams to know",
- "scams_intro": "Americans reported losing $893 million to AI scams in 2025, according to the FBI.",
+ "scams_intro": {
+  "before": "Americans reported losing $893 million to AI scams in 2025, ",
+  "link": [
+   "according to the FBI",
+   "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf"
+  ],
+  "after": "."
+ },
  "labels": [
   "How it works:",
   "The giveaway:",
@@ -71,7 +78,7 @@
   "between": " or ",
   "after": "."
  },
- "words_h": "The words",
+ "words_h": "AI words, explained",
  "words": [
   [
    "AI",
