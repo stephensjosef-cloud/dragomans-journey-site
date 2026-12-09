@@ -336,15 +336,28 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-69 · Local's "month two" line, reworded (MONTH2-1) · READY
+## T-69 · Local's "month two" line, reworded (MONTH2-1) · DONE (build)
 
 **Why:** Josef, Dec 9: "Sounds like nobody you know makes no sense, why would AI EVER sound like people you know". The line meant that what a tool writes for a business drifts into generic AI writing; the new words say that plainly. Approved Dec 9 ("approve").
 
 **Done when:** on branch trip/T-69 (pushed, main untouched): the new sentence is in _build/voice2.py (L2) and local.html, the old one is gone from local.html, sitemap.xml's local.html date is the commit day, and this receipt is filled in.
 
-**Receipt:**
+**Receipt:** Dec 9, 2026 (Pacific). DONE (build), on branch `trip/T-69`, not on main. No Worker touched.
+
+- **Branch and commits:** `trip/T-69` cut from origin/main `f094430`. `fc9b2b0` queue item. `263d71b` the edit (voice2 L2, local.html, sitemap). Then "T-69 receipt". main untouched.
+- **2a PASS:** `git grep -c "nobody you know" -- local.html` printed nothing.
+- **2b PASS:** the new sentence printed exactly `_build/voice2.py:1` and `local.html:1`.
+- **2c PASS:** `_build/voice2.py:1` ("nobody you know" is only in L2's first string, kept as the build's search text).
+- **2d PASS:** the diff against origin/main lists exactly `_build/trip/QUEUE.md`, `_build/voice2.py`, `local.html` and `sitemap.xml`.
+- **2e PASS:** one removed and one added line in each of local.html, sitemap.xml (local.html's lastmod 2026-12-08 to 2026-12-09) and voice2.py (the second string of L2 only). No em dash in any added line.
+- **2f PASS:** QUEUE.md is under 120000 bytes after this receipt, so nothing moved to an archive.
+- **No build, by plan (see the prompt's WHY NO BUILD).** local.html was edited by hand, the one generated page this job touches.
+- **The look:** left for Claude's grading.
+- **Differed from this plan:** (1) Gate 0a was first run with the old wording and stopped on untracked leftovers; this run used `--untracked-files=no` and those leftovers were left in place and never staged. (2) `echo $LASTEXITCODE` run as its own call printed nothing (each call is a new shell), so the merge-base check and the echo ran as two lines in one call; exit 0. (3) The queue item and the three edits were written by short PowerShell scripts that keep each file's line endings (QUEUE.md is CRLF), not by the edit tool. (4) The queue item commit left out the blank line between its `---` and the T-68 heading; this receipt commit adds it.
+- **Josef, by hand:** after Claude's grading, say "push it".
 
 ---
+
 ## T-68 · Five touches from the 12-08 capture list (AIKEY-2) · DONE (build)
 
 **Why:** a fresh reviewer read the new AI Key page as a worried, non-technical shop owner. Josef, Dec 8: "The COBOL needs to be much more general" (COBOL work is never described as banks only). He approved the five changes on Dec 8: "approved". The AI Key is a page that earns trust; when a call is close, favor the worried reader over the sale.
