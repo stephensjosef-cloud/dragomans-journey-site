@@ -336,6 +336,15 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-69 · Local's "month two" line, reworded (MONTH2-1) · READY
+
+**Why:** Josef, Dec 9: "Sounds like nobody you know makes no sense, why would AI EVER sound like people you know". The line meant that what a tool writes for a business drifts into generic AI writing; the new words say that plainly. Approved Dec 9 ("approve").
+
+**Done when:** on branch trip/T-69 (pushed, main untouched): the new sentence is in _build/voice2.py (L2) and local.html, the old one is gone from local.html, sitemap.xml's local.html date is the commit day, and this receipt is filled in.
+
+**Receipt:**
+
+---
 ## T-68 · Five touches from the 12-08 capture list (AIKEY-2) · DONE (build)
 
 **Why:** a fresh reviewer read the new AI Key page as a worried, non-technical shop owner. Josef, Dec 8: "The COBOL needs to be much more general" (COBOL work is never described as banks only). He approved the five changes on Dec 8: "approved". The AI Key is a page that earns trust; when a call is close, favor the worried reader over the sale.
