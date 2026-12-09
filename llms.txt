@@ -1,6 +1,6 @@
 # Dragoman's Journey
 
-- [Dragoman's Journey · Josef Stephens](https://dragomansjourney.com/): AI, made easy. Josef Stephens builds AI tools for Sonoma County small businesses, and proves COBOL migrations work for banks.
+- [Dragoman's Journey · Josef Stephens](https://dragomansjourney.com/): AI, made easy. Josef Stephens builds AI tools for Sonoma County small businesses, and proves COBOL migrations work for banks, insurers and agencies.
 - [The Local Route · Dragoman's Journey](https://dragomansjourney.com/local.html): Reels, apps and workflows for Sonoma County small businesses, made from what you already have and checked by a person before anything reaches your customers.
 - [The Mainframe Route · Dragoman's Journey](https://dragomansjourney.com/mainframe.html): Moving off COBOL with AI? I build a tool that runs your old and new systems on the same real data and flags every difference, with proof auditors can check.
 - [COBOL Field Decoder · Dragoman's Journey](https://dragomansjourney.com/comp3.html): Paste the bytes of a COMP-3 field and its picture clause. See every digit, the sign and the value, and what the number becomes under each reading of a rate.
