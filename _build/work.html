@@ -149,6 +149,8 @@ p,li,dd,dt,td,th,span,strong,figcaption{text-wrap:pretty}:is(h1,h2,h3,h4,button,
 .board a.go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#16201C}
 .board a.go:hover{color:#A93F17}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+.log li[data-p="deepcuts"]::after,.lf .dot[data-p="deepcuts"]{color:#16201C}
+.log li[data-p="deepcuts"] .proj{color:#16201C}
 .log li[data-p="birdsighted"]::after,.lf .dot[data-p="birdsighted"]{color:#1C5FA8}
 .log li[data-p="birdsighted"]::after,.lf .dot[data-p="birdsighted"]{background:#F2EDE1;border:3px solid currentColor}
 .log li[data-p="birdsighted"] .proj{color:#1C5FA8}
@@ -161,8 +163,6 @@ p,li,dd,dt,td,th,span,strong,figcaption{text-wrap:pretty}:is(h1,h2,h3,h4,button,
 .log li[data-p="tools"] .proj{color:#A93F17}
 .log li[data-p="kids"]::after,.lf .dot[data-p="kids"]{color:#5A635D}
 .log li[data-p="kids"] .proj{color:#5A635D}
-.log li[data-p="deepcuts"]::after,.lf .dot[data-p="deepcuts"]{color:#16201C}
-.log li[data-p="deepcuts"] .proj{color:#16201C}
 .log li[data-h]::after{content:none}.log li[data-h] .line{color:#5A635D}@media (min-width:761px){.log li[data-h] .line{grid-column:3}}
 
 .ggroup{position:relative;display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -258,17 +258,17 @@ html.zv-lock{overflow:hidden}
 </header>
 
 <main class="wrap" style="padding-top:26px;padding-bottom:clamp(64px,8vw,112px);display:flex;flex-direction:column;gap:26px">
-<!-- studio.py 2026-12-07 5ca0b0cedc2d7205 -->
+<!-- studio.py 2026-12-09 75dcd4ad00c41af8 -->
   <div class="board">
-    <div class="stats" id="stats" data-built="2026-12-07">
-      <p><strong>39</strong> things finished since Oct 5</p>
+    <div class="stats" id="stats" data-built="2026-12-09">
+      <p><strong>41</strong> things finished since Oct 5</p>
     </div>
     <figure class="wk">
       <figcaption>Finished each week</figcaption>
-      <svg class="wk-bars" viewBox="0 0 160 106" width="240" height="159" aria-hidden="true" focusable="false"><line x1="0" y1="62.75" x2="160" y2="62.75" stroke="#CFC6B2" stroke-width="1.5"/><path d="M0.5 63.5v4M16.5 63.5v4M32.5 63.5v4M48.5 63.5v4M64.5 63.5v4M80.5 63.5v4M96.5 63.5v4M112.5 63.5v4M128.5 63.5v4M144.5 63.5v4M160.5 63.5v4" stroke="#CFC6B2" stroke-width="1"/><rect x="3" y="47" width="10" height="15" fill="#5A635D"/><text x="8" y="43" text-anchor="middle" fill="#3B4540">3</text><rect x="19" y="52" width="10" height="10" fill="#5A635D"/><text x="24" y="48" text-anchor="middle" fill="#3B4540">2</text><text x="40" y="58" text-anchor="middle" fill="#3B4540">0</text><rect x="51" y="52" width="10" height="10" fill="#5A635D"/><text x="56" y="48" text-anchor="middle" fill="#3B4540">2</text><rect x="67" y="42" width="10" height="20" fill="#5A635D"/><text x="72" y="38" text-anchor="middle" fill="#3B4540">4</text><rect x="83" y="28" width="10" height="34" fill="#5A635D"/><text x="88" y="24" text-anchor="middle" fill="#3B4540">7</text><rect x="99" y="18" width="10" height="44" fill="#5A635D"/><text x="104" y="14" text-anchor="middle" fill="#3B4540">9</text><rect x="115" y="33" width="10" height="29" fill="#5A635D"/><text x="120" y="29" text-anchor="middle" fill="#3B4540">6</text><rect x="131" y="42" width="10" height="20" fill="#5A635D"/><text x="136" y="38" text-anchor="middle" fill="#3B4540">4</text><rect x="147" y="52" width="10" height="10" fill="#A93F17"/><text x="152" y="48" text-anchor="middle" fill="#A93F17" font-weight="700">2</text><path d="M147 75 L152 67 L157 75 Z" fill="#A93F17"/><text class="now" x="160" y="88" text-anchor="end" fill="#A93F17">This week</text><text class="d" x="0" y="102" fill="#5A635D">Oct 5</text><text class="d" x="160" y="102" text-anchor="end" fill="#5A635D">Dec 7</text></svg>
-      <ol class="sr"><li>Oct 5: 3</li><li>Oct 12: 2</li><li>Oct 19: 0</li><li>Oct 26: 2</li><li>Nov 2: 4</li><li>Nov 9: 7</li><li>Nov 16: 9</li><li>Nov 23: 6</li><li>Nov 30: 4</li><li>Dec 7: 2</li></ol>
+      <svg class="wk-bars" viewBox="0 0 160 106" width="240" height="159" aria-hidden="true" focusable="false"><line x1="0" y1="62.75" x2="160" y2="62.75" stroke="#CFC6B2" stroke-width="1.5"/><path d="M0.5 63.5v4M16.5 63.5v4M32.5 63.5v4M48.5 63.5v4M64.5 63.5v4M80.5 63.5v4M96.5 63.5v4M112.5 63.5v4M128.5 63.5v4M144.5 63.5v4M160.5 63.5v4" stroke="#CFC6B2" stroke-width="1"/><rect x="3" y="47" width="10" height="15" fill="#5A635D"/><text x="8" y="43" text-anchor="middle" fill="#3B4540">3</text><rect x="19" y="52" width="10" height="10" fill="#5A635D"/><text x="24" y="48" text-anchor="middle" fill="#3B4540">2</text><text x="40" y="58" text-anchor="middle" fill="#3B4540">0</text><rect x="51" y="52" width="10" height="10" fill="#5A635D"/><text x="56" y="48" text-anchor="middle" fill="#3B4540">2</text><rect x="67" y="42" width="10" height="20" fill="#5A635D"/><text x="72" y="38" text-anchor="middle" fill="#3B4540">4</text><rect x="83" y="28" width="10" height="34" fill="#5A635D"/><text x="88" y="24" text-anchor="middle" fill="#3B4540">7</text><rect x="99" y="18" width="10" height="44" fill="#5A635D"/><text x="104" y="14" text-anchor="middle" fill="#3B4540">9</text><rect x="115" y="33" width="10" height="29" fill="#5A635D"/><text x="120" y="29" text-anchor="middle" fill="#3B4540">6</text><rect x="131" y="42" width="10" height="20" fill="#5A635D"/><text x="136" y="38" text-anchor="middle" fill="#3B4540">4</text><rect x="147" y="42" width="10" height="20" fill="#A93F17"/><text x="152" y="38" text-anchor="middle" fill="#A93F17" font-weight="700">4</text><path d="M147 75 L152 67 L157 75 Z" fill="#A93F17"/><text class="now" x="160" y="88" text-anchor="end" fill="#A93F17">This week</text><text class="d" x="0" y="102" fill="#5A635D">Oct 5</text><text class="d" x="160" y="102" text-anchor="end" fill="#5A635D">Dec 7</text></svg>
+      <ol class="sr"><li>Oct 5: 3</li><li>Oct 12: 2</li><li>Oct 19: 0</li><li>Oct 26: 2</li><li>Nov 2: 4</li><li>Nov 9: 7</li><li>Nov 16: 9</li><li>Nov 23: 6</li><li>Nov 30: 4</li><li>Dec 7: 4</li></ol>
     </figure>
-    <p class="newest"><time class="mono" datetime="2026-12-07">Dec 7</time> <span>Three more Birdsighted cases got the new field-guide drawing style.</span></p>
+    <p class="newest"><time class="mono" datetime="2026-12-09">Dec 9</time> <span>Deepcuts now reminds you once a day for a week after your last visit, and you can always turn it off.</span></p>
     <p class="tolog"><a class="go" href="#shipped">See the whole log</a></p>
   </div>
 
@@ -338,7 +338,7 @@ html.zv-lock{overflow:hidden}
         <h2>Deepcuts</h2>
         <div class="meta"><span class="pill">In testing on iPhone</span></div>
         <p>Indie games matched by how they actually play.</p>
-        <p class="latest"><strong>Latest, <time datetime="2026-11-13">Nov 13</time>:</strong> Deepcuts' Gift Room went live: describe a friend and get up to three indie games to send them.</p>
+        <p class="latest"><strong>Latest, <time datetime="2026-12-09">Dec 9</time>:</strong> Deepcuts now reminds you once a day for a week after your last visit, and you can always turn it off.</p>
       </div>
       </div>
       <div class="ggroup">
@@ -365,7 +365,7 @@ html.zv-lock{overflow:hidden}
         <div class="tags"><span class="tag">My own build</span><span class="tag">Game</span></div>
         <h2>Birdsighted</h2>
         <p>A detective game for birders. Twelve cases, each one a bird you work out from the clues.</p>
-        <p class="latest"><strong>Latest, <time datetime="2026-12-07">Dec 7</time>:</strong> Three more Birdsighted cases got the new field-guide drawing style.</p>
+        <p class="latest"><strong>Latest, <time datetime="2026-12-09">Dec 9</time>:</strong> Birdsighted's first two cases got the field-guide drawing style, and stray twigs were tidied out of every drawn scene.</p>
       </div>
       </div>
       <div class="ggroup">
@@ -443,24 +443,26 @@ html.zv-lock{overflow:hidden}
   <section class="sec logsec" id="shipped" aria-labelledby="log-h"><script>document.currentScript.parentNode.classList.add('js')</script>
     <h2 id="log-h" class="big">Shipped lately</h2>
     <div class="lf" id="log-f" role="group" aria-labelledby="log-h">
-      <button type="button" class="chip" data-f="all" aria-pressed="true" aria-controls="log">All <span class="n">39</span></button>
+      <button type="button" class="chip" data-f="all" aria-pressed="true" aria-controls="log">All <span class="n">41</span></button>
       <button type="button" class="chip" data-f="birdleague" aria-pressed="false" aria-controls="log"><span class="dot" data-p="birdleague" aria-hidden="true"></span>Bird League <span class="n">18</span></button>
-      <button type="button" class="chip" data-f="birdsighted" aria-pressed="false" aria-controls="log"><span class="dot" data-p="birdsighted" aria-hidden="true"></span>Birdsighted <span class="n">6</span></button>
+      <button type="button" class="chip" data-f="birdsighted" aria-pressed="false" aria-controls="log"><span class="dot" data-p="birdsighted" aria-hidden="true"></span>Birdsighted <span class="n">7</span></button>
+      <button type="button" class="chip" data-f="deepcuts" aria-pressed="false" aria-controls="log"><span class="dot" data-p="deepcuts" aria-hidden="true"></span>Deepcuts <span class="n">5</span></button>
       <button type="button" class="chip" data-f="tools" aria-pressed="false" aria-controls="log"><span class="dot" data-p="tools" aria-hidden="true"></span>Free tools <span class="n">5</span></button>
       <button type="button" class="chip" data-f="kids" aria-pressed="false" aria-controls="log"><span class="dot" data-p="kids" aria-hidden="true"></span>A kids' cooking app <span class="n">5</span></button>
-      <button type="button" class="chip" data-f="deepcuts" aria-pressed="false" aria-controls="log"><span class="dot" data-p="deepcuts" aria-hidden="true"></span>Deepcuts <span class="n">4</span></button>
       <button type="button" class="chip" data-f="chucklefits" aria-pressed="false" aria-controls="log"><span class="dot" data-p="chucklefits" aria-hidden="true"></span>ChuckleFits <span class="n">1</span></button>
     </div>
     <ol class="log" id="log">
-      <li data-p="birdsighted" class="front"><time class="mono" datetime="2026-12-07">Dec 7</time><span class="proj">Birdsighted</span><span class="line">Three more Birdsighted cases got the new field-guide drawing style.</span></li>
+      <li data-p="deepcuts" class="front"><time class="mono" datetime="2026-12-09">Dec 9</time><span class="proj">Deepcuts</span><span class="line">Deepcuts now reminds you once a day for a week after your last visit, and you can always turn it off.</span></li>
+      <li data-p="birdsighted"><time class="mono" datetime="2026-12-09">Dec 9</time><span class="proj">Birdsighted</span><span class="line">Birdsighted's first two cases got the field-guide drawing style, and stray twigs were tidied out of every drawn scene.</span></li>
+      <li data-p="birdsighted"><time class="mono" datetime="2026-12-07">Dec 7</time><span class="proj">Birdsighted</span><span class="line">Three more Birdsighted cases got the new field-guide drawing style.</span></li>
       <li data-p="birdleague"><time class="mono" datetime="2026-12-07">Dec 7</time><span class="proj">Bird League</span><span class="line">Bird League made 674 corrections to its bird facts, now live in the app.</span></li>
       <li data-p="chucklefits"><time class="mono" datetime="2026-12-06">Dec 6</time><span class="proj">ChuckleFits</span><span class="line">Four new bird and everyday shirts are now in the ChuckleFits shop.</span></li>
       <li data-p="birdleague"><time class="mono" datetime="2026-12-06">Dec 6</time><span class="proj">Bird League</span><span class="line">Bird League's Android version opened a closed test on Google Play.</span></li>
       <li data-p="birdleague"><time class="mono" datetime="2026-12-03">Dec 3</time><span class="proj">Bird League</span><span class="line">Bird League updated 144 of the bird facts players read in the app.</span></li>
       <li data-p="birdsighted"><time class="mono" datetime="2026-11-30">Nov 30</time><span class="proj">Birdsighted</span><span class="line">A second Birdsighted case got the new field-guide drawing style.</span></li>
       <li data-h="thanksgiving"><time class="mono" datetime="2026-11-27">Nov 27</time><span class="line">Off for Thanksgiving!</span></li>
-      <li data-p="tools"><time class="mono" datetime="2026-11-26">Nov 26</time><span class="proj">Free tools</span><span class="line">Fifty-four bugs found in a hunt through the free tools were fixed in one round.</span></li>
-      <li data-p="birdsighted"><time class="mono" datetime="2026-11-25">Nov 25</time><span class="proj">Birdsighted</span><span class="line">Birdsighted's eleventh case got more clues to find, and they're easier to spot.</span></li>
+      <li data-p="tools" data-more><time class="mono" datetime="2026-11-26">Nov 26</time><span class="proj">Free tools</span><span class="line">Fifty-four bugs found in a hunt through the free tools were fixed in one round.</span></li>
+      <li data-p="birdsighted" data-more><time class="mono" datetime="2026-11-25">Nov 25</time><span class="proj">Birdsighted</span><span class="line">Birdsighted's eleventh case got more clues to find, and they're easier to spot.</span></li>
       <li data-p="birdsighted" data-more><time class="mono" datetime="2026-11-23">Nov 23</time><span class="proj">Birdsighted</span><span class="line">One Birdsighted case was redrawn in a new field-guide drawing style.</span></li>
       <li data-p="birdleague" data-more><time class="mono" datetime="2026-11-23">Nov 23</time><span class="proj">Bird League</span><span class="line">Bird League added a set of field notes with six painted bird plates.</span></li>
       <li data-p="birdleague" data-more><time class="mono" datetime="2026-11-23">Nov 23</time><span class="proj">Bird League</span><span class="line">Bird League's sound ID now counts a bird as sure when you add a photo of it.</span></li>
@@ -493,7 +495,7 @@ html.zv-lock{overflow:hidden}
       <li data-p="birdleague" data-more><time class="mono" datetime="2026-10-08">Oct 8</time><span class="proj">Bird League</span><span class="line">Bird League got a monthly almanac for its players and a trophy ceremony for league champions.</span></li>
       <li data-p="kids" data-more><time class="mono" datetime="2026-10-06">Oct 6</time><span class="proj">A kids' cooking app</span><span class="line">The kids' cooking app runs on Android as well as iPhone and iPad.</span></li>
     </ol>
-    <button type="button" id="log-all" class="btn ghost" aria-controls="log" aria-expanded="false" hidden>See all 39</button>
+    <button type="button" id="log-all" class="btn ghost" aria-controls="log" aria-expanded="false" hidden>See all 41</button>
   </section>
 
   <div class="sec prods" id="products">
