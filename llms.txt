@@ -16,3 +16,4 @@
 - [Voice Checker · Dragoman's Journey](https://dragomansjourney.com/voicecheck.html): Paste words written with AI and see which sentences give it away, and what to put there instead.
 - [The AI Key · Dragoman's Journey](https://dragomansjourney.com/ai-key.html): The AI scams going around right now, and the AI words you keep hearing, in plain English.
 - [Sample Blueprint · Dragoman's Journey](https://dragomansjourney.com/sample-blueprint.html): A sample of the plan you get on Day 14 of a Blueprint, for a made-up bakery.
+- [Terms · Dragoman's Journey](https://dragomansjourney.com/terms.html): How paid work, the plans and the free tools work at Dragoman's Journey.
