@@ -336,6 +336,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-71 · Local's photo uncropped, and the About words (PHOTO-1)
+
+**Why:** Local's About photo renders as a 420 by 1200 strip (the img's height="1200" attribute beats aspect-ratio, so object-fit crops the sides), and Josef approved new About words on Dec 11 that show his standard through what he does every time and a record anyone can check.
+
+**Done when:** on branch trip/T-71 (pushed, main untouched): the photo shows whole at 4:5, THE WORDS are on local.html, every check passed, and the T-71 receipt in _build/trip/QUEUE.md is filled in.
+
+**Receipt:**
+
+---
+
 ## T-70 · The three plans on Local, and a Terms page (PLANS-1) · DONE (build)
 
 **Why:** Josef ruled three plans on Dec 8 (On call $50/month, AI Consultant $750/month, Fix call $200) and approved these exact words on Dec 11; when a layout call is close, favor the owner skimming on a phone who wants to know what each plan costs and gets.
