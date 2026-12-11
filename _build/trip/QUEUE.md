@@ -336,6 +336,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-70 · The three plans on Local, and a Terms page (PLANS-1)
+
+**Why:** Josef ruled three plans on Dec 8 (On call $50/month, AI Consultant $750/month, Fix call $200) and approved these exact words on Dec 11; when a layout call is close, favor the owner skimming on a phone who wants to know what each plan costs and gets.
+
+**Done when:** on branch trip/T-70 (pushed, main untouched): THE WORDS below are in the build sources and the built site, /terms.html exists with its share card, every page's footer links to it, every check below passed, and the T-70 receipt in _build/trip/QUEUE.md is filled in.
+
+**Receipt:**
+
+---
+
 ## T-69 · Local's "month two" line, reworded (MONTH2-1) · DONE (build)
 
 **Why:** Josef, Dec 9: "Sounds like nobody you know makes no sense, why would AI EVER sound like people you know". The line meant that what a tool writes for a business drifts into generic AI writing; the new words say that plainly. Approved Dec 9 ("approve").
