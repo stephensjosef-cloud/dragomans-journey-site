@@ -304,8 +304,8 @@ text('local.html', "If you don't, the plan is still yours.",
      ref='T46-2b')
 # 2d: ownership, the FAQ "Who owns what?" (final.py reads the FAQ data from here).
 text('local.html', 'The tool underneath is mine, and you can keep using it for as long as you like.',
-     'The tool underneath is mine, and you can keep using it for good, with or without support. Support pays for fixes, and for me to watch it when something it depends on changes.',
-     ref='T46-2d')
+     'The tool underneath is mine, and you can keep using it for good, with or without a plan. A plan pays for fixes, and for me to watch it when something it depends on changes.',
+     ref='T46-2d')   # T-70 W4 (PLANS-1, Dec 11, 2026)
 # 4a, 4b, 4c, 4d: accuracy on local.html. 4b: the About section's "Hey, I'm Josef." heading goes,
 # so it starts "I grew up in Alaska"; the hero keeps its "I'm Josef.".
 text('local.html', 'until MS took that work from him', 'until multiple sclerosis took that work from him', ref='T46-4a')
@@ -369,7 +369,7 @@ t48('local.html', 'That system is why the work comes out right.',
     'It catches mistakes, including mine, before you see the work.', ref='R2-5')
 # R2-6 (B1): the busywork card's price line (R9 above wrote it). final.py reads the offer's description from this line.
 t48('local.html', '<strong>Build from $3,000</strong> · support from $750/month</p>',
-    '<strong>Build from $3,000</strong> · optional support from $750/month</p>', ref='R2-6')
+    '<strong>Build from $3,000</strong> · then On call $50/month or AI Consultant $750/month</p>', ref='R2-6')   # T-70 W2 (PLANS-1, Dec 11, 2026)
 # R2-7 (C1) and R2-8 (D4): "We're a good fit if".
 t48('local.html', '<li>One person on your side can say yes.</li>',
     '<li>Someone on your side can say yes within two weeks.</li>', ref='R2-7')
@@ -409,10 +409,10 @@ t48('local.html', '>Reels in the series<', '>Reels planned in the series<', ref=
 # T-66 (H2-12): retired, it hit only the removed receipts tabs' data: t48('local.html', '"k": "Reels in the series"', '"k": "Reels planned in the series"', ref='R2b-1')
 # R2b-2: the busywork card, HOW YOU KNOW IT WORKS.
 t48('local.html', 'Each month you get one page showing what it did and anything it held for a person to check.',
-    'With support, each month you get one page showing what it did and anything it held for a person to check.', ref='R2b-2')
+    'On AI Consultant, each month you get one page showing what it did and anything it held for a person to check.', ref='R2b-2')   # T-70 W1 (PLANS-1, Dec 11, 2026)
 # R2b-3: How it works, THE 1ST OF EVERY MONTH, The monthly report. The next sentence and the sample link stay.
 t48('local.html', '>One page you can read in a minute. It shows',
-    '>With support, one page you can read in a minute. It shows', ref='R2b-3')
+    '>On AI Consultant, one page you can read in a minute. It shows', ref='R2b-3')   # T-70 W3 (PLANS-1, Dec 11, 2026)
 
 # ---------------- T-51 (Nov 30, 2026, WORDS-1): Josef's four word picks from Nov 29 ----------------
 # Words exactly as approved. K5 above writes the Results reels card's title; these replace it, in the rendered
@@ -694,6 +694,79 @@ t48('index.html',
     "I build AI tools for small businesses around Sonoma County, and for banks moving off COBOL.",
     "I build AI tools for small businesses around Sonoma County, and for organizations moving off COBOL, "
     "the decades-old code still running much of banking, insurance and government.", ref='T67-1')
+
+# ---------------- T-70 (Dec 11, 2026, PLANS-1): the three plans on Local ----------------
+# Josef ruled three plans on Dec 8 (On call $50/month, AI Consultant $750/month, Fix call $200) and approved these
+# exact words on Dec 11. W1 to W4 are the second strings of R2b-2, R2-6, R2b-3 and T46-2d above. W7, the plans, is a
+# section of its own after How it works and before "We're a good fit if". It is added here, not in the canvas, because
+# every word change on Local since the voice pass lives in this file (R2-10 added the Nonprofits section the same way),
+# and plain.py and intent.py, which run before this pass, never see these words. The cards stack on phones in this
+# order (AI Consultant, On call, Fix call); from 940 px of content the featured card takes the left column and the
+# other two stack on the right. The featured card is marked the way the picker marks a matched card (3px orange
+# border, the deeper shadow); the promise box is the AI Key's habit box (orange top border). final.py reads the three
+# h3s for Local's offers (name before " · ", price after) and keeps the AI Consultant price free to wrap (HELD).
+PLAN_CARD = 'display: flex; flex-direction: column; gap: 18px; padding: 30px 28px; background: #FBF8F1; border-radius: 2px; '
+PLAN_H3 = ("margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 800; text-transform: uppercase; "
+           "font-size: clamp(30px, 3.4vw, 40px); line-height: 0.95")
+PLAN_H4 = "margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 800; font-size: 22px; line-height: 1"
+PLAN_UL = 'margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px'
+PLAN_LIST = ('        <div style="display: flex; flex-direction: column; gap: 10px">\n'
+             '          <h4 style="' + PLAN_H4 + '">%s</h4>\n'
+             '          <ul style="' + PLAN_UL + '">\n%s'
+             '          </ul>\n'
+             '        </div>\n')
+
+
+def plan_items(*lines):
+    return ''.join('            <li>%s</li>\n' % x for x in lines)
+
+
+PLANS = (
+    '\n<!-- ============ PLANS ============ -->\n'
+    '<section id="plans" aria-labelledby="plans-h" style="background: #F2EDE1">\n'
+    '  <div style="max-width: 1240px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) clamp(16px, 4vw, 48px); display: flex; flex-direction: column; gap: 48px">\n'
+    '    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">\n'
+    "      <h2 id=\"plans-h\" style=\"margin: 0; font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(44px, 5.6vw, 80px); line-height: 0.9\">After it's built</h2>\n"
+    '      <p style="margin: 0; font-size: 19px; color: #3B4540">Pick a plan, or none. Without one, nobody watches the tool day to day, and a Fix call gets it going again when it stops.</p>\n'
+    '    </div>\n'
+    '\n'
+    '    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); grid-template-rows: auto 1fr; gap: 20px; align-items: start">\n'
+    '\n'
+    '      <article id="plan-consultant" style="' + PLAN_CARD + 'border: 3px solid #E8592B; box-shadow: 10px 10px 0 #16201C; grid-row: span 2">\n'
+    '        <h3 style="' + PLAN_H3 + '">AI Consultant · $750 a month</h3>\n'
+    '        <p style="margin: 0">Your own AI person, for less than a part-time hire. Three months to start, then month to month.</p>\n'
+    + PLAN_LIST % ('Every month:', plan_items(
+        'A new tool, automation or fix, up to about a day of building.',
+        'An hour with me, in person in Sonoma County or on video, on what worked and what to build next.',
+        'One page on the 1st: hours saved, money brought in, what broke and how I fixed it.',
+        'A scam bulletin for your staff, and a short training every quarter.',
+        "A check of whether ChatGPT and Google's AI answers mention you when locals ask, plus one fix."))
+    + PLAN_LIST % ('Anytime:', plan_items(
+        'AI that writes like you, and a checker your staff can run on any draft.',
+        'My yes or no on any AI tool before you pay for it, and a yearly look at what you spend on software.',
+        'Replies the same business day, about anything AI in your business.'))
+    + '        <div style="display: flex; flex-direction: column; gap: 10px; background: #FBF8F1; border: 1.5px solid #CFC6B2; border-top: 6px solid #C2461B; border-radius: 2px; padding: clamp(16px, 2.4vw, 24px)">\n'
+    "          <p style=\"margin: 0; font-weight: 700\">If your report doesn't show the plan paying for itself by month three, month four is free.</p>\n"
+    '          <p style="margin: 0">Paying for itself means the hours saved, at the rate you set on day one, plus the money brought in, reach $750 a month.</p>\n'
+    '        </div>\n'
+    '        <p style="margin: 0; font-size: 15px; color: #3B4540">I take five Consultant clients at a time.</p>\n'
+    '      </article>\n'
+    '\n'
+    '      <article id="plan-oncall" style="' + PLAN_CARD + 'border: 2px solid #16201C; box-shadow: 6px 6px 0 #16201C">\n'
+    '        <h3 style="' + PLAN_H3 + '">On call · $50 a month</h3>\n'
+    '        <p style="margin: 0">I keep an eye on what I built for you and fix it when it breaks. Message me anytime and I reply within two business days. New work gets its own quote.</p>\n'
+    '      </article>\n'
+    '\n'
+    '      <article id="plan-fix" style="' + PLAN_CARD + 'border: 2px solid #16201C; box-shadow: 6px 6px 0 #16201C">\n'
+    '        <h3 style="' + PLAN_H3 + '">Fix call · $200, no plan needed</h3>\n'
+    "        <p style=\"margin: 0\">For a tool I built, when you're not on a plan. The $200 is paid up front and covers finding the problem and up to an hour of fixing. Past that, $150 an hour or a quote before I go on. I reply within five business days. Four months of On call costs the same as one Fix call.</p>\n"
+    '      </article>\n'
+    '\n'
+    '    </div>\n'
+    '  </div>\n'
+    '</section>\n')
+t48('local.html', '\n<!-- ============ COMPARE + FIT ============ -->', PLANS + '\n<!-- ============ COMPARE + FIT ============ -->', ref='T70-W7')
+
 
 # ---------------- write ----------------
 if problems:

@@ -1,0 +1,32 @@
+{
+ "_note": "Every visible word of /terms.html (T-70, PLANS-1, approved by Josef Dec 11, 2026). tools/terms.py reads this file and writes terms.html. A paragraph is a string, or a list of parts where a part is text or [words, link]. Change the words only in a job Josef approves, and move the updated date with them.",
+ "title": "Terms",
+ "description": "How paid work, the plans and the free tools work at Dragoman's Journey.",
+ "h1": "Terms",
+ "updated": "Updated December 11, 2026.",
+ "who": "Dragoman's Journey is Josef Stephens, in Sonoma County, California.",
+ "sections": [
+  {"h": "Paid work", "p": [
+   "Every paid job starts with a written agreement and an order form we both sign. They say what you get, what it costs and when. If this page and what we signed ever disagree, what we signed wins. Prices on this site can change; the price in your order form is the one you pay."
+  ]},
+  {"h": "What I promise", "p": [
+   "The work we agree on, done with care. I can't promise sales, bookings, search rankings or what an AI will say, and the monthly report counts what happened without predicting what will. AI tools can get things wrong, so nothing I build reaches your customers, donors or the public without your yes."
+  ]},
+  {"h": "When something breaks", "p": [
+   "For 30 days after you sign off on a build, I fix defects in it at no charge. After that, fixes come with On call or AI Consultant, or as a Fix call. Tools I build can rely on services I don't control, like AI providers, app stores, email and payment services, and those can change or stop. Without a plan, nobody watches the tool, so you're the one who notices when it stops."
+  ]},
+  {"h": "Plans and payment", "p": [
+   "Monthly plans are billed on the 1st, in advance. AI Consultant starts with three months, then runs month to month. On call runs month to month. Either of us can end a plan with 30 days' written notice; email counts. A Fix call is paid before work starts. The Blueprint is half up front and half after the Day 7 sample.",
+   "The AI Consultant month-four promise is a credit: when it applies, month four's work costs nothing."
+  ]},
+  {"h": "The free tools", "p": [
+   "The free tools and the AI Key are here to help, as they are. Check anything important before you act on it. Scams change fast, and the AI Key shows the date each one was checked."
+  ]},
+  {"h": "If we disagree", "p": [
+   "Tell me first and we'll talk it through. If that doesn't settle it, we try mediation in Sonoma County before anything else, and California law applies. Small claims court stays open to both of us."
+  ]},
+  {"h": "Questions", "p": [
+   [["hello@dragomansjourney.com", "mailto:hello@dragomansjourney.com"], " or ", ["707-394-8719", "tel:+17073948719"], "."]
+  ]}
+ ]
+}

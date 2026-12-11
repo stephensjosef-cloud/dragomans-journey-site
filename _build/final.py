@@ -88,7 +88,7 @@ def meta_description(page):
     return html.unescape(one(page, r'<meta name="description" content="([^"]*)">', 'meta description'))
 
 
-AMOUNT = re.compile(r'\$([\d,]+(?:\.\d+)?)(/month)?')
+AMOUNT = re.compile(r'\$([\d,]+(?:\.\d+)?)(/month| a month)?')   # T-70: "$50 a month" is monthly too
 
 
 def offer(page, name, price_part, line):
@@ -109,9 +109,12 @@ def offer(page, name, price_part, line):
             spec['@type'] = 'UnitPriceSpecification'
             spec['unitText'] = 'month'
         o['priceSpecification'] = spec
+    elif m.group(2):
+        # T-70 (PLANS-1, Dec 11, 2026): a fixed monthly price ("$50 a month", the plans) is a UnitPriceSpecification
+        # with its price and unitText "month". A fixed one-time price ("$200") stays a plain price.
+        o['priceSpecification'] = {'@type': 'UnitPriceSpecification', 'price': amount, 'priceCurrency': 'USD',
+                                   'unitText': 'month'}
     else:
-        if m.group(2):
-            problems.append('%s: "%s" is a monthly price without "from"; no rule for that' % (page, name))
         o['price'] = amount
     rest = line.replace(price_part, '', 1).strip(' ·')
     if rest:
@@ -154,6 +157,18 @@ def local():
             problems.append('%s: no price found for "%s"' % (page, name or 'a card with no heading'))
             continue
         offers.append(offer(page, name, plain(strong.group(1)), plain(line)))
+    # T-70 (PLANS-1, Dec 11, 2026): the three plans for after a build, read from the plans section's h3s (the name
+    # before " · ", the price after). They carry no data-card, so the check above still counts the three build cards.
+    plans = one(page, r'<section id="plans".*?</section>', 'plans section')
+    heads = re.findall(r'<h3[^>]*>(.*?)</h3>', plans, flags=re.S) if plans else []
+    if len(heads) != 3:
+        problems.append('%s: found %d plans, expected 3' % (page, len(heads)))
+    for h in heads:
+        name, _, price = plain(h).partition(' · ')
+        if not price:
+            problems.append('%s: no price found for the plan "%s"' % (page, name))
+            continue
+        offers.append(offer(page, name.strip(), price, price))
 
     qs = re.findall(r'<button[^>]*aria-controls="faq-a-(\d+)"[^>]*data-faq="\1"[^>]*>(.*?)</button>', s, flags=re.S)
     if len(qs) != len(re.findall(r'data-faq="', s)) or not qs:
@@ -369,7 +384,8 @@ def nobreak_checked(name, page):
 # phone the part after it can wrap: Local's Blueprint heading ("$1,500" to its own line) and the home
 # footer's email and phone line (at 320). The dot still stays with the words before it.
 HELD = {
-    'local.html': [('>The Blueprint&nbsp;·&nbsp;$1,500</h3>', '>The Blueprint&nbsp;· $1,500</h3>')],
+    'local.html': [('>The Blueprint&nbsp;·&nbsp;$1,500</h3>', '>The Blueprint&nbsp;· $1,500</h3>'),
+                   ('>AI Consultant&nbsp;·&nbsp;$750 a month</h3>', '>AI Consultant&nbsp;· $750 a month</h3>')],   # T-70: the plan's price may wrap at 320
     'index.html': [('dragomansjourney.com</a>&nbsp;·&nbsp;<a href="tel:', 'dragomansjourney.com</a>&nbsp;· <a href="tel:')],
 }
 
@@ -412,7 +428,7 @@ T46_INDEX_CSS = ('<style>.t46-cta{display:none}@media (max-width:759px){.t46-cta
 T46_SKIP = '<a class="t46-skip" href="#main">Skip to content</a>\n'
 DARK_PAGES = ('call.html', 'captions.html', 'checkup.html', 'receipt.html', 'scaler.html',
               'shotlist.html', 'start.html', 'voicecheck.html', 'ai-key.html', 'work.html',   # T-67: the AI Key
-              'sample-blueprint.html')   # T-57: case-reels and sample-report are stubs now   # T-47   # and every Studio page
+              'sample-blueprint.html', 'terms.html')   # T-70: the Terms page   # T-57: case-reels and sample-report are stubs now   # T-47   # and every Studio page
 
 
 def t46_chrome():
@@ -528,6 +544,36 @@ def t46_index(t, bar):
     return t46_one(name, t, '</head>', T46_INDEX_CSS + '</head>')
 
 
+# T-70 (PLANS-1, Dec 11, 2026), W6: every page's footer links the Terms page. On the three canvas footers (Home,
+# Local, Mainframe) the link sits right after the GitHub link, in its style; on the light footers (tools/chrome.py's
+# and the templates') it is the footer's last item, in the style of the footer's email link (44px to tap). It runs in
+# t46_page() so tools/board.py's Studio rebuild carries it. A page with no footer (404, the forwarding stubs) gets none.
+TERMS_LINK = ('/terms.html', 'Terms')
+
+
+def terms_footer(name, t):
+    if '<footer' not in t:
+        return t
+    found = re.findall(r'<footer\b.*?</footer>', t, flags=re.S)
+    if len(found) != 1:
+        raise ValueError('%s: T-70 expected one footer, found %d' % (name, len(found)))
+    f = found[0]
+    if 'href="%s"' % TERMS_LINK[0] in f:
+        raise ValueError('%s: T-70 the footer already links the Terms page' % name)
+    gh = re.findall(r'(\n *)(<a href="https://github\.com/[^"]*" style="([^"]*)">GitHub</a>)', f)
+    if len(gh) > 1:
+        raise ValueError('%s: T-70 expected at most one GitHub link in the footer' % name)
+    if gh:
+        indent, link, style = gh[0]
+        new = f.replace(link, link + indent + '<a href="%s" style="%s">%s</a>' % (TERMS_LINK[0], style, TERMS_LINK[1]), 1)
+    else:
+        email = re.findall(r'<a href="mailto:[^"]*" style="([^"]*)">', f)
+        if len(email) != 1 or not f.endswith('\n</footer>'):
+            raise ValueError('%s: T-70 the footer is not the light footer with one email link' % name)
+        new = f[:-len('</footer>')] + '  <a href="%s" style="%s">%s</a>\n</footer>' % (TERMS_LINK[0], email[0], TERMS_LINK[1])
+    return t.replace(f, new, 1)
+
+
 def t46_page(name, t):
     """One page through T-46's header step (see above). Raises ValueError, naming the page, if a pattern misses."""
     old_css, chrome = t46_chrome()
@@ -564,6 +610,7 @@ def t46_page(name, t):
     if not t[b:w].startswith('<div class="'):
         raise ValueError('%s: T-46 the first thing in <body> is not the page wrapper' % name)
     t = t[:w] + T46_SKIP + t[w:]
+    t = terms_footer(name, t)   # T-70 W6
     return t46_one(name, t, '</head>', T46_CSS + chrome.NAV_CSS + '</head>')
 
 

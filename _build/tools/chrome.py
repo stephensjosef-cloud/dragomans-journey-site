@@ -358,7 +358,7 @@ NAV_ACTION.update({"mainframe.html": _BRIEF, "comp3.html": _BRIEF})   # none on 
 _LOCAL_BACK, _MF_BACK = ("local.html", "← The Local route"), ("mainframe.html", "← The Mainframe route")
 NAV_BACK = {"start.html": _LOCAL_BACK, "sample-blueprint.html": _LOCAL_BACK, "call.html": _LOCAL_BACK,
             "briefing.html": _MF_BACK, "comp3.html": _MF_BACK}
-NAV_PAGES = ("404.html", "index.html") + tuple(h for _, items in NAV_GROUPS for h, _, _ in items)
+NAV_PAGES = ("404.html", "index.html") + tuple(h for _, items in NAV_GROUPS for h, _, _ in items) + ("terms.html",)   # T-70: the Terms page has the bar, no menu item and no action button
 NAV_MARK = ('<svg class="dj-logo" aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 34 34">'
             '<path d="M4 28 L13 10 L19 20 L23 14 L30 28 Z"></path><circle cx="23" cy="7" r="2.4"></circle></svg>')
 
