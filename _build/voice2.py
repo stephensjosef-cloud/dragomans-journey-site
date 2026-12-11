@@ -782,6 +782,11 @@ t48('local.html', 'It catches mistakes, including mine, before you ever see them
     ref='T71-W3')
 
 
+# ---------------- T-72 (GRANDPA-1, Dec 11, 2026): Local's About names his grandpa by relation, ruled by Josef Dec 11 ----------------
+t48('local.html', 'learned to work next to my granny and Leland, two hardcore Alaskans',
+    'learned to work next to my granny and grandpa, two hardcore Alaskans', ref='T72-W1')
+
+
 # ---------------- write ----------------
 if problems:
     print('VOICE: %d edit(s) missed, nothing written:' % len(problems))
