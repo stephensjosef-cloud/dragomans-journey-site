@@ -768,6 +768,20 @@ PLANS = (
 t48('local.html', '\n<!-- ============ COMPARE + FIT ============ -->', PLANS + '\n<!-- ============ COMPARE + FIT ============ -->', ref='T70-W7')
 
 
+# ---------------- T-71 (PHOTO-1, Dec 11, 2026): Local's About words, approved by Josef Dec 11 ----------------
+# After plain.py (lines 171 to 173), R2-5 and L6, which write these two paragraphs today.
+t48('local.html', "I taught myself to build software with AI. In 2026 a Sonoma County children's nonprofit became my first client.",
+    "I taught myself to build software with AI, and I hold every job to what Alaska taught me: it isn't done until it works. In 2026 a Sonoma County children's nonprofit became my first client.",
+    ref='T71-W1')
+t48('local.html', 'Behind all of it is a simple system I built for myself: written rules the AI has to follow, and checks that have to pass before anything goes out. It catches mistakes, including mine, before you see the work.</p>',
+    'Behind all of it is a system I built for myself: written rules the AI has to follow, and checks that have to pass before anything goes out. If a check fails, the work waits until it passes, every time. It catches mistakes, including mine, before you ever see them.</p>',
+    ref='T71-W2')
+t48('local.html', 'It catches mistakes, including mine, before you ever see them.</p>\n',
+    'It catches mistakes, including mine, before you ever see them.</p>\n'
+    '      <p style="margin: 0; font-size: 19px">Everything I finish goes on a public <a href="work.html#log" style="color: #F07A4E">build log</a> with its date, so you can check my record before we ever talk.</p>\n',
+    ref='T71-W3')
+
+
 # ---------------- write ----------------
 if problems:
     print('VOICE: %d edit(s) missed, nothing written:' % len(problems))

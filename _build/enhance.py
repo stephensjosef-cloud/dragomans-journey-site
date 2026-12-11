@@ -306,7 +306,7 @@ def enhance_local():
     t = rep(t, 'href="#dropin" class="ghost"', 'href="call.html" class="ghost"')
     t = rep(t, '>Or come to drop-in hours</a>', '><span>Or grab a free <span style="white-space: nowrap">15-minute</span> call</span></a>')
     if PHOTO.exists():
-        t = rep(t, PHOTO_LOCAL, '<img src="josef-outdoors.jpg" alt="Josef Stephens" width="960" height="1200" style="aspect-ratio: 4 / 5; width: 100%; max-width: 420px; object-fit: cover; border: 2px solid #16201C; display: block">')
+        t = rep(t, PHOTO_LOCAL, '<img src="josef-outdoors.jpg" alt="Josef Stephens" width="960" height="1200" style="aspect-ratio: 4 / 5; width: 100%; max-width: 520px; height: auto; border: 2px solid #16201C; display: block">')
 
     # Every "start a Blueprint" button goes to the start page.
     for label in ("Start a Blueprint", "Start with a Blueprint"):
