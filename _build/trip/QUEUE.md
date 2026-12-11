@@ -336,13 +336,25 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-72 · "Leland" becomes "grandpa" in Local's About (GRANDPA-1)
+## T-72 · "Leland" becomes "grandpa" in Local's About (GRANDPA-1) · DONE (build)
 
 **Why:** Josef ruled on Dec 11 that his About paragraph names his grandpa by relation, the way it names his granny; the smallest change that does it is the right one.
 
 **Done when:** on branch trip/T-72 (pushed, main untouched): local.html reads "my granny and grandpa," where it read "my granny and Leland,", no page anywhere shows "Leland", every check passed, and the T-72 receipt in _build/trip/QUEUE.md is filled in.
 
-**Receipt:**
+**Receipt:** Dec 11, 2026 (Pacific). DONE (build), on branch `trip/T-72`, not on main. No Worker touched. No browser here, and none installed.
+
+- **Branch and commits:** `trip/T-72` cut from origin/main `949deda` (the T-71 receipt). `79a4053` queue item. `67dae1e` source (T72-W1 in `voice2.py`). `dd0e650` built local.html. Then "T-72 receipt". main untouched.
+- **Where it landed:** `_build/voice2.py`, a new edit `T72-W1` after T71-W3, written with `t48()` like the T-71 edits (it fails if the new words are already there, and `text()` fails unless the old words match exactly once). The canvas (`_build/canvas/Main.dc.html`) still says "Leland", as the prompt ordered; voice2.py rewrites it in every build.
+- **Build:** README steps 2 to 6c (the ten tool scripts first, then dump.js, build.py, enhance, plain, intent, voice2, final, theme) in two scratch clones outside the repo, origin/main `949deda` and `67dae1e`. No og.py run. Only local.html was copied to the root; every other built file matched the baseline byte for byte.
+- **3a PASS:** local.html's visible text has "my granny and grandpa, two hardcore Alaskans" once and "Leland" 0 times. "Leland" is in none of the 26 tracked root .html, .txt or .xml files, nor in any other tracked file outside `_build/`.
+- **3b PASS:** out-themed/ of the branch against out-themed/ of the baseline: only local.html differs, on one line (paragraph 1 of Local's About, "Leland" to "grandpa"). The baseline matched main's local.html byte for byte, and the branch's local.html is that file with the one word changed (`git diff` on the root: 1 line). sitemap.xml unchanged: local.html's lastmod was already 2026-12-11.
+- **3c PASS:** test_board ALL AS STATED, test_holidays ALL AS STATED, test_queue PASS. test_new.py does not contain "Leland"; no assert updated.
+- **3d PASS:** no U+2014 or U+2013 in any line this job added.
+- **The look:** none needed (one word, no layout change), as the prompt said.
+- **Intent rule:** only W1. Removed from Local's About, paragraph 1: "Leland". Added: "grandpa", for a stranger reading who raised Josef: his grandpa named by relation, the way his granny is.
+- **Differed from this plan:** (1) Windows Python writes the built pages with CRLF; the baseline matched main's blob once line endings were made LF, so the root local.html was written with LF, as the commit holds it. (2) Rule 8: QUEUE.md was 119,690 bytes, so T-64 (with T-64b), the oldest finished item with no gate, moved word for word to the end of `QUEUE-archive-4.md` and its Archive line, before the queue item went in. (3) The build ran from one small driver script that runs each step as its own process and stops at the first failure. (4) "Leland" still stands in files that are not pages: the untracked stale `_build/out/` and `_build/out-themed/` (old local builds, not committed, not served), `_build/canvas/Main.dc.html` (the canvas, left alone as ordered), and `_build/t46_undo.json` (old test data). (5) Fresh reviewer: no step named one, so none ran. (6) Rule break: one test command ran as `cd _build && python -I tools/test_board.py`; no git write was chained.
+- **Josef, by hand:** after Claude's grading, say "push it" to put trip/T-72 on main (it sits on main's 949deda).
 
 ---
 
