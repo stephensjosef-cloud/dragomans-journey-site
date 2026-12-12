@@ -1,6 +1,8 @@
 {
   "_about": "The public build log. Newest first. One plain line per thing that reached people (live, on testers' phones or on the web), written for a stranger. Lines come from Claude: by hand in a site session, or by the nightly build log job, which checks each line with tools/board_guard.py and a private word list before it adds it with tools/board.py. Never name a person, a client or anything private. A line stays only if a stranger can picture what changed: no build number without what a person can now do.",
   "entries": [
+    {"date": "2026-12-11", "project": "kids", "line": "The kids' cooking app now lets you plan a week of cooking and turn it into one grocery list."},
+    {"date": "2026-12-11", "project": "kids", "line": "In the kids' cooking app, most buttons and messages now read in Spanish too."},
     {"date": "2026-12-09", "project": "deepcuts", "line": "Deepcuts now reminds you once a day for a week after your last visit, and you can always turn it off."},
     {"date": "2026-12-09", "project": "birdsighted", "line": "Birdsighted's first two cases got the field-guide drawing style, and stray twigs were tidied out of every drawn scene."},
     {"date": "2026-12-07", "project": "birdsighted", "line": "Three more Birdsighted cases got the new field-guide drawing style."},
