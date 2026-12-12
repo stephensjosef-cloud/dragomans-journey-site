@@ -6,8 +6,14 @@ Once it is installed, everything runs on your PC.
 
 ## The setup in one line
 
-**Ollama** (runs the model) + **one open coding model** + **OpenCode** (the agent: reads your repo's
-AGENTS.md, reads and edits files, runs commands, asks before it does).
+**Ollama** (runs the model) + **one open coding model** + an agent in front of it. Two agents, both tested:
+
+- **A. Claude Code on the local model: `ollama launch claude`.** The same Claude Code you use now, with
+  its brain swapped for the model on your PC. It reads `CLAUDE.md`, and on your PC it still runs each
+  repo's `.claude/settings.json` and hooks (Bird League's guard hook included). Use this first: same
+  screen, same habits, same guardrails.
+- **B. OpenCode: `ollama launch opencode`.** Fully open source, so it keeps working even if Anthropic's
+  software stops working or changes. Reads `AGENTS.md` (falls back to `CLAUDE.md`). Use it if A won't start.
 
 Why these three:
 - Ollama is the standard free model runner on Windows and has a one-command hook for agents (`ollama launch`).
@@ -87,19 +93,35 @@ When it asks, read the command before you say yes. "Allow once" is the safe answ
 
 1. Make an empty folder, for example `Documents\local-ai-test`, and put a file `AGENTS.md` in it that says:
    `Always end every answer with the word PINEAPPLE.`
-2. In that folder: `ollama launch opencode --model qwen3.8:27b` (use your model).
+2. In that folder: `ollama launch opencode --model qwen3.8:27b` (use your model). For Option A, copy
+   `AGENTS.md` to `CLAUDE.md` and run `ollama launch claude --model qwen3.8:27b` instead. Test both.
 3. Ask: `What does AGENTS.md tell you to do?`
 4. Pass: it mentions the rule and ends with PINEAPPLE. That proves it reads rules files.
 5. While it answers, run `ollama ps` in another window. "100% GPU" is ideal; a CPU share means slower.
 
 Do this drill again every few months, and after any Ollama or OpenCode update.
 
+## Option A: Claude Code on the local model
+
+Claude Code is already installed on your PC. In the repo folder:
+
+`ollama launch claude --model qwen3.8:27b` (use your model from the table)
+
+- It talks only to Ollama on your PC: no Anthropic login, no usage limits, no internet needed.
+- Never pick a model whose name ends in `:cloud` in the picker. Those run on Ollama's servers,
+  which is a company again.
+- It does not change your normal Claude Code. Plain `claude` still uses your Claude account.
+- Claude Code's own instructions are long, so a 64K window fills faster than with OpenCode.
+  Keep jobs small and start a new session (`/clear`) between jobs.
+- Claude Code updates itself from Anthropic. If a future version stops working with Ollama,
+  use Option B.
+
 ## Using it on a real repo
 
 1. `cd` into the repo checkout (the same folder you'd open Claude Code in).
 2. Make sure no other AI session (Claude Code, Copilot, agy) is working in that folder. One at a time.
 3. `git status` must be clean. Then `git pull`.
-4. Start: `ollama launch opencode --model <your model>`
+4. Start: `ollama launch claude --model <your model>` (or `ollama launch opencode --model <your model>`)
 5. First message, every time: `Read AGENTS.md and docs/RUNBOOK.md (or _build/RUNBOOK.md) and tell me the three rules that matter most for this job.` If it gets them wrong, stop and start over.
 6. Give it ONE small job, written like a runbook step: what file, what change, how to prove it.
 7. Run the repo's own checks yourself (they're in the runbook), read `git diff`, and commit by hand with explicit file paths.
@@ -118,7 +140,7 @@ Do this drill again every few months, and after any Ollama or OpenCode update.
 - **"model not found"**: `ollama list` shows what you have; `ollama pull <name>` again.
 - **Very slow, or the PC freezes**: the model is too big for the card. Drop one row in the table.
 - **It forgets the rules halfway**: the conversation outgrew the memory window. Start a new session
-  (`/new`) and re-state the job. Keep jobs small.
+  (`/new` in OpenCode, `/clear` in Claude Code) and re-state the job. Keep jobs small.
 - **It calls tools wrong or loops**: stop it (Esc), start a new session, and break the job smaller.
 - **`opencode` not found**: open a new PowerShell; if still missing, `npm install -g opencode-ai` again.
 
@@ -133,5 +155,6 @@ Old models keep working forever: nothing here expires or needs a login.
 1. Claude Code (normal).
 2. Copilot (GitHub; reads `.github/copilot-instructions.md` and `AGENTS.md`).
 3. Gemini through Antigravity CLI `agy` (reads `AGENTS.md` and `GEMINI.md`).
-4. **This: OpenCode on Ollama, on your own PC.** Works offline, costs nothing, depends on no company.
+4. **This: a model on your own PC, driven by Claude Code (`ollama launch claude`) or OpenCode.** Works
+   offline, costs nothing, and with OpenCode depends on no company at all.
 5. You and the runbook, by hand.
