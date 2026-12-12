@@ -8,12 +8,18 @@ Once it is installed, everything runs on your PC.
 
 **Ollama** (runs the model) + **one open coding model** + an agent in front of it. Two agents, both tested:
 
+**Tested on Josef's PC 2026-12-12** (Intel Iris Xe, no graphics card, 64 GB RAM): Ollama 0.40.22,
+OpenCode 1.19.6, `gpt-oss:20b` on the processor. Both agents passed the rules-file drill. A simple
+question took about 2 minutes in OpenCode and about 15 minutes in Claude Code, because Claude Code
+sends the model far more text. **On a PC without a graphics card, use OpenCode (B).** Claude Code (A)
+is the better choice only once there's a 16 GB+ graphics card.
+
 - **A. Claude Code on the local model: `ollama launch claude`.** The same Claude Code you use now, with
   its brain swapped for the model on your PC. It reads `CLAUDE.md`, and on your PC it still runs each
-  repo's `.claude/settings.json` and hooks (Bird League's guard hook included). Use this first: same
-  screen, same habits, same guardrails.
+  repo's `.claude/settings.json` and hooks (Bird League's guard hook included). Best with a graphics card:
+  same screen, same habits, same guardrails.
 - **B. OpenCode: `ollama launch opencode`.** Fully open source, so it keeps working even if Anthropic's
-  software stops working or changes. Reads `AGENTS.md` (falls back to `CLAUDE.md`). Use it if A won't start.
+  software stops working or changes. Reads `AGENTS.md` (falls back to `CLAUDE.md`). Fastest choice on a PC with no graphics card.
 
 Why these three:
 - Ollama is the standard free model runner on Windows and has a one-command hook for agents (`ollama launch`).
@@ -83,9 +89,10 @@ Claude's guard hook doesn't exist here, so the agent itself must ask first. Crea
 }
 ```
 
-This is the OpenCode 2 format. If `opencode --version` shows 1.x and it complains about the file, the
-1.x format is `"permission": { "edit": "ask", "bash": { "*": "ask", "git push --force*": "deny" } }`
-(see opencode.ai/docs/permissions).
+This is the OpenCode 2 format. `npm install -g opencode-ai` gave 1.19.6 in December 2026, which uses
+the 1.x format instead: `"permission": { "edit": "ask", "bash": { "*": "ask", "git push --force*": "deny", ... } }`
+plus the same `"instructions"` line, in `opencode.json` (see opencode.ai/docs/permissions).
+Josef's PC already has the 1.x version of this file.
 
 When it asks, read the command before you say yes. "Allow once" is the safe answer; never "always".
 
@@ -111,6 +118,9 @@ Claude Code is already installed on your PC. In the repo folder:
 - Never pick a model whose name ends in `:cloud` in the picker. Those run on Ollama's servers,
   which is a company again.
 - It does not change your normal Claude Code. Plain `claude` still uses your Claude account.
+- Also set `CLAUDE_CODE_MAX_CONTEXT_TOKENS=65536` in that PowerShell window first
+  (`$env:CLAUDE_CODE_MAX_CONTEXT_TOKENS=65536`), or Claude Code assumes the model can hold 200K.
+- Your connectors (Gmail, Drive and so on) are off in this mode. Your personal CLAUDE.md rules still load.
 - Claude Code's own instructions are long, so a 64K window fills faster than with OpenCode.
   Keep jobs small and start a new session (`/clear`) between jobs.
 - Claude Code updates itself from Anthropic. If a future version stops working with Ollama,
@@ -137,6 +147,8 @@ Claude Code is already installed on your PC. In the repo folder:
 
 ## When it isn't working
 
+- **It asks to read a garbled path, or reads the wrong file** (happened once in testing): say no,
+  then give it the exact file path yourself, for example `Read docs/RUNBOOK.md`.
 - **"model not found"**: `ollama list` shows what you have; `ollama pull <name>` again.
 - **Very slow, or the PC freezes**: the model is too big for the card. Drop one row in the table.
 - **It forgets the rules halfway**: the conversation outgrew the memory window. Start a new session
