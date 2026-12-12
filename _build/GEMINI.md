@@ -15,8 +15,8 @@ Read `_build/RUNBOOK.md` before any change. It has the setup, the exact build co
 7. **Stop instead of guessing.** If a job needs a guess about wording, money, people or what goes live, write the question in the job's Receipt, set its status to `BLOCKED (question)`, commit and push.
 8. **Receipt.** When done, fill in the job's Receipt (branch, commits, test count, screenshots looked at, anything Josef must do by hand as numbered steps) and set its status.
 9. **Queue size.** `_build/trip/QUEUE.md` stays under 120,000 bytes (`python3 _build/tools/test_queue.py`). Move the oldest finished items without an open gate, word for word, to the newest `QUEUE-archive-N.md`.
-10. **Git.** Stage files by name. Never `git add -A` or `git add .`. Never force-push. One job per commit series.
-11. **Public repo.** Write nothing personal: no client names, no people's names except Josef Stephens, no travel or schedule details, no secrets. The build log's private word list never enters the repo or the output.
+10. **Git.** Stage files by name. Never `git add -A` or `git add .`. Never force-push. Never use GitHub's Merge button: `main` only moves by fast-forward to a branch Josef approved. One job per commit series.
+11. **Public repo.** Write nothing personal: no client names, no people's names except Josef Stephens, no travel or schedule details, no secrets, and no business process (how paid work is fulfilled lives in Josef's private notes). The build log's private word list never enters the repo or the output.
 12. **Workers.** After any change to `_build/worker/intake.js`, make the same change in `intake.deployed.js` and run `node _build/worker/test_intake.mjs`. A Worker change is live only after Josef pastes it into Cloudflare.
 13. **Do not add files at the repo root** without a job that says so. Every root file is published.
 

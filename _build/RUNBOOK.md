@@ -1,6 +1,6 @@
 # Runbook: running dragomansjourney.com without Claude
 
-This file is for any helper that is not Claude: GitHub Copilot, Gemini, another AI, or a person. It says how to build, test and publish the site, how the job queue works, what only Josef can do, and how a paid job is fulfilled. Nothing here replaces `_build/README.md` (the full build record) or `_build/trip/QUEUE.md` (the jobs and their house rules). When this file and those two disagree, those two win, and this file should be fixed.
+This file is for any helper that is not Claude: GitHub Copilot, Gemini, another AI, or a person. It says how to build, test and publish the site, how the job queue works, and what only Josef can do. How paid work is fulfilled is in Josef's private notes, not here (section 7). Nothing here replaces `_build/README.md` (the full build record) or `_build/trip/QUEUE.md` (the jobs and their house rules). When this file and those two disagree, those two win, and this file should be fixed.
 
 Short version: **every change goes through the build pipeline on its own branch, gets tested, and reaches the live site only when Josef says "push it".**
 
@@ -21,7 +21,7 @@ Short version: **every change goes through the build pipeline on its own branch,
 | The build log on the Work page | `_build/shipped.json` (lines), `_build/studio.json` (products), `_build/work.json` (page words), `_build/holidays.json`. |
 | Terms page words | `_build/terms.json`. |
 | AI Key page words | `_build/aikey.json`. |
-| Things outside the repo | Josef's Gmail (form emails, list sign-ups), the Cloudflare dashboard, Josef's notes vault (voice pass and intent audit records, the private word list for the build log). See section 7. |
+| Things outside the repo | Josef's Gmail (form emails, list sign-ups), the Cloudflare dashboard, Josef's private notes vault (fulfillment steps, voice pass and intent audit records, the private word list for the build log). |
 
 **The repository is public.** Write nothing personal into it: no client names, no people's names except Josef Stephens, no travel or schedule details. The nonprofit client is always "a Sonoma County children's nonprofit".
 
@@ -126,7 +126,7 @@ Screenshot every page you changed at **390 px** and **1440 px** wide and actuall
 1. Work on a branch, never on `main`. Job branches are named `trip/T-NN`.
 2. Stage files by name (`git add path/one path/two`). **Never `git add -A` or `git add .`**
 3. Push the branch: `git push -u origin trip/T-NN`.
-4. **Going live is Josef's call.** When Josef says "push it", fast-forward `main` to the job branch: `git push origin trip/T-NN:main`. If git refuses because it is not a fast-forward, stop and ask: never force-push `main`.
+4. **Going live is Josef's call.** When Josef says "push it", fast-forward `main` to the job branch: `git push origin trip/T-NN:main`. If git refuses because it is not a fast-forward, stop and ask: never force-push `main`. **Never use GitHub's Merge button** on a pull request: it adds a merge commit to `main`, and `main` only ever moves by fast-forward.
 5. GitHub Pages republishes within a few minutes. Open the changed pages on dragomansjourney.com to confirm.
 
 `sh _build/publish.sh` builds `dist/` for the Cloudflare hosting that is built but not switched on yet (job T-15). GitHub Pages does not need it today.
@@ -212,19 +212,9 @@ These are dashboard or account steps no helper can do from the repo. Each one's 
 
 ## 7. Fulfillment (paid work)
 
-What the site offers, from `local.html`, `terms.json` and `sample-blueprint.html`:
+**This repository is public, so how paid work is fulfilled is not written here.** The steps (agreements, order forms, invoicing, payment, delivery for each offer, and the tools used) live in Josef's private notes vault. Any helper doing fulfillment work reads them there, or asks Josef. Never copy them into this repository.
 
-- **The Blueprint**: half paid up front, half after the Day 7 sample. `sample-blueprint.html` shows what one looks like.
-- **Builds**: three build cards on Local. 30 days of free defect fixes after sign-off.
-- **On call** ($50 a month), **AI Consultant** ($750 a month, three months then month to month, with the month-four credit), **Fix call** ($200, paid before work starts). Plans bill on the 1st, in advance; either side ends a plan with 30 days' written notice.
-- **Mainframe briefing**: requested from `briefing.html`.
-- Every paid job starts with a written agreement and an order form both sides sign.
-
-How a request arrives: a visitor fills in the call, briefing, start (Blueprint) or drop-in form. The `dj-intake` Worker emails it to Josef's Gmail with the subject "Call request", "Briefing request", "Blueprint request", "Drop-in list" or "List: ...", and Reply-To set to the visitor. If the Worker is down, the form opens the visitor's email app instead, so the same request arrives as a plain email.
-
-<!-- FULFILLMENT-STEPS: Josef's own steps go here (agreement and order form, invoicing and payment, what each offer delivers and with which tools). Waiting on Josef's answer, Dec 11, 2026. -->
-
-**Not written yet:** the steps after the email arrives (agreement, order form, invoicing, delivery for each offer) are not in the repository. They are being collected from Josef and will be added here. Until then, any helper doing fulfillment work asks Josef first.
+What the repository itself does for paid work: a visitor fills in the call, briefing, start (Blueprint) or drop-in form, and the `dj-intake` Worker emails it to Josef with the subject "Call request", "Briefing request", "Blueprint request", "Drop-in list" or "List: ...", and Reply-To set to the visitor. If the Worker is down, the form opens the visitor's email app instead, so the same request still arrives. What the offers are and cost is on `local.html` and `terms.html`, from `terms.json` and the voice pass.
 
 ---
 
