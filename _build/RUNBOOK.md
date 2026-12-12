@@ -1,6 +1,6 @@
 # Runbook: running dragomansjourney.com without Claude
 
-This file is for any helper that is not Claude: GitHub Copilot, Gemini, another AI, or a person. It says how to build, test and publish the site, how the job queue works, and what only Josef can do. How paid work is fulfilled is in Josef's private notes, not here (section 7). Nothing here replaces `_build/README.md` (the full build record) or `_build/trip/QUEUE.md` (the jobs and their house rules). When this file and those two disagree, those two win, and this file should be fixed.
+This file is for any helper that is not Claude: GitHub Copilot, Gemini, another AI, or a person. It says how to build, test and publish the site, how the job queue works, how to run and fix the form Worker (section 9) and the nightly build log job (section 10), and what only Josef can do. How paid work is fulfilled is in Josef's private notes, not here (section 7). Nothing here replaces `_build/README.md` (the full build record) or `_build/trip/QUEUE.md` (the jobs and their house rules). When this file and those two disagree, those two win, and this file should be fixed.
 
 Short version: **every change goes through the build pipeline on its own branch, gets tested, and reaches the live site only when Josef says "push it".**
 
@@ -16,9 +16,10 @@ Short version: **every change goes through the build pipeline on its own branch,
 | Design record | `_build/DESIGN.md`. |
 | The job queue | `_build/trip/QUEUE.md`, with its house rules at the top. Old finished jobs are in `_build/trip/QUEUE-archive-N.md`. |
 | The prompt that runs one job | `_build/trip/RUN.md` (written for Claude Code; section 4 below has the same prompt for other helpers). |
-| Form handler | `_build/worker/intake.js` and its paste-in twin `intake.deployed.js`. A Cloudflare Worker, `dj-intake`, that emails every form to Josef. |
+| Form handler | `_build/worker/intake.js` and its paste-in twin `intake.deployed.js`. A Cloudflare Worker, `dj-intake`, that emails every form to Josef. How to run, redeploy and fix it: section 9. |
 | Website Checkup tool's backend | `_build/worker/checkup.js`, Cloudflare Worker `dj-checkup`. |
 | The build log on the Work page | `_build/shipped.json` (lines), `_build/studio.json` (products), `_build/work.json` (page words), `_build/holidays.json`. |
+| The nightly build log job | Not in this repo. A scheduled task in Josef's Claude account, "DJ build log nightly", 9:47 PM Los Angeles time. How it works and how to run it without Claude: section 10. |
 | Terms page words | `_build/terms.json`. |
 | AI Key page words | `_build/aikey.json`. |
 | Things outside the repo | Josef's Gmail (form emails, list sign-ups), the Cloudflare dashboard, Josef's private notes vault (fulfillment steps, voice pass and intent audit records, the private word list for the build log). |
@@ -174,7 +175,7 @@ When done: fill in the Receipt, set the status to DONE, commit with explicit fil
 
 ### Small recurring chores
 
-- **Log a ship on the Work page** (the nightly build log job does this today). From `_build/`:
+- **Log a ship on the Work page** (the nightly build log job does this today; section 10 has the whole job). From `_build/`:
   1. `python3 tools/board_guard.py --deny <private word list> --date YYYY-MM-DD --project <id> --line '<one plain sentence>'` must print PASS. The word list lives outside the repo (section 7) and is never printed or committed.
   2. `python3 tools/board.py add --date YYYY-MM-DD --project <id> --line '<same sentence>'`
   3. Commit exactly `_build/shipped.json`, `_build/work.html` and `work.html`, with the message `board: build log YYYY-MM-DD`. This chore is the one change that goes straight to `main` today, as the nightly job does.
@@ -203,7 +204,7 @@ These are dashboard or account steps no helper can do from the repo. Each one's 
 ## 6. When something breaks on the live site
 
 1. **A page looks wrong after a push.** Find the last good commit on `main` (`git log --oneline -10`). Make a branch, `git revert <bad commit>`, push the branch, and ask Josef to say "push it". Do not force-push `main`.
-2. **Forms stop arriving.** Open the Cloudflare dashboard, Workers & Pages, `dj-intake`, and check its logs. The site's forms fall back to opening an email, so visitors can still reach Josef. Forms never send from a preview address, only from the real site's address.
+2. **Forms stop arriving.** Open the Cloudflare dashboard, Workers & Pages, `dj-intake`, and check its logs. The site's forms fall back to opening an email, so visitors can still reach Josef. Forms never send from a preview address, only from the real site's address. The full checklist is section 9d.
 3. **Website Checkup stops answering.** Same, for the `dj-checkup` Worker. Its address is set once in `tools/chrome.py` (`checkup_url()`).
 4. **The build stops with a color it doesn't know.** `theme.py` refuses unknown colors on purpose. Give the color a role in `theme.py` and note it in the Receipt.
 5. **The build stops naming a voice or intent edit that missed.** A word on the page changed under an approved edit. Read the edit's ID in `voice2.py` or `intent.py` and fix the source, never delete the edit to get past it.
@@ -229,3 +230,132 @@ The same rules are mirrored for each AI so any of them starts with them loaded:
 None of these files sit at the repository root on purpose: GitHub Pages publishes root `.md` files as pages, and `publish.sh` ships every root file.
 
 When a house rule changes in `QUEUE.md`, change it in all three places in the same commit.
+
+---
+
+## 9. The form Worker, `dj-intake`
+
+### 9a. What it is
+
+- One Cloudflare Worker named `dj-intake`, on Josef's Cloudflare account, at `https://dj-intake.stephens-josef.workers.dev/`. It is not deployed from this repository: there is no Wrangler file for it. Josef pastes the code into the Cloudflare dashboard.
+- The code is `_build/worker/intake.js` (readable) and `_build/worker/intake.deployed.js` (the one-line copy that gets pasted). Both behave the same: `node _build/worker/test_intake.mjs` runs them side by side and fails if they differ.
+- The call, briefing, start (Blueprint) and drop-in forms and every join box on the Work page post JSON to it: `form` (which form), `fields`, `website` (a hidden box only bots fill) and `ms` (how long the form was open).
+- It accepts posts only from the site's own addresses (the `ORIGINS` list at the top of `intake.js`), checks the fields, and emails them through a **Send email binding named `SEB`**. The email goes to Josef's inbox (the `TO` line), from `intake@dragomansjourney.com` (the `FROM` line), with Reply-To set to the visitor.
+- What it needs to work, all in the Cloudflare dashboard, none in this repository:
+  1. **Email Routing turned on for dragomansjourney.com** (Cloudflare holds the domain).
+  2. **Josef's inbox verified as an Email Routing destination address.** A Send email binding can only send to a verified destination.
+  3. **The `SEB` binding on the Worker**, of type Send email, pointing at that destination address.
+- It holds no secret and no API key. Nothing to rotate.
+- Its address appears in `_build/enhance.py`, `_build/tools/studio.py` and `_build/test_new.py`, and from them in `call.html`, `briefing.html`, `start.html` and `work.html`. If the Worker ever gets a new address, change it in those three source files and rebuild (section 3).
+
+### 9b. Check that it is running
+
+1. Open `https://dj-intake.stephens-josef.workers.dev/` in a browser. It should say `dj-intake is running`. That proves the Worker is deployed, not that email works.
+2. To prove email works, use the live site, not a preview or the `workers.dev` address (those are refused on purpose): on `https://dragomansjourney.com/work.html`, type your own email in a join box and press its button. It should say "You're on the list", and Josef's inbox should get "List: <list> · <your email>" within a minute or two.
+
+Every test send is a real email to Josef. Use the join box, so it reads as a test and not as a client.
+
+### 9c. Change or redeploy it
+
+**Change the code** (a helper can do this on a branch):
+
+1. Edit `_build/worker/intake.js`.
+2. Make the same change, by hand, in `_build/worker/intake.deployed.js`. It is one long line: find the same piece of text and change it the same way.
+3. Run `node _build/worker/test_intake.mjs`. It must end with every check passed. Add a check for anything new.
+4. Commit both files and the test on the job branch. The change is **not live** until step 5.
+
+**Deploy it** (Josef only, in the Cloudflare dashboard):
+
+5. Copy all of `_build/worker/intake.deployed.js`. Open Cloudflare, **Workers & Pages**, select **dj-intake**, **Edit code**, select all the code in the editor, delete it, paste, **Deploy**.
+6. Do 9b.
+
+If something goes wrong in step 5, paste `_build/worker/intake.js` instead: it is the same Worker in readable form and works the same.
+
+**Rebuild it from nothing** (if the Worker was deleted, or the account changed):
+
+1. Cloudflare, **Email Routing** for dragomansjourney.com: make sure it is on and Josef's inbox is listed and verified under destination addresses. If not, add it and click the link in the verification email.
+2. **Workers & Pages**, create a Worker named exactly **dj-intake**, so the address stays `dj-intake.stephens-josef.workers.dev`. A different name means a different address (see the last bullet of 9a).
+3. Edit code, paste `intake.deployed.js`, Deploy.
+4. In the Worker's **Settings**, **Bindings**, add a **Send email** binding. Name it exactly `SEB`. Set its destination to Josef's verified inbox. Save and deploy.
+5. Do 9b.
+
+Cloudflare's own page for this binding: "Send emails from Workers" in the Email Routing docs at developers.cloudflare.com. Read it if the dashboard's labels have moved.
+
+### 9d. When forms stop arriving
+
+Visitors can still reach Josef while this is broken: when the Worker fails or does not answer in 20 seconds, the form opens the visitor's email app instead. So this is urgent but not an outage.
+
+Look at what the Worker answers. In the browser, open the site's form page, press F12, Network tab, send the form, and click the request to `dj-intake`:
+
+| Answer | Meaning | Fix |
+| --- | --- | --- |
+| No answer, or the address does not load | The Worker is gone or renamed. | 9c, "Rebuild it from nothing". |
+| `403` `{"error":"origin"}` | The form was sent from an address not in `ORIGINS`: a preview, the `workers.dev` address, or a new domain. | Expected on previews. For a new real domain, add it to `ORIGINS` in both files (9c). |
+| `400` `{"error":"form"}`, `"json"`, `"missing <field>"`, `"email"` or `"list"` | The page sent something the Worker does not expect. Usually a page and the Worker are out of step after a change. | Compare the page's form with `FORMS` and `LISTS` in `intake.js`. A new join list must be added to `LISTS` and redeployed. |
+| `502` `{"error":"send"}` | The Worker ran but the email could not go out. | Check, in this order: the `SEB` binding still exists with that exact name; Email Routing is still on for the domain; Josef's inbox is still verified as a destination. Then **Workers & Pages**, **dj-intake**, **Logs** (turn on the live log and send the form again) for Cloudflare's own error. |
+| `200` `{"ok":true}` but no email | Either it was treated as a bot (the hidden box was filled, or the form was sent within 2.5 seconds of opening, which the Worker answers with ok on purpose and never sends), or the email was delivered and filtered. | Wait 3 seconds before sending a test. Check Gmail's Spam and All Mail for the subject. |
+
+---
+
+## 10. The nightly build log job
+
+### 10a. What it is and where it runs
+
+- **It is not in this repository and not a GitHub Action.** It is a scheduled task in Josef's Claude account named **DJ build log nightly**. It runs every night at **9:47 PM Los Angeles time** in a Claude cloud session. Josef manages it in Claude's list of scheduled tasks. Its full prompt is kept there and copied in Josef's private vault.
+- Each night it reads what shipped that day across Josef's products from Josef's **private vault** (his daily log, session logs, and the Deepcuts briefs and queue), drafts at most 3 plain one-sentence lines, filters them, adds the survivors to the Work page's build log, and pushes **straight to `main`** with the commit message `board: build log YYYY-MM-DD`. It is the one job allowed to skip the "push it" step.
+- It then writes a run log in the private vault and sends Josef a short notification with the lines that went live.
+- On a day with nothing that passes, it commits nothing. A missing night costs nothing: the log just has no line that day.
+
+### 10b. What it needs
+
+1. A clone of this repository with push access to `main`, and a clone of Josef's private vault.
+2. **Python 3, standard library only.** `tools/board_guard.py` and `tools/board.py` need no Pillow, Playwright, Node or network.
+3. **The deny list** (private words and phrases that must never appear on the log) and **the pulled list** (lines taken down for good, so they never come back). Both live in Josef's private vault, never in this repository: `board_guard.py` refuses a deny file that sits inside the repo, and refuses to run with an empty or missing one.
+4. A second reader for each line: in the job, a fresh AI reviewer that has seen nothing else. Without one, Josef reads each line himself.
+
+### 10c. The rules the job follows
+
+- Lines only about Josef's products: Bird League (`birdleague`), Deepcuts (`deepcuts`), Birdsighted (`birdsighted`), the nonprofit's cooking app (`kids`), the free tools (`tools`), ChuckleFits (`chucklefits`), the album (`album`). **Never a line about dragomansjourney.com itself** (its pages, menu, layout, or the build log).
+- Only things that are live, or on testers' phones, that day. Not built-but-not-shipped, not plans.
+- One plain sentence, 25 to 120 characters, ending in a period, saying what a person can now do or see. No names but Josef's, no client's name, no child, no tester, no money, no build or version numbers, no commit ids.
+- At most 3 lines a day, counting lines already there for that day.
+- **When in doubt, leave it out.** A missing line costs nothing; a wrong one is public.
+
+### 10d. Run it by hand, or with another AI
+
+Run each command on its own. From a full clone of this repository, on `main`:
+
+```sh
+git fetch origin main
+git checkout -B main origin/main
+cd _build
+```
+
+For each line (at most 3):
+
+1. Check it: `python3 tools/board_guard.py --deny <deny list in the vault> --pulled <pulled list in the vault> --date YYYY-MM-DD --project <id> --line '<the line>'`. It must print `PASS`. If it prints reasons, rewrite the line or drop it. Never print or paste the deny list anywhere.
+2. Have a second reader check it (Josef, or an AI that has seen nothing else), with this question: "This line will appear on a public website's build log with no human looking first. (1) Would a stranger understand what changed? (2) Does it name, hint at or let someone work out a person, a client, a child, a tester, money, a health or private matter, or an inside joke? (3) Is it true to where it came from, claiming nothing more? (4) Is it about one of the owner's products, not the website? Keep it only if 1 is yes, 2 is no, 3 is yes and 4 is yes."
+3. Add it: `python3 tools/board.py add --date YYYY-MM-DD --project <id> --line '<the line>'`
+
+Then:
+
+4. `git status --porcelain` must list only `_build/shipped.json`, `_build/work.html` and `work.html`. If anything else changed, put it back with `git checkout -- <path>` and stop. Move any `__pycache__` folder the tools made out of the repository.
+5. `git add _build/shipped.json _build/work.html work.html`
+6. `git commit -m "board: build log YYYY-MM-DD"`
+7. `git push origin main`. Fast-forward only. If it is rejected, stop: someone else pushed. Never force.
+8. `git ls-remote origin refs/heads/main` must show your commit. GitHub Pages updates the Work page within a few minutes.
+
+Use the date in Los Angeles. A helper running this should be given the vault's daily log for that day as its only source of what shipped, and this section as its rules.
+
+### 10e. When it goes wrong
+
+| What you see | Meaning | Fix |
+| --- | --- | --- |
+| No `board: build log` commit for a night | Either nothing passed (normal), or the job did not run. | Check the run log in the vault and the task's run history in Claude. If Claude is down, run 10d by hand or skip the night. |
+| The notification says it stopped at the guard | The deny file is missing or empty. The guard fails closed on purpose. | Restore the deny list in the vault. Never point the guard at an empty file to get past it. |
+| `board.py` stops saying a Studio page appeared or went | A product's gate or join list changed since the last full build. | Run a full build on a branch (section 3), then Josef says "push it". Then the job works again. |
+| The push was rejected | `main` moved during the run. | Run 10d again from the first step. Never force-push. |
+| A line on the live site is wrong | Josef says "pull it" and gives the line. That is his OK to change `main` the same way the job does. | From `_build`: `python3 tools/board.py remove --date YYYY-MM-DD --project <id> --line '<exact line>'`, then steps 4 to 8 of 10d with the message `board: pull YYYY-MM-DD`. Add the line to the pulled list in the vault so the job never posts it again. |
+| `test_board.py` fails after a change to the tools | The filter or the renderer changed. | Fix the tool. Never loosen a guard rule to let a line through. |
+
+**To pause the job** (for example while the site is being reworked): turn off "DJ build log nightly" in Claude's scheduled tasks. Nothing else depends on it.
