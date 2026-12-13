@@ -336,13 +336,29 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-76 · Sharper words on the Sonoma County page, and a new menu line for it (SHARP-1) · READY
+## T-76 · Sharper words on the Sonoma County page, and a new menu line for it (SHARP-1) · DONE (build)
 
 **Why:** Josef, Dec 13, 2026: "Day 1 at your place sounds really weird, on the menu. I think the writing on that page needs to be sharper, better." Nine lines approved 2:09 PM.
 
 **Done when:** the Sonoma County page and the menu read S1 to S9 exactly; nothing else on any page changed.
 
-**Receipt:** (empty)
+**Receipt:** Dec 13, 2026 (Pacific). DONE (build), on branch `trip/T-76`, cut from origin/main `770e7b9`, not on main. No Worker touched or called.
+
+- **Commits:** `5295d0f` queue item. `c29846d` sources (`_build/sonoma.json` S2 to S9, checked 2026-12-13 and the `_note` line; `_build/tools/chrome.py` S1). `13c059b` rebuilt pages and the share card. Then "T-76 receipt".
+- **Build:** README steps 2 to 6c (the ten tool scripts and sonoma.py, then dump.js, build.py, enhance, plain, intent, voice2, final, theme). Baseline: the same build of origin/main in a scratch worktree outside the repo. og.py redrew sonoma-county.png; it also redraws eight unrelated cards slightly differently in this machine, the same eight on a clean origin/main, so those were put back and only sonoma-county.png was taken. Then a fresh rebuild from step 2.
+- **4a PASS:** against the baseline, only: the S1 menu line on the 18 other pages with the menu (nothing else in them); sonoma-county.html (S1 to S9, og:title and og:description, the ld+json business description, which the build reads from the meta description, and the FAQPage first answer); og/sonoma-county.png; llms.txt (the Sonoma County line only); sitemap.xml lastmod dates (Dec 13 on the 18 changed pages in it); work.html's build stamp against main (the baseline, built today, has the same stamp).
+- **4b PASS:** S2, S3, S4, S5, S7 visible word for word; S6 with $1,500 in both places; one h1; title and meta description exact; FAQPage first answer equals visible S7. No "Day 1" as its own words; the only match for the characters is "Day 14" in an unchanged FAQ answer. Every other line, prices and proof lines included, is byte for byte the baseline's, and local.html differs from its baseline by the menu line alone. There are no twitter title or description tags on the page (only twitter:card), so none changed.
+- **4c PASS:** none of the four old phrases in any built page or `_build` source (QUEUE.md and archives excepted). local.html's Day 1 timeline is byte for byte the baseline's.
+- **4d PASS:** no U+2014, U+2013 or banned word in any added word. Two technical matches, not words: "!" in the HTML comment marks (`<!--T75:blueprint-->`, the studio.py stamp), and "only" in the existing `_note` sentence that moved because the line was edited.
+- **4e PASS:** test_board ALL AS STATED, test_queue PASS, test_launch ALL AS STATED (23 ok). test_holidays has one WRONG, "(f) real, All", and it fails the same way on a clean origin/main `770e7b9`.
+- **4f PASS:** all 23 internal links on sonoma-county.html resolve to a built file and, where they carry a #, to an id.
+- **The look:** no browser here, so no screenshots. Claude's browser pass: sonoma-county.html at 390 and 320; the menu open at 390. The share card was looked at: it reads the new headline and the first sentence of S9.
+- **Older asserts updated:** none (no test held the old menu line or the old Sonoma words; NAV_WANT checks the label, which did not change).
+- **Intent rule:** added only S1 to S9, each in the place of the line it replaces, for the same reader. Removed only the old lines S1 to S9 replaced.
+- **Josef, by hand:**
+  1. On your iPhone, open https://dragomansjourney.com/sonoma-county.html and read the top of the page and "Who I build for".
+  2. Tap Menu and read the line under Sonoma County.
+  3. Still owed from T-75: Bing Webmaster Tools, then Google Search Console (add and verify dragomansjourney.com, submit https://dragomansjourney.com/sitemap.xml), then Bing Places, Google Business Profile and Apple Business Connect as a service-area business with the home address hidden.
 
 ---
 
