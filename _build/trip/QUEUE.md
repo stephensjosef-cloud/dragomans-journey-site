@@ -363,6 +363,7 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
   3. **Google Business Profile:** create the profile as "Dragoman's Journey", with the site's phone and web address. Edit profile, Location, Business location, Edit: turn off "Show business address to customers", Save. Then Service area, Edit: add Sonoma County (up to 20 areas). **Bing Places:** claim the listing; the new Bing Places can import it from Google Business Profile, so do it after Google. Check the address is hidden there too; Bing's help names no hide setting. **Apple Business Connect** is now called **Apple Business:** add a single location (Brands, Locations). Its steps ask for an address and a map pin, and name no service-area or hidden-address option, so read its screen before saving and skip Apple if it would show the home address.
   4. Once those exist, tell Claude their public addresses, so a later job adds them to the schema's sameAs.
   5. After Claude's grading, say "push it" to put trip/T-75 on main (it sits on main's 6b7d35c).
+- FIX-T75b (Dec 12, 2026): proof links on sonoma-county.html were display:inline-flex, which dropped the spaces around the 40-reel span; now inline-block with 10px padding. Commits: b0e3d27 698bb9d.
 
 ---
 
