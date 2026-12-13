@@ -28,6 +28,8 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ## T-12 · Count visits · DONE (build), GATED (token)
 
+**Retired by T-73 (Dec 12, 2026):** do not paste a token. T-73's first-party visits script replaces this counter, and the build stops if both are set.
+
 **Why:** the site has no visit counter. Nobody can tell whether a post or a text sent anyone to it, or which free tool gets used.
 
 **Build:**
@@ -333,6 +335,44 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 **Build:** a card in work.html's "My own builds", `data-k="own"`, tags "My own build", "Shop", "Live", h2 "ChuckleFits", then Josef's line, then three plain facts: a shirt finder with three sliders; product details that AI shopping assistants can read; every shirt printed when it's ordered. No sales numbers, no discount or offer, a link to the shop with `?utm_source=dragomansjourney&utm_medium=work`. Never on the Mainframe pages. Rebuild, test (card counts change: update the tests to match), look at 320, 390 and 1440.
 
 **Receipt:**
+
+---
+
+## T-73 · The site learns what visitors do, first-party, off until Josef deploys (TRACK-1) · DONE (build), GATED (deploy)
+
+**Why:** on Jan 5 Josef points strangers to this site, and today the live site records nothing (`CF_BEACON_TOKEN` is empty). This job builds the collecting half: a small first-party script on every page, a Cloudflare Worker that stores events in D1, the build switch (empty means off), and a Privacy section on Terms. The dashboard is a later job (T-74). Josef's words, Dec 12: the normal data a business site collects, first-party only, nothing weird, never what a visitor types.
+
+**Done when:** branch `trip/T-73` is pushed (main untouched) with the build below, every STEP 3 check passing, this receipt filled in, and the report in Claude's reply.
+
+**Receipt:** Dec 12, 2026 (Pacific). DONE (build), GATED (deploy), on branch `trip/T-73`, not on main. No Worker deployed or called. No browser here, and none installed.
+
+- **Branch and commits:** `trip/T-73` cut from origin/main `abe743e`. `eb9df63` sources. `ddeb841` built pages. Then "T-73 receipt" (this item). main untouched.
+- **Docs read (0e, Dec 12, 2026):**
+  - D1 get started (`developers.cloudflare.com/d1/get-started/`): the dashboard steps used below (D1 SQL database, Create Database, Console, Execute; Workers & Pages, Create application, Start with Hello World!; Bindings, Add binding, D1 database, Variable name; Deployments, Deploy version).
+  - D1 pricing (`developers.cloudflare.com/d1/platform/pricing/`): D1 is on the Workers Free plan: 5 million rows read and 100,000 rows written a day, 5 GB, 10 databases. Each event is one row written, so about 100,000 events a day before D1 refuses writes until 00:00 UTC.
+  - D1 limits (`developers.cloudflare.com/d1/platform/limits/`): 100 bound parameters a query, 50 queries an invocation on Free, and a batch counts as one. The Worker inserts 5 rows of 19 columns a statement (95 parameters) in one batch.
+  - D1 Worker API and bindings (`developers.cloudflare.com/d1/worker-api/`): `env.DB.prepare().bind()` and `env.DB.batch()`, one transaction.
+  - Workers dashboard deploy (`developers.cloudflare.com/workers/get-started/dashboard/`): Hello World, Edit code, Deploy.
+  - Request `cf` (`developers.cloudflare.com/workers/runtime-apis/request/`): `request.cf.country` (two letters) and `request.cf.regionCode` (ISO 3166-2 part, US states as two letters).
+  - MDN `Navigator.sendBeacon()` and `Navigator.globalPrivacyControl`: a Blob of `text/plain` sends without a preflight; GPC is `true` when the visitor turned it on.
+- **What's built:**
+  - `_build/visits.src.js`, copied to the root as `visits.js` (7,990 bytes, ES2017, every handler in try/catch). Nothing is sent under GPC, DNT "1", an automated browser or `dj-skip`. `#dj-skip-me` and `#dj-count-me` set or clear `dj-skip` and are taken out of the address; no other hash is ever read. One `localStorage` record, `dj-id`: a 16-hex visitor id, the day it was made, the first touch (referring host, the five utm tags, landing page, day), the visit count, last event and the current visit. A visit ends after 30 minutes with no event; the record is replaced 13 months after it was made. In a `Europe/` time zone (and the Canaries, Madeira, the Azores, Iceland, Cyprus and Svalbard), or with no localStorage, only a `sessionStorage` tab id `dj-v`. Events: view, scroll (25, 50, 75, 100), section, leave, click (by `data-t`), tool_start, tool_result, tool_action, tool_error, form_start, form_field (the field's name only), form_send, js_error (name, line, column), goal. `window.djv` takes only the hooks' own tool names and a fixed word or a count. Sent by sendBeacon, else fetch with keepalive, at most 50 events a send.
+  - `_build/final.py`: `VISITS_URL = ""` beside `CF_BEACON_TOKEN`. When set, `visits_page()` stamps `data-t="<page>:<slug>"` on every link and button and adds the script before `</body>` on every page except the five moved stubs (`NO_VISITS`). The build stops if `VISITS_URL` isn't https or if both it and `CF_BEACON_TOKEN` are set (T-12 retired). `board.py` calls the same function, so a board-only build gives the same work.html.
+  - Hooks in the seven tools (checkup, voicecheck, receipt, captions, scaler, shotlist, the COBOL decoder in `comp3.html`) and the forms (call, start, briefing, Work's two join boxes), each passing a fixed word or a count.
+  - `_build/worker/visits.js`, its one-line copy `visits.deployed.js` (the paste for the dashboard; regenerate it after any change, see RUNBOOK) and `visits.schema.sql`. POST only; Origin must be dragomansjourney.com or www; body at most 8 KB; allow-listed fields only; bots write nothing; no IP, user agent or header stored; browser and system as one word each; each write also deletes rows older than 13 months; one D1 batch; answers 204.
+  - Words: Terms gets the Privacy section (W1, approved Dec 12) and its date moves to December 12; Local's FAQ answer gets W2 only when `VISITS_URL` is set. README "Visits" section; RUNBOOK's T-12 row retired and a T-73 row.
+- **Checks:** 3a PASS, 3b PASS, 3c PASS (test_visits.mjs 95/95, test_intake.mjs 34/34, test_checkup.mjs 157/157), 3d PASS (test_visits_client.mjs 106/106, jsdom), 3e PASS (test_visits.py 127/127, test_board ALL AS STATED, test_launch 23 ok, test_queue PASS; test_holidays has 1 WRONG, the same one on clean main abe743e), 3f PASS, 3g PASS, 3h done (fresh reviewer; two findings fixed, the rest in Claude's report).
+- **Josef, by hand (the deploy gate):**
+  1. In the Cloudflare dashboard, go to **D1 SQL database**, select **Create Database**, name it `dj_visits`, and select **Create**.
+  2. Select `dj_visits`, then **Console**. On this branch open `_build/worker/visits.schema.sql`, copy all of it, paste it into the console and select **Execute**.
+  3. Go to **Workers & Pages**, select **Create application**, select **Start with Hello World!**, then **Get started**. Name it `dj-visits` and select **Deploy**.
+  4. Select **Edit code**, select all the code in the editor, delete it, paste all of `_build/worker/visits.deployed.js`, and select **Deploy**.
+  5. On the `dj-visits` Worker, open the **Bindings** tab, select **Add binding**, select **D1 database**, then **Add binding**. In **Variable name** type `DB`, pick `dj_visits` from the list, and select **Add binding**.
+  6. Select **Deployments**, then **Deploy version** in the Version History table, then **Deploy**.
+  7. Copy the Worker's workers.dev address (it looks like `https://dj-visits.<your-subdomain>.workers.dev`) and paste it to Claude in chat. Claude sets `VISITS_URL`, rebuilds and tests.
+  8. Say "push it" to Claude in chat.
+  9. A day later, open `dj_visits` in **D1 SQL database**, select **Console**, run `SELECT type, COUNT(*) FROM events GROUP BY type;` and check that rows show up.
+- **Worth knowing:** pushing before step 7 is safe: no page loads the script, and only the hooks (which do nothing without it) and the Terms section go live.
 
 ---
 
