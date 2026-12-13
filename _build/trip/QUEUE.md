@@ -336,6 +336,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-76 · Sharper words on the Sonoma County page, and a new menu line for it (SHARP-1) · READY
+
+**Why:** Josef, Dec 13, 2026: "Day 1 at your place sounds really weird, on the menu. I think the writing on that page needs to be sharper, better." Nine lines approved 2:09 PM.
+
+**Done when:** the Sonoma County page and the menu read S1 to S9 exactly; nothing else on any page changed.
+
+**Receipt:** (empty)
+
+---
+
 ## T-75 · Sonoma County page and new titles for Home and Local (FOUND-1) · DONE (build)
 
 **Why:** on Dec 12, 2026 Josef asked ChatGPT for a local AI builder in Sonoma County and it named six businesses, not Dragoman's Journey. All six have "AI" and a Sonoma County town in their page titles, and several have a page about the county. This job changes two page titles and descriptions and adds one honest Sonoma County page (one county page, never a page per town). The map listings and Bing Webmaster Tools are Josef's to set up by hand.
