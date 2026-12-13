@@ -418,13 +418,13 @@ document.addEventListener('click',function(e){
   var b=e.target.closest('.chip[data-k]');if(b){st[b.dataset.k]=b.dataset.v;render();return}
   var k=e.target.closest('[data-card]');if(k){st.card=+k.dataset.card;render();return}
 });
-document.getElementById('cap').addEventListener('input',function(){clearTimeout(render.t);render.t=setTimeout(render,120)});
+document.getElementById('cap').addEventListener('input',function(){clearTimeout(render.t);render.t=setTimeout(render,120);window.djv&&djv('tool_start','captions')});
 document.getElementById('secs').addEventListener('input',render);
 document.getElementById('secs').addEventListener('change',function(e){var x=parseFloat(e.target.value);if(!isNaN(x)){var c=Math.min(60,Math.max(1,x));if(c!==x)e.target.value=c}render()});
 document.getElementById('bg').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var img=new Image();img.onload=function(){bgImg=img;render()};img.src=URL.createObjectURL(f)});
-document.getElementById('png').addEventListener('click',function(){if(cards.length)pngFor(st.card)});
-document.getElementById('pngall').addEventListener('click',function(){var i=0;(function next(){if(i<cards.length)pngFor(i++,function(){setTimeout(next,350)})})()});
-document.getElementById('copy').addEventListener('click',function(){if(!cards.length){djToast('Type a caption first.');return}djCopy(cards.map(function(c){return c.lines.join('\n')}).join('\n\n'),'Captions')});   /* T-50 H-42 */
+document.getElementById('png').addEventListener('click',function(){if(cards.length){pngFor(st.card);window.djv&&djv('tool_action','captions','png')}});
+document.getElementById('pngall').addEventListener('click',function(){var i=0;(function next(){if(i<cards.length)pngFor(i++,function(){setTimeout(next,350)})})();if(cards.length)window.djv&&djv('tool_action','captions','pngall')});
+document.getElementById('copy').addEventListener('click',function(){if(!cards.length){djToast('Type a caption first.');return}djCopy(cards.map(function(c){return c.lines.join('\n')}).join('\n\n'),'Captions');window.djv&&djv('tool_action','captions','copy')});   /* T-50 H-42 */
 render();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){MEMO={};render()});
 })();

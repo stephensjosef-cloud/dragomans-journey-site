@@ -360,10 +360,11 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
     if (!f.pile) missing.push('what you\'d hand me (step 1)');
     if (!f.name) missing.push('your name');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) missing.push('an email I can reply to');
-    if (missing.length) { showErr('Almost there. I still need ' + missing.join(', ') + '.'); return; }
+    if (missing.length) { showErr('Almost there. I still need ' + missing.join(', ') + '.'); window.djv && djv('form_send', 'blueprint', 'refused'); return; }
     err.hidden = true;
     var btn = document.getElementById('bp-send');
     function failed() {
+      window.djv && djv('form_send', 'blueprint', 'failed');
       btn.disabled = false;
       btn.textContent = 'Send my answers →';
       var body = encodeURIComponent('Hi Josef,\n\n' + summary(f) + '\n');
@@ -375,6 +376,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
     post({ form: 'blueprint', fields: f, website: document.getElementById('website').value })
       .then(function (res) {
         if (res.ok) {
+          window.djv && djv('form_send', 'blueprint', 'ok');
           document.getElementById('bp').hidden = true;
           var done = document.getElementById('bp-done');
           done.hidden = false;

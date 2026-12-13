@@ -412,9 +412,10 @@ function djNw(s){return String(s).replace(/(^|[\s(“"'‘])([A-Za-z0-9]+-[A-Za-
   function run() {
     var text = $('words').value;
     $('res').hidden = true;
-    if (!text.trim()) { say('Paste some words first.'); $('words').focus(); return; }
+    if (!text.trim()) { say('Paste some words first.'); $('words').focus(); window.djv && djv('tool_error', 'voicecheck', 'empty'); return; }
+    window.djv && djv('tool_start', 'voicecheck');
     var R = check(text);
-    if (R.words > MAX_WORDS) { say("That's a lot at once. Paste one page at a time, about 3,000 words."); return; }
+    if (R.words > MAX_WORDS) { say("That's a lot at once. Paste one page at a time, about 3,000 words."); window.djv && djv('tool_error', 'voicecheck', 'too-long'); return; }
     say('');
     var en = english(text);
     $('vend').hidden = $('fixit').hidden = !en;
@@ -425,6 +426,7 @@ function djNw(s){return String(s).replace(/(^|[\s(“"'‘])([A-Za-z0-9]+-[A-Za-
       $('res').hidden = false;
       $('res-h').focus({preventScroll: true});
       $('res').scrollIntoView({block: 'start'});
+      window.djv && djv('tool_error', 'voicecheck', 'not-english');
       return;
     }
     var hit = R.sentences.map(function (S, i) { S.i = i; return S; }).filter(function (S) { return S.marks.length; });
@@ -447,6 +449,7 @@ function djNw(s){return String(s).replace(/(^|[\s(“"'‘])([A-Za-z0-9]+-[A-Za-
     $('res').hidden = false;
     $('res-h').focus({preventScroll: true});
     $('res').scrollIntoView({block: 'start'});
+    window.djv && djv('tool_result', 'voicecheck', n);
   }
   $('check').addEventListener('click', run);
   $('sample').addEventListener('click', function () { $('words').value = SAMPLE; run(); });

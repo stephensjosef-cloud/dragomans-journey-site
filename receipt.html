@@ -257,7 +257,8 @@ var lines=[],uid=0;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
 function hrs(n){return (n<10?(Math.round(n*10)/10):Math.round(n)).toLocaleString('en-US')+' hr'}
-function addPreset(i){var p=PRESETS[i];lines.push({name:p[0],min:p[1],per:p[2],v:p[3],pi:i,id:++uid});renderLines();renderReceipt()}
+function addPreset(i){var p=PRESETS[i];lines.push({name:p[0],min:p[1],per:p[2],v:p[3],pi:i,id:++uid});renderLines();renderReceipt();djAdded()}
+function djAdded(){window.djv&&djv('tool_start','receipt');window.djv&&djv('tool_result','receipt',lines.length)}
 function renderPresets(){
   document.getElementById('presets').innerHTML=PRESETS.map(function(p,i){var used=lines.some(function(l){return l.pi===i});
     return '<button type="button" class="chip add'+(used?' used':'')+'" data-p="'+i+'" '+(used?'aria-disabled="true"':'')+'>'+djNw(esc(p[0]))+'</button>'}).join('');
@@ -346,9 +347,9 @@ document.getElementById('rows').addEventListener('input',function(e){
 document.getElementById('rows').addEventListener('change',function(e){var row=e.target.closest('.row2'),f=e.target.dataset.f;if(row&&(f==='per'||f==='v')){lines[+row.dataset.i][f]=e.target.value;renderReceipt()}});
 document.getElementById('rows').addEventListener('click',function(e){var b=e.target.closest('.fold');if(b){var row=b.closest('.row2');lines[+row.dataset.i].open=b.getAttribute('aria-expanded')!=='true'}});
 document.getElementById('rate').addEventListener('input',renderReceipt);
-document.getElementById('addown').addEventListener('click',function(){lines.push({name:'Something else',min:30,per:'week',v:'look',pi:null,id:++uid,open:true});renderLines();renderReceipt();var ins=document.querySelectorAll('#rows .ed input[data-f=name]');var last=ins[ins.length-1];if(last){last.focus();last.select()}});
-document.getElementById('copy').addEventListener('click',function(){djCopy(receiptText(calc()),'Receipt')});
-document.getElementById('print').addEventListener('click',function(){window.print()});
+document.getElementById('addown').addEventListener('click',function(){lines.push({name:'Something else',min:30,per:'week',v:'look',pi:null,id:++uid,open:true});renderLines();renderReceipt();djAdded();var ins=document.querySelectorAll('#rows .ed input[data-f=name]');var last=ins[ins.length-1];if(last){last.focus();last.select()}});
+document.getElementById('copy').addEventListener('click',function(){djCopy(receiptText(calc()),'Receipt');window.djv&&djv('tool_action','receipt','copy')});
+document.getElementById('print').addEventListener('click',function(){window.print();window.djv&&djv('tool_action','receipt','print')});
 [0,2,3].forEach(function(i){var p=PRESETS[i];lines.push({name:p[0],min:p[1],per:p[2],v:p[3],pi:i,id:++uid})});
 renderLines();renderReceipt();
 })();

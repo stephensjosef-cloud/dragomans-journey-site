@@ -338,6 +338,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
     html = problems.concat(notes).map(function (p) { return '<p class="warn">' + nw(esc(p)) + '</p>'; }).join('') + html;
     if (!problems.length && !notes.length && pic) html = '<p class="ok">Clean field. Every digit position holds 0 to 9 and the sign is valid.</p>' + html;
     $('out').innerHTML = out.join('') + html;
+    if (pic) window.djv && djv('tool_result', 'comp3', problems.length ? 'damaged' : 'ok');
   }
 
   function encode() {
@@ -377,6 +378,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
   }
 
   function run() {
+    window.djv && djv('tool_start', 'comp3');
     if (mode === 'dec') decode(); else encode();
     try {
       var h = 'm=' + mode + '&v=' + encodeURIComponent($('in').value.trim()) + '&p=' + encodeURIComponent($('pic').value.trim());
