@@ -336,6 +336,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-75 · Sonoma County page and new titles for Home and Local (FOUND-1)
+
+**Why:** on Dec 12, 2026 Josef asked ChatGPT for a local AI builder in Sonoma County and it named six businesses, not Dragoman's Journey. All six have "AI" and a Sonoma County town in their page titles, and several have a page about the county. This job changes two page titles and descriptions and adds one honest Sonoma County page (one county page, never a page per town). The map listings and Bing Webmaster Tools are Josef's to set up by hand.
+
+**Done when:** on branch trip/T-75 (pushed, main untouched): Home and Local carry the new titles and descriptions, /sonoma-county.html exists with its share card, menu item and structured data, Local's Day 1 line links to it, every check passed, and the T-75 receipt in _build/trip/QUEUE.md is filled in.
+
+**Receipt:**
+
+---
+
 ## T-72 · "Leland" becomes "grandpa" in Local's About (GRANDPA-1) · DONE (build)
 
 **Why:** Josef ruled on Dec 11 that his About paragraph names his grandpa by relation, the way it names his granny; the smallest change that does it is the right one.
