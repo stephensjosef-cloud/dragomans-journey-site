@@ -2415,7 +2415,8 @@ def s_t_18():
 
     # S1: the phone header. T-59 (NAV-1, Dec 1, 2026): one menu on every page. The bar holds the wordmark, the page's
     # one action button and "Menu"; "Menu" opens the same full-screen panel everywhere, in the same order.
-    NAV_WANT = [['/local.html', 'The Local route'], ['/sample-blueprint.html', 'A sample Blueprint'], ['/start.html', 'Start a Blueprint'],
+    NAV_WANT = [['/local.html', 'The Local route'], ['/sonoma-county.html', 'Sonoma County'],   # T-75: the county page, second
+                ['/sample-blueprint.html', 'A sample Blueprint'], ['/start.html', 'Start a Blueprint'],
                 ['/call.html', 'Free 15-minute call'], ['/mainframe.html', 'The Mainframe route'], ['/comp3.html', 'COBOL Field Decoder'],
                 ['/briefing.html', 'Request a briefing'], ['/work.html', "Things I've built"],   # T-64: Studio folded into the Work page
                 ['/ai-key.html', 'AI Key'],   # T-67: the AI Key, first in the Free tools group

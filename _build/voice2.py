@@ -787,6 +787,12 @@ t48('local.html', 'learned to work next to my granny and Leland, two hardcore Al
     'learned to work next to my granny and grandpa, two hardcore Alaskans', ref='T72-W1')
 
 
+# ---------------- T-75 (FOUND-1, Dec 12, 2026): Local's Day 1 line links the Sonoma County page ----------------
+# W5: no new words. After R2-12, which writes this line. The link takes the light section's accent text color.
+t48('local.html', 'I come to you, anywhere in Sonoma County, or we meet on a video call',
+    'I come to you, <a href="/sonoma-county.html" style="color: #A93F17">anywhere in Sonoma County</a>, or we meet on a video call',
+    ref='T75-W5')
+
 # ---------------- write ----------------
 if problems:
     print('VOICE: %d edit(s) missed, nothing written:' % len(problems))

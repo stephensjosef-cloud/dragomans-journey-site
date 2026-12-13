@@ -1,0 +1,43 @@
+{
+ "_note": "Every visible word of /sonoma-county.html (T-75, FOUND-1, approved by Josef Dec 12, 2026, 9:28 PM). tools/sonoma.py reads this file and writes the page. One county page, never a page per town with the names swapped. Prices and the two proof lines are not typed here: {blueprint} and {busywork} stand for prices, and \"prices\" and \"proof\" name what final.py copies from the built local.html at build time (the build stops if any is missing). Change the words only in a job Josef approves, and move the checked date with them.",
+ "checked": "2026-12-12",
+ "title": "Sonoma County · AI tools, built in person",
+ "description": "Josef Stephens builds AI tools for small businesses, nonprofits and schools across Sonoma County. He comes to you on Day 1. What it costs and how it works.",
+ "h1": "I build AI tools for Sonoma County, and I come to you.",
+ "lead": "I'm based in Santa Rosa. On Day 1 of a Blueprint I drive to your shop, kitchen, office or classroom and watch how the work gets done today. If video is easier, we meet on video.",
+ "where": {
+  "h": "Where I work",
+  "p": "Anywhere in Sonoma County. Santa Rosa, Petaluma, Rohnert Park, Cotati, Sebastopol, Windsor, Healdsburg, Sonoma, Cloverdale, and the roads between.",
+  "county": "Sonoma County, California",
+  "towns": ["Santa Rosa", "Petaluma", "Rohnert Park", "Cotati", "Sebastopol", "Windsor", "Healdsburg", "Sonoma", "Cloverdale"]
+ },
+ "who": {
+  "h": "Who I build for",
+  "p": "Small businesses, nonprofits, schools and youth programs. If someone on your team does a job by hand every week, I can usually build an AI tool that does it, and walk you through it in plain English.",
+  "proof": [
+   {"row": "40-reel", "href": "/work.html#reels"},
+   {"row": "teaching app", "href": "/work.html#teaching-app"}
+  ]
+ },
+ "cost": {
+  "h": "What it costs",
+  "p": "Every job starts with a Blueprint: two weeks, {blueprint}, fixed. If you go ahead with the build, the {blueprint} comes off its price.",
+  "prices": [
+   {"card": "reels", "with_rest": true},
+   {"card": "flow", "with_rest": false},
+   {"card": "app", "with_rest": false}
+  ],
+  "more": ["The Local page has the details.", "/local.html"]
+ },
+ "faq": {
+  "h": "Questions people ask",
+  "qa": [
+   ["Who builds custom AI tools in Sonoma County?", "A few people do. I'm one of them: Josef Stephens, in Santa Rosa. I build for small businesses, nonprofits and schools, and Day 1 happens at your place."],
+   ["What does a custom AI tool cost here?", "With me, a two-week Blueprint is {blueprint}, fixed, and it comes off the build if you go ahead. A build that takes one weekly task off your plate starts at {busywork}."],
+   ["How soon do I see something working?", "By Day 7 you see a working sample made from your own material. By Day 14 you have a written plan, a fixed price and a launch date, or a straight answer that you don't need me."],
+   ["Do you work with nonprofits and schools?", "Yes. A Sonoma County children's nonprofit is on the Work page, and the Blueprint's plan is written so a board or committee can say yes to it."],
+   ["Do I have to understand AI?", "No. You know your own work. I handle the AI part, and nothing reaches your customers until a person has checked it."]
+  ]
+ },
+ "buttons": [["Start a Blueprint", "/start.html"], ["Free 15-minute call", "/call.html"]]
+}

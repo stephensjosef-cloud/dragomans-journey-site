@@ -330,6 +330,7 @@ NAV_ROOT = "/"
 NAV_GROUPS = (
     ("For small businesses", (
         ("local.html", "The Local route", "AI tools for Sonoma County businesses"),
+        ("sonoma-county.html", "Sonoma County", "Where I work, and Day 1 at your place"),   # T-75: the county page
         ("sample-blueprint.html", "A sample Blueprint", "See one for a made-up bakery"),
         ("start.html", "Start a Blueprint", "Two weeks, fixed price"),
         ("call.html", "Free 15-minute call", ""))),

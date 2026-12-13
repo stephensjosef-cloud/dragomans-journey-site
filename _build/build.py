@@ -198,7 +198,7 @@ def build_index():
     }
     page(
         "index.html",
-        "Dragoman's Journey · Josef Stephens",
+        "Dragoman's Journey · AI tools for Sonoma County small businesses",   # T-75 W1 (FOUND-1, Josef approved Dec 12, 2026)
         "Two routes, one guide: AI productions for Sonoma County small businesses and nonprofits, and proof of behavioral equivalence for COBOL migrations.",
         SITE,
         helmet, body, script, jsonld,
@@ -391,8 +391,8 @@ def build_local():
 
     page(
         "local.html",
-        "The Local Route · Dragoman's Journey",
-        "Reels, apps and workflows for Sonoma County small businesses, made from what you already have and checked by a person before anything reaches your customers.",
+        "Custom AI tools for Sonoma County businesses · Dragoman's Journey",   # T-75 W2 (FOUND-1, Josef approved Dec 12, 2026)
+        "Custom AI tools, reels and apps for Sonoma County small businesses, built from what you already have and checked by a person before anything reaches your customers.",
         SITE + "local.html",
         helmet, body, script,
     )
@@ -581,7 +581,7 @@ def lastmod(url):
 def build_extras(fork_helmet):
     (OUT / "CNAME").write_text("dragomansjourney.com", encoding="utf-8")
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: https://dragomansjourney.com/sitemap.xml\n", encoding="utf-8")
-    urls = [SITE, SITE + "local.html", SITE + "mainframe.html", SITE + "comp3.html", SITE + "start.html", SITE + "briefing.html", SITE + "work.html", SITE + "call.html", SITE + "shotlist.html", SITE + "captions.html", SITE + "receipt.html", SITE + "scaler.html", SITE + "checkup.html", SITE + "voicecheck.html", SITE + "ai-key.html", SITE + "sample-blueprint.html", SITE + "terms.html"]   # T-70: the Terms page   # T-67: the AI Key   # T-64: studio.html moved into work.html   # T-57: case-reels and sample-report moved (stubs, see tools/moved.py)   # T-47: the samples   # T-35: the voice checker, linked from day one
+    urls = [SITE, SITE + "local.html", SITE + "sonoma-county.html", SITE + "mainframe.html", SITE + "comp3.html", SITE + "start.html", SITE + "briefing.html", SITE + "work.html", SITE + "call.html", SITE + "shotlist.html", SITE + "captions.html", SITE + "receipt.html", SITE + "scaler.html", SITE + "checkup.html", SITE + "voicecheck.html", SITE + "ai-key.html", SITE + "sample-blueprint.html", SITE + "terms.html"]   # T-75: the Sonoma County page, after Local   # T-70: the Terms page   # T-67: the AI Key   # T-64: studio.html moved into work.html   # T-57: case-reels and sample-report moved (stubs, see tools/moved.py)   # T-47: the samples   # T-35: the voice checker, linked from day one
     # The Studio product pages (T-09), the same list tools/studio.py writes.
     sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
     import studio
