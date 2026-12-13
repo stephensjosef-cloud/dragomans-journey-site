@@ -236,8 +236,9 @@ function render(){
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-b]');if(b){st.batch=b.dataset.b;render()}});
 ['rec','serves','adults','kids'].forEach(function(id){document.getElementById(id).addEventListener('input',render)});
-document.getElementById('copy').addEventListener('click',function(){djCopy(lastRows.map(function(r){return '[ ] '+((r.amt?r.amt+' ':'')+r.name).trim()+(r.note&&/Buy|stick|weigh/.test(r.note)?' ('+r.note.replace(/\.$/,'')+')':'')}).join('\n'),'Shopping list')});
-document.getElementById('print').addEventListener('click',function(){window.print()});
+['rec','serves','adults','kids'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){window.djv&&djv('tool_start','scaler')})});
+document.getElementById('copy').addEventListener('click',function(){djCopy(lastRows.map(function(r){return '[ ] '+((r.amt?r.amt+' ':'')+r.name).trim()+(r.note&&/Buy|stick|weigh/.test(r.note)?' ('+r.note.replace(/\.$/,'')+')':'')}).join('\n'),'Shopping list');window.djv&&djv('tool_action','scaler','copy')});
+document.getElementById('print').addEventListener('click',function(){window.print();window.djv&&djv('tool_action','scaler','print')});
 render();
 })();
 """

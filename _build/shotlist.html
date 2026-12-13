@@ -371,6 +371,7 @@ document.addEventListener('click',function(e){
     }
     if(k==='goal')autoGoal=null;
     st[k]=k==='len'?+v:v;render();
+    window.djv&&djv('tool_start','shotlist');
     // T-50 H-53: the chips are rebuilt, so the pressed one gets keyboard focus back.
     if(had){var nb=document.querySelector('.chip[data-k="'+k+'"][data-v="'+v+'"]');if(nb)nb.focus()}
     return}
@@ -381,8 +382,9 @@ document.getElementById('copy').addEventListener('click',function(){
   txt+='\n\nTHE SHOOT (one lap)\n'+shoot(T,window._dj).map(function(g){return T.spots[g[0]]+':\n'+g[1].map(function(f){return f.film+'. '+f.c.text+' ('+nth(f.c.no)+' in the video)'}).join('\n')}).join('\n');
   txt+='\n\nFrom dragomansjourney.com/shotlist.html';
   djCopy(txt,'Shot list');
+  window.djv&&djv('tool_action','shotlist','copy');
 });
-document.getElementById('print').addEventListener('click',function(){window.print()});
+document.getElementById('print').addEventListener('click',function(){window.print();window.djv&&djv('tool_action','shotlist','print')});
 render();
 })();
 

@@ -36,7 +36,8 @@ studio.py, then on each Studio page only, the same code the passes run, in their
   plain.py    apply(): every plain-words edit, in order
   intent.py, voice2.py   nothing (no edit names a Studio page; checked on every run)
   final.py    the visit counter, if CF_BEACON_TOKEN is set, t46_page() (T-46: the header's
-              links, the skip link, the landmarks) and nobreak_checked()
+              links, the skip link, the landmarks), nobreak_checked() and visits_page() (T-73: the
+              visits ids and script, if VISITS_URL is set)
   theme.py    theme_page()
 It doesn't touch sitemap.xml: since T-46 each URL has a lastmod, which the next full build moves for a new line. A Studio page that
 appears or goes (a product's gate or join list changed) needs the full build, its
@@ -128,6 +129,8 @@ def build():
     token = final.CF_BEACON_TOKEN
     if token and not re.fullmatch(r"[A-Za-z0-9]+", token):
         raise SystemExit("board.py: CF_BEACON_TOKEN in final.py must be the token only")
+    if final.visits_problem():
+        raise SystemExit("board.py: " + final.visits_problem())
     out = {}
     with tempfile.TemporaryDirectory() as tmp:
         for f in pages:
@@ -145,6 +148,7 @@ def build():
             t, problem = final.nobreak_checked(f, t)
             if problem:
                 raise SystemExit("board.py: " + problem)
+            t = final.visits_page(f, t)               # T-73: the visits ids and script, when VISITS_URL is set
             # The page as the passes leave it in out/, then read back the way theme.py reads it.
             p = pathlib.Path(tmp) / f
             p.write_text(t, encoding="utf-8")

@@ -397,7 +397,8 @@ var CHECKUP_URL = 'https://dj-checkup.stephens-josef.workers.dev/';   // the dj-
   $('form').addEventListener('submit', function (e) {
     e.preventDefault();
     var v = $('site').value.trim(), go = $('go'), msg = $('msg');
-    if (!v) { msg.textContent = ERR.empty; $('site').focus(); return; }
+    if (!v) { msg.textContent = ERR.empty; $('site').focus(); window.djv && djv('tool_error', 'checkup', 'empty'); return; }
+    window.djv && djv('tool_start', 'checkup');
     go.disabled = true; go.textContent = 'Checking…'; msg.textContent = 'Checking ' + v + '. This can take a minute or two.';
     // T-50 H-38: the last report goes away, so it can't sit under this check's answer.
     $('rep1').hidden = true; $('stat').hidden = true; $('rep2').hidden = true;
@@ -417,6 +418,7 @@ var CHECKUP_URL = 'https://dj-checkup.stephens-josef.workers.dev/';   // the dj-
           // T-41 play pass: a name with no dot is a typo ("https://goldencrustbakery"), not a home network.
           if (why === 'private-name' && typedHost && typedHost.indexOf('.') < 0 && typedHost !== 'localhost') why = 'not-a-url';
           msg.textContent = ERR[why] || "Something went wrong on my side. Try again in a minute.";
+          window.djv && djv('tool_result', 'checkup', ERR[why] ? why : 'failed');
           return;
         }
         msg.textContent = '';
@@ -438,8 +440,9 @@ var CHECKUP_URL = 'https://dj-checkup.stephens-josef.workers.dev/';   // the dj-
         $('rep1').querySelector('.fixit').style.display = n ? '' : 'none';   // T-41: nothing to fix, no "Want me to fix it?"
         $('rep1-h').textContent = (n ? n + (n === 1 ? ' thing to fix on ' : ' things to fix on ') : 'Nothing broken on ') + place(r.finalUrl);
         $('rep1').scrollIntoView({behavior: 'smooth', block: 'start'});
+        window.djv && djv('tool_result', 'checkup', 'ok');
       })
-      .catch(function () { msg.textContent = "I couldn't reach the checker just now. Try again in a minute."; })
+      .catch(function () { msg.textContent = "I couldn't reach the checker just now. Try again in a minute."; window.djv && djv('tool_error', 'checkup', 'failed'); })
       .then(function () { clearTimeout(limit); go.disabled = false; go.textContent = 'Check it'; });
   });
 })();

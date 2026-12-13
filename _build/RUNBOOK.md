@@ -189,7 +189,8 @@ These are dashboard or account steps no helper can do from the repo. Each one's 
 
 | Job | What waits on Josef |
 | --- | --- |
-| T-12 | Paste the Cloudflare Web Analytics snippet so the visit counter can go on. |
+| T-12 | Retired by T-73, do not paste. (It was: paste the Cloudflare Web Analytics snippet so the visit counter can go on.) The build stops if `CF_BEACON_TOKEN` and `VISITS_URL` are both set. |
+| T-73 | Create the `dj_visits` D1 database, run `worker/visits.schema.sql` in its console, create the `dj-visits` Worker, paste `worker/visits.deployed.js`, bind the database as `DB`, deploy, then paste its workers.dev address to Claude in chat (exact steps in T-73's Receipt in `QUEUE.md`). Until then `VISITS_URL` stays empty and the site records nothing. |
 | T-10 | Paste `worker/intake.deployed.js` into the `dj-intake` Worker in Cloudflare (Workers & Pages, dj-intake, Edit code, paste, Deploy). Until then join boxes fall back to email. |
 | T-04 | Deploy the `dj-checkup` Worker changes the same way, if any are pending. |
 | T-15 | Switch hosting from GitHub Pages to Cloudflare. |
@@ -197,6 +198,8 @@ These are dashboard or account steps no helper can do from the repo. Each one's 
 | Any job | Say "push it" to put a finished branch on `main`. |
 
 **After any change to `worker/intake.js`:** make the same change in `worker/intake.deployed.js` (the one-line file Josef pastes) and run `node worker/test_intake.mjs`. A Worker change is not live until Josef pastes and deploys it.
+
+**After any change to `worker/visits.js`:** make the same change in `worker/visits.deployed.js` (the same code on one line, comments out) and run `node worker/test_visits.mjs`, which checks both give the same answers.
 
 ---
 

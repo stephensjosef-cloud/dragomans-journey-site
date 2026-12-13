@@ -614,7 +614,8 @@ document.querySelectorAll('form.jf').forEach(function(f){
     if(/^<[^<>]*>$/.test(e))e=e.slice(1,-1).trim();
     em.value=e;
     ok.textContent='';
-    if(!f.reportValidity()){if(e)ok.textContent=%s;return;}
+    var dj='join-'+f.getAttribute('data-list');
+    if(!f.reportValidity()){if(e)ok.textContent=%s;window.djv&&djv('form_send',dj,'refused');return;}
     var btn=f.querySelector('button');
     var label=btn.textContent;
     btn.disabled=true;
@@ -633,8 +634,9 @@ document.querySelectorAll('form.jf').forEach(function(f){
     }).then(function(res){
         btn.disabled=false;
         btn.textContent=label;
-        if(res.ok){f.classList.add('done');ok.textContent=%s;return;}
-        if(res.error==='email'){ok.textContent=%s;em.focus();return;}
+        if(res.ok){f.classList.add('done');ok.textContent=%s;window.djv&&djv('form_send',dj,'ok');return;}
+        if(res.error==='email'){ok.textContent=%s;em.focus();window.djv&&djv('form_send',dj,'refused');return;}
+        window.djv&&djv('form_send',dj,'email');
         var m=document.createElement('a');
         m.href=f.getAttribute('action');
         m.hidden=true;

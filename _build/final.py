@@ -40,6 +40,12 @@ from pathlib import Path
 # data-cf-beacon='{"token": "..."}'). Public by design: it sits in every page.
 CF_BEACON_TOKEN = ""
 
+# T-73 (TRACK-1, Dec 12, 2026): the address of the dj-visits Worker (_build/worker/visits.js), which stores what
+# visitors do in D1. Empty: nothing is added to any page. Set (an https address Josef pastes after deploying it):
+# every page but NO_VISITS gets data-t ids and the /visits.js script, and Local's data answer gets VISITS_LINE.
+# T-12's beacon is retired by Josef's choice (Dec 12, 2026): the build stops if both are set.
+VISITS_URL = ""
+
 # T-42: tools/board.py imports this file for nobreak_page() and the beacon; the run itself
 # (reading out/, the edits, writing) happens only as a script.
 OUT = Path(sys.argv[1]) if __name__ == '__main__' else None
@@ -69,6 +75,7 @@ BEACON = ('<script\n\ttype="module"\n\tsrc="https://static.cloudflareinsights.co
 NO_BEACON = ('comp3.html',)  # keeps pasted bytes in its own address on purpose
 DATA_Q = 'What do you do with our data?'
 COUNTER_LINE = 'This site counts page visits with Cloudflare Web Analytics, which uses no cookies.'
+VISITS_LINE = 'The site also counts what visitors do here, never what you type; the Terms page says how.'   # T-73 W2
 
 
 def plain(fragment):
@@ -251,8 +258,8 @@ def index_business():
     pages[page] = pages[page][:m.start(2)] + body + pages[page][m.end(2):]
 
 
-def counter_line():
-    """T-12 step 4: one sentence at the end of the local.html data answer."""
+def counter_line(line=COUNTER_LINE):
+    """T-12 step 4: one sentence at the end of the local.html data answer. T-73 adds VISITS_LINE the same way."""
     page = 'local.html'
     s = pages[page]
     i = one(page, r'aria-controls="faq-a-(\d+)"[^>]*><span>' + re.escape(DATA_Q) + '</span>', 'FAQ "%s"' % DATA_Q)
@@ -263,10 +270,10 @@ def counter_line():
     if len(m) != 1:
         problems.append('%s: found %d answers faq-a-%s, expected 1' % (page, len(m), i))
         return
-    if COUNTER_LINE in s:
-        problems.append('%s: already says "%s"' % (page, COUNTER_LINE))
+    if line in s:
+        problems.append('%s: already says "%s"' % (page, line))
         return
-    pages[page] = re.sub(pat, lambda m: m.group(1) + m.group(2).rstrip() + ' ' + COUNTER_LINE + m.group(3), s, flags=re.S)
+    pages[page] = re.sub(pat, lambda m: m.group(1) + m.group(2).rstrip() + ' ' + line + m.group(3), s, flags=re.S)
 
 
 def beacon(token):
@@ -285,9 +292,22 @@ def beacon(token):
             pages[name] = pages[name].replace('</body>', BEACON % token + '</body>')
 
 
+def visits_problem():
+    """T-73: why VISITS_URL can't be used, or None."""
+    if VISITS_URL and CF_BEACON_TOKEN:
+        return 'VISITS_URL and CF_BEACON_TOKEN are both set: T-12 is retired by T-73, empty CF_BEACON_TOKEN'
+    if VISITS_URL and not re.fullmatch(r'https://[A-Za-z0-9.-]+(?::[0-9]+)?(?:/[A-Za-z0-9._~/-]*)?', VISITS_URL):
+        return 'VISITS_URL must be an https address, like https://dj-visits.<name>.workers.dev/'
+    return None
+
+
 if __name__ == '__main__':
+    if visits_problem():
+        problems.append(visits_problem())
     if CF_BEACON_TOKEN:
         counter_line()
+    if VISITS_URL and not visits_problem():
+        counter_line(VISITS_LINE)
     add('local.html', local())
     add('mainframe.html', mainframe())
     index_business()
@@ -622,6 +642,90 @@ def t46_all():
             problems.append(str(e))
 
 
+# ---------------- visits (T-73, TRACK-1, Dec 12, 2026) ----------------
+# With VISITS_URL set, every page but NO_VISITS (the five forwarding stubs, tools/moved.py) gets the visits script
+# just before </body>, and every link and button in its HTML gets a data-t id, "<page>:<slug>", which the script sends
+# as a click's name. The slug comes from the element's id, else its link (the page name, "tel", "mail" or the outside
+# host), else its own visible words; [a-z0-9-] only, -2, -3 on repeats, and the whole id at most 64 characters (the
+# Worker's cap on a name). Nothing inside a script, style, textarea, template or comment is touched. board.py runs the
+# same function on the Work page, so the nightly rebuild keeps both.
+NO_VISITS = ('case-reels.html', 'sample-report.html', 'studio.html', 'studio-birdleague.html', 'studio-deepcuts.html')
+VISITS_TAG = '<script defer src="/visits.js" data-u="%s"></script>'
+VISITS_SRC = Path(__file__).resolve().parent / 'visits.src.js'
+VISITS_RAW = re.compile(r'<!--.*?-->|<(script|style|textarea|template|title|noscript)\b.*?</\1\s*>', re.S | re.I)
+VISITS_EL = re.compile(r"""<(a|button)\b((?:[^"'>]|"[^"]*"|'[^']*')*)>""", re.I)
+
+
+def vslug(s):
+    return re.sub(r'-+', '-', re.sub(r'[^a-z0-9]+', '-', s.lower())).strip('-')
+
+
+def vattr(attrs, name):
+    m = re.search(r"""(?:^|\s)%s\s*=\s*(?:"([^"]*)"|'([^']*)')""" % name, attrs, re.I)
+    return html.unescape(m.group(1) if m.group(1) is not None else m.group(2)) if m else None
+
+
+def vtarget(href):
+    """A link's part of its id: the page name, "tel", "mail", the outside host, or the id after # on this page."""
+    h = href.strip()
+    low = h.lower()
+    if low.startswith('tel:'):
+        return 'tel'
+    if low.startswith('mailto:'):
+        return 'mail'
+    if h.startswith('#'):
+        return h[1:]
+    m = re.match(r'(?:https?:)?//([^/?#:]+)', h, re.I)
+    if m:
+        host = m.group(1).lower()
+        if host not in ('dragomansjourney.com', 'www.dragomansjourney.com'):
+            return host[4:] if host.startswith('www.') else host
+        h = h[m.end():]
+    path = re.split(r'[?#]', h)[0].rstrip('/').split('/')[-1]
+    return re.sub(r'\.html$', '', path) or 'index'
+
+
+def visits_page(name, t):
+    if not VISITS_URL or name in NO_VISITS:
+        return t
+    problem = visits_problem()
+    if problem:
+        raise SystemExit('FINAL: ' + problem)
+    if 'data-t=' in t or 'src="/visits.js"' in t:
+        raise SystemExit('FINAL: %s already has visits ids or the visits script' % name)
+    if t.count('</body>') != 1:
+        raise SystemExit('FINAL: %s: expected one </body>' % name)
+    page = name[:-5]
+    raw = [m.span() for m in VISITS_RAW.finditer(t)]
+    used, out, pos = set(), [], 0
+    for m in VISITS_EL.finditer(t):
+        if any(a <= m.start() < b for a, b in raw):
+            continue
+        attrs = m.group(2)
+        base = vslug(vattr(attrs, 'id') or '')
+        if not base and vattr(attrs, 'href') is not None:
+            base = vslug(vtarget(vattr(attrs, 'href')))
+        if not base:
+            end = t.find('</%s' % m.group(1).lower(), m.end())
+            words = visible(t[m.end():end]) if end > 0 else ''
+            base = vslug(words) or vslug(vattr(attrs, 'aria-label') or '') or m.group(1).lower()
+        base = base[:48]
+        n, sid = 1, None
+        while sid is None or sid in used:
+            suffix = '' if n == 1 else '-%d' % n
+            sid = '%s:%s%s' % (page, base[:64 - len(page) - 1 - len(suffix)].rstrip('-'), suffix)
+            n += 1
+        used.add(sid)
+        close = m.end() - 1
+        if t[close - 1] == '/':
+            close -= 1
+        out.append(t[pos:close] + ' data-t="%s"' % sid)
+        pos = close
+    out.append(t[pos:])
+    t = ''.join(out)
+    return t.replace('</body>', VISITS_TAG % html.escape(VISITS_URL) + '</body>')
+
+
 # T-46 3n: /llms.txt, made only of words the site already has: the site name as its heading, then each
 # public page (the sitemap's list, in its order) as its <title>, its address and its meta description.
 def llms_txt():
@@ -643,6 +747,9 @@ if __name__ == '__main__':
             problems.append(problem)
     for name in HELD:
         pages[name] = held_wraps(name, pages[name])
+    if VISITS_URL and not problems:
+        for name in pages:
+            pages[name] = visits_page(name, pages[name])
     llms = llms_txt()
 
     # ---------------- write ----------------
@@ -655,6 +762,9 @@ if __name__ == '__main__':
         if pages[name] != before[name]:
             (OUT / name).write_text(pages[name], encoding='utf-8')
     (OUT / 'llms.txt').write_text(llms, encoding='utf-8')
+    # T-73: the visits script ships on every build (publish.sh ships every tracked root file); it runs only where
+    # a page loads it, which is only when VISITS_URL is set.
+    (OUT / 'visits.js').write_bytes(VISITS_SRC.read_bytes())
     # T-57: the four moved addresses (tools/moved.py), written last so no menu, sitemap or llms.txt line reaches them.
     import moved
     for old in moved.MOVED:
@@ -667,3 +777,7 @@ if __name__ == '__main__':
         print('final: visit counter on %d pages (not %s)' % (len(pages) - len(NO_BEACON), ', '.join(NO_BEACON)))
     else:
         print('final: no visit counter (CF_BEACON_TOKEN is empty)')
+    if VISITS_URL:
+        print('final: visits script and ids on %d pages (not the %d stubs)' % (len(pages), len(NO_VISITS)))
+    else:
+        print('final: no visits script (VISITS_URL is empty)')

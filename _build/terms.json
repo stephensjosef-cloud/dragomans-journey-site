@@ -3,7 +3,7 @@
  "title": "Terms",
  "description": "How paid work, the plans and the free tools work at Dragoman's Journey.",
  "h1": "Terms",
- "updated": "Updated December 11, 2026.",
+ "updated": "Updated December 12, 2026.",
  "who": "Dragoman's Journey is Josef Stephens, in Sonoma County, California.",
  "sections": [
   {"h": "Paid work", "p": [
@@ -21,6 +21,12 @@
   ]},
   {"h": "The free tools", "p": [
    "The free tools and the AI Key are here to help, as they are. Check anything important before you act on it. Scams change fast, and the AI Key shows the date each one was checked."
+  ]},
+  {"h": "Privacy", "p": [
+   "When you send a form, I get what you wrote by email and use it only to answer you. I don't sell it or share it. Cloudflare carries the form and my email provider holds the message.",
+   "To learn which pages and tools help people, the site records what visitors do here. The site records where you came from, pages opened, how far down you scroll, which buttons and links you press, and whether a tool or form was finished. It never records what you type into a tool or form and doesn't keep your IP address. It doesn't use cookies. Instead your browser keeps a random number for up to 13 months, so a return visit counts as the same visitor; clearing this site's data in your browser removes it. Visit records aren't joined to the forms you send. Cloudflare stores these records for me. No ad company or anyone else gets them, and no other company collects information about what you do here over time or on other sites. Visit records are deleted after 13 months.",
+   "If your browser sends Do Not Track or Global Privacy Control, the site records nothing about your visit.",
+   ["To see, fix or delete what you sent me, email ", ["hello@dragomansjourney.com", "mailto:hello@dragomansjourney.com"], ". When this section changes, its date changes too."]
   ]},
   {"h": "If we disagree", "p": [
    "Tell me first and we'll talk it through. If that doesn't settle it, we try mediation in Sonoma County before anything else, and California law applies. Small claims court stays open to both of us."

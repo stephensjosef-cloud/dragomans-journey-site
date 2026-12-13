@@ -174,9 +174,10 @@ a{color:#A93F17}a:hover{color:#16201C}
     var missing = [];
     if (!f.name) missing.push('your name');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) missing.push('an email I can reply to');
-    if (missing.length) { err.textContent = 'I still need ' + missing.join(' and ') + '.'; err.hidden = false; return; }
+    if (missing.length) { err.textContent = 'I still need ' + missing.join(' and ') + '.'; err.hidden = false; window.djv && djv('form_send', 'call', 'refused'); return; }
     err.hidden = true;
     function failed() {
+      window.djv && djv('form_send', 'call', 'failed');
       btn.disabled = false; btn.textContent = 'Request my call →';
       var lines = Object.keys(f).filter(function (k) { return f[k]; }).map(function (k) { return k + ': ' + f[k]; }).join('\n');
       err.innerHTML = 'That didn\'t go through, but your answers are still here. Try again, or <a href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Call request') + '&body=' + encodeURIComponent(lines) + '">send them by email</a> to ' + EMAIL + '.';
@@ -193,6 +194,7 @@ a{color:#A93F17}a:hover{color:#16201C}
     }).then(function (res) { return res.ok; })
       .then(function (ok) {
         if (ok) {
+          window.djv && djv('form_send', 'call', 'ok');
           // T-66 (G4): the done screen names the email the reply goes to, as text.
           document.getElementById('cl-to').textContent = f.email;
           document.getElementById('cl').hidden = true;
