@@ -21,12 +21,11 @@ remove takes one entry out of shipped.json (T-53, "pull it"): the one whose date
 build  rebuilds work.html and writes it into _build/ (what tools/studio.py writes)
        and the repo root, byte for byte what the full pipeline in _build/README.md
        would put there: the scoreboard, every card's latest line and the full log move
-       together. It touches no other file. Since T-64 (Dec 7, 2026, MERGE-1) Studio is
+       together. It touches no other file but Local's count line. Since T-64 (Dec 7, 2026, MERGE-1) Studio is
        part of the Work page; studio.html and the old studio-<id>.html addresses are
        stubs that forward to work.html (tools/moved.py), and build leaves them where
        they are.
-       Local's "things shipped since" line counts the same log, so it moves with the
-       next full build, not with this one.
+       T-78 (Dec 15, 2026): Local's "<n> things shipped since <Mon D>" line in the root local.html moves with every add, remove and build.
 
 How: the full build runs dump.js (Node) and build.py for every page, then the passes.
 A Studio page (work.html since T-64) doesn't need the first two: tools/studio.py writes it whole. So this runs
@@ -61,6 +60,10 @@ sys.path.insert(0, str(HERE))
 import studio                       # noqa: E402
 
 SHIPPED = HERE / "shipped.json"
+LOCAL = ROOT / "local.html"         # T-78: Local's count line moves with the build log
+# The line's shape, as voice2.py writes it from studio.log_count(): "46 things shipped since Oct 5, each with its date."
+# (studio.short_date() adds ", 2025" when the Monday it counts from is in another year.)
+COUNT_RE = re.compile(r"(\d+) things shipped since ([A-Z][a-z]{2} \d{1,2}(?:, \d{4})?), each with its date\.")
 
 
 def write_shipped(data):
@@ -100,8 +103,37 @@ def studio_files(folder):
 
 
 def kept_paths():
-    """Every file add, remove and build may write: shipped.json and each Studio page in _build/ and the root."""
-    return [SHIPPED] + [HERE / f for f in studio_files(HERE)] + [ROOT / f for f in studio_files(ROOT)]
+    """Every file add, remove and build may write: shipped.json, each Studio page in _build/ and the root,
+    and (T-78) the root local.html, its count line only."""
+    paths = [SHIPPED] + [HERE / f for f in studio_files(HERE)] + [ROOT / f for f in studio_files(ROOT)]
+    return paths + ([LOCAL] if LOCAL.exists() else [])
+
+
+def local_count_line():
+    """T-78: the root local.html's bytes as text (newlines kept as they are) and its one count line's match.
+    Zero matches or more than one stops the run."""
+    if not LOCAL.exists():
+        raise SystemExit("board.py: Local's count line not found")
+    with open(LOCAL, encoding="utf-8", newline="") as fh:
+        text = fh.read()
+    hits = list(COUNT_RE.finditer(text))
+    if len(hits) != 1:
+        raise SystemExit("board.py: Local's count line not found")
+    return text, hits[0]
+
+
+def refresh_local():
+    """T-78: put the build log's count and its date into Local's count line, the same studio.log_count() the
+    full build (voice2.py) and the Work page use. Only the number and the date change; when both already
+    match, the file isn't rewritten."""
+    text, m = local_count_line()
+    n, since = studio.log_count()
+    if (m.group(1), m.group(2)) == (str(n), since):
+        return
+    new = text[:m.start(1)] + str(n) + text[m.end(1):m.start(2)] + since + text[m.end(2):]
+    with open(LOCAL, "w", encoding="utf-8", newline="") as fh:
+        fh.write(new)
+    print(f"board.py: wrote local.html ({n} things shipped since {since})")
 
 
 @contextlib.contextmanager
@@ -113,7 +145,7 @@ def put_back_on_failure():
     except BaseException:
         for p, b in keep.items():
             p.write_bytes(b)
-        print("board.py: failed; shipped.json and the Studio pages are as they were", file=sys.stderr)
+        print("board.py: failed; shipped.json, the Studio pages and local.html are as they were", file=sys.stderr)
         raise
 
 
@@ -124,6 +156,7 @@ def build():
     if sorted(pages) != studio_files(HERE) or sorted(pages) != studio_files(ROOT):
         raise SystemExit("board.py: the Studio pages changed (now " + ", ".join(pages) + "); a new or closed "
                          "product page needs the full build, its sitemap line and share card (_build/README.md)")
+    local_count_line()                        # T-78: stop before writing anything if Local's count line isn't there once
     studio.main(str(HERE))                    # writes _build/work.html (T-64)
     token = final.CF_BEACON_TOKEN
     if token and not re.fullmatch(r"[A-Za-z0-9]+", token):
@@ -158,6 +191,7 @@ def build():
         with open(ROOT / f, "w", encoding="utf-8", newline="") as fh:   # as theme.py writes out-themed/
             fh.write(t)
         print("board.py: wrote", f)
+    refresh_local()                           # T-78
 
 
 def add(date, project, line):
@@ -214,7 +248,8 @@ def main(argv=None):
     elif args.cmd == "remove":
         remove(args.date, args.project, args.line)
     else:
-        build()
+        with put_back_on_failure():           # T-78: a failed build puts back every file it wrote, as add and remove do
+            build()
 
 
 if __name__ == "__main__":

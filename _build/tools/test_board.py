@@ -35,6 +35,12 @@
    tools/moved.py lists at the repo root byte for byte, and each still forwards (meta refresh
    0, canonical, noindex) to its new spot. T-64 (Dec 7, 2026): studio.html is the fifth stub, and the
    Studio page board.py writes is work.html.
+6. Local's count line (T-78, Dec 15, 2026), in a fresh scratch copy: L1 after build, L2 after add,
+   L3 after remove, Local's "<n> things shipped since <date>" equals the Work page's "<n> things
+   finished since <date>", and local.html differs from before by that one line only; L4 a build
+   with nothing to change leaves local.html unwritten; L5 a local.html with no count line, and
+   L6 one with two, make add and build exit non-zero with "Local's count line not found" and every
+   file put back.
 Prints one line per case and exits 1 if any differs from what T-42 states.
 """
 import html
@@ -301,6 +307,83 @@ def stub_cases(b):
          f"S1 board.py build leaves the moved stubs: {len(kept)} of {len(stubs)} byte for byte, {len(fwd)} forward  ->  exit {code}")
 
 
+LOCAL_RE = re.compile(r"(\d+) things shipped since ([A-Z][a-z]{2} \d{1,2}(?:, \d{4})?), each with its date\.")
+WORK_RE = re.compile(r"(\d+) things? finished since ([A-Z][a-z]{2} \d{1,2}(?:, \d{4})?)")
+
+
+def counts(b):
+    """(Local's count and date, Work's count and date), each as a reader sees it, or None if not found once."""
+    local = LOCAL_RE.findall(plain_text((b.parent / "local.html").read_text(encoding="utf-8")))
+    work = WORK_RE.findall(plain_text((b.parent / "work.html").read_text(encoding="utf-8")))
+    return (local[0] if len(local) == 1 else None), (work[0] if len(work) == 1 else None)
+
+
+def changed_lines(before, after):
+    """The lines of after that differ from before, when both have the same number of lines; None otherwise."""
+    a, c = before.split(b"\n"), after.split(b"\n")
+    if len(a) != len(c):
+        return None
+    return [y.decode("utf-8") for x, y in zip(a, c) if x != y]
+
+
+def local_snapshot(b):
+    snap = snapshot(b)
+    snap["local.html"] = (b.parent / "local.html").read_bytes()
+    return snap
+
+
+def local_cases():
+    with tempfile.TemporaryDirectory() as t:
+        b = scratch_repo(pathlib.Path(t) / "repo")
+        loc = b.parent / "local.html"
+        # L1: a stale count (made up here) is brought up to Work's by build.
+        src = loc.read_bytes()
+        m = LOCAL_RE.search(src.decode("utf-8"))
+        if not m:
+            line(False, "L1 the scratch copy's local.html has no count line")
+            return
+        stale = src.decode("utf-8").replace(m.group(0), "1 things shipped since Jan 1, each with its date.", 1).encode("utf-8")
+        loc.write_bytes(stale)
+        code, out = board(b, "build")
+        lc, wc = counts(b)
+        ch = changed_lines(stale, loc.read_bytes())
+        line(code == 0 and lc is not None and lc == wc and ch is not None and len(ch) == 1 and LOCAL_RE.search(ch[0]),
+             f"L1 after build: Local {lc}, Work {wc}, local.html lines changed {len(ch) if ch is not None else 'many'}  ->  exit {code}")
+        built = loc.read_bytes()
+        # L4: nothing to change, so local.html isn't rewritten.
+        mt = loc.stat().st_mtime_ns
+        code, out = board(b, "build")
+        line(code == 0 and loc.stat().st_mtime_ns == mt and loc.read_bytes() == built and "wrote local.html" not in out,
+             f"L4 a build with nothing to change leaves local.html unwritten  ->  exit {code}")
+        # L2 and L3: add a made-up line for today, then remove it.
+        sys.path.insert(0, str(b / "tools"))
+        import studio
+        three = ["--date", studio.la_today().isoformat(), "--project", "tools", "--line", "A scratch line to test the count."]
+        code, out = board(b, "add", *three)
+        lc2, wc2 = counts(b)
+        ch = changed_lines(built, loc.read_bytes())
+        up = lc2 is not None and lc is not None and int(lc2[0]) == int(lc[0]) + 1
+        line(code == 0 and lc2 is not None and lc2 == wc2 and up and ch is not None and len(ch) == 1 and LOCAL_RE.search(ch[0]),
+             f"L2 after add: Local {lc2}, Work {wc2} (was {lc}), local.html lines changed {len(ch) if ch is not None else 'many'}  ->  exit {code}")
+        code, out = board(b, "remove", *three)
+        lc3, wc3 = counts(b)
+        line(code == 0 and lc3 == wc3 == lc and loc.read_bytes() == built,
+             f"L3 after remove: Local {lc3}, Work {wc3}, local.html byte for byte as after L1  ->  exit {code}")
+        # L5 and L6: no count line, or two, stops add and build with every file put back.
+        text = built.decode("utf-8")
+        hit = LOCAL_RE.search(text).group(0)
+        for case, broken in (("L5 no count line", text.replace(hit, "Things get shipped, each with its date.", 1)),
+                             ("L6 two count lines", text.replace(hit, hit + " " + hit, 1))):
+            loc.write_bytes(broken.encode("utf-8"))
+            for cmd in (["add", *three], ["build"]):
+                was = local_snapshot(b)
+                code, out = board(b, *cmd)
+                d = differs(was, local_snapshot(b))
+                line(code != 0 and "board.py: Local's count line not found" in out and not d,
+                     f"{case}: board.py {cmd[0]} exits {code}, files changed {d or 'none'}")
+        loc.write_bytes(built)
+
+
 def take_down_cases():
     with tempfile.TemporaryDirectory() as t:
         b = scratch_repo(pathlib.Path(t) / "repo")
@@ -396,5 +479,6 @@ if __name__ == "__main__":
     rewording_cases()
     list_rule()
     take_down_cases()
+    local_cases()
     print(f"{'ALL AS STATED' if not bad else str(len(bad)) + ' DIFFER'}")
     sys.exit(1 if bad else 0)
