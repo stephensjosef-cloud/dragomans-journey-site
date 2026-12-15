@@ -297,7 +297,7 @@ def stub_cases(b):
     fwd = [f for f in kept if all(x in stubs[f].decode("utf-8") for x in (
         f'<meta http-equiv="refresh" content="0; url={moved.MOVED[f][0]}">', '<link rel="canonical" ',
         '<meta name="robots" content="noindex">'))]
-    line(code == 0 and len(kept) == len(stubs) == len(fwd) == 5,   # T-64: studio.html is the fifth
+    line(code == 0 and len(kept) == len(stubs) == len(fwd) == 6,   # T-64: studio.html is the fifth   # T-77: sonoma-county.html is the sixth
          f"S1 board.py build leaves the moved stubs: {len(kept)} of {len(stubs)} byte for byte, {len(fwd)} forward  ->  exit {code}")
 
 

@@ -799,7 +799,7 @@ t48('local.html', 'learned to work next to my granny and Leland, two hardcore Al
 # ---------------- T-77 (MERGE-2, Dec 14, 2026): the county page folds into Local, words approved by Josef Dec 14, 4:01 PM ----------------
 # M3: a small label above Local's h1, so a Sonoma County reader sees home in the first second. Styled like the kicker
 # on the chrome.py pages (mono, 13px, letter-spaced, the accent on this dark hero); the negative margin keeps it close
-# to the h1 inside the column's 28px gap, so the headline and the two buttons move down only about 30px at 390.
+# to the h1 inside the column's 28px gap, so the headline and the two buttons move down about 30px at 390.
 t48('local.html', '        <h1 class="rise2" style="margin: 0; font-family: \'Big Shoulders Display\'',
     '        <p class="kick rise2" style="margin: 0 0 -16px; font-family: \'JetBrains Mono\', monospace; font-size: 13px; '
     'letter-spacing: 0.1em; color: #F07A4E">Santa Rosa · Sonoma County</p>\n'

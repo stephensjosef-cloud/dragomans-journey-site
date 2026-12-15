@@ -1369,7 +1369,10 @@ def s_machine_facts():
         faq = next((n for n in LD['local'].get('@graph', []) if n.get('@type') == 'FAQPage'), {})
         check('local business facts', biz.get('name') == "Dragoman's Journey" and biz.get('url') == 'https://dragomansjourney.com/local.html'
               and biz.get('email') == 'hello@dragomansjourney.com' and biz.get('founder') == {'@type': 'Person', 'name': 'Josef Stephens'}
-              and biz.get('areaServed') == 'Sonoma County, California' and biz.get('telephone') == '+1-707-394-8719'   # T-39: the telephone
+              and biz.get('areaServed') == [{'@type': 'AdministrativeArea', 'name': 'Sonoma County, California'}] + [   # T-77: the county and its nine towns
+                  {'@type': 'City', 'name': t, 'containedInPlace': {'@type': 'AdministrativeArea', 'name': 'Sonoma County, California'}}
+                  for t in ('Santa Rosa', 'Petaluma', 'Rohnert Park', 'Cotati', 'Sebastopol', 'Windsor', 'Healdsburg', 'Sonoma', 'Cloverdale')]
+              and biz.get('telephone') == '+1-707-394-8719'   # T-39: the telephone
               and biz.get('address') == {'@type': 'PostalAddress', 'addressLocality': 'Santa Rosa', 'addressRegion': 'CA', 'addressCountry': 'US'}, str(biz)[:300])
         check('local email is on the page', 'hello@dragomansjourney.com' in src)
         index_ld = _json.loads(ld_blocks(urlopen(BASE + 'index.html').read().decode('utf-8'))[0])
@@ -2415,7 +2418,7 @@ def s_t_18():
 
     # S1: the phone header. T-59 (NAV-1, Dec 1, 2026): one menu on every page. The bar holds the wordmark, the page's
     # one action button and "Menu"; "Menu" opens the same full-screen panel everywhere, in the same order.
-    NAV_WANT = [['/local.html', 'The Local route'], ['/sonoma-county.html', 'Sonoma County'],   # T-75: the county page, second
+    NAV_WANT = [['/local.html', 'The Local route'],   # T-77: the Sonoma County item went (T-75 had it second)
                 ['/sample-blueprint.html', 'A sample Blueprint'], ['/start.html', 'Start a Blueprint'],
                 ['/call.html', 'Free 15-minute call'], ['/mainframe.html', 'The Mainframe route'], ['/comp3.html', 'COBOL Field Decoder'],
                 ['/briefing.html', 'Request a briefing'], ['/work.html', "Things I've built"],   # T-64: Studio folded into the Work page
