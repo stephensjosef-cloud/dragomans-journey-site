@@ -1,6 +1,6 @@
 # Runbook: running dragomansjourney.com without Claude
 
-This file is for any helper that is not Claude: GitHub Copilot, Gemini, another AI, or a person. It says how to build, test and publish the site, how the job queue works, how to run and fix the form Worker (section 9) and the nightly build log job (section 10), and what only Josef can do. How paid work is fulfilled is in Josef's private notes, not here (section 7). Nothing here replaces `_build/README.md` (the full build record) or `_build/trip/QUEUE.md` (the jobs and their house rules). When this file and those two disagree, those two win, and this file should be fixed.
+This file is for any helper that is not Claude: GitHub Copilot, Gemini, another AI, or a person. It says how to build, test and publish the site, how the job queue works, how to run and fix the form Worker (section 9) and the nightly build log job (section 10), how the site keeps its dates and counts fresh (section 11), and what only Josef can do. How paid work is fulfilled is in Josef's private notes, not here (section 7). Nothing here replaces `_build/README.md` (the full build record) or `_build/trip/QUEUE.md` (the jobs and their house rules). When this file and those two disagree, those two win, and this file should be fixed.
 
 Short version: **every change goes through the build pipeline on its own branch, gets tested, and reaches the live site only when Josef says "push it".**
 
@@ -22,6 +22,7 @@ Short version: **every change goes through the build pipeline on its own branch,
 | The nightly build log job | Not in this repo. A scheduled task in Josef's Claude account, "DJ build log nightly", 9:47 PM Los Angeles time. How it works and how to run it without Claude: section 10. |
 | Terms page words | `_build/terms.json`. |
 | AI Key page words | `_build/aikey.json`. |
+| Every date, count and time word on the pages, with its source and re-check date | `_build/freshness.json`, checked by `_build/tools/test_fresh.py`: section 11. |
 | Things outside the repo | Josef's Gmail (form emails, list sign-ups), the Cloudflare dashboard, Josef's private notes vault (fulfillment steps, voice pass and intent audit records, the private word list for the build log). |
 
 **The repository is public.** Write nothing personal into it: no client names, no people's names except Josef Stephens, no travel or schedule details. The nonprofit client is always "a Sonoma County children's nonprofit".
@@ -95,6 +96,7 @@ python3 tools/test_board.py        # build log guard (needs a full clone)
 python3 tools/test_holidays.py     # holiday notes in the build log
 node worker/test_intake.mjs        # the form Worker, both copies, no network
 node worker/test_checkup.mjs       # the Checkup Worker, no network
+python3 tools/test_fresh.py        # every date, count and time word is listed (after the copy to the root; section 11)
 ```
 
 The browser suite (several minutes), from the **repo root**, after a build so `_build/out/` exists:
@@ -303,7 +305,9 @@ Look at what the Worker answers. In the browser, open the site's form page, pres
 
 - **It is not in this repository and not a GitHub Action.** It is a scheduled task in Josef's Claude account named **DJ build log nightly**. It runs every night at **9:47 PM Los Angeles time** in a Claude cloud session. Josef manages it in Claude's list of scheduled tasks. Its full prompt is kept there and copied in Josef's private vault.
 - Each night it reads what shipped that day across Josef's products from Josef's **private vault** (his daily log, session logs, and the Deepcuts briefs and queue), drafts at most 3 plain one-sentence lines, filters them, adds the survivors to the Work page's build log, and pushes **straight to `main`** with the commit message `board: build log YYYY-MM-DD`. It is the one job allowed to skip the "push it" step.
-- It then writes a run log in the private vault and sends Josef a short notification with the lines that went live.
+- Since T-78 (Dec 15, 2026), `board.py` also refreshes Local's "<n> things shipped since <date>" line in the root `local.html` (that one line's number and date, nothing else), so the nightly commit may include `local.html`. If that line isn't on Local exactly once, `board.py` stops and puts every file back.
+- Every night, whether or not a line went in, it also runs `python3 tools/test_fresh.py --due` from `_build/` and puts its `DUE` lines in its notification. It does not act on them: re-checking is the monthly job's (section 11).
+- It then writes a run log in the private vault and sends Josef a short notification with the lines that went live and any `DUE` lines.
 - On a day with nothing that passes, it commits nothing. A missing night costs nothing: the log just has no line that day.
 
 ### 10b. What it needs
@@ -339,11 +343,12 @@ For each line (at most 3):
 
 Then:
 
-4. `git status --porcelain` must list only `_build/shipped.json`, `_build/work.html` and `work.html`. If anything else changed, put it back with `git checkout -- <path>` and stop. Move any `__pycache__` folder the tools made out of the repository.
-5. `git add _build/shipped.json _build/work.html work.html`
+4. `git status --porcelain` must list only `_build/shipped.json`, `_build/work.html`, `work.html` and, when Local's count moved, `local.html` (T-78). `git diff local.html` must show that one count line only. If anything else changed, put it back with `git checkout -- <path>` and stop. Move any `__pycache__` folder the tools made out of the repository.
+5. `git add _build/shipped.json _build/work.html work.html`, and `git add local.html` when step 4 listed it
 6. `git commit -m "board: build log YYYY-MM-DD"`
 7. `git push origin main`. Fast-forward only. If it is rejected, stop: someone else pushed. Never force.
 8. `git ls-remote origin refs/heads/main` must show your commit. GitHub Pages updates the Work page within a few minutes.
+9. `python3 tools/test_fresh.py --due` (from `_build/`). Put every `DUE` line in the notification. Do not act on them.
 
 Use the date in Los Angeles. A helper running this should be given the vault's daily log for that day as its only source of what shipped, and this section as its rules.
 
@@ -357,5 +362,35 @@ Use the date in Los Angeles. A helper running this should be given the vault's d
 | The push was rejected | `main` moved during the run. | Run 10d again from the first step. Never force-push. |
 | A line on the live site is wrong | Josef says "pull it" and gives the line. That is his OK to change `main` the same way the job does. | From `_build`: `python3 tools/board.py remove --date YYYY-MM-DD --project <id> --line '<exact line>'`, then steps 4 to 8 of 10d with the message `board: pull YYYY-MM-DD`. Add the line to the pulled list in the vault so the job never posts it again. |
 | `test_board.py` fails after a change to the tools | The filter or the renderer changed. | Fix the tool. Never loosen a guard rule to let a line through. |
+| `board.py: Local's count line not found` | Local's "<n> things shipped since <date>" line is gone or there twice (a job changed Local). | Nothing was written. Fix Local in a full build on a branch (section 3), then Josef says "push it". |
 
 **To pause the job** (for example while the site is being reworked): turn off "DJ build log nightly" in Claude's scheduled tasks. Nothing else depends on it.
+
+---
+
+## 11. Keeping the site fresh
+
+Josef, Dec 14, 2026, reading the live site on his phone: "The 44 things and December 8th, two things that got stale really fast. We need to find all the points that do this, and put in place things that will keep it all fresh." (T-78, FRESH-1.)
+
+**The rule.** A number that can be worked out is worked out every time the thing it counts changes. A claim that can't be worked out is listed with its source and a re-check date. Nothing new that can go stale reaches a page without being listed. A wrong fact is worse than an old one: a re-check that can't confirm a fact asks Josef; it never guesses a new one.
+
+**`_build/freshness.json`** lists every date, count, status and time word ("right now", "for now", "since", "latest", "in testing" and the like) on every public page. Each item has an `id`, its `page`, the line it covers (`text`, a stable part of the visible line, or `pattern`, a regular expression for a family of generated lines such as the build log's dated entries), its `kind`, its `source` and a one-line `why`. The four kinds:
+
+- **live**: worked out by code every time it changes. `how` names the code (Local's count: `studio.log_count()`, written by the full build and `board.py`). No dates.
+- **recheck**: a fact someone re-checks by hand. `checked` (YYYY-MM-DD), then `every_days` or `next_due`, and `how` (what to open, what to compare).
+- **event**: changes only when something happens (`event`), and `how` the site follows it (Bird League's launch switch, which `tools/test_launch.py` covers; the Terms' updated date, which `test_fresh.py` ties to a hash of `terms.json`).
+- **durable**: a dated fact about the past, a form option, a policy term or an example. `why` says which.
+
+**The check.** `python3 tools/test_fresh.py` (from `_build/`, standard library only) reads the built pages at the repo root, or a folder you give it, skipping the moved stubs. It fails on a stale-prone line no item covers (it names the page and the line), on an item whose line is gone ("listed but gone"), and on a Terms change without a new date. `python3 tools/test_fresh.py --due` prints one `DUE` line per recheck item that is due today in Los Angeles (`--today YYYY-MM-DD` for another day) and always exits 0.
+
+**To add an item** (a job that puts a new date, count or time word on a page): add it to `freshness.json` in the same job, with the kind that fits the rule above. Prefer `live`: if the number can be worked out, write the code that works it out.
+
+**To re-check an item by hand:**
+
+1. Run `python3 tools/test_fresh.py --due`.
+2. For each `DUE` line, open the sources the item's `source` and `how` name and compare them with the page.
+3. If the fact still holds, move the item's `checked` to today (or `next_due` to the next date the source publishes).
+4. If it changed, the new words need Josef's yes: write them in the job's report, and change the page's source file only in a job he approves.
+5. Rebuild (section 3), run `python3 tools/test_fresh.py`, fill the job's receipt, push the branch. Josef says "push it".
+
+**The monthly re-check.** A scheduled task in Josef's Claude account named **DJ freshness check monthly** runs on the 1st of each month. It runs the steps above on a new `trip/` branch and hands Josef that branch and its report. It never pushes to `main`.

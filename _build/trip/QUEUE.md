@@ -16,6 +16,7 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 6. **Nothing leaves the visitor's device** in any tool unless the visitor presses a button that says so.
 7. **Receipt.** When done, fill in the item's Receipt section in this file (commit, branch, test count, screenshots looked at, anything Josef must do by hand, in numbered exact steps), change its status to DONE, and commit that too.
 8. **Size.** This file stays under 120,000 bytes (`_build/tools/test_queue.py` checks). When a job's receipt would take it over, the job moves the oldest finished items that have no open gate, word for word, to the end of the newest `QUEUE-archive-N.md` (a new part past 150,000 bytes, with the same two-line header) and adds them to the Archive section. Never move an item with GATED in its heading.
+9. **Freshness (T-78).** A new date, count, status or time word goes on a page only with an item in `_build/freshness.json`; `_build/tools/test_fresh.py` stops the build otherwise.
 
 ## Archive
 
