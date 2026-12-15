@@ -23,7 +23,7 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - `QUEUE-archive-2.md`: T-22, T-23, T-24, T-25, T-26, T-27, T-29, T-30, T-31, T-32, T-33, T-34
 - `QUEUE-archive-3.md`: T-35, T-36, T-37, T-38, T-39, T-40, T-41, T-42, T-43, T-44, T-45, T-52, T-51
 - `QUEUE-archive-4.md`: T-50, T-49, T-48, T-47, T-46, T-53, T-54, T-55, T-56, T-57, T-58, T-59, T-60, T-61, T-62, T-63, T-64
-- `QUEUE-archive-5.md`: T-65, T-66
+- `QUEUE-archive-5.md`: T-65, T-66, T-67
 
 ---
 
@@ -539,35 +539,6 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - **Older asserts updated:** none. Searched `test_new.py` and the tools' tests for the changed strings ("work for banks", "The words", "according to the FBI", "akhabit", "ai-key", "Free call"): the action-button check (NAV_ACT, about line 2434) does not load ai-key.html, and NAV_WANT (line 2421) still holds, since the menu is unchanged.
 - **Differed from this plan:** (1) og.py cuts Home's description at the last comma under 110 characters, so the card's subhead read "...small businesses." before and after; it never ended "for banks." The redraw came out byte for byte the same as main's `index.png`, so no card changed. (2) og.py also redrew 7 other cards differently in this workspace (briefing, call, mainframe, sample-blueprint, start, voicecheck, work); untouched origin/main redraws the same 7 the same way here, so they were not taken. (3) Rebuilding from step 4 on a finished out/ stops in enhance.py, so out/ was moved aside and the build rerun from step 2. (4) `.aksec`'s gap is 18px, so the habit box takes `margin-top:-2px` to sit 16px under the last card, the cards' gap. (5) The habit heading takes `.aksec h2`'s size and line height (.9, from `.big`), not its typeface, which the plan did not name. (6) The FBI link has no class, like the Source links, so it keeps the sentence's line height (the Source lines' 44px tap height is a `.aksrc a` rule). (7) The scratch build writes the pinned day as lastmod for the changed pages; in the repo, build.py writes main's sitemap exactly once the pages are committed (commits made in Pacific time, Dec 8), so sitemap.xml is unchanged. (8) The chrome.py comment ends without a period. (9) Rule breaks: the first read-only commands (the clone, fetch and gate checks) were chained with `&&` or `;`; no git write was chained. (10) Untracked `_build/tools/__pycache__/` from the test runs was moved aside, outside the repo. (11) Rule 8: this receipt took QUEUE.md past 120,000 bytes, so T-62, the oldest finished item, moved word for word to the end of `QUEUE-archive-4.md` and its Archive line.
 - **Josef, by hand:** after Claude's grading, push trip/T-68 to main (it sits on main's d41edac).
-
----
-
-## T-67 · The AI Key page, its menu entry, and Home's plain-words fix · DONE (build)
-
-**Why:** Josef, Dec 8: "my site offers even more things to confuse them about AI, where I should be adding an 'oasis' of some kind ... an 'AI key' that simplifies any terms they may keep seeing about AI ... Also something that keeps an up to date eye on common AI scams so it can help some people."
-
-**Done when:** on branch trip/T-67 (pushed, main untouched): /ai-key.html exists with exactly the approved words, built from _build/aikey.json by _build/tools/aikey.py; the menu on every page has "AI Key" in its Free tools group; Home has the new hero sentence and the new link; the page is in the sitemap and has a share card; every check passed; the QUEUE.md receipt is filled in.
-
-**Receipt:** Dec 8, 2026 (Pacific). DONE (build), on branch `trip/T-67`, not on main. No Worker touched. No browser in this workspace, and no direct web access (the proxy refused curl to the agency sites).
-
-- **Branch and commits:** `trip/T-67` cut from origin/main `61319ec`. `9131082` queue item. `1b5545c` the words file and its page script. `0333746` the wiring (menu, sitemap, share card, page lists, README 4f). `361ef9a` Home. `ba0b398` the menu check in test_new.py. `c43b39d` built pages. `18764e7` sitemap dates. Then "T-67 receipt". main untouched.
-- **Where each change is:** the words in `_build/aikey.json`; the page from `_build/tools/aikey.py` (generated `_build/ai-key.html`); the menu item in `tools/chrome.py` NAV_GROUPS (first in Free tools) and NAV_ACTION; page lists in `enhance.py` (add_pages, em-dash list, MENU_PAGES, TOOL_PAGES), `final.py` DARK_PAGES; sitemap in `build.py`; share card in `tools/og.py` PAGES; Home's sentence in `voice2.py` (T67-1); Home's link in `final.py` t46_index (T67-2); README 4f.
-- **Build:** full build in an LF scratch clone, Work's day pinned to 2026-12-07 as T-65 and T-66 did. A build of origin/main the same way matched main's root but for Local's count (37 to 39 things shipped, from the log) and sitemap dates. og.py run; only `ai-key.png` taken (1200x630). Sitemap dates set as build.py writes them in the repo (each page's last commit, Dec 8).
-- **5a PASS:** the page's main text is exactly the approved words, in order, nothing else; 1 h1, 2 h2, 6 h3, 11 terms; every Source link as given.
-- **5b PASS:** Home's new sentence once, the old one nowhere, one link to /ai-key.html, right under the two route buttons.
-- **5c PASS:** all 17 pages with the menu have "AI Key" once, first in Free tools. The five stubs have no menu.
-- **5d PASS:** in the sitemap once, share card 1200x630, og:image and description right, one llms.txt line.
-- **5e (links):** this workspace can't reach outside sites (the proxy refused curl), so every address is left for Claude's link check. WebFetch saw stored copies with no status codes: each page named its warning; the IC3 report gives $893,346,472 for AI-related losses. FTC address used for the "AI business" source: `https://consumer.ftc.gov/node/86367` (the operation-ai-comply page's title could not be read). reportfraud.ftc.gov's stored copy showed a shutdown notice of unknown date.
-- **5f PASS:** every other page differs from the baseline build only by the menu item; Home only by T67-1 and T67-2; llms.txt and the sitemap only by the new line.
-- **5g PASS:** test_board ALL AS STATED (66 ok), test_holidays ALL AS STATED (43 ok), test_launch 23 ok. test_queue PASS.
-- **5h:** left for Claude's grading (no browser in this workspace). The look is not done.
-- **House rules:** no em dash, no new name, no phone number but 707-394-8719, no CR in any committed file.
-- **Older asserts updated:** `_build/test_new.py` NAV_WANT (line 2421) adds AI Key first in Free tools. The og-listing counts at about lines 3708, 3984, 4250, 4429 were already off on main and are left.
-- **Added, not visible:** `aria-labelledby` on each scam card and the two sections, pointing at their own visible headings. No new visible words.
-- **Differed from this plan:** (1) Home's link is written in final.py, where the route buttons are written, not voice2.py. (2) The page gets the header's Free call button, as Voice Checker does (NAV_ACTION). (3) FTC node address used, per the link rule's "Otherwise". (4) Links left for Claude's link check (no network). (5) Work's day pinned in scratch only. (6) Local's count reads 39 and sitemap dates moved, both from the build. (7) Some read-only commands ran chained with `&&`; no git write was chained. (8) Untracked `_build/tools/__pycache__/` left in place. (9) Rule 8: this receipt took QUEUE.md past 120,000 bytes, so T-61, the oldest finished item, moved word for word to the end of `QUEUE-archive-4.md` and its Archive line.
-- **Josef, by hand:** after Claude's grading, push trip/T-67 to main (it sits on main's 61319ec).
-
-T-67b (Dec 8, 2026): Josef, after grading: "The AI explanation is too condescending, go one layer deeper with the explanation" and "when did COBOL get narrowed down to just banks? That makes it even more confusing. The COBOL needs to be much more general". Three lines changed, his approved words exactly: the AI Key's "AI" meaning and "COBOL" meaning (`_build/aikey.json`), and Home's hero sentence, now "...for organizations moving off COBOL, the decades-old code still running much of banking, insurance and government." (`voice2.py` T67-1; its find string unchanged). Commit `518b5a5`, on `00cb556`, main untouched. Full build in a scratch clone of `00cb556` (Work's day pinned as before), no og.py. 3a PASS: both meanings exact, neither old meaning in any built page. 3b PASS: the new sentence once on Home, "a lot of them still run on" nowhere. 3c PASS: only ai-key.html and index.html differ at the root (and `_build/ai-key.html`); the sitemap and share cards are unchanged. 3d PASS: the visible-text diff is exactly the three lines. 3e PASS: no em dash. The look is left for Claude's grading (no browser here). Differed: the untracked `_build/tools/__pycache__/`, this job's own leftover, was moved aside to the session's temp folder so 0d's clean-tree gate could pass.
 
 ---
 
