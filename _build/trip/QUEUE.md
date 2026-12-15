@@ -338,13 +338,30 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-78 · The site keeps its own dates and counts fresh (FRESH-1) · READY
+## T-78 · The site keeps its own dates and counts fresh (FRESH-1) · DONE (build)
 
 **Why:** Josef, Dec 14, 2026, 10:09 PM: "The 44 things and December 8th, two things that got stale really fast. We need to find all the points that do this, and put in place things that will keep it all fresh." Ruled "Yes" 10:13 PM.
 
 **Done when:** Local's count moves with every build-log line; every date, count, status and time word on the site is listed in _build/freshness.json with its source and re-check date; tools/test_fresh.py stops a build on an unlisted one and prints what is due.
 
-**Receipt:** (empty)
+**Receipt:** Dec 15, 2026 (Pacific). DONE (build), on branch `trip/T-78`, cut from origin/main `d2daab1`, not on main. No Worker touched or called.
+
+- **Commits:** `417ca6f` T-67 moved word for word to the end of `QUEUE-archive-5.md` (house rule 8; adding T-78 would have passed 120,000 bytes). `0e77b6a` queue item and house rule 9. `5965e28` board.py refreshes Local's count line on every add, remove and build, inside the keep-and-restore guard; test_board cases L1 to L6. `a5e12df` the AI Key's checked line (W1, `_build/aikey.json`). `dc71869` `_build/freshness.json` (73 items), `tools/test_fresh.py`, README and RUNBOOK (section 11, nightly steps). `6822cee` rebuilt pages. Then "T-78 receipt".
+- **Build:** RUNBOOK 3a full build (the ten tool scripts, dump.js, build.py, enhance, plain, intent, voice2, final, theme); og.py, test_site.py, run_tests.py and full test_new.py not run. Baseline: the same build of origin/main `d2daab1` in a scratch clone outside the repo. A fresh rebuild after the commits matches every root file byte for byte.
+- **Local's count:** 44 on the live page before (stuck since Dec 8's build); 46 after, "46 things shipped since Oct 5", the same as Work's "46 things finished since Oct 5".
+- **5a PASS:** against the baseline build, only ai-key.html (W1) and sitemap.xml (work.html's date). Against origin/main's root files: ai-key.html (W1), local.html (the count line, 44 to 46), work.html (its build stamp and data-built date only).
+- **5b PASS:** "PASS test_fresh: 18 pages, 73 items (6 live, 16 recheck, 6 event, 45 durable), every stale-prone line listed". `--due` on Dec 15 prints nothing due; the first due items are aikey-checked and aikey-right-now on Jan 7, 2027.
+- **5c PASS:** in a scratch copy, `board.py add` moved Local and Work from 46 to 47 together, local.html changed in its count line only, test_fresh passed; `board.py remove` put every file back.
+- **5d PASS:** a scratch "right now" line on terms.html failed with `FAIL not listed: terms.html: time "right now" in: ...`; taking "So far I" out of mainframe.html failed with `FAIL listed but gone: mainframe-so-far`; changing terms.json's words without its date failed the terms check.
+- **5e PASS:** test_board ALL AS STATED (74 ok), test_queue PASS (under 120,000 bytes), test_launch ALL AS STATED (23 ok). test_holidays has one WRONG, "(f) real, All", the same on a clean origin/main `d2daab1`.
+- **5f PASS:** no U+2014, U+2013 or "!" in any added word; the only "!" is the studio.py stamp comment `<!--`. ai-key.html's visible text holds "Checked December 2026 against FTC and FBI warnings." once and no "December 8".
+- **The look:** no browser here, so no screenshots. Claude's browser pass: ai-key.html top at 390 and 320; local.html's count line at 390.
+- **Older asserts updated:** none (no test held "Last checked December 8" or "44 things").
+- **Intent rule:** visible words changed: W1 only, replacing "Last checked December 8, 2026, against FTC and FBI warnings."; Local's count number 44 to 46. Nothing else added or removed.
+- **Josef, by hand:**
+  1. On your iPhone, open https://dragomansjourney.com/local.html and check the build-log line shows the same number as https://dragomansjourney.com/work.html.
+  2. Open https://dragomansjourney.com/ai-key.html and read the checked line under the title.
+  3. Nothing else: the nightly job now keeps Local's count fresh and reports what is due; the monthly re-check runs on the 1st.
 
 ---
 
