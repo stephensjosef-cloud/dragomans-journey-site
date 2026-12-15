@@ -16,6 +16,9 @@ T-64 (Dec 7, 2026, MERGE-1): Studio folded into Work, so studio.html is a stub t
 two old product pages forward to the same ids there. A meta refresh drops the part after "#", so studio.html's stub
 also carries it over with one line of script (studio.html#deepcuts lands on work.html#deepcuts); without script, the
 refresh still lands on the page.
+
+T-77 (Dec 14, 2026, MERGE-2): the Sonoma County page folded back into Local, so sonoma-county.html is a stub that
+forwards to local.html.
 """
 import html
 
@@ -29,6 +32,7 @@ MOVED = {
     "studio-deepcuts.html": ("work.html#deepcuts", "The work"),
     "studio.html": ("work.html", "The work"),
     "sample-report.html": ("sample-blueprint.html#report", "The sample Blueprint"),
+    "sonoma-county.html": ("local.html", "The Local route"),   # T-77
 }
 
 # Old addresses whose links came with an id after "#" (studio.html#birdleague and the like): the stub keeps it.

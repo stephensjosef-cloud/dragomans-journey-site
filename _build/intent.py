@@ -82,8 +82,8 @@ def drop_faq(page, drop_questions, ref):
     """Remove FAQ items by question and renumber the rest (the script pairs button i with faq-a-i)."""
     s = pages[page]
     items = list(re.finditer(r'<div[^>]*><button type="button" aria-expanded="(?:true|false)" aria-controls="faq-a-\d+" data-faq="\d+".*?</p></div>', s, re.S))
-    if len(items) != 8:
-        problems.append('%s %s: %d FAQ items, expected 8' % (ref, page, len(items)))
+    if len(items) != 9:   # T-77 (MERGE-2): the canvas list has 9 now, with "Who builds custom AI tools in Sonoma County?" first
+        problems.append('%s %s: %d FAQ items, expected 9' % (ref, page, len(items)))
         return
     kept, dropped = [], 0
     for m in items:

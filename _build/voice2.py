@@ -375,6 +375,10 @@ t48('local.html', '<li>One person on your side can say yes.</li>',
     '<li>Someone on your side can say yes within two weeks.</li>', ref='R2-7')
 t48('local.html', '<li>Small businesses and nonprofits in Sonoma County and the North Bay. Remote works too.</li>',
     '<li>Small businesses in Sonoma County and the North Bay. Remote works too.</li>', ref='R2-8')
+# T-77 M4 (MERGE-2, Dec 14, 2026): the county page's towns fold into the fit list. Words approved by Josef Dec 14, 4:01 PM.
+t48('local.html', '<li>Small businesses in Sonoma County and the North Bay. Remote works too.</li>',
+    '<li>Small businesses in Sonoma County: Santa Rosa, Petaluma, Rohnert Park, Cotati, Sebastopol, Windsor, Healdsburg, '
+    'Sonoma and Cloverdale. The rest of the North Bay, and remote, work too.</li>', ref='T77-M4')
 # R2-9 (D5): the monthly report step. The sentence keeps its period; P1-b's sample link stays after the paragraph.
 t48('local.html', 'One page you can read in a minute and send to your board. It shows',
     'One page you can read in a minute. It shows', ref='R2-9')
@@ -788,10 +792,18 @@ t48('local.html', 'learned to work next to my granny and Leland, two hardcore Al
 
 
 # ---------------- T-75 (FOUND-1, Dec 12, 2026): Local's Day 1 line links the Sonoma County page ----------------
-# W5: no new words. After R2-12, which writes this line. The link takes the light section's accent text color.
-t48('local.html', 'I come to you, anywhere in Sonoma County, or we meet on a video call',
-    'I come to you, <a href="/sonoma-county.html" style="color: #A93F17">anywhere in Sonoma County</a>, or we meet on a video call',
-    ref='T75-W5')
+# T-77: the Day 1 link went with the county page
+# (it was T75-W5: 'anywhere in Sonoma County' linked /sonoma-county.html; the words stay, with no link).
+
+
+# ---------------- T-77 (MERGE-2, Dec 14, 2026): the county page folds into Local, words approved by Josef Dec 14, 4:01 PM ----------------
+# M3: a small label above Local's h1, so a Sonoma County reader sees home in the first second. Styled like the kicker
+# on the chrome.py pages (mono, 13px, letter-spaced, the accent on this dark hero); the negative margin keeps it close
+# to the h1 inside the column's 28px gap, so the headline and the two buttons move down only about 30px at 390.
+t48('local.html', '        <h1 class="rise2" style="margin: 0; font-family: \'Big Shoulders Display\'',
+    '        <p class="kick rise2" style="margin: 0 0 -16px; font-family: \'JetBrains Mono\', monospace; font-size: 13px; '
+    'letter-spacing: 0.1em; color: #F07A4E">Santa Rosa · Sonoma County</p>\n'
+    '        <h1 class="rise2" style="margin: 0; font-family: \'Big Shoulders Display\'', ref='T77-M3')
 
 # ---------------- write ----------------
 if problems:
