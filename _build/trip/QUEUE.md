@@ -337,6 +337,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-78 · The site keeps its own dates and counts fresh (FRESH-1) · READY
+
+**Why:** Josef, Dec 14, 2026, 10:09 PM: "The 44 things and December 8th, two things that got stale really fast. We need to find all the points that do this, and put in place things that will keep it all fresh." Ruled "Yes" 10:13 PM.
+
+**Done when:** Local's count moves with every build-log line; every date, count, status and time word on the site is listed in _build/freshness.json with its source and re-check date; tools/test_fresh.py stops a build on an unlisted one and prints what is due.
+
+**Receipt:** (empty)
+
+---
+
 ## T-77 · The Sonoma County page folds back into Local, and the sample Blueprint speaks to the reader (MERGE-2) · DONE (build)
 
 **Why:** Josef, Dec 14, 2026, 3:56 PM: "adding the Sonoma county page deconsolidated it, and now it's spread out again", and the sample Blueprint "starts referring to "she" very definitively like it's a real person". Ruled 3:58 PM, words approved 4:01 PM.
