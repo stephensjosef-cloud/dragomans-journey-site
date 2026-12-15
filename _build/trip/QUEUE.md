@@ -337,6 +337,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-77 · The Sonoma County page folds back into Local, and the sample Blueprint speaks to the reader (MERGE-2) · READY
+
+**Why:** Josef, Dec 14, 2026, 3:56 PM: "adding the Sonoma county page deconsolidated it, and now it's spread out again", and the sample Blueprint "starts referring to "she" very definitively like it's a real person". Ruled 3:58 PM, words approved 4:01 PM.
+
+**Done when:** one Local page in the menu with the county page's place, towns and question folded in; /sonoma-county.html forwards to Local; the sample Blueprint reads to "you" with SAMPLE on every card.
+
+**Receipt:** (empty)
+
+---
+
 ## T-76 · Sharper words on the Sonoma County page, and a new menu line for it (SHARP-1) · DONE (build)
 
 **Why:** Josef, Dec 13, 2026: "Day 1 at your place sounds really weird, on the menu. I think the writing on that page needs to be sharper, better." Nine lines approved 2:09 PM.
