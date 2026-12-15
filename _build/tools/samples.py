@@ -15,6 +15,8 @@ sample-report.html, with the same bakery and the same closing block word for wor
 Its sections moved here under "Its first monthly report"; its h1, intro, the two
 links between the pages and its copy of the closing block went. The old address
 forwards here (tools/moved.py); the old page is in _build/retired/.
+
+T-77 (MERGE-2, Dec 14, 2026): written to the reader ("Say you run a bakery"), SAMPLE on every card label; Josef ruled it Dec 14.
 """
 import html
 import pathlib
@@ -53,41 +55,40 @@ CTA = dict(cta_h="Want a plan like this of your own?",
            cta_href="start.html", cta_btn="Start a Blueprint →")
 
 BLUEPRINT = "".join([
-    panel("DAY 1", "What I saw", p(
-        "The owner takes wholesale orders from 11 cafes. They come in by text, email and voicemail.",
-        "Every Sunday night she types them all into a spreadsheet, then copies the totals onto a bake sheet for the morning crew. It takes her about four hours.",
+    panel("SAMPLE · DAY 1", "What I'd see", p(
+        "You take wholesale orders from 11 cafes. They come in by text, email and voicemail.",
+        "Every Sunday night you type them all into a spreadsheet, then copy the totals onto a bake sheet for the morning crew. That's about four hours.",
         "Last month two orders slipped through, and one cafe opened without its croissants.")),
-    panel("DAY 7", "The sample", p(
-        "I built a working sample from four weeks of her real orders. It reads each order, adds it to the week and writes the bake sheet.",
-        "She checked it against her own sheets, and they matched except for one order that came in as a photo of a handwritten note. The sample set that one aside for her to read.")),
-    panel("DAY 14", "The plan",
+    panel("SAMPLE · DAY 7", "The sample", p(
+        "I build a working sample from four weeks of your real orders. It reads each order, adds it to the week and writes the bake sheet.",
+        "You check it against your own sheets. Any order it can't read, like a photo of a handwritten note, it sets aside for you.")),
+    panel("SAMPLE · DAY 14", "The plan",
         "<h3>What I'll build</h3>" + p(
             "One place for every order. By 6 PM each Sunday, the week's order list and Monday's bake sheet are ready.",
-            "Anything it can't read goes to her first. Invoices are drafted for her, and none go out until she says yes.")
+            "Anything it can't read comes to you first. Invoices are drafted for you, and none go out until you say yes.")
         + "<h3>What stays the same</h3>" + p("The cafes order the way they always have, by text, email or voicemail.")
         + "<h3>The price</h3>" + rows([("The Build, fixed", "$3,600"), ("Less the Blueprint", "−$1,500"),
                                        ("Left to pay for the build", "$2,100"), ("Optional: AI Consultant, with the monthly report", "$750 a month")])   # T-70 W5 (PLANS-1, Dec 11, 2026)
-        + "<h3>Launch date</h3>" + p("The second Monday after she says go.")
-        + "<h3>What it should save</h3>" + p("Most of her four hours on Sunday nights. The monthly report will show the real number.")
-        + "<h3>If the answer had been no</h3>" + p("With five cafes or fewer, I'd have told her a free shared order form would do the job.")),
+        + "<h3>Launch date</h3>" + p("The second Monday after you say go.")
+        + "<h3>What it should save</h3>" + p("Most of your four hours on Sunday nights. The monthly report will show the real number.")
+        + "<h3>If the answer is no</h3>" + p("With five cafes or fewer, I'd tell you a free shared order form would do the job.")),
 ])
 
 # T-57 P3: the report is the page's last section, one panel under its own h2, its five parts as h3s.
-REPORT = '<section class="panel" id="report"><p class="day">THE ORDER TOOL · FIRST MONTH</p><h2>Its first monthly report</h2>' + "".join([
-    p("One page on the 1st of every month, from the tool's first month."),
+REPORT = '<section class="panel" id="report"><p class="day">SAMPLE · EXAMPLE NUMBERS</p><h2>What your first monthly report would look like</h2>' + "".join([
+    p("One page on the 1st of every month. Here's how the first one could read."),
     "<h3>What it did</h3>", rows([
         ("Orders read", "212"), ("Sundays the bake sheet was ready by 6 PM", "4 of 4"),
         ("Invoices drafted", "44"),   # T-51 WORDS-1b: "Invoices sent without her yes" off the scorecard
         ("Missed orders (2 the month before)", "1"),
         ("Brought in: orders that used to slip through", "2, about $310"),   # T-66 (H2-19): 2, as Day 1 says
     ]),
-    "<h3>Held for her</h3>", p(
+    "<h3>Held for you</h3>", p(
         "9 orders. Six were photos of handwritten notes, two asked for an item that isn't on the list yet, and one cafe wanted to change its standing order.",
-        "Most took her a minute or two."),
+        "Most took you a minute or two."),
     "<h3>What it saved</h3>", p("Sunday nights went from about four hours of typing to about 25 minutes of checking."),
     "<h3>What broke, and how I fixed it</h3>", p(
-        "On the 9th, one cafe started ordering from a new email address, and its order went missing for a day.",
-        "The cafe called, she filled it that afternoon, and I added the new address the same day."),
+        "If something breaks, it's written here with what I did about it. Say a cafe starts ordering from a new email address: I add the address the same day."),
     "<h3>Next month</h3>", p("Two new cafes start on the 1st. They're set up already."),
 ]) + "</section>"
 
@@ -97,7 +98,7 @@ PAGES = {
         description="A sample of the plan you get on Day 14 of a Blueprint, for a made-up bakery.",
         kicker="Sample · a made-up bakery",
         h1="A sample Blueprint",
-        lede="This is what you'd hold on Day 14. The bakery is made up, and so are its numbers. The days and the steps are the real ones.",
+        lede="Say you run a bakery. Here's the Blueprint you'd hold on Day 14. The bakery and its numbers are made up. The days and the steps are the real ones.",
         body=BLUEPRINT + REPORT),
 }
 
