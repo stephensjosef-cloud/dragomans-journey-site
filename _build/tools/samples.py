@@ -3,7 +3,7 @@
 
     cd _build/tools && python3 samples.py ..
 
-Writes _build/sample-blueprint.html with the shared header and footer from chrome.py.
+Writes _build/sample-blueprint*.html (six pages since T-79) with the shared header and footer from chrome.py.
 One made-up bakery carried through the real Blueprint (Day 1, Day 7, Day 14) and, as
 its last section (id "report"), its first monthly report. The page says it is a
 sample and that the bakery and its numbers are made up. Linked from Local's "How it
@@ -17,6 +17,12 @@ links between the pages and its copy of the closing block went. The old address
 forwards here (tools/moved.py); the old page is in _build/retired/.
 
 T-77 (MERGE-2, Dec 14, 2026): written to the reader ("Say you run a bakery"), SAMPLE on every card label; Josef ruled it Dec 14.
+
+T-79 (SAMPLES-1, Dec 15, 2026): six samples, one per target business (bakery, plumbing, insurance agency,
+bookkeeping and tax, winery, vacation rentals), each built on that business's best idea from Josef's MOAT-1
+research, in his approved words. The bakery keeps the address; the other five are sample-blueprint-<type>.html.
+Each page has the same picker under the lede ("Pick a business like yours"), plain links between the six and
+one to start.html. The rows of "What it did" and "The price" keep the number on the label's line at every width.
 """
 import html
 import pathlib
@@ -31,9 +37,14 @@ CSS = """.smp{display:grid;gap:20px}
 .smp p:last-child{margin-bottom:0}
 .day{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;color:#A93F17;margin:0 0 6px}
 .rows{list-style:none;margin:6px 0 0;padding:0;max-width:640px}
-.rows li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:10px 0;border-top:1px solid #CFC6B2}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) fit-content(68%);align-items:baseline;column-gap:16px;padding:10px 0;border-top:1px solid #CFC6B2}
 .rows li:last-child{border-bottom:1px solid #CFC6B2}
-.rows b{font-family:'JetBrains Mono',monospace;font-weight:700;white-space:nowrap}
+.rows b{font-family:'JetBrains Mono',monospace;font-weight:700;text-align:right}
+.pick h2{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:400;letter-spacing:.08em;text-transform:none;line-height:1.4;color:#A93F17;margin:0 0 10px}
+.pick ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pick a{display:inline-flex;align-items:center;min-height:48px;min-width:48px;padding:8px 16px;border:1.5px solid #B9B09C;border-radius:2px;background:#FBF8F1;color:#16201C;font-size:16px;font-weight:600;line-height:1.25;text-decoration:none}
+.pick a:hover{border-color:#16201C;color:#A93F17}
+.pick a[aria-current="page"]{background:#16201C;border-color:#16201C;color:#F2EDE1;box-shadow:inset 0 -4px 0 #E8592B}
 .next{font-weight:700}
 """
 
@@ -54,53 +65,219 @@ CTA = dict(cta_h="Want a plan like this of your own?",
            cta_p="Two weeks, $1,500. Half after the Day 7 sample, and it comes off the price if you go ahead.",
            cta_href="start.html", cta_btn="Start a Blueprint →")
 
-BLUEPRINT = "".join([
-    panel("SAMPLE · DAY 1", "What I'd see", p(
-        "You take wholesale orders from 11 cafes. They come in by text, email and voicemail.",
-        "Every Sunday night you type them all into a spreadsheet, then copy the totals onto a bake sheet for the morning crew. That's about four hours.",
-        "Last month two orders slipped through, and one cafe opened without its croissants.")),
-    panel("SAMPLE · DAY 7", "The sample", p(
-        "I build a working sample from four weeks of your real orders. It reads each order, adds it to the week and writes the bake sheet.",
-        "You check it against your own sheets. Any order it can't read, like a photo of a handwritten note, it sets aside for you.")),
-    panel("SAMPLE · DAY 14", "The plan",
-        "<h3>What I'll build</h3>" + p(
-            "One place for every order. By 6 PM each Sunday, the week's order list and Monday's bake sheet are ready.",
-            "Anything it can't read comes to you first. Invoices are drafted for you, and none go out until you say yes.")
-        + "<h3>What stays the same</h3>" + p("The cafes order the way they always have, by text, email or voicemail.")
-        + "<h3>The price</h3>" + rows([("The Build, fixed", "$3,600"), ("Less the Blueprint", "−$1,500"),
-                                       ("Left to pay for the build", "$2,100"), ("Optional: AI Consultant, with the monthly report", "$750 a month")])   # T-70 W5 (PLANS-1, Dec 11, 2026)
-        + "<h3>Launch date</h3>" + p("The second Monday after you say go.")
-        + "<h3>What it should save</h3>" + p("Most of your four hours on Sunday nights. The monthly report will show the real number.")
-        + "<h3>If the answer is no</h3>" + p("With five cafes or fewer, I'd tell you a free shared order form would do the job.")),
-])
+PRICE = [("The Build, fixed", "$5,000"), ("Less the Blueprint", "−$1,500"),
+         ("Left to pay for the build", "$3,500"), ("Optional: AI Consultant, with the monthly report", "$750 a month")]   # T-70 W5 (PLANS-1, Dec 11, 2026)
+
+# T-79 (SAMPLES-1, Dec 15, 2026): the picker, the same on all six pages, under the lede and above the first card.
+# Plain links between the pages, the current one marked aria-current="page"; the last asks for theirs.
+PICK = (("sample-blueprint.html", "Bakery"), ("sample-blueprint-plumbing.html", "Plumbing"),
+        ("sample-blueprint-insurance.html", "Insurance agency"), ("sample-blueprint-bookkeeping.html", "Bookkeeping and tax"),
+        ("sample-blueprint-winery.html", "Winery"), ("sample-blueprint-rentals.html", "Vacation rentals"),
+        ("start.html", "Something else? Tell me yours →"))
+
+def picker(slug):
+    lis = "".join(f'<li><a href="{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == slug else ""}>{esc(w)}</a></li>'
+                  for h, w in PICK)
+    return ('<nav class="pick" aria-labelledby="pick-h"><h2 id="pick-h">Pick a business like yours</h2>'
+            f'<ul>{lis}</ul></nav>')
+
+def blueprint(day1, day7, build, same, price, launch, save, no):
+    return "".join([
+        panel("SAMPLE · DAY 1", "What I'd see", p(*day1)),
+        panel("SAMPLE · DAY 7", "The sample", p(*day7)),
+        panel("SAMPLE · DAY 14", "The plan",
+            "<h3>What I'll build</h3>" + p(*build)
+            + "<h3>What stays the same</h3>" + p(same)
+            + "<h3>The price</h3>" + rows(price)
+            + "<h3>Launch date</h3>" + p(launch)
+            + "<h3>What it should save</h3>" + p(save)
+            + "<h3>If the answer is no</h3>" + p(no)),
+    ])
 
 # T-57 P3: the report is the page's last section, one panel under its own h2, its five parts as h3s.
-REPORT = '<section class="panel" id="report"><p class="day">SAMPLE · EXAMPLE NUMBERS</p><h2>What your first monthly report would look like</h2>' + "".join([
-    p("One page on the 1st of every month. Here's how the first one could read."),
-    "<h3>What it did</h3>", rows([
-        ("Orders read", "212"), ("Sundays the bake sheet was ready by 6 PM", "4 of 4"),
-        ("Invoices drafted", "44"),   # T-51 WORDS-1b: "Invoices sent without her yes" off the scorecard
-        ("Missed orders (2 the month before)", "1"),
-        ("Brought in: orders that used to slip through", "2, about $310"),   # T-66 (H2-19): 2, as Day 1 says
-    ]),
-    "<h3>Held for you</h3>", p(
-        "9 orders. Six were photos of handwritten notes, two asked for an item that isn't on the list yet, and one cafe wanted to change its standing order.",
-        "Most took you a minute or two."),
-    "<h3>What it saved</h3>", p("Sunday nights went from about four hours of typing to about 25 minutes of checking."),
-    "<h3>What broke, and how I fixed it</h3>", p(
-        "If something breaks, it's written here with what I did about it. Say a cafe starts ordering from a new email address: I add the address the same day."),
-    "<h3>Next month</h3>", p("Two new cafes start on the 1st. They're set up already."),
-]) + "</section>"
+def report(did, held, saved, broke, nxt):
+    return '<section class="panel" id="report"><p class="day">SAMPLE · EXAMPLE NUMBERS</p><h2>What your first monthly report would look like</h2>' + "".join([
+        p("One page on the 1st of every month. Here's how the first one could read."),
+        "<h3>What it did</h3>", rows(did),
+        "<h3>Held for you</h3>", p(*held),
+        "<h3>What it saved</h3>", p(saved),
+        "<h3>What broke, and how I fixed it</h3>", p(broke),
+        "<h3>Next month</h3>", p(nxt),
+    ]) + "</section>"
 
-PAGES = {
-    "sample-blueprint.html": dict(
-        title="Sample Blueprint",
-        description="A sample of the plan you get on Day 14 of a Blueprint, for a made-up bakery.",
-        kicker="Sample · a made-up bakery",
-        h1="A sample Blueprint",
-        lede="Say you run a bakery. Here's the Blueprint you'd hold on Day 14. The bakery and its numbers are made up. The days and the steps are the real ones.",
-        body=BLUEPRINT + REPORT),
+LAUNCH = "The second Monday after you say go."
+BROKE = "If something breaks, it's written here with what I did about it. "
+
+# The words are Josef's, approved Dec 15, 2026, 3:56 PM (vault: samples-words-v2-2026-12-15.md), each sample
+# built on its business's best idea from his MOAT-1 research. The businesses and their numbers are made up.
+SAMPLES = {
+    # 1. Bakery: wholesale delivery, credit and payment check (the live address, rewritten)
+    "sample-blueprint.html": (
+        dict(title="Sample Blueprint",
+             description="A sample of the plan you get on Day 14 of a Blueprint, for a made-up bakery.",
+             kicker="Sample · a made-up bakery",
+             h1="A sample Blueprint",
+             lede="Say you run a bakery. Here's the Blueprint you'd hold on Day 14. The bakery and its numbers are made up. The days and the steps are the real ones."),
+        blueprint(
+            ("You deliver to 11 cafes six days a week, and you bill them every week.",
+             "Prices went up in the fall, credits for unsold bread get agreed by text, and some cafes pay short. Nobody matches it all.",
+             "Last month two cafes were still billed at the old price, and one credit was given twice."),
+            ("I match four weeks of your real deliveries, invoices, credits and payments, and start a replay of your last six months.",
+             "You see every mismatch beside the record that shows it, and you decide which ones are real."),
+            ("Every week, each delivery is matched to its invoice, the agreed price, any credit and the payment. You get a short list of what doesn't match.",
+             "It never changes an invoice or a price, and nothing goes to a cafe until you say yes."),
+            "The cafes order and pay the way they always have.",
+            PRICE, LAUNCH,
+            "The deliveries that went unbilled, the old prices and the short payments. The six-month replay will show the real number.",
+            "With five cafes or fewer, I'd tell you checking each invoice by hand would do the job."),
+        report(
+            [("Deliveries matched", "264"), ("Billed at an old price", "7"), ("Credits with no return on record", "3"),
+             ("Short payments followed up", "4"), ("Brought in: billed after the fact, with the cafes' OK", "11, about $640")],
+            ("6 deliveries. Three had no signed ticket, two were credits agreed by phone, and one cafe changed its standing order.",
+             "Most took you a minute or two."),
+            "Checking invoices went from about four hours a month to about 30 minutes.",
+            BROKE + "Say a cafe starts ordering from a new email address: I add the address the same day.",
+            "Your price change on the 1st is in already, for every cafe.")),
+    # 2. Plumbing: permit and rebate closeout check
+    "sample-blueprint-plumbing.html": (
+        dict(title="Sample Blueprint: plumbing company",
+             description="A sample of the plan you get on Day 14 of a Blueprint, for a made-up plumbing company.",
+             kicker="Sample · a made-up plumbing company",
+             h1="A sample Blueprint for a plumbing company",
+             lede="Say you run a plumbing company. Here's the Blueprint you'd hold on Day 14. The company and its numbers are made up. The days and the steps are the real ones."),
+        blueprint(
+            ("You and three techs run about 30 jobs a week across the county, and each town runs its own permits.",
+             "Permits and rebate paperwork live in a spreadsheet that gets updated when there's time.",
+             "Last year a permit expired before its final inspection and had to be pulled again, and two heat pump rebates missed their deadline."),
+            ("I run the check on your last 12 months of jobs first. Every job that needed a permit is matched to its permit, and every heat pump job to its rebate.",
+             "You check each flag against what really happened, so we know how often it's right before you trust it."),
+            ("On the 1st of every month, one page lists the jobs where money is slipping: permits never pulled, permits open with no final, rebate deadlines coming up, and rebates filed but not paid.",
+             "Nothing is filed or sent for you. Every permit, rebate packet and customer message waits for your yes."),
+            "Your techs use the same field app, and the office pulls permits the way it does now.",
+            PRICE, LAUNCH,
+            "The rebates and re-pulled permits that slip through, and the hours spent chasing them. The first run on your last 12 months will show the real number.",
+            "If you rarely install heat pumps and your permits always close, I'd tell you a shared calendar of permit dates would do the job."),
+        report(
+            [("Jobs checked", "128"), ("Permits open with no final", "6"), ("Rebate deadlines in the next 30 days", "4"),
+             ("Rebates filed, not paid after 60 days", "2"), ("Brought in: rebates filed before their deadline", "3, about $4,500")],
+            ("11 jobs. Seven needed a call to the customer for a final inspection, three were in a town it couldn't look up, and one was a job it couldn't tell needed a permit.",
+             "Most took you a few minutes."),
+            "Chasing paperwork went from about four hours a month to about 30 minutes with one page.",
+            BROKE + "Say a rebate program changes its rules: I update the check the week it changes.",
+            "Two permits reach their deadline. They're at the top of the list.")),
+    # 3. Insurance agency: commission statement check
+    "sample-blueprint-insurance.html": (
+        dict(title="Sample Blueprint: insurance agency",
+             description="A sample of the plan you get on Day 14 of a Blueprint, for a made-up independent insurance agency.",
+             kicker="Sample · a made-up insurance agency",
+             h1="A sample Blueprint for an insurance agency",
+             lede="Say you run an independent insurance agency. Here's the Blueprint you'd hold on Day 14. The agency and its numbers are made up. The days and the steps are the real ones."),
+        blueprint(
+            ("Your agency works with 14 carriers, and each one sends its commission statement in its own layout.",
+             "Your bookkeeper ties them to your agency system by hand each month. That's about two days, and the small misses don't get chased.",
+             "Last year a renewal paid at the old rate for eight months, and a cancelled policy was charged back twice."),
+            ("I run the check on six months your bookkeeper already reconciled. Every statement line is matched to your policies and your contract rates.",
+             "We compare its list with what your bookkeeper found, so you see how often it agrees before you trust it."),
+            ("Each month, every statement is read and matched, and one page lists underpaid rates, renewals that never paid and double chargebacks, each with its dollar amount.",
+             "Your bookkeeper decides each item. Requests to a carrier are drafted for your yes, and it never changes producer pay or your books."),
+            "Carriers send statements the way they do now, and your agency system stays the record.",
+            PRICE, LAUNCH,
+            "Most of those two days, and the commission you were owed and never saw. The first run on six past months will show the real number.",
+            "With fewer than five carriers, I'd tell you a careful spreadsheet each month would do the job."),
+        report(
+            [("Statement lines matched", "2,140"), ("Underpaid rates found", "9"), ("Renewals with no commission after the usual wait", "4"),
+             ("Double chargebacks", "1"), ("Brought in: commission recovered from carriers", "6, about $2,300")],
+            ("12 lines. Eight were timing a carrier usually catches up on, three named a policy it couldn't find, and one carrier changed its layout.",
+             "Most took you a few minutes."),
+            "Statement work went from about two days a month to about three hours of checking.",
+            BROKE + "Say a carrier changes its statement layout: I update the reader the same day.",
+            "Two carriers change their rates on the 1st. The new rates are in already.")),
+    # 4. Bookkeeping and tax: close check against each client's own books
+    "sample-blueprint-bookkeeping.html": (
+        dict(title="Sample Blueprint: bookkeeping and tax office",
+             description="A sample of the plan you get on Day 14 of a Blueprint, for a made-up bookkeeping and tax office.",
+             kicker="Sample · a made-up bookkeeping and tax office",
+             h1="A sample Blueprint for a bookkeeping and tax office",
+             lede="Say you run a bookkeeping and tax office. Here's the Blueprint you'd hold on Day 14. The office and its numbers are made up. The days and the steps are the real ones."),
+        blueprint(
+            ("You and two staff close the books for 30 small businesses every month.",
+             "Review means scrolling each client's month looking for what's off. Bank rules get most of it right, and the misses are hard to spot.",
+             "Last year a client's rent landed in the wrong account for five months before anyone noticed."),
+            ("I run the check on your last three closed months for two clients, using only what was in their books at the time, and compare its flags with the corrections you actually made.",
+             "You see how many of your real fixes it would have caught, and how many false alarms it raised."),
+            ("Before each close, every client gets a short list of postings that break that client's own last two years, ranked by dollars.",
+             "Your staff mark each one real or fine. It never posts to a client's books without your yes, and it never answers a tax question."),
+            "Your clients' books stay where they are, and your team closes the month the way it does now.",
+            PRICE, LAUNCH,
+            "Part of every review, and the errors that sit for months. The first run on three closed months will show the real number.",
+            "With fewer than ten monthly clients, I'd tell you a short close checklist would do the job."),
+        report(
+            [("Clients checked", "30 of 30"), ("Postings flagged", "74"), ("Flags that were real", "51"),
+             ("False alarms", "23"), ("Brought in: errors fixed before close", "51, about $18,400 moved to the right place")],
+            ("9 clients. Five had a new vendor it hadn't seen, three had a month unlike any before, and one changed banks.",
+             "Most took you a few minutes."),
+            "Monthly review went from about 45 minutes a client to about 20.",
+            BROKE + "Say a client changes banks: I add the new account the same day.",
+            "Year-end close. Each client's list is ready the day their December statements land.")),
+    # 5. Winery: club run proof
+    "sample-blueprint-winery.html": (
+        dict(title="Sample Blueprint: winery",
+             description="A sample of the plan you get on Day 14 of a Blueprint, for a made-up winery and its wine club.",
+             kicker="Sample · a made-up winery",
+             h1="A sample Blueprint for a winery",
+             lede="Say you run a winery. Here's the Blueprint you'd hold on Day 14. The winery and its numbers are made up. The days and the steps are the real ones."),
+        blueprint(
+            ("Your wine club has 800 members and ships four times a year, through your club system and a fulfillment house.",
+             "After each run, your team spot-checks a few orders and fixes what members call about. Nobody checks every member, and this year you're moving to a new club system.",
+             "Last run, 40 members got the wrong wines, and you heard it from them first."),
+            ("I replay your last four club runs from your own exports and check every member: charged right, shipped right, and every declined card, returned box and old pickup followed up.",
+             "Your team marks which flags were real, so you see what it would have caught before you trust it."),
+            ("After every run, one list of loose ends in plain words, each with its dollar value. When you move systems, it checks every member's record against the old one.",
+             "It changes nothing in your club system. Your team decides every refund, reship and call, and it never touches a card number."),
+            "Your club system and fulfillment house work the way they do now.",
+            [("The Build, fixed", "$4,500"), ("Less the Blueprint", "−$1,500"),
+             ("Left to pay for the build", "$3,000"), ("Optional: AI Consultant, with the monthly report", "$750 a month")],
+            LAUNCH,
+            "The refunds, reships and lost members from runs that went wrong quietly. The replay of your last four runs will show the real number.",
+            "With fewer than 200 members, I'd tell you a checklist after each run would do the job."),
+        report(
+            [("Members checked", "800 of 800"), ("Charged but not shipped", "3"), ("Wrong wines sent", "5"),
+             ("Declined cards with no follow-up (22 the run before)", "2"), ("Brought in: declined cards rerun and paid", "31, about $5,600")],
+            ("14 members. Eight changed their address after the run started, four had a pickup past your hold limit, and two were waiting on a shipping-rule check.",
+             "Most took you a minute or two."),
+            "Checking a run went from about two days of spot checks to about three hours with one list.",
+            BROKE + "Say your fulfillment house changes its report: I update the reader the same day.",
+            "The spring run starts on the 15th. Members who changed their address are listed already.")),
+    # 6. Vacation rentals: owner statement checker
+    "sample-blueprint-rentals.html": (
+        dict(title="Sample Blueprint: vacation rental company",
+             description="A sample of the plan you get on Day 14 of a Blueprint, for a made-up vacation rental company.",
+             kicker="Sample · a made-up vacation rental company",
+             h1="A sample Blueprint for a vacation rental company",
+             lede="Say you run a vacation rental company. Here's the Blueprint you'd hold on Day 14. The company and its numbers are made up. The days and the steps are the real ones."),
+        blueprint(
+            ("You manage 40 homes for their owners, and each owner gets a statement on the 5th of the month.",
+             "Your bookkeeper checks them by hand, about ten minutes an owner, against bookings, payouts and receipts.",
+             "Last spring an owner found a cleaning charged twice before you did, and moved their home to another company."),
+            ("I rebuild four weeks of your real statements from the raw records (bookings, payouts, the bank, receipts and each owner's contract), then compare every line with what your system printed.",
+             "You see every mismatch with its record beside it, like \"40 owners, 1,180 lines, 9 flagged.\""),
+            ("Before statements go out, every line is checked, and your bookkeeper gets a short list of lines that don't add up.",
+             "Nothing goes to an owner until your bookkeeper clears every flag."),
+            "Your booking system still prints the statements, and owners get them on the same day.",
+            PRICE, LAUNCH,
+            "Most of the hours spent checking, and the owners who leave over a statement they don't trust. The replay of four weeks will show the real number.",
+            "With ten homes or fewer, I'd tell you checking by hand is still the right call."),
+        report(
+            [("Owners checked", "40 of 40"), ("Lines checked", "1,180"), ("Lines flagged", "9"),
+             ("Statements fixed before release", "6"), ("Brought in: charges moved to the right owner", "4, about $620")],
+            ("9 lines. Four were receipts that hadn't come in yet, three were repairs over an owner's limit with no approval on file, and two were refunds in the wrong month.",
+             "Most took you a few minutes."),
+            "Statement checks went from about seven hours a month to about two.",
+            BROKE + "Say a booking site changes its payout report: I update the reader the same day.",
+            "Three new homes join on the 1st. Their owners' contract terms are in already.")),
 }
+
+PAGES = {slug: dict(head, body=picker(slug) + bp + rep) for slug, (head, bp, rep) in SAMPLES.items()}
 
 def build(out_dir):
     for slug, k in PAGES.items():

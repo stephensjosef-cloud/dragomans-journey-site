@@ -441,7 +441,7 @@ T46_INDEX_CSS = ('<style>.t46-cta{display:none}@media (max-width:759px){.t46-cta
 T46_SKIP = '<a class="t46-skip" href="#main">Skip to content</a>\n'
 DARK_PAGES = ('call.html', 'captions.html', 'checkup.html', 'receipt.html', 'scaler.html',
               'shotlist.html', 'start.html', 'voicecheck.html', 'ai-key.html', 'work.html',   # T-67: the AI Key
-              'sample-blueprint.html', 'terms.html')   # T-77: the Sonoma County page went (a stub now)   # T-75: the Sonoma County page   # T-70: the Terms page   # T-57: case-reels and sample-report are stubs now   # T-47   # and every Studio page
+              'sample-blueprint.html', 'sample-blueprint-plumbing.html', 'sample-blueprint-insurance.html', 'sample-blueprint-bookkeeping.html', 'sample-blueprint-winery.html', 'sample-blueprint-rentals.html', 'terms.html')   # T-79: the five new samples   # T-77: the Sonoma County page went (a stub now)   # T-75: the Sonoma County page   # T-70: the Terms page   # T-57: case-reels and sample-report are stubs now   # T-47   # and every Studio page
 
 
 def t46_chrome():
@@ -616,7 +616,8 @@ def t46_page(name, t):
     if t.count('<main id="main"') != 1:
         raise ValueError('%s: T-46 expected one <main id="main">' % name)
     # T-66 (H2-32, Dec 7, 2026): the bar has two navs now, the menu's ("Main") and the inline links' ("Site").
-    if t.count('class="dj-bar"') != 1 or t.count('<nav ') != 2 or t.count('<nav class="dj-inline" aria-label="Site">') != 1 or 'djm-' in t:
+    # T-79: the six sample pages carry one more, the picker (tools/samples.py), inside <main>.
+    if t.count('class="dj-bar"') != 1 or t.count('<nav ') - t.count('<nav class="pick" ') != 2 or t.count('<nav class="dj-inline" aria-label="Site">') != 1 or 'djm-' in t:
         raise ValueError('%s: T-59 expected the one bar, its two <nav>s and nothing left of the old menu' % name)
     b = t.index('<body>\n') + len('<body>\n')
     w = t.index('>\n', b) + 2                      # the page's wrapper, the first element in <body>

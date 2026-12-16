@@ -2428,9 +2428,12 @@ def s_t_18():
                 ['mailto:hello@dragomansjourney.com', 'hello@dragomansjourney.com'], ['tel:+17073948719', '707-394-8719']]
     NAV_ACT = {'index': None, 'call': None, 'briefing': None, 'mainframe': ['/briefing.html', 'Briefing'], 'comp3': ['/briefing.html', 'Briefing']}
     NAV_BACKS = {'start': ['/local.html', '← The Local route'], 'sample-blueprint': ['/local.html', '← The Local route'],
+                 **{f'sample-blueprint-{k}': ['/local.html', '← The Local route']   # T-79: the five new sample pages
+                    for k in ('plumbing', 'insurance', 'bookkeeping', 'winery', 'rentals')},
                  'call': ['/local.html', '← The Local route'], 'briefing': ['/mainframe.html', '← The Mainframe route'],
                  'comp3': ['/mainframe.html', '← The Mainframe route']}
-    for n in MENU + ('local', 'mainframe', 'briefing', 'comp3', 'sample-blueprint', 'voicecheck', '404'):
+    for n in MENU + ('local', 'mainframe', 'briefing', 'comp3', 'sample-blueprint', 'sample-blueprint-plumbing', 'sample-blueprint-insurance',
+                     'sample-blueprint-bookkeeping', 'sample-blueprint-winery', 'sample-blueprint-rentals', 'voicecheck', '404'):   # T-79
         for w in (320, 390):
             q = newpage(w, 844); q.goto(BASE + n + '.html'); q.wait_for_timeout(300)
             btn = q.locator('.dj-bar .dj-menubtn')

@@ -352,14 +352,15 @@ NAV_GROUPS = (
 NAV_CONTACT = (("mailto:hello@dragomansjourney.com", "hello@dragomansjourney.com"), ("tel:+17073948719", "707-394-8719"))
 NAV_INLINE = (("local.html", "Local"), ("mainframe.html", "Mainframe"), ("work.html", "The work"))   # T-64: Studio merged into Work
 _CALL, _BRIEF = ("call.html", "Free call"), ("briefing.html", "Briefing")
-NAV_ACTION = {p: _CALL for p in ("local.html", "sample-blueprint.html", "start.html", "work.html",
+NAV_ACTION = {p: _CALL for p in ("local.html", "sample-blueprint.html", "sample-blueprint-plumbing.html", "sample-blueprint-insurance.html", "sample-blueprint-bookkeeping.html", "sample-blueprint-winery.html", "sample-blueprint-rentals.html", "start.html", "work.html",
                                  "receipt.html", "captions.html", "scaler.html", "shotlist.html", "checkup.html",
                                  "voicecheck.html", "404.html")}   # T-68: not on the AI Key, a page about pushy calls (Josef, Dec 8)
 NAV_ACTION.update({"mainframe.html": _BRIEF, "comp3.html": _BRIEF})   # none on index.html, call.html, briefing.html
 _LOCAL_BACK, _MF_BACK = ("local.html", "← The Local route"), ("mainframe.html", "← The Mainframe route")
 NAV_BACK = {"start.html": _LOCAL_BACK, "sample-blueprint.html": _LOCAL_BACK, "call.html": _LOCAL_BACK,
+            **{p: _LOCAL_BACK for p in ("sample-blueprint-plumbing.html", "sample-blueprint-insurance.html", "sample-blueprint-bookkeeping.html", "sample-blueprint-winery.html", "sample-blueprint-rentals.html")},   # T-79: the five new samples, back to Local like the bakery
             "briefing.html": _MF_BACK, "comp3.html": _MF_BACK}
-NAV_PAGES = ("404.html", "index.html") + tuple(h for _, items in NAV_GROUPS for h, _, _ in items) + ("terms.html",)   # T-70: the Terms page has the bar, no menu item and no action button
+NAV_PAGES = ("404.html", "index.html") + tuple(h for _, items in NAV_GROUPS for h, _, _ in items) + ("terms.html",) + ("sample-blueprint-plumbing.html", "sample-blueprint-insurance.html", "sample-blueprint-bookkeeping.html", "sample-blueprint-winery.html", "sample-blueprint-rentals.html",)   # T-79: the five new samples have the bar, no menu item   # T-70: the Terms page has the bar, no menu item and no action button
 NAV_MARK = ('<svg class="dj-logo" aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 34 34">'
             '<path d="M4 28 L13 10 L19 20 L23 14 L30 28 Z"></path><circle cx="23" cy="7" r="2.4"></circle></svg>')
 

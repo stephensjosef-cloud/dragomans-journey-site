@@ -47,7 +47,7 @@ FONTS = HERE / "assets" / "fonts"
 DEST = HERE / "assets" / "og"
 
 PAGES = ["index", "local", "mainframe", "work", "comp3", "shotlist", "captions",
-         "receipt", "scaler", "start", "call", "briefing", "checkup", "voicecheck", "ai-key", "sample-blueprint", "terms"]   # T-77: the Sonoma County page went (a stub, no card)   # T-75: the Sonoma County page   # T-70: the Terms page   # T-67: the AI Key   # T-64: studio moved into work   # T-57: case-reels, sample-report moved   # T-47   # T-35: the voice checker
+         "receipt", "scaler", "start", "call", "briefing", "checkup", "voicecheck", "ai-key", "sample-blueprint", "sample-blueprint-plumbing", "sample-blueprint-insurance", "sample-blueprint-bookkeeping", "sample-blueprint-winery", "sample-blueprint-rentals", "terms"]   # T-79: the five new samples   # T-77: the Sonoma County page went (a stub, no card)   # T-75: the Sonoma County page   # T-70: the Terms page   # T-67: the AI Key   # T-64: studio moved into work   # T-57: case-reels, sample-report moved   # T-47   # T-35: the voice checker
 # Plus one card per Studio product page (T-09), the same list studio.py writes.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import studio  # noqa: E402
