@@ -338,6 +338,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-79 · Six sample Blueprints, one per target business, with a picker (SAMPLES-1) · READY
+
+**Why:** Josef, Dec 15, 2026: a sample Blueprint for each target business ("anyone ... could plop in their category and it would give them something that would somehow ADRESS THEIR REAL PROBLEMS"), built on his MOAT-1 research (2:38 PM "GO"), words approved 3:56 PM.
+
+**Done when:** six sample pages (bakery, plumbing, insurance agency, bookkeeping and tax, winery, vacation rentals) with the approved words and a picker on each; "What it did" rows even at every width; every new claim on freshness.json.
+
+**Receipt:** (empty)
+
+---
+
 ## T-78 · The site keeps its own dates and counts fresh (FRESH-1) · DONE (build)
 
 **Why:** Josef, Dec 14, 2026, 10:09 PM: "The 44 things and December 8th, two things that got stale really fast. We need to find all the points that do this, and put in place things that will keep it all fresh." Ruled "Yes" 10:13 PM.
