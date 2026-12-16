@@ -24,7 +24,7 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - `QUEUE-archive-2.md`: T-22, T-23, T-24, T-25, T-26, T-27, T-29, T-30, T-31, T-32, T-33, T-34
 - `QUEUE-archive-3.md`: T-35, T-36, T-37, T-38, T-39, T-40, T-41, T-42, T-43, T-44, T-45, T-52, T-51
 - `QUEUE-archive-4.md`: T-50, T-49, T-48, T-47, T-46, T-53, T-54, T-55, T-56, T-57, T-58, T-59, T-60, T-61, T-62, T-63, T-64
-- `QUEUE-archive-5.md`: T-65, T-66, T-67
+- `QUEUE-archive-5.md`: T-65, T-66, T-67, T-68
 
 ---
 
@@ -542,31 +542,6 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - **The look:** left for Claude's grading.
 - **Differed from this plan:** (1) Gate 0a was first run with the old wording and stopped on untracked leftovers; this run used `--untracked-files=no` and those leftovers were left in place and never staged. (2) `echo $LASTEXITCODE` run as its own call printed nothing (each call is a new shell), so the merge-base check and the echo ran as two lines in one call; exit 0. (3) The queue item and the three edits were written by short PowerShell scripts that keep each file's line endings (QUEUE.md is CRLF), not by the edit tool. (4) The queue item commit left out the blank line between its `---` and the T-68 heading; this receipt commit adds it.
 - **Josef, by hand:** after Claude's grading, say "push it".
-
----
-
-## T-68 · Five touches from the 12-08 capture list (AIKEY-2) · DONE (build)
-
-**Why:** a fresh reviewer read the new AI Key page as a worried, non-technical shop owner. Josef, Dec 8: "The COBOL needs to be much more general" (COBOL work is never described as banks only). He approved the five changes on Dec 8: "approved". The AI Key is a page that earns trust; when a call is close, favor the worried reader over the sale.
-
-**Done when:** on branch trip/T-68 (pushed, main untouched): the five changes are in the build sources and the built site, Home's share card is redrawn, every check passed, and the T-68 receipt in _build/trip/QUEUE.md is filled in.
-
-**Receipt:** Dec 8, 2026 (Pacific). DONE (build), on branch `trip/T-68`, not on main. No Worker touched. No browser in this workspace, and no direct web access (the proxy refused curl to ic3.gov).
-
-- **Branch and commits:** `trip/T-68` cut from origin/main `d41edac`. `6df79bf` queue item. `db807ea` sources. `e2418be` built pages. Then "T-68 receipt". main untouched.
-- **Where each change is:** (1) Home's description in `plain.py` (the index.html description edit, about line 364); the old sentence was in no other build source. (2) The FBI link: `aikey.json` `scams_intro` is now before, link and after (like `report`), and `tools/aikey.py` writes the link with `a()`, as the Source links are written. (3) The habit box: `tools/aikey.py` CSS, `.akhabit` and its own `.akhabit h3` rule. (4) `aikey.json` `words_h`. (5) `tools/chrome.py` NAV_ACTION, with the T-68 comment. Generated `_build/ai-key.html` from `aikey.py`.
-- **Build:** full build (README steps 2 to 6c, with `aikey.py` and `studio.py` first) in scratch clones outside the repo, Work's day pinned to 2026-12-07 as T-67 did. A baseline of origin/main built the same way matched main's root byte for byte. Copied out-themed to the root (all but sitemap.xml, see below). og.py run, then rebuilt from step 2.
-- **3a PASS:** the new sentence once in index.html's meta description and og:description (there is no twitter:description) and in llms.txt; "work for banks." in no file at the root.
-- **3b PASS:** Home's card is 1200 by 630 and its subhead reads "Josef Stephens builds AI tools for Sonoma County small businesses." No card changed, Home's included (see differed 1).
-- **3c PASS:** the visible text against main changes in exactly two places: the header's "Free call" is gone, and "The words" became "AI words, explained". "according to the FBI" is inside one link to the IC3 report. The habit block has the box styles (themed in the built page as the cards are) and its heading is still an h3. 1 h1, 2 h2, 6 h3, 11 dt.
-- **3d PASS:** no element with class dj-act in ai-key.html (its bar is "Menu" alone, as on Home); its menu still links to /call.html, "Free 15-minute call". The 14 other pages with a dj-act link on main keep the same one.
-- **3e PASS:** against the baseline, only ai-key.html, index.html (the two description lines in the head) and llms.txt (one line) differ. Share cards (`og/` and `_build/assets/og/`) and sitemap.xml unchanged.
-- **3f PASS:** test_board ALL AS STATED (66 ok), test_holidays ALL AS STATED (43 ok), test_launch 23 ok, test_queue PASS. The IC3 report address is left for Claude's link check (the proxy refused it, 403).
-- **3g PASS:** no em dash in any added line.
-- **The look:** left for Claude's grading (no browser in this workspace).
-- **Older asserts updated:** none. Searched `test_new.py` and the tools' tests for the changed strings ("work for banks", "The words", "according to the FBI", "akhabit", "ai-key", "Free call"): the action-button check (NAV_ACT, about line 2434) does not load ai-key.html, and NAV_WANT (line 2421) still holds, since the menu is unchanged.
-- **Differed from this plan:** (1) og.py cuts Home's description at the last comma under 110 characters, so the card's subhead read "...small businesses." before and after; it never ended "for banks." The redraw came out byte for byte the same as main's `index.png`, so no card changed. (2) og.py also redrew 7 other cards differently in this workspace (briefing, call, mainframe, sample-blueprint, start, voicecheck, work); untouched origin/main redraws the same 7 the same way here, so they were not taken. (3) Rebuilding from step 4 on a finished out/ stops in enhance.py, so out/ was moved aside and the build rerun from step 2. (4) `.aksec`'s gap is 18px, so the habit box takes `margin-top:-2px` to sit 16px under the last card, the cards' gap. (5) The habit heading takes `.aksec h2`'s size and line height (.9, from `.big`), not its typeface, which the plan did not name. (6) The FBI link has no class, like the Source links, so it keeps the sentence's line height (the Source lines' 44px tap height is a `.aksrc a` rule). (7) The scratch build writes the pinned day as lastmod for the changed pages; in the repo, build.py writes main's sitemap exactly once the pages are committed (commits made in Pacific time, Dec 8), so sitemap.xml is unchanged. (8) The chrome.py comment ends without a period. (9) Rule breaks: the first read-only commands (the clone, fetch and gate checks) were chained with `&&` or `;`; no git write was chained. (10) Untracked `_build/tools/__pycache__/` from the test runs was moved aside, outside the repo. (11) Rule 8: this receipt took QUEUE.md past 120,000 bytes, so T-62, the oldest finished item, moved word for word to the end of `QUEUE-archive-4.md` and its Archive line.
-- **Josef, by hand:** after Claude's grading, push trip/T-68 to main (it sits on main's d41edac).
 
 ---
 
