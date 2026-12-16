@@ -132,12 +132,12 @@ SAMPLES = {
             "With five cafes or fewer, I'd tell you checking each invoice by hand would do the job."),
         report(
             [("Deliveries matched", "264"), ("Billed at an old price", "7"), ("Credits with no return on record", "3"),
-             ("Short payments followed up", "4"), ("Brought in: billed after the fact, with the cafes' OK", "11, about $640")],
+             ("Short payments you followed up", "4"), ("Brought in: deliveries you billed after the fact, with the cafes' OK", "11, about $640")],
             ("6 deliveries. Three had no signed ticket, two were credits agreed by phone, and one cafe changed its standing order.",
              "Most took you a minute or two."),
             "Checking invoices went from about four hours a month to about 30 minutes.",
             BROKE + "Say a cafe starts ordering from a new email address: I add the address the same day.",
-            "Your price change on the 1st is in already, for every cafe.")),
+            "Your new prices start on the 1st. I've added them to the check for every cafe.")),
     # 2. Plumbing: permit and rebate closeout check
     "sample-blueprint-plumbing.html": (
         dict(title="Sample Blueprint: plumbing company",
@@ -159,7 +159,7 @@ SAMPLES = {
             "If you rarely install heat pumps and your permits always close, I'd tell you a shared calendar of permit dates would do the job."),
         report(
             [("Jobs checked", "128"), ("Permits open with no final", "6"), ("Rebate deadlines in the next 30 days", "4"),
-             ("Rebates filed, not paid after 60 days", "2"), ("Brought in: rebates filed before their deadline", "3, about $4,500")],
+             ("Rebates filed, not paid after 60 days", "2"), ("Brought in: rebates you filed before their deadline", "3, about $4,500")],
             ("11 jobs. Seven needed a call to the customer for a final inspection, three were in a town it couldn't look up, and one was a job it couldn't tell needed a permit.",
              "Most took you a few minutes."),
             "Chasing paperwork went from about four hours a month to about 30 minutes with one page.",
@@ -186,12 +186,12 @@ SAMPLES = {
             "With fewer than five carriers, I'd tell you a careful spreadsheet each month would do the job."),
         report(
             [("Statement lines matched", "2,140"), ("Underpaid rates found", "9"), ("Renewals with no commission after the usual wait", "4"),
-             ("Double chargebacks", "1"), ("Brought in: commission recovered from carriers", "6, about $2,300")],
+             ("Double chargebacks", "1"), ("Brought in: commission your bookkeeper recovered from carriers", "6, about $2,300")],
             ("12 lines. Eight were timing a carrier usually catches up on, three named a policy it couldn't find, and one carrier changed its layout.",
              "Most took you a few minutes."),
             "Statement work went from about two days a month to about three hours of checking.",
             BROKE + "Say a carrier changes its statement layout: I update the reader the same day.",
-            "Two carriers change their rates on the 1st. The new rates are in already.")),
+            "Two carriers change their rates on the 1st. I've added the new rates to the check.")),
     # 4. Bookkeeping and tax: close check against each client's own books
     "sample-blueprint-bookkeeping.html": (
         dict(title="Sample Blueprint: bookkeeping and tax office",
@@ -213,7 +213,7 @@ SAMPLES = {
             "With fewer than ten monthly clients, I'd tell you a short close checklist would do the job."),
         report(
             [("Clients checked", "30 of 30"), ("Postings flagged", "74"), ("Flags that were real", "51"),
-             ("False alarms", "23"), ("Brought in: errors fixed before close", "51, about $18,400 moved to the right place")],
+             ("False alarms", "23"), ("Caught: errors your team fixed before close", "51, about $18,400")],
             ("9 clients. Five had a new vendor it hadn't seen, three had a month unlike any before, and one changed banks.",
              "Most took you a few minutes."),
             "Monthly review went from about 45 minutes a client to about 20.",
@@ -242,7 +242,7 @@ SAMPLES = {
             "With fewer than 200 members, I'd tell you a checklist after each run would do the job."),
         report(
             [("Members checked", "800 of 800"), ("Charged but not shipped", "3"), ("Wrong wines sent", "5"),
-             ("Declined cards with no follow-up (22 the run before)", "2"), ("Brought in: declined cards rerun and paid", "31, about $5,600")],
+             ("Declined cards with no follow-up (22 the run before)", "2"), ("Brought in: declined cards your team reran, now paid", "31, about $5,600")],
             ("14 members. Eight changed their address after the run started, four had a pickup past your hold limit, and two were waiting on a shipping-rule check.",
              "Most took you a minute or two."),
             "Checking a run went from about two days of spot checks to about three hours with one list.",
@@ -269,7 +269,7 @@ SAMPLES = {
             "With ten homes or fewer, I'd tell you checking by hand is still the right call."),
         report(
             [("Owners checked", "40 of 40"), ("Lines checked", "1,180"), ("Lines flagged", "9"),
-             ("Statements fixed before release", "6"), ("Brought in: charges moved to the right owner", "4, about $620")],
+             ("Statements your bookkeeper fixed before release", "6"), ("Brought in: charges your bookkeeper moved to the right owner", "4, about $620")],
             ("9 lines. Four were receipts that hadn't come in yet, three were repairs over an owner's limit with no approval on file, and two were refunds in the wrong month.",
              "Most took you a few minutes."),
             "Statement checks went from about seven hours a month to about two.",
