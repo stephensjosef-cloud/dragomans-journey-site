@@ -338,13 +338,24 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-79 · Six sample Blueprints, one per target business, with a picker (SAMPLES-1) · READY
+## T-79 · Six sample Blueprints, one per target business, with a picker (SAMPLES-1) · DONE (build)
 
 **Why:** Josef, Dec 15, 2026: a sample Blueprint for each target business ("anyone ... could plop in their category and it would give them something that would somehow ADRESS THEIR REAL PROBLEMS"), built on his MOAT-1 research (2:38 PM "GO"), words approved 3:56 PM.
 
 **Done when:** six sample pages (bakery, plumbing, insurance agency, bookkeeping and tax, winery, vacation rentals) with the approved words and a picker on each; "What it did" rows even at every width; every new claim on freshness.json.
 
-**Receipt:** (empty)
+**Receipt:** Dec 15, 2026 (Pacific). DONE (build), on branch `trip/T-79`, cut from origin/main `569d719`, not on main. No Worker touched or called. SAMPLES-1 stopped before its push (its fresh reviewer flagged report lines that didn't say who acted); FINISH-T79 changed those ten lines (words rev 2, approved 4:19 PM) and finished the run.
+
+- **Commits:** `49fcaaa` T-68 moved word for word to `QUEUE-archive-5.md` (house rule 8). `112778f` queue item. `92c3610` six sample Blueprints and the picker (`tools/samples.py`, chrome, enhance, build, final, og lists, freshness.json, five share cards, test_new.py page lists). `b283b63` rebuilt pages. `ff6e5d4` FINISH-T79: ten sample lines name who acted. `dd42f84` FINISH-T79: rebuilt pages. Then "T-79 receipt".
+- **Build:** RUNBOOK 3a full build both times; og.py run once in SAMPLES-1 for the five new cards only, not in FINISH-T79. test_site.py, run_tests.py and full test_new.py not run. A fresh rebuild after each pair of commits matches every root file byte for byte.
+- **SAMPLES-1 checks (as reported):** 4a PASS (against the baseline build, only the six pages, five share cards, sitemap.xml and llms.txt). 4b PASS (every line of the words file once on its page, 170 checks). 4c PASS (ledes say made up, every card label starts "SAMPLE ·", no she/her, no U+2014/U+2013, no "!"). 4d PASS (picker: seven links in order, aria-current on its own page, every internal link resolves, #report and Local's "See a sample report →" included). 4e PASS (test_fresh, 102 items; `--due` prints nothing). 4f PASS (test_board ALL AS STATED, test_queue PASS, test_launch 23 ok, test_holidays only "(f) real, All", the same on origin/main). 4g PASS from the CSS (picker links at least 48 by 48; no row runs off the side at 320 or 390).
+- **FINISH-T79 checks:** 3a PASS (against b283b63's built pages, each page differs only in its own lines: bakery 3, plumbing 1, insurance 2, bookkeeping 1, winery 1, rentals 2; other changed files: samples.py, freshness.json (one item's text), the six pages, their `_build` source copies, QUEUE.md). 3b PASS (rev 2 file, every line once, 170 checks). 3c PASS (no she/her, no U+2014/U+2013, no "!", every card label starts "SAMPLE ·"; bookkeeping's "Caught" number sits on its label's row at 320 and 390; at 320 it is about 5 px wider than its column by the CSS, so it may break after "about" inside the right column). 3d PASS (test_fresh, test_board, test_queue, test_launch; test_holidays only "(f) real, All", as on origin/main).
+- **Fresh reviewer:** SAMPLES-1: questions 1, 3 and 4 clean; question 2 quoted lines on all six pages (fixed by the ten lines). FINISH-T79: CLEAN on all six pages for questions 1 to 4. Notes it raised without flagging: each Day 1 "last year" story reads like a real case if seen out of context; the bakery h1 alone leaves out the business; plumbing's "Nothing is filed or sent for you" next to "waits for your yes"; bookkeeping's "every client gets a short list" could read as sent to clients; winery's $4,500 price and quarterly club with a monthly report.
+- **The look:** no browser here, so no screenshots. Claude's browser pass: each page's top with the picker and its "What it did" rows and "Next month" line at 390 and 320.
+- **Intent rule:** visible words: the approved words file (rev 2) on each page, the picker's heading and seven choices, five titles and descriptions. Removed: the bakery's old v1 lines.
+- **Josef, by hand:**
+  1. On your iPhone, open https://dragomansjourney.com/sample-blueprint.html and tap through all six choices in "Pick a business like yours".
+  2. Read the one closest to the business you'd most like to land first.
 
 ---
 
