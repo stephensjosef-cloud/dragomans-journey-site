@@ -356,6 +356,7 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - **Josef, by hand:**
   1. On your iPhone, open https://dragomansjourney.com/sample-blueprint.html and tap through all six choices in "Pick a business like yours".
   2. Read the one closest to the business you'd most like to land first.
+- REPLAY-T79 (Dec 16, 2026): the Dec 15 build log commit `397a124` moved main, so the seven T-79 commits were replayed onto it with no conflicts (they touch none of its four files: `_build/shipped.json`, `_build/work.html`, `work.html`, `local.html`). New hashes, in the order above: `caa7015`, `d9cc762`, `704fc8f`, `44f1c1e`, `398658a`, `4f49d25`, `0f2ba77`; the old tip `186247d` is kept as local branch `keep-T79-186247d`. A rebuild matches every root file except two build-date stamps (sitemap lastmod and work.html's built date read Dec 16, not Dec 15); the committed Dec 15 files were kept. Rechecked: words rev 2 (170 checks), 4c/4d (73), the ten lines as built, test_fresh, test_board, test_queue, test_launch; test_holidays only "(f) real, All", as on main.
 
 ---
 
