@@ -805,6 +805,17 @@ t48('local.html', '        <h1 class="rise2" style="margin: 0; font-family: \'Bi
     'letter-spacing: 0.1em; color: #F07A4E">Santa Rosa · Sonoma County</p>\n'
     '        <h1 class="rise2" style="margin: 0; font-family: \'Big Shoulders Display\'', ref='T77-M3')
 
+# ---------------- T-80 (OWN-1, Dec 17, 2026): the client owns what the AI learns, ruled by Josef Dec 17 ----------------
+# Option 1 of the "AI you own" draft: the tool stays Josef's; the memory file and playbooks are the client's.
+t48('index.html', "Your accounts, your data, and it's in the contract.",
+    "Your accounts and your data, including what the AI learns about your business. It's in the contract.",
+    ref='T80-W1')
+# W2: Local's FAQ "Who owns what?" (final.py reads the FAQ data from the visible answer).
+t48('local.html', 'The tool underneath is mine, and you can keep using it for good, with or without a plan.',
+    'The tool underneath is mine, and you can keep using it for good, with or without a plan. '
+    'The playbooks and the memory file it works from are yours too: plain files in your account that any builder can pick up.',
+    ref='T80-W2')
+
 # ---------------- write ----------------
 if problems:
     print('VOICE: %d edit(s) missed, nothing written:' % len(problems))
