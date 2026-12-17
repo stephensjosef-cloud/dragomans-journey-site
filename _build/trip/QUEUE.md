@@ -338,6 +338,24 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-80 · What the AI learns belongs to the client (OWN-1) · DONE (build)
+
+**Why:** Josef, Dec 17, 2026, picked option 1 of the "An AI you own" draft: the tool underneath stays Josef's, and the client owns the memory file and the playbooks it works from. Home and Local's FAQ say so. No "no training" claim, and the security page is not touched.
+
+**THE WORDS (approved Dec 17):**
+- Home, "What's yours stays yours.": the line under it gains "including what the AI learns about your business."
+- Local FAQ, "Who owns what?": after "The tool underneath is mine, and you can keep using it for good, with or without a plan." add "The playbooks and the memory file it works from are yours too: plain files in your account that any builder can pick up."
+
+**Done when:** both lines show once on their pages, the FAQPage data on Local carries the new sentence, and no other root file changes.
+
+**Receipt:** Dec 17, 2026 (Pacific). DONE (build), on branch `trip/T-80`, cut from `trip/T-79` `64a6dc9` (the newest trip branch), not on main.
+
+- **Sources:** `_build/voice2.py` T80-W1 (Home) and T80-W2 (Local), added at the end as new edits; V6 and T46-2d stay as written. `_build/test_new.py` T-17's V6 line now expects the T-80 words (the change this item asked for).
+- **Home wording:** to fit the added phrase, the line reads "Your accounts and your data, including what the AI learns about your business. It's in the contract." (was "Your accounts, your data, and it's in the contract.").
+- **Build:** RUNBOOK 3a, full. Compared `_build/out-themed/` against the root: only `index.html`, `local.html`, `sitemap.xml` (lastmod dates only) and `work.html` (build date stamp only) differ. Copied `index.html` and `local.html` only. `og.py` not run (no h1 or description changed).
+- **Checks:** script checks only (copy that doesn't move layout): each new sentence once in the visible page, the Local sentence once more in the FAQPage data, no em dash in either. test_fresh and test_queue pass. No look check, browser suite or full test run.
+- **Josef by hand:** read the two lines, then say "push it". main moves by fast-forward only; never the Merge button. This branch carries T-79 under it, so "push it" here sends T-79 too.
+
 ## T-79 · Six sample Blueprints, one per target business, with a picker (SAMPLES-1) · DONE (build)
 
 **Why:** Josef, Dec 15, 2026: a sample Blueprint for each target business ("anyone ... could plop in their category and it would give them something that would somehow ADRESS THEIR REAL PROBLEMS"), built on his MOAT-1 research (2:38 PM "GO"), words approved 3:56 PM.

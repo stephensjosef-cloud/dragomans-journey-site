@@ -2064,7 +2064,7 @@ def s_t_17():
         'V5 bold': "The first step is small and the price is agreed before it starts.",   # T-57 H3
         'V5 line': "And if you don't need me, I'll tell you.",   # T-60 G3: the insurance sentence is off Home
         'V6 bold': "What's yours stays yours.",
-        'V6 line': "Your accounts, your data, and it's in the contract.",
+        'V6 line': "Your accounts and your data, including what the AI learns about your business. It's in the contract.",   # T-80 W1
     }
     V_OLD = {
         'V1': "I'm Josef. I build AI tools that take real work off your plate, and I explain every one of them in plain English. Pick the one that sounds like you, and I'll take it from here.",
