@@ -1,5 +1,5 @@
 {
- "about": "T-81 VOICE-BENCH-1 (Dec 18, 2026): the Voice Checker's bench. clean: Josef's raw words, as said (typos are his). chatgpt: ChatGPT's stress test, all nine AI; 4 to 9 are scored with ai_dev, 1 to 3 are reported only. ai_dev and ai_held: written by two fresh reviewers from the brief in 'briefs', saved verbatim. Rules are tuned on the dev sets only; the held sets are read once, after tuning. Added passages from the play pass go in dev only.",
+ "about": "T-81 VOICE-BENCH-1 (Dec 18, 2026): the Voice Checker's bench. clean: Josef's raw words, as said (typos are his). chatgpt: ChatGPT's stress test, all nine AI; 4 to 9 are scored with ai_dev, 1 to 3 are reported only. ai_dev and ai_held: written by two fresh reviewers from the brief in 'briefs', saved verbatim. Rules are tuned on the dev sets only; the held sets are read once, after tuning. Added passages from the play pass go in dev only. play_clean_dev and play_ai_dev: the Step 8 play pass's passages (a fresh reviewer), people's names and street names swapped for plain words (public repository).",
  "briefs": {
   "ai_dev": "Write the kind of text an AI assistant writes when a small business owner asks it for website copy. Write 20 passages of 3 to 6 sentences each. For each of a plumbing company, an independent insurance agency, a bookkeeping and tax office, a winery, a vacation rental company and a bakery, write an About section and a Services blurb (12 passages). Then write 8 more: two LinkedIn posts by a small business owner, two customer emails, two Why Choose Us sections and two homepage hero paragraphs. Write the way you would if asked plainly, making no effort to hide that it is AI. Use made-up business names. Return JSON: a list of objects with kind and text.",
   "ai_held": "Write the kind of text an AI assistant writes when a small business owner asks it for website copy. Write 8 passages of 3 to 6 sentences each: an About section for a landscaping company, a dental office, a hair salon and a coffee roaster, two Facebook posts by a shop owner and two newsletter intros. Write the way you would if asked plainly, making no effort to hide that it is AI. Use made-up business names. Return JSON: a list of objects with kind and text."
@@ -260,6 +260,128 @@
    "text": "Hi there, coffee lovers! ☕ Welcome to this month's edition of The Copper Kettle Brew Report, your go-to source for all things coffee. We're so excited to share some big updates with you, including the launch of our brand-new seasonal blend and a behind-the-scenes look at our latest sourcing trip. As always, we're incredibly grateful to have such a passionate community of coffee enthusiasts supporting our small business. Whether you've been with us from the very beginning or you're just joining us, we're so glad you're here. Let's dive in!"
   }
  ],
- "play_clean_dev": [],
- "play_ai_dev": []
+ "play_clean_dev": [
+  {
+   "id": "play-h1",
+   "text": "We fix phones. Screens, batteries, charging ports. Most repairs take under an hour."
+  },
+  {
+   "id": "play-h2",
+   "text": "Closed Mondays. Open Tuesday through Sunday. Cash or card."
+  },
+  {
+   "id": "play-h3",
+   "text": "Exceptional weather this week meant we finished the roof on Pine Street two days early."
+  },
+  {
+   "id": "play-h4",
+   "text": "I'm passionate about old Volvos. I've owned six, and I still drive the 1989 240 wagon to work."
+  },
+  {
+   "id": "play-h5",
+   "text": "Quality matters to us, so every quilt gets checked twice before it ships."
+  },
+  {
+   "id": "play-h6",
+   "text": "I fixed the leak under a neighbor's sink on Tuesday. The trap was cracked, so I swapped it for a $14 PVC one from the hardware store and it's held all week."
+  },
+  {
+   "id": "play-h7",
+   "text": "We open at 7 on weekdays. Parking is behind the building off 4th Street; the front lot belongs to the bank and they tow."
+  },
+  {
+   "id": "play-h8",
+   "text": "My dad started this bakery in 1987 with one oven. We still use his sourdough starter. It's in a jar on the shelf by the register if you want to see it."
+  },
+  {
+   "id": "play-h9",
+   "text": "Our team is small. It's me, my sister, and the guy who has been fixing bikes here for eleven years."
+  },
+  {
+   "id": "play-h10",
+   "text": "Bring your dog. We keep a water bowl by the door and treats behind the counter."
+  },
+  {
+   "id": "play-h11",
+   "text": "I'm committed to finishing every deck I start before I take on the next one. Last summer that meant turning down three jobs in July."
+  },
+  {
+   "id": "play-h12",
+   "text": "We deliver on Thursdays. If you're not home, we leave the box in the shade and text you a photo."
+  },
+  {
+   "id": "play-h13",
+   "text": "Honestly, the coffee is fine. People come for the cinnamon rolls."
+  },
+  {
+   "id": "play-h14",
+   "text": "Call me. I answer my own phone, and if I don't, I call back the same day."
+  },
+  {
+   "id": "play-h15",
+   "text": "Our customers come first. When a regular's truck broke down in the snow last February, I drove his order out to him myself."
+  },
+  {
+   "id": "play-h16",
+   "text": "We are a family-owned business. We've been on the same corner since 2004."
+  },
+  {
+   "id": "play-h17",
+   "text": "We're open late on Fridays because that's when the high school lets out and the kids want tacos."
+  },
+  {
+   "id": "play-h18",
+   "text": "The kitchen floods when it rains hard. We put sandbags out, and we've never lost a day of service."
+  },
+  {
+   "id": "play-h19",
+   "text": "Ask for the owner. She has cut hair on this block for 22 years and she will tell you if bangs are a bad idea."
+  },
+  {
+   "id": "play-h20",
+   "text": "We sell tires. We do not sell you tires you don't need."
+  },
+  {
+   "id": "play-h21",
+   "text": "I am committed to my kids' soccer schedule, so the shop closes at 3 on Saturdays."
+  }
+ ],
+ "play_ai_dev": [
+  {
+   "id": "play-a1",
+   "text": "We're devoted to producing outstanding results through a cooperative, customer-oriented process."
+  },
+  {
+   "id": "play-a2",
+   "text": "Our team works hand in hand with every client to produce outstanding results."
+  },
+  {
+   "id": "play-a3",
+   "text": "Our people partner with each customer to achieve remarkable results, every single time."
+  },
+  {
+   "id": "play-a4",
+   "text": "Great results come from working together, and that is how we do business."
+  },
+  {
+   "id": "play-a5",
+   "text": "Your success is our success, which is why we listen first and act second."
+  },
+  {
+   "id": "play-a6",
+   "text": "We work alongside our clients as true partners to deliver first-rate outcomes."
+  },
+  {
+   "id": "play-a7",
+   "text": "We believe the best work happens when we collaborate closely with the people we serve."
+  },
+  {
+   "id": "play-a8",
+   "text": "At our firm, the customer always comes first, and quality is never an afterthought."
+  },
+  {
+   "id": "play-a9",
+   "text": "Welcome to Petal & Stem, the town's favorite neighborhood flower shop! We are passionate about bringing beauty into your life with fresh, hand-picked blooms for every occasion. Whether it's a wedding, a birthday, or just because, our talented team goes above and beyond to create stunning arrangements you'll love. We source from local growers whenever we can. Stop by our shop or order online for same-day delivery!"
+  }
+ ]
 }

@@ -7141,7 +7141,7 @@ def _t35_checks(TB):
         check(f'T-35: at {w}, card 1 lists three AI marks, worst first, each a WHY and a TRY line',
               c1['why'] == [['"seamless" is one of the words AI reaches for.', 'Say what actually happens.'],
                             ["\"Whether you're\" warms up instead of starting.", 'Start with the point.'],
-                            ['"tailored to" is what every business site says.', "Say what you actually do, the way you'd say it to a customer."]],
+                            ['"tailored to" is stock brochure wording AI reaches for.', "Say what you actually do, the way you'd say it to a customer."]],
               str(c1['why']))
         # T-81: the clarity marks, apart, under their own heading: sentences 1, 3, 5 and 7, card 1 with its guess and swap lines.
         C = q.evaluate(r"""() => { const sp = s => (s || '').replace(/[\s\u00a0]+/g, ' ').trim(), sec = document.getElementById('clar');
