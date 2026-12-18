@@ -338,6 +338,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-84 · The 13 code fixes from the site bug hunt (FIX-SITE-1) · READY
+
+**Why:** the 2026-12-18 full site bug hunt found 13 fixes that change behaviour only; a visitor gets a right answer and keeps what they typed.
+
+**Done when:** F1 to F13 are fixed or listed with why, with no new visible words; test_voice_bench.py still passes.
+
+**Receipt:** (empty)
+
+---
+
 ## T-83 · The Recipe Scaler, Busywork Receipt and Reel Shot List speak to the six target businesses (RETARGET-1) · DONE (build)
 
 **Why:** Josef, Dec 16, 2026, 10:10 AM: the free tools must be "obviously not pointed at kids"; they speak to the six target businesses, and the program they came from appears only on Work. Words approved Dec 16 (10:13 AM) and Dec 18 (10:23 AM).
