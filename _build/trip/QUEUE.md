@@ -24,7 +24,7 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - `QUEUE-archive-2.md`: T-22, T-23, T-24, T-25, T-26, T-27, T-29, T-30, T-31, T-32, T-33, T-34
 - `QUEUE-archive-3.md`: T-35, T-36, T-37, T-38, T-39, T-40, T-41, T-42, T-43, T-44, T-45, T-52, T-51
 - `QUEUE-archive-4.md`: T-50, T-49, T-48, T-47, T-46, T-53, T-54, T-55, T-56, T-57, T-58, T-59, T-60, T-61, T-62, T-63, T-64
-- `QUEUE-archive-5.md`: T-65, T-66, T-67, T-68, T-70, T-69, T-71, T-72
+- `QUEUE-archive-5.md`: T-65, T-66, T-67, T-68, T-70, T-69, T-71, T-72, T-76, T-75
 
 ---
 
@@ -524,63 +524,6 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
   3. Open https://dragomansjourney.com/sample-blueprint.html and read it top to bottom.
   4. Open https://dragomansjourney.com/sonoma-county.html and check it lands on Local.
   5. Still owed: Bing Webmaster Tools, then Google Search Console (add and verify dragomansjourney.com, submit https://dragomansjourney.com/sitemap.xml), then Bing Places, Google Business Profile and Apple Business Connect as a service-area business with the home address hidden, each with its website link set to https://dragomansjourney.com/local.html.
-
----
-
-## T-76 · Sharper words on the Sonoma County page, and a new menu line for it (SHARP-1) · DONE (build)
-
-**Why:** Josef, Dec 13, 2026: "Day 1 at your place sounds really weird, on the menu. I think the writing on that page needs to be sharper, better." Nine lines approved 2:09 PM.
-
-**Done when:** the Sonoma County page and the menu read S1 to S9 exactly; nothing else on any page changed.
-
-**Receipt:** Dec 13, 2026 (Pacific). DONE (build), on branch `trip/T-76`, cut from origin/main `770e7b9`, not on main. No Worker touched or called.
-
-- **Commits:** `5295d0f` queue item. `c29846d` sources (`_build/sonoma.json` S2 to S9, checked 2026-12-13 and the `_note` line; `_build/tools/chrome.py` S1). `13c059b` rebuilt pages and the share card. Then "T-76 receipt".
-- **Build:** README steps 2 to 6c (the ten tool scripts and sonoma.py, then dump.js, build.py, enhance, plain, intent, voice2, final, theme). Baseline: the same build of origin/main in a scratch worktree outside the repo. og.py redrew sonoma-county.png; it also redraws eight unrelated cards slightly differently in this machine, the same eight on a clean origin/main, so those were put back and only sonoma-county.png was taken. Then a fresh rebuild from step 2.
-- **4a PASS:** against the baseline, only: the S1 menu line on the 18 other pages with the menu (nothing else in them); sonoma-county.html (S1 to S9, og:title and og:description, the ld+json business description, which the build reads from the meta description, and the FAQPage first answer); og/sonoma-county.png; llms.txt (the Sonoma County line only); sitemap.xml lastmod dates (Dec 13 on the 18 changed pages in it); work.html's build stamp against main (the baseline, built today, has the same stamp).
-- **4b PASS:** S2, S3, S4, S5, S7 visible word for word; S6 with $1,500 in both places; one h1; title and meta description exact; FAQPage first answer equals visible S7. No "Day 1" as its own words; the only match for the characters is "Day 14" in an unchanged FAQ answer. Every other line, prices and proof lines included, is byte for byte the baseline's, and local.html differs from its baseline by the menu line alone. There are no twitter title or description tags on the page (only twitter:card), so none changed.
-- **4c PASS:** none of the four old phrases in any built page or `_build` source (QUEUE.md and archives excepted). local.html's Day 1 timeline is byte for byte the baseline's.
-- **4d PASS:** no U+2014, U+2013 or banned word in any added word. Two technical matches, not words: "!" in the HTML comment marks (`<!--T75:blueprint-->`, the studio.py stamp), and "only" in the existing `_note` sentence that moved because the line was edited.
-- **4e PASS:** test_board ALL AS STATED, test_queue PASS, test_launch ALL AS STATED (23 ok). test_holidays has one WRONG, "(f) real, All", and it fails the same way on a clean origin/main `770e7b9`.
-- **4f PASS:** all 23 internal links on sonoma-county.html resolve to a built file and, where they carry a #, to an id.
-- **The look:** no browser here, so no screenshots. Claude's browser pass: sonoma-county.html at 390 and 320; the menu open at 390. The share card was looked at: it reads the new headline and the first sentence of S9.
-- **Older asserts updated:** none (no test held the old menu line or the old Sonoma words; NAV_WANT checks the label, which did not change).
-- **Intent rule:** added only S1 to S9, each in the place of the line it replaces, for the same reader. Removed only the old lines S1 to S9 replaced.
-- **Josef, by hand:**
-  1. On your iPhone, open https://dragomansjourney.com/sonoma-county.html and read the top of the page and "Who I build for".
-  2. Tap Menu and read the line under Sonoma County.
-  3. Still owed from T-75: Bing Webmaster Tools, then Google Search Console (add and verify dragomansjourney.com, submit https://dragomansjourney.com/sitemap.xml), then Bing Places, Google Business Profile and Apple Business Connect as a service-area business with the home address hidden.
-
----
-
-## T-75 · Sonoma County page and new titles for Home and Local (FOUND-1) · DONE (build)
-
-**Why:** on Dec 12, 2026 Josef asked ChatGPT for a local AI builder in Sonoma County and it named six businesses, not Dragoman's Journey. All six have "AI" and a Sonoma County town in their page titles, and several have a page about the county. This job changes two page titles and descriptions and adds one honest Sonoma County page (one county page, never a page per town). The map listings and Bing Webmaster Tools are Josef's to set up by hand.
-
-**Done when:** on branch trip/T-75 (pushed, main untouched): Home and Local carry the new titles and descriptions, /sonoma-county.html exists with its share card, menu item and structured data, Local's Day 1 line links to it, every check passed, and the T-75 receipt in _build/trip/QUEUE.md is filled in.
-
-**Receipt:** Dec 12, 2026 (Pacific). DONE (build), on branch `trip/T-75`, not on main. No Worker touched or called. No browser here, and none installed.
-
-- **Gates:** 0a origin/main is `6b7d35c` (6b7d35c is its own ancestor). trip/T-73 (`6e5a8bb`, the visit tracker) is NOT in main, so this branch has no visit tracker and test_visits.py does not exist here. 0b no trip/T-75 on origin. 0c clean. 0e every fact STEP 1 names was on main's built local.html.
-- **Branch and commits:** `trip/T-75` cut from origin/main `6b7d35c`. `78613a4` queue item. `c17edb9` sources. `8d9c324` built pages. `37af140` sitemap (dates from a rebuild of a fresh clone after the pages were committed). Then "T-75 receipt". main untouched.
-- **Where it landed:** W1 and W2 titles in `build.py`; W1 description in `plain.py` (its Home description edit, which runs after build.py and wrote the old one); W2 description in `build.py`. W3: `_build/sonoma.json` (every word), `tools/sonoma.py` (writes `_build/sonoma-county.html`), `final.py` `sonoma()` (fills the Blueprint price, the three price lines and the two proof lines from the built local.html, so they can never drift; the build stops if one is missing; adds the business (ProfessionalService, no street address) with areaServed county plus nine towns, and FAQPage matching the visible questions). W4 menu item in `tools/chrome.py` NAV_GROUPS, second in "For small businesses". W5 link in `voice2.py` (T75-W5, after T-72's edits). The page joins build.py's sitemap list (after Local), og.py, enhance.py's four page lists and final.py's DARK_PAGES. `work.json`'s teaching app card gets `"id": "teaching-app"` so the proof link has a place to land.
-- **Build:** README steps 2 to 6c (the ten tool scripts, then sonoma.py, dump.js, build.py, enhance, plain, intent, voice2, final, theme) in scratch clones outside the repo: a pinned-date baseline of origin/main and a pinned build of the branch for 3a, then a real-date build for the root. og.py redrew index, local and the new sonoma-county card; only those three were taken.
-- **3a PASS:** against the pinned baseline, only: the one menu line on 15 pages; index.html's title, description and their og copies; local.html's title, description, og copies, ld+json description and the W5 link; work.html's `id="teaching-app"` (plus Work's build stamp, a date the build drives); sitemap.xml (one new line, and lastmod Dec 12 on the 18 pages that changed); llms.txt (Home and Local lines, one new Sonoma line); og index, local, sonoma-county.
-- **3b PASS:** sonoma-county.html: one h1; title and description exact; every W3 line in order, word for word; $1,500 three times, from Local's Blueprint; the three price lines equal Local's cards; $3,000 equals Local's busywork build; both proof lines equal Local's REAL RESULTS rows and link to /work.html#reels and #teaching-app; FAQPage equals the visible questions and answers; areaServed is Sonoma County, California and nine cities inside it; no street address; no client name; no price on Home; one aria-current link.
-- **3c PASS:** og/sonoma-county.png is 1200 by 630 and reads the page's title. **3d PASS:** sitemap.xml and llms.txt list the page once. **3f PASS:** every link on the new page resolves to a file and, where it has one, an id.
-- **3e PASS:** test_board ALL AS STATED, test_launch ALL AS STATED, test_queue PASS. test_holidays has one WRONG, "(f) real, All", and it fails the same way on a clean origin/main `6b7d35c` (and abe743e), so it is not from this job.
-- **3g:** a fresh reviewer read the built pages. No layout, link or data fixes needed. Wording points for Josef are in the report (the page leaves out Local's ongoing plans and yearly fee; "~4 min a reel" reads like video length here; the first FAQ answer reads as written for search).
-- **The look:** no browser here, so no screenshots. Claude's browser pass: sonoma-county.html at 320, 390 and 1440; the menu open at 390 and 1440 with the new item; Local's Day 1 link at 390 and 1440.
-- **Older asserts updated:** `test_new.py` NAV_WANT gains `['/sonoma-county.html', 'Sonoma County']` after Local.
-- **Intent rule:** added only THE WORDS (W1 to W5): titles and descriptions for searchers and AI answer tools; the Sonoma County page for an owner, nonprofit or school nearby checking whether Josef works where they are and what it costs; the menu item and the Local link to reach it. Removed: Home's old title and description, Local's old title and description.
-- **Differed from this plan:** (1) Home's description lives in plain.py, which overwrote build.py's. (2) Prices and proof are copied from the built local.html, not typed twice. (3) work.json got `"id": "teaching-app"`, so work.html changes. (4) The page sits after Local in the sitemap and llms.txt. (5) The new page has no "Free call" button in the header bar (NAV_ACTION); its own two buttons close the page, after the questions. (6) README had no list of menu items to update; step 4g was added for the page. (7) og.py redraws unrelated cards slightly differently here; only three were taken. (8) Local's "41 things shipped since Oct 5" reads 43 in every build of main today too (Dec 9 to 12 board lines); built, not chosen. (9) Rule breaks: some early scratch commands were chained with && (clones, cd, builds; no git write chained), and several checks ran as one multi-line script.
-- **Josef, by hand (each page read Dec 12, 2026):**
-  1. **Bing Webmaster Tools:** sign in at bing.com/webmasters, Add a Site, enter https://dragomansjourney.com/, verify (fastest: Import from Google Search Console once step 2 is done; or the DNS TXT record, meta tag or XML file), then Sitemaps: submit https://dragomansjourney.com/sitemap.xml. (Bing's help pages need a browser; this is from Bing's own Jun 17, 2025 post.)
-  2. **Google Search Console:** search.google.com/search-console, Add property, Domain (verify with a DNS TXT record) or URL prefix https://dragomansjourney.com/, Verify, then Sitemaps: submit sitemap.xml.
-  3. **Google Business Profile:** create the profile as "Dragoman's Journey", with the site's phone and web address. Edit profile, Location, Business location, Edit: turn off "Show business address to customers", Save. Then Service area, Edit: add Sonoma County (up to 20 areas). **Bing Places:** claim the listing; the new Bing Places can import it from Google Business Profile, so do it after Google. Check the address is hidden there too; Bing's help names no hide setting. **Apple Business Connect** is now called **Apple Business:** add a single location (Brands, Locations). Its steps ask for an address and a map pin, and name no service-area or hidden-address option, so read its screen before saving and skip Apple if it would show the home address.
-  4. Once those exist, tell Claude their public addresses, so a later job adds them to the schema's sameAs.
-  5. After Claude's grading, say "push it" to put trip/T-75 on main (it sits on main's 6b7d35c).
-- FIX-T75b (Dec 12, 2026): proof links on sonoma-county.html were display:inline-flex, which dropped the spaces around the 40-reel span; now inline-block with 10px padding. Commits: b0e3d27 698bb9d.
 
 ---
 
