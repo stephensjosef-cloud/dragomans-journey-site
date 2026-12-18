@@ -338,13 +338,30 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-82 · Five more problems on each sample Blueprint, and the bakery and menu lines (SAMPLES-2) · READY
+## T-82 · Five more problems on each sample Blueprint, and the bakery and menu lines (SAMPLES-2) · DONE (build)
 
 **Why:** Josef, Dec 17, 2026, 1:49 PM: five more problems per sample business ("reinforce the idea that ALL issues that can be solved by me will be"), and the Feature Complete Rule ("the menu still says bakery"). Words checked by BUGHUNT-SAMPLES-1 and approved 10:31 PM.
 
 **Done when:** each of the six sample pages shows "What else goes on the list" with its five lines between the plan and the example report; the menu says "See one for a business like yours" on every page; the bakery's h1, title, share tags, llms.txt line and share card name the bakery; every new claim is on freshness.json.
 
-**Receipt:** (empty)
+**Receipt:** Dec 17, 2026, 10:46 to 11:00 PM (Pacific). DONE (build), on branch `trip/T-82`, cut from origin/main `048980e` (the Dec 17 build log on top of T-81), not on main. No Worker touched or called. The run ended after 9:00 PM Pacific: if main moves before "push it", the branch needs a replay.
+
+- **Commits:** `5435551` T-71 and T-72 moved word for word to `QUEUE-archive-5.md` (house rule 8). `2f6ee78` queue item. `47d0986` sources (`tools/samples.py`: `LEAD`, `more()`, `.more` CSS, five lines per sample, bakery title and h1; `tools/chrome.py` NAV_GROUPS line; `freshness.json` 8 durable items). `99c5662` rebuilt pages (17 menu pages, the six samples and their `_build` copies, llms.txt, sitemap.xml, the bakery's share card in `og/` and `_build/assets/og/`). Then "T-82 receipt".
+- **Words:** from the vault's `samples-more-words-v2-2026-12-18.md` (Status: APPROVED, Dec 17, 10:31 PM), every line exactly, straight apostrophes. Nothing else from the vault came in.
+- **Build:** RUNBOOK 3a full build; `og.py out` once, then every card but `sample-blueprint.png` put back to origin/main's bytes (briefing, call, mainframe, start, terms, voicecheck, work), then a full rebuild. test_site.py, run_tests.py and full test_new.py not run. A fresh rebuild after the commits matches every root file byte for byte except sitemap.xml's lastmod (Dec 18, not Dec 17: build.py reads the commit dates in UTC; the committed Pacific date was kept, as in REPLAY-T79).
+- **4a PASS:** against a baseline build of origin/main, 26 of 86 files differ: the six sample pages; 17 menu pages (404, ai-key, briefing, call, captions, checkup, comp3, index, local, mainframe, receipt, scaler, shotlist, start, terms, voicecheck, work), each with one menu spot and no other difference (the old spot is "made-up" inside a no-wrap span); llms.txt (the bakery's line only); og/sample-blueprint.png; sitemap.xml (lastmod only). No menu: the six old-address stubs (case-reels, sample-report, sonoma-county, studio, studio-birdleague, studio-deepcuts), unchanged. work.html's stamp did not move. freshness.json is not in the build output; it changed in the source commit.
+- **4b PASS:** on each of the six pages the section's visible text is the heading, the lead and that business's five lines, in order, each once on the page (102 checks with 4c and 4d). Bakery: one h1 "A sample Blueprint for a bakery"; title "Sample Blueprint: bakery · Dragoman's Journey"; og:title matches; the page has no twitter:title; llms.txt line starts "- [Sample Blueprint: bakery · Dragoman's Journey]". "made-up bakery" is left only on the bakery page (kicker, meta description, og:description) and in llms.txt (its description).
+- **4c PASS:** on all six, the new section comes right after "The plan" (Day 14) and right before `#report`. The bakery's `#report` is there; Local's "See a sample report →" links `sample-blueprint.html#report`.
+- **4d PASS:** no U+2014 or U+2013, no "!", no she or her; each page has four card labels, all start "SAMPLE ·"; the new section has none.
+- **4e PASS:** test_fresh, 23 pages, 110 items; `--due` prints nothing.
+- **4f PASS:** test_board ALL AS STATED; test_queue PASS (109,737 bytes); test_launch 23 ok; test_holidays only "(f) real, All", the same on origin/main.
+- **4g PASS:** axe-core 4.14.1 (WCAG 2 A/AA and best practice) at 390 on sample-blueprint.html and sample-blueprint-insurance.html: no violations, baseline and new.
+- **Looked at** (Playwright Chromium, outside fonts blocked so fallback faces): the new section on the insurance and bakery pages, the bakery's top and the open menu's sample item, each at 390 and 320. Lines in full width, a rule between each, nothing cut off or overlapping; the menu item reads "A sample Blueprint / See one for a business like yours" on one tap target. At 320 these pages scroll 3 px sideways on the baseline too (an element outside the new section), not from this change.
+- **Intent rule:** added on each sample page, for an owner reading what else Josef would take on: the heading, the lead and five lines (the approved file). Changed: the menu's second line, the bakery's h1 and title. Removed: "See one for a made-up bakery", the old h1 "A sample Blueprint" and title "Sample Blueprint".
+- **Josef, by hand:**
+  1. On your iPhone, open any page's Menu and read the "A sample Blueprint" line.
+  2. Open https://dragomansjourney.com/sample-blueprint.html and check the headline names the bakery.
+  3. Tap the sample closest to the business you'd most like to land first and read "What else goes on the list".
 
 ---
 
