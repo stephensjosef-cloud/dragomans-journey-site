@@ -817,10 +817,10 @@ function djNb(s){return String(s).split(/(\s+|&nbsp;|&#160;)/).map(function(p){i
   var pile = '';
   document.querySelectorAll('button[data-pick]').forEach(function (b) {
     b.addEventListener('click', function () {
-      // T-33 R5: a choice sends its data-value (the old choices keep the words they always sent).
-      var spans = b.querySelectorAll('span');
-      pile = b.getAttribute('data-value') || (spans.length ? spans[spans.length - 1].textContent : b.textContent);
-      intake.hidden = false;
+      // T-84 FIX-SITE-1 F13b: a choice sends the words on the button, the ones the visitor saw (T-33 R5 sent its data-value).
+      pile = b.textContent.replace(/\s+/g, ' ').trim();
+      // T-84 FIX-SITE-1 F13a: "Not sure yet" gets the free-call answer only; the Blueprint questions stay closed.
+      intake.hidden = b.getAttribute('data-pick') === 'unsure';
     });
   });
   var answers = {};

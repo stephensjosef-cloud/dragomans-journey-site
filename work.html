@@ -313,9 +313,9 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
 </div>
 
 <div class="wrap" style="padding-top:26px;padding-bottom:clamp(64px,8vw,112px);display:flex;flex-direction:column;gap:26px">
-<!-- studio.py 2026-12-17 cf8990f2380a5493 -->
+<!-- studio.py 2026-12-18 cf8990f2380a5493 -->
   <div class="board">
-    <div class="stats" id="stats" data-built="2026-12-17">
+    <div class="stats" id="stats" data-built="2026-12-18">
       <p><strong>48</strong> things finished since Oct 5</p>
     </div>
     <figure class="wk">
@@ -686,12 +686,11 @@ document.querySelectorAll('form.jf').forEach(function(f){
         btn.textContent=label;
         if(res.ok){f.classList.add('done');ok.textContent="You're on the list";return;}
         if(res.error==='email'){ok.textContent="That email didn't go through. Check it and try again.";em.focus();return;}
-        var m=document.createElement('a');
-        m.href=f.getAttribute('action');
-        m.hidden=true;
-        document.body.appendChild(m);
-        m.click();
-        m.remove();
+        /* T-84 FIX-SITE-1 F12: any other failure says so in the box's own line, with call.html's sentence and an
+           email link that carries the typed email and the list, and opens no mail app on its own. */
+        var body='email: '+e+'\nlist: '+f.getAttribute('data-list');
+        var esc=function(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+        ok.innerHTML='That didn\'t go through, but your answers are still here. Try again, or <a href="'+esc(f.getAttribute('action')+'&body='+encodeURIComponent(body))+'">send them by email</a> to hello@dragomansjourney.com.';
       });
   });
 });

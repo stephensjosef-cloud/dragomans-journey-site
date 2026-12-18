@@ -270,11 +270,20 @@ var IRR={leaf:'leaves',loaf:'loaves',knife:'knives',half:'halves',potato:'potato
 function isPlural(w){var l=w.toLowerCase();return Object.keys(IRR).some(function(k){return IRR[k]===l})||/ies$|(ss|x|z|ch|sh)es$|[^s]s$/i.test(w)}
 function toPlural(w){var l=w.toLowerCase();if(IRR[l])return IRR[l];if(/[^aeiou]y$/i.test(w))return w.slice(0,-1)+'ies';if(/(s|x|z|ch|sh)$/i.test(w))return w+'es';return w+'s'}
 function toSingle(w){var l=w.toLowerCase();for(var k in IRR)if(IRR[k]===l)return k;if(/ies$/i.test(w))return w.slice(0,-3)+'y';if(/(ss|x|z|ch|sh)es$/i.test(w))return w.slice(0,-2);if(/[^s]s$/i.test(w))return w.slice(0,-1);return w}
+// T-84 FIX-SITE-1 F5: the count word takes the number. A size in brackets in front is skipped ("1 (15 oz) can
+// tomatoes"); a container word in front is the count word ("3 sheets puff pastry", "8 cans tomatoes"); a word that
+// takes no s is left alone ("6 crostini", "3 zucchini").
+var COUNTW=/^(?:sheets?|cans?|jars?|bags?|box(?:es)?|bottles?|packages?|packets?|pkgs?|loaf|loaves|slices?|pieces?|heads?|bunch(?:es)?|sticks?|cloves?|sprigs?|stalks?|rolls?|tubs?|cartons?|blocks?|bars?|fillets?|strips?|ears?|containers?|tins?|baskets?|wheels?|racks?)$/i;
+var NOS=/(?:i|us|is)$|^(?:fish|sheep|deer|shrimp|squid|salmon|tuna|trout|cod|moose|bison|tofu)$/i;
+var EGG1=/^(?:(?:extra[- ]large|large|medium|small|jumbo|whole|fresh|free[- ]range|organic|brown|white|cold|room[- ]temperature)\s+)*eggs?\b/i;
+function form(w,n){if(NOS.test(w))return w;var pl=isPlural(w);return n===1?(pl?toSingle(w):w):(pl?w:toPlural(w))}
 function agree(name,n){
-  var cut=name.search(/[,(]|\s(?:at|for|from|in|to|with|or|and|plus)\s/i),head=cut<0?name:name.slice(0,cut),tail=cut<0?'':name.slice(cut);
+  var lm=name.match(/^\s*\([^)]*\)\s*/),lead=lm?lm[0]:'',body=name.slice(lead.length);
+  var cm=body.match(/^([A-Za-z]+)(\s+\S.*)$/);
+  if(cm&&COUNTW.test(cm[1]))return lead+form(cm[1],n)+cm[2];
+  var cut=body.search(/[,(]|\s(?:at|for|from|in|to|with|or|and|plus)\s/i),head=cut<0?body:body.slice(0,cut),tail=cut<0?'':body.slice(cut);
   var m=head.match(/^(.*?)([A-Za-z]+)(\s*)$/);if(!m)return name;
-  var w=m[2],pl=isPlural(w),nw=n===1?(pl?toSingle(w):w):(pl?w:toPlural(w));
-  return m[1]+nw+m[3]+tail;
+  return lead+m[1]+form(m[2],n)+m[3]+tail;
 }
 function scaleLine(p,f){
   if(!p)return null;
@@ -287,6 +296,9 @@ function scaleLine(p,f){
     if(q2!=null)a=volText(t)+' to '+volText(q2*p.mult);
     var gpc=gramsFor(p.name);
     if(gpc&&t>=48)note='About '+gText(t/48*gpc)+' if you weigh it.';
+    // T-84 FIX-SITE-1 F6: a range gets its weight for both ends ("About 0.2 to 0.4 kg if you weigh it.").
+    if(gpc&&t>=48&&q2!=null){var w1=gText(t/48*gpc),w2=gText(q2*p.mult/48*gpc),u1=w1.replace(/^[\d.]+ /,''),u2=w2.replace(/^[\d.]+ /,'');
+      note='About '+(u1===u2?w1.slice(0,-u1.length-1):w1)+' to '+w2+' if you weigh it.'}
     if(isButter(p.name)&&t>=24){var sk=Math.round(t/24*4)/4;note='About '+frac(sk,4)+' stick'+(sk>1?'s':'')+'.'}
     return {amt:a,name:p.name,note:note,was:was};
   }
@@ -298,7 +310,8 @@ function scaleLine(p,f){
     return {amt:kt+(kt2?' to '+kt2:'')+' '+unitAgree(p.unit,kn>1?2:kn),name:p.name,note:'',was:was}}
   var whole=Math.ceil(q-1e-9),u=p.unit||'';
   if(Math.abs(q-whole)>.01)note='Rounded up from '+(Math.round(q*10)/10)+'.';
-  if(/\beggs?\b/i.test(p.name)&&whole>=6){var dz=Math.ceil(whole/12);note=(note?note+' ':'')+'Buy '+dz+' dozen.'}
+  // T-84 FIX-SITE-1 F4: the dozen note only for eggs counted one by one, not "15 dozen eggs".
+  if(!u&&EGG1.test(p.name)&&whole>=6){var dz=Math.ceil(whole/12);note=(note?note+' ':'')+'Buy '+dz+' dozen.'}
   var hi=q2!=null?Math.ceil(q2-1e-9):null,top=hi||whole;
   var label=(hi&&hi!==whole?whole+' to '+hi:String(whole))+(u?' '+unitAgree(u,top):'');
   if(hi)note='';
@@ -307,8 +320,11 @@ function scaleLine(p,f){
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var lastRows=[];
 function render(){
-  var serves=Math.max(1,parseFloat(document.getElementById('serves').value)||1);
+  var sv=parseFloat(document.getElementById('serves').value);
   var A=Math.max(0,parseFloat(document.getElementById('adults').value)||0),K=Math.max(0,parseFloat(document.getElementById('kids').value)||0);
+  // T-84 FIX-SITE-1 F6: no recipe size or no portions: nothing to scale, so nothing shows (it used to read as 1).
+  if(!(sv>0)||!(A+K>0)){['fac','facl','warn','out'].forEach(function(id){document.getElementById(id).innerHTML=''});document.getElementById('batchrow').hidden=true;lastRows=[];return}
+  var serves=Math.max(1,sv);
   var portions=Math.max(1,A+K/2),f=portions/serves,batches=f>3?Math.ceil(f/2.5):1;   // T-46 3k: at least one serving
   var showF=st.batch==='one'&&batches>1?f/batches:f;
   document.getElementById('fac').textContent='×'+(Math.round(f*100)/100);
@@ -324,10 +340,17 @@ function render(){
   document.getElementById('out').innerHTML=rows.map(function(r){return '<tr><td class="amt">'+amtNw(esc(r.amt))+(r.was?'<span class="was">was '+amtNw(esc(r.was))+'</span>':'')+'</td><td>'+amtNw(esc(r.name))+'</td><td class="note">'+amtNw(esc(r.note||''))+'</td></tr>'}).join('')||'<tr><td colspan="3" class="note">Paste some ingredients to start.</td></tr>';
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-b]');if(b){st.batch=b.dataset.b;render()}});
-['rec','serves','adults','kids'].forEach(function(id){document.getElementById(id).addEventListener('input',render)});
-document.getElementById('copy').addEventListener('click',function(){djCopy(lastRows.map(function(r){return '[ ] '+((r.amt?r.amt+' ':'')+r.name).trim()+(r.note&&/Buy|stick|weigh/.test(r.note)?' ('+r.note.replace(/\.$/,'')+')':'')}).join('\n'),'Shopping list')});
+// T-84 FIX-SITE-1 F8: the results update as you type, and are read out once, about a second after the typing stops.
+var live=document.querySelector('[aria-labelledby="o-h"]'),hush;
+function typed(){live.setAttribute('aria-live','off');live.setAttribute('aria-busy','true');render();clearTimeout(hush);
+  hush=setTimeout(function(){live.setAttribute('aria-busy','false');live.setAttribute('aria-live','polite');render()},1000)}
+['rec','serves','adults','kids'].forEach(function(id){document.getElementById(id).addEventListener('input',typed)});
+document.getElementById('copy').addEventListener('click',function(){if(!lastRows.length)return;djCopy(lastRows.map(function(r){return '[ ] '+((r.amt?r.amt+' ':'')+r.name).trim()+(r.note&&/Buy|stick|weigh/.test(r.note)?' ('+r.note.replace(/\.$/,'')+')':'')}).join('\n'),'Shopping list')});
 document.getElementById('print').addEventListener('click',function(){window.print()});
 render();
+// T-84 FIX-SITE-1 F3: Back and Forward put the fields back after the first render, so draw again from the fields.
+window.addEventListener('pageshow',render);
+window.addEventListener('load',function(){setTimeout(render,0)});
 })();
 
 </script>

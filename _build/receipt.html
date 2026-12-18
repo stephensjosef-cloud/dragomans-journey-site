@@ -205,7 +205,14 @@ var lines=[],uid=0;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
 function hrs(n){return (n<10?(Math.round(n*10)/10):Math.round(n)).toLocaleString('en-US')+' hr'}
-function addPreset(i){var p=PRESETS[i];lines.push({name:p[0],min:p[1],per:p[2],v:p[3],pi:i,id:++uid});renderLines();renderReceipt()}
+function addPreset(i){var p=PRESETS[i];lines.push({name:p[0],min:p[1],per:p[2],v:p[3],pi:i,id:++uid});renderLines();renderReceipt();focusLine(lines.length-1)}
+/* T-84 FIX-SITE-1 F8: after a chore is added or removed, keyboard focus goes to that line (or the next one, or the
+   one before it), and to the chore chips when no line is left, never to the page itself. */
+function focusLine(i){
+  var rows=document.querySelectorAll('#rows .row2'),row=rows[i]||rows[i-1];
+  var t=row?row.querySelector('.fold'):document.querySelector('#presets [data-p]:not([aria-disabled])')||document.getElementById('addown');
+  if(t)t.focus();
+}
 function renderPresets(){
   document.getElementById('presets').innerHTML=PRESETS.map(function(p,i){var used=lines.some(function(l){return l.pi===i});
     return '<button type="button" class="chip add'+(used?' used':'')+'" data-p="'+i+'" '+(used?'aria-disabled="true"':'')+'>'+djNw(esc(p[0]))+'</button>'}).join('');
@@ -279,26 +286,42 @@ function renderReceipt(){
 function updateBring(c){
   var a=document.getElementById('bring');
   if(!c.rows.length){a.href='start.html';return}
-  var top=c.rows.slice().sort(function(x,y){return y.h-x.h}).slice(0,4).map(function(r){return r.l.name.toLowerCase()+' ('+hrs(r.h)+' a year)'});
-  var never='From my Busywork Receipt: '+top.join(', ')+'. About '+hrs(c.tot)+' a year in all.';
+  /* T-84 FIX-SITE-1 F7: only the chores not kept human go to the Blueprint form; all kept human, no never= part. */
+  var send=c.rows.filter(function(r){return r.l.v!=='human'});
+  if(!send.length){a.href='start.html#pile='+encodeURIComponent('A weekly task that eats hours');return}
+  var sum=send.reduce(function(t,r){return t+r.h},0);
+  var top=send.slice().sort(function(x,y){return y.h-x.h}).slice(0,4).map(function(r){return r.l.name.toLowerCase()+' ('+hrs(r.h)+' a year)'});
+  var never='From my Busywork Receipt: '+top.join(', ')+'. About '+hrs(sum)+' a year in all.';
   a.href='start.html#pile='+encodeURIComponent('A weekly task that eats hours')+'&never='+encodeURIComponent(never);
 }
 document.addEventListener('click',function(e){
   var p=e.target.closest('[data-p]');if(p&&!p.hasAttribute('aria-disabled')){addPreset(+p.dataset.p);return}
-  var x=e.target.closest('[data-del]');if(x){lines.splice(+x.dataset.del,1);renderLines();renderReceipt();return}
+  var x=e.target.closest('[data-del]');if(x){var di=+x.dataset.del;lines.splice(di,1);renderLines();renderReceipt();focusLine(di);return}
 });
 document.getElementById('rows').addEventListener('input',function(e){
   var row=e.target.closest('.row2');if(!row)return;var l=lines[+row.dataset.i],f=e.target.dataset.f;if(!f)return;
-  l[f]=e.target.value;renderReceipt();
+  l[f]=e.target.value;typed();
 });
+/* T-84 FIX-SITE-1 F8: the total is read out once, about a second after the typing stops, not on every key. */
+var hush;
+function typed(){var f=document.getElementById('p-foot');f.setAttribute('aria-live','off');renderReceipt();clearTimeout(hush);
+  hush=setTimeout(function(){f.setAttribute('aria-live','polite');renderReceipt()},1000)}
 document.getElementById('rows').addEventListener('change',function(e){var row=e.target.closest('.row2'),f=e.target.dataset.f;if(row&&(f==='per'||f==='v')){lines[+row.dataset.i][f]=e.target.value;renderReceipt()}});
 document.getElementById('rows').addEventListener('click',function(e){var b=e.target.closest('.fold');if(b){var row=b.closest('.row2');lines[+row.dataset.i].open=b.getAttribute('aria-expanded')!=='true'}});
-document.getElementById('rate').addEventListener('input',renderReceipt);
+document.getElementById('rate').addEventListener('input',typed);
 document.getElementById('addown').addEventListener('click',function(){lines.push({name:'Something else',min:30,per:'week',v:'look',pi:null,id:++uid,open:true});renderLines();renderReceipt();var ins=document.querySelectorAll('#rows .ed input[data-f=name]');var last=ins[ins.length-1];if(last){last.focus();last.select()}});
 document.getElementById('copy').addEventListener('click',function(){djCopy(receiptText(calc()),'Receipt')});
 document.getElementById('print').addEventListener('click',function(){window.print()});
 [0,2,3].forEach(function(i){var p=PRESETS[i];lines.push({name:p[0],min:p[1],per:p[2],v:p[3],pi:i,id:++uid})});
 renderLines();renderReceipt();
+/* T-84 FIX-SITE-1 F3: Back and Forward put the fields back after the first render, so read them and draw again. */
+function fromFields(){
+  document.querySelectorAll('#rows .row2').forEach(function(row){var l=lines[+row.dataset.i];if(!l)return;
+    row.querySelectorAll('[data-f]').forEach(function(x){l[x.getAttribute('data-f')]=x.value})});
+  renderReceipt();
+}
+window.addEventListener('pageshow',fromFields);
+window.addEventListener('load',function(){setTimeout(fromFields,0)});
 })();
 
 </script>

@@ -55,7 +55,7 @@ p,li,dd,dt,td,th,span,strong,figcaption{text-wrap:pretty}:is(h1,h2,h3,h4,button,
 .box input{flex:1 1 260px;width:auto;font-size:18px}
 .box .btn{flex:0 0 auto}
 .rep h2{margin:0;font-size:24px;line-height:1.2}
-#rep1-h{overflow-wrap:anywhere}
+#rep1-h{overflow-wrap:anywhere;outline:none}
 .rep .label{margin-bottom:6px}
 .addr{font-family:'JetBrains Mono',monospace;font-size:14px;color:#5A635D;margin:6px 0 0;overflow-wrap:anywhere}
 .finds{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
@@ -123,7 +123,7 @@ p,li,dd,dt,td,th,span,strong,figcaption{text-wrap:pretty}:is(h1,h2,h3,h4,button,
 
   <section class="panel rep" id="rep1" aria-labelledby="rep1-h" hidden>
     <p class="label">Website Checkup</p>
-    <h2 id="rep1-h"></h2>
+    <h2 id="rep1-h" tabindex="-1"></h2>
     <p class="addr" id="rep1-url"></p>
     <ul class="finds" id="finds1"></ul>
     <ul class="oks" id="oks1"></ul>
@@ -412,31 +412,49 @@ var CHECKUP_URL = 'https://dj-checkup.stephens-josef.workers.dev/';   // the dj-
     fetch(CHECKUP_URL + '?url=' + encodeURIComponent(send), {method: 'GET', mode: 'cors', credentials: 'omit', signal: ctl ? ctl.signal : undefined})
       .then(function (res) { return res.json().catch(function () { return {ok: false, error: 'failed'}; }); })
       .then(function (r) {
+        // T-84 FIX-SITE-1 F11: an answer the page can't read is the checker's fault, not the network's.
+        var SIDE = "Something went wrong on my side. Try again in a minute.";
+        if (!r || typeof r !== 'object') { msg.textContent = SIDE; return; }
+        if (r.ok && !(Array.isArray(r.links) && r.ai && Array.isArray(r.ai.bots) && Array.isArray(r.ai.answerBlocked) &&
+            Array.isArray(r.ai.trainingBlocked) && r.facts && typeof r.facts === 'object' && r.structured && typeof r.structured === 'object')) {
+          msg.textContent = SIDE; return;
+        }
         if (!r.ok) {
           var why = r.error;
+          if (why === 'deadline') why = 'timeout';   // T-84 FIX-SITE-1 F11: the Worker's own time limit
           // T-41 play pass: a name with no dot is a typo ("https://goldencrustbakery"), not a home network.
           if (why === 'private-name' && typedHost && typedHost.indexOf('.') < 0 && typedHost !== 'localhost') why = 'not-a-url';
-          msg.textContent = ERR[why] || "Something went wrong on my side. Try again in a minute.";
+          msg.textContent = ERR[why] || SIDE;
           return;
         }
+        // T-84 FIX-SITE-1 F11: no finalUrl in the answer, so the address typed.
+        var url = typeof r.finalUrl === 'string' && r.finalUrl ? r.finalUrl : v;
+        try {
         msg.textContent = '';
-        $('rep1-url').textContent = r.finalUrl;
-        var n;
+        $('rep1-url').textContent = url;
+        var n, nSite;
         if (r.status >= 400) {
           // T-41 play pass: an error page is reported as the error; its own markup says nothing about the real site.
           render($('finds1'), [finding('bad', 'Your page answers with an error (' + r.status + ')',
             'Anyone who opens this address sees an error instead of your page.',
             'Often quick once you find it: check the address, or ask whoever hosts your site.')]);
           $('oks1').innerHTML = ''; $('note1').textContent = '';
-          n = 1;
+          n = nSite = 1;
           $('stat').hidden = true; $('rep2').hidden = true;
         } else {
-          n = siteCard(r) + aiCard(r);
+          nSite = siteCard(r);
+          n = nSite + aiCard(r);
           $('stat').hidden = false; $('rep2').hidden = false;
+        }
+        } catch (err) {
+          $('rep1').hidden = true; $('stat').hidden = true; $('rep2').hidden = true;
+          msg.textContent = SIDE; return;
         }
         $('rep1').hidden = false;
         $('rep1').querySelector('.fixit').style.display = n ? '' : 'none';   // T-41: nothing to fix, no "Want me to fix it?"
-        $('rep1-h').textContent = (n ? n + (n === 1 ? ' thing to fix on ' : ' things to fix on ') : 'Nothing broken on ') + place(r.finalUrl);
+        // T-84 FIX-SITE-1 F11: the headline counts the cards under it (this card's), not the AI card's further down.
+        $('rep1-h').textContent = (nSite ? nSite + (nSite === 1 ? ' thing to fix on ' : ' things to fix on ') : 'Nothing broken on ') + place(url);
+        $('rep1-h').focus({preventScroll: true});   // T-84 FIX-SITE-1 F11: a screen reader lands on the result, as on the Voice Checker
         $('rep1').scrollIntoView({behavior: 'smooth', block: 'start'});
       })
       .catch(function () { msg.textContent = "I couldn't reach the checker just now. Try again in a minute."; })

@@ -372,7 +372,8 @@ function render(){
   chips('c-size',SIZES,'size');chips('c-pos',POS,'pos');chips('c-box',BOX,'box');chips('c-app',APPS,'app');
   var text=document.getElementById('cap').value.trim();
   MAXW=maxW();BAL={};
-  cards=text?splitCards(text,2):[];
+  /* T-84 FIX-SITE-1 F10: a line break the visitor typed is kept: each typed line starts a new part. */
+  cards=text?[].concat.apply([],text.split(/\s*\n\s*/).filter(Boolean).map(function(t){return splitCards(t,2)})):[];
   if(st.card>=cards.length)st.card=0;
   var rawS=document.getElementById('secs').value.trim(),secs=parseFloat(rawS)||0,badLen=rawS!==''&&!(secs>=1&&secs<=60);   /* T-48 E5 */
   if(badLen)secs=0;
@@ -414,9 +415,11 @@ function pngFor(i,cb){
   var save=ctx;ctx=x;var L=layout(cards[i].lines);drawCaption(x,cards[i].lines,L);ctx=save;
   c.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='caption-'+(i+1)+'.png';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);cb&&cb()},'image/png');
 }
+/* T-84 FIX-SITE-1 F10: render() draws the chips and parts again, so keyboard focus goes back to the one just pressed. */
+function refocus(sel){var el=document.querySelector(sel);if(el)el.focus()}
 document.addEventListener('click',function(e){
-  var b=e.target.closest('.chip[data-k]');if(b){st[b.dataset.k]=b.dataset.v;render();return}
-  var k=e.target.closest('[data-card]');if(k){st.card=+k.dataset.card;render();return}
+  var b=e.target.closest('.chip[data-k]');if(b){var bk=b.dataset.k,bv=b.dataset.v;st[bk]=bv;render();refocus('.chip[data-k="'+bk+'"][data-v="'+bv+'"]');return}
+  var k=e.target.closest('[data-card]');if(k){var kc=k.dataset.card;st.card=+kc;render();refocus('[data-card="'+kc+'"]');return}
 });
 document.getElementById('cap').addEventListener('input',function(){clearTimeout(render.t);render.t=setTimeout(render,120)});
 document.getElementById('secs').addEventListener('input',render);
@@ -426,6 +429,9 @@ document.getElementById('png').addEventListener('click',function(){if(cards.leng
 document.getElementById('pngall').addEventListener('click',function(){var i=0;(function next(){if(i<cards.length)pngFor(i++,function(){setTimeout(next,350)})})()});
 document.getElementById('copy').addEventListener('click',function(){if(!cards.length){djToast('Type a caption first.');return}djCopy(cards.map(function(c){return c.lines.join('\n')}).join('\n\n'),'Captions')});   /* T-50 H-42 */
 render();
+/* T-84 FIX-SITE-1 F3: Back and Forward put the fields back after the first render, so draw again from them. */
+window.addEventListener('pageshow',render);
+window.addEventListener('load',function(){setTimeout(render,0)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){MEMO={};render()});
 })();
 
