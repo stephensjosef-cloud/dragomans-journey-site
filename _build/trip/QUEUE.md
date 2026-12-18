@@ -338,13 +338,31 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-83 · The Recipe Scaler, Busywork Receipt and Reel Shot List speak to the six target businesses (RETARGET-1) · READY
+## T-83 · The Recipe Scaler, Busywork Receipt and Reel Shot List speak to the six target businesses (RETARGET-1) · DONE (build)
 
 **Why:** Josef, Dec 16, 2026, 10:10 AM: the free tools must be "obviously not pointed at kids"; they speak to the six target businesses, and the program they came from appears only on Work. Words approved Dec 16 (10:13 AM) and Dec 18 (10:23 AM).
 
 **Done when:** the Scaler, the Receipt and the Shot List carry exactly the approved words; the Shot List has ten types; the Scaler's description and llms.txt line are new; every feature still works.
 
-**Receipt:** (empty)
+**Receipt:** Dec 18, 2026, 10:30 to 10:45 AM (Pacific). DONE (build), on branch `trip/T-83`, cut from origin/main `047ea72` (T-82), not on main. No Worker touched or called. Run in a Claude Code cloud session standing in for Duet.
+
+- **Commits:** `d834ade` T-75 and T-76 moved word for word to `QUEUE-archive-5.md` (house rule 8). `b121743` queue item. `1492a78` sources (`tools/scaler.py`, `tools/receipt.py`, `tools/shotlist.py`, `tools/chrome.py` optional `cta_href2`/`cta_btn2`, `test_new.py` older asserts). `44a06c7` rebuilt pages (scaler, receipt, shotlist at the root and in `_build`, llms.txt, sitemap.xml). `d079c39` the second closing link gets line-height 1.25 so its words sit inside the 56 px box at 320 (found in the look). Then "T-83 receipt".
+- **Words:** from the vault's `retarget-words-2026-12-16.md` (Approved Dec 16, 10:13 AM) and `shotlist-types-words-2026-12-18.md` (APPROVED Dec 18, 10:23 AM, its "Also in RETARGET-1" section included), every line exactly, straight apostrophes. Nothing else from the vault came in.
+- **Build:** RUNBOOK 3a full build into clean `out/` and `out-themed/` (a second build over a used `out/` stops in final.py on the stub pages; the old folders were moved aside). og.py not run. sitemap.xml: the three tools' lastmod set to 2026-12-18 by hand, the rest kept at 2026-12-17 (build.py reads commit dates in UTC; as in T-82).
+- **4a PASS:** against a baseline build of origin/main, out/ and out-themed/ differ only in scaler.html, receipt.html, shotlist.html and llms.txt (the Scaler line only). Every other built file is byte for byte the same, so pages without `cta_href2` are unchanged. work.html's stamp did not move. freshness.json unchanged (test_fresh found no new item).
+- **4b PASS:** every New cell of the Scaler table once on scaler.html and no Now cell; the new description in name="description" and og:description (no page on the site has twitter:description; twitter:card reads og); the Receipt's fifteen presets in the planned order; the Shot List source carries the thirty clips, twelve spots and three labels word for word and the nonprofit's two edits. Word hits left: "kids" only as the Scaler's input id in markup and script (not visible); "Volunteer or participant hands" and "Staff or volunteers" in the nonprofit type, kept.
+- **4c PASS** (node, no browser): the built formula gives serves 8, full 2, half 20 = 12 portions, ×1.5, same on origin/main's formula; the three new presets carry 60/week connect, 45/week draft, 45/week draft (50, 38, 38 hr a year); winery, rental and office each have ten clips, every spot letter one of its four, captions read "This is the wine/stay/work." Also seen in a browser: ×1.5, flour 2 cups to 3 cups.
+- **4d PASS:** no U+2014, U+2013, "!" or emoji added on the three pages (counts equal to the baseline).
+- **4e PASS:** test_fresh, 23 pages, 110 items; `--due` prints nothing.
+- **4f PASS:** test_board ALL AS STATED; test_queue PASS; test_launch 23 ok; test_holidays only "(f) real, All", the same on origin/main.
+- **4g PASS:** axe-core 4.14.1 (WCAG 2.1 A/AA and best practice) at 390 on the three pages: no violations, baseline and new.
+- **4h:** fresh reviewer (new subagent, new browser context) ran at 390. No finding the approved words could fix; its findings are in the report for Josef.
+- **Looked at** (Playwright Chromium, real web fonts loaded: Barlow, Barlow Semi Condensed, JetBrains Mono), 390 and 320: the Scaler's input panel (three labels side by side, each two lines over its box), its closing band (orange call button, then the outlined bakery link under it), the Receipt's fifteen chips, the Shot List's ten type chips and Vacation rental home's four stops and ten clips. No sideways scroll, nothing cut off or overlapping after the line-height fix.
+- **Older asserts updated:** `test_new.py` 1214 (keep-human chip `data-p` 11 to 14), 1225 to 1228 (default ×1.5, flour 3 cups, baking powder 1 1/2 tbsp, kids 60 for batches), 1990 and 1991 (N15). Not run.
+- **Josef, by hand:**
+  1. On your iPhone, open https://dragomansjourney.com/scaler.html and read it as a baker would.
+  2. Open https://dragomansjourney.com/shotlist.html, tap "Vacation rental home" and read the ten shots.
+  3. Open https://dragomansjourney.com/receipt.html and check the three new chores are there.
 
 ---
 
