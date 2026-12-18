@@ -338,6 +338,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-82 · Five more problems on each sample Blueprint, and the bakery and menu lines (SAMPLES-2) · READY
+
+**Why:** Josef, Dec 17, 2026, 1:49 PM: five more problems per sample business ("reinforce the idea that ALL issues that can be solved by me will be"), and the Feature Complete Rule ("the menu still says bakery"). Words checked by BUGHUNT-SAMPLES-1 and approved 10:31 PM.
+
+**Done when:** each of the six sample pages shows "What else goes on the list" with its five lines between the plan and the example report; the menu says "See one for a business like yours" on every page; the bakery's h1, title, share tags, llms.txt line and share card name the bakery; every new claim is on freshness.json.
+
+**Receipt:** (empty)
+
+---
+
 ## T-81 · The Voice Checker, measured (VOICE-BENCH-1) · DONE (build)
 
 **Why:** Josef, Dec 17, 2026, after ChatGPT's stress test: "There is so much to learn here, let's learn all of it correctly". The checker is tuned against a bench of real human writing and AI writing, scored on passages it was never tuned on.
