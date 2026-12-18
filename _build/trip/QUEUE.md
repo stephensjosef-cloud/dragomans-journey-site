@@ -338,13 +338,29 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-84 · The 13 code fixes from the site bug hunt (FIX-SITE-1) · READY
+## T-84 · The 13 code fixes from the site bug hunt (FIX-SITE-1) · DONE (build)
 
 **Why:** the 2026-12-18 full site bug hunt found 13 fixes that change behaviour only; a visitor gets a right answer and keeps what they typed.
 
 **Done when:** F1 to F13 are fixed or listed with why, with no new visible words; test_voice_bench.py still passes.
 
-**Receipt:** (empty)
+**Receipt:** Dec 18, 2026, 11:15 to 11:45 AM (Pacific). DONE (build), on branch `trip/T-84`, cut from origin/main `224b334` (T-83), not on main. No Worker touched or called (answers stubbed). Run in a Claude Code cloud session standing in for Duet.
+
+- **Commits:** `928ebad` queue item. `f6f8a46` sources (`tools/voicecheck.py`, `voice_bench.json`, `test_voice_bench.py`, `tools/scaler.py`, `tools/receipt.py`, `tools/shotlist.py`, `tools/captions.py`, `tools/checkup.py`, `tools/studio.py`, `enhance.py`, `start.html`, `call.html`, `README.md` join-list note, `test_new.py` older asserts). `71e59a6` rebuilt pages (call, captions, checkup, local, receipt, scaler, shotlist, start, voicecheck, work at the root; the six tool templates and work.html in `_build`; sitemap.xml). Then "T-84 receipt".
+- **F1 to F13 all DONE:** F1 rule a skips a range dash (`RANGE_L`/`RANGE_R` in the L1 loop). F2a `NEG_BE` reads "it's not", "that's not". F2b seven phrases on rule i. F2c `FAQ` in rule g. F2d `run()` drops a swap-only clarity card already shown as an AI card. F3 pageshow and load re-render on the Scaler, the Receipt (reads its fields back first) and the Caption Fitter; the Shot List has no fields, the Checkup and the Voice Checker draw only on a press, the Decoder's fields are autocomplete="off" and come back from its address. F4 `EGG1`, no unit. F5 `agree()`/`form()`, `COUNTW`, `NOS`. F6 blank or zero shows nothing; a range's weight note has both ends. F7 `updateBring()` sends only the chores not kept human. F8 `focusLine()` on the Receipt; the live regions wait 1 s after typing (Receipt `#p-foot`, Scaler's results). F9 under 14 days. F10 `refocus()` and typed line breaks start a new part. F11 shape check and try, deadline to the timeout message, finalUrl falls back to the address typed, headline counts the site card's findings, focus to `#rep1-h`. F12 `JOIN_SCRIPT` in `studio.py`. F13a, b in `enhance.py` and `start.html` (old links still pick their chip); c in `call.html`.
+- **Build:** RUNBOOK 3a full build. og.py not run. sitemap.xml: the ten changed pages' lastmod set to 2026-12-18 by hand, the rest kept. work.html's stamp moved to Dec 18 with its rebuild (the job changes work.html).
+- **4a PASS:** against a baseline build of origin/main, out/ and out-themed/ differ only in the ten pages; every other built file byte for byte the same. freshness.json unchanged.
+- **4b PASS:** visible text on load the same as the baseline on all ten pages; no U+2014, U+2013, "!" or emoji added.
+- **4c PASS:** test_voice_bench passes with the four new dev cases; Josef's own passages alone: dev 1 AI mark in 45 sentences, held 1 in 10, both the same as at 0f.
+- **4d PASS:** 71 checks in jsdom (F1, F2a to d, F4, F5's six-row table, F6, F7, F8 focus, F9 at 6, 8, 13 and 14 days, F11's stubbed answers, F12, F13a, b, c).
+- **4e PASS:** test_fresh, 23 pages, 110 items; `--due` prints nothing.
+- **4f PASS:** test_board ALL AS STATED; test_queue PASS; test_launch 23 ok; test_holidays only "(f) real, All", the same on origin/main.
+- **4g:** older asserts updated in `test_new.py` (T-10 and T-29 join-box failure, T-33 R5 sent words); not run.
+- **4h PASS:** axe-core 4.10 (WCAG 2.1 A/AA and best practice) at 390 on the ten pages: no violations, baseline and new.
+- **Looked at** (Playwright Chromium, real web fonts), 390 and 320: the Bird League join box after a failed send, the Scaler with 0 portions, the Checkup's result with nothing on the site card. No sideways scroll, nothing cut off. Shots in the project files (t84-shots), not in the repo. Back and Forward, keyboard focus on the Caption Fitter and the call page's resend are for Claude's browser pass.
+- **Josef, by hand:**
+  1. On your iPhone, open https://dragomansjourney.com/scaler.html, type 3 into Full portions, open another page, press Back, and check the table matches the boxes.
+  2. Open https://dragomansjourney.com/voicecheck.html, paste "Open Monday – Friday, 7 – 3." and check nothing is marked.
 
 ---
 
