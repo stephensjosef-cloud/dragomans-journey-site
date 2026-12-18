@@ -453,7 +453,10 @@ def list_rule():
     new = voice(page, {"s": sample})["s"]["marks"]
     same = [o for o in old] == [n for n in new]
     nof = lambda ms: [[m for m in s if not m.startswith("f:")] for s in ms]
-    line(nof(old) == nof(new), f"list rule: the sample's marks other than three-in-a-row are the same as before ({sum(map(len, nof(new)))} marks)")
+    # T-81 VOICE-BENCH-1 (Dec 18, 2026): the new AI rules (letters i onward) add marks to the sample; every mark it had
+    # before is still there, in the same order, and nothing else is added.
+    t81 = lambda ms: [[m for m in s if m.split(":")[0] not in ("i", "j", "k", "l", "m", "n")] for s in ms]
+    line(nof(old) == t81(nof(new)), f"list rule: the sample's marks other than three-in-a-row are the same as before, plus T-81's ({sum(map(len, nof(new)))} marks)")
     print(f"      sample three-in-a-row marks before: {[m for s in old for m in s if m.startswith('f:')]}, after: {[m for s in new for m in s if m.startswith('f:')]}"
           f"{' (identical)' if same else ''}")
     # W1 to W3, the headline.

@@ -68,6 +68,12 @@ p,li,dd,dt,td,th,span,strong,figcaption{text-wrap:pretty}:is(h1,h2,h3,h4,button,
 .vmarks p{margin:0;font-size:16px;line-height:1.5}
 .vmarks .try{margin-top:2px;color:#2E3A47;font-weight:600}
 .vend{margin:8px 0 0;font-size:17px}
+/* T-81 VOICE-BENCH-1: clarity marks, the quieter second kind */
+.vclar{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.vclar h3{margin:0;font-size:19px;line-height:1.3;color:#2E3A47}
+.vcard.clar{background:transparent;border-left:4px solid #9BAA90}
+.vcard.clar .s{font-size:17px}
+.vcard.clar mark{background:#EDF2E6}
 .fixit{display:inline-flex;align-items:center;min-height:48px;font-weight:700;color:#17212B;font-size:18px}
 
 </style>
@@ -166,6 +172,10 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
     <h2 id="res-h" tabindex="-1"></h2>
     <p class="vnote" id="note" hidden>Most of your sentences are about the same length, which reads flat. Mix in a short one.</p>
     <ol class="vcards" id="cards"></ol>
+    <section class="vclar" id="clar" aria-labelledby="clar-h" hidden>
+      <h3 id="clar-h"></h3>
+      <ol class="vcards" id="clar-cards"></ol>
+    </section>
     <p class="vend" id="vend">This finds the marks. It can't make it sound like you. That takes your own words, and getting them out of you is the part I do.</p>
     <a class="fixit" id="fixit" href="call.html">Want me to fix it?</a>
   </section>
@@ -207,8 +217,25 @@ function djNw(s){return String(s).replace(/(^|[\s(“"'‘])([A-Za-z0-9]+-[A-Za-
       '"{hit}" is one of the words AI reaches for.', 'Say what actually happens.'],
     ['d', /^(?:Whether you're|Whether you are|Imagine |Picture this|In a world|Let's face it|Here's the thing|The truth is|Simply put|Look,)/gi,
       '"{hit}" warms up instead of starting.', 'Start with the point.'],
-    ['e', /\b(?:The (?:result|answer|secret|catch|best part|bottom line)|Here's (?:why|how|what))\s*[:?]/gi,
+    // T-81 VOICE-BENCH-1: e also reads "Here's what that (actually) means:" and the like (chatgpt-9 got through).
+    ['e', /\b(?:The (?:result|answer|secret|catch|best part|bottom line)|Here's (?:why|how|what)(?: (?:that|this|it|we|you))?(?: (?:actually|really|just))?(?: (?:means|matters|happens|works|looks like|we do|you get|it means))?)\s*[:?]/gi,
       '"{hit}" sets up a reveal.', 'Just say it.']
+  ];
+  // T-81 VOICE-BENCH-1: new AI rules, letters i onward, in a list of their own so board_guard.py reads rules a to e as
+  // before. A reader spots AI by shapes and stock phrases, so each one reads a phrase in the use AI reaches for.
+  var L5 = [
+    // T-81 VOICE-BENCH-1: stock brochure phrasing, each narrowed to the use AI reaches for ("committed to" plus what is
+    // promised, "exceptional" before a noun, "approach" after a sales adjective). Fixes chatgpt-9's first sentence and
+    // the ai_dev About, Services, Why Choose Us, email and LinkedIn passages that had no mark at all.
+    ['i', /\b(?:(?:we're|we are|is|are|team|agency|company|always|truly|fully|deeply|remain|stay|been) (?:committed|dedicated) to(?= (?:\w+ing|excellence|quality|you|your|our|every|each|the highest|making|helping)\b)|our dedicated (?:team|staff|professionals|experts)|(?:our|a|the|their) (?:commitment|dedication) to|exceptional(?= [a-z])|(?:better|positive|meaningful|measurable|successful|optimal|great|real|lasting) outcomes|(?:client|customer|patient|guest|people|family)[ -](?:cent(?:er|re)d|centric|focused|first)|results[ -]driven|(?:collaborative|personali[sz]ed|proactive|tailored|holistic|hands-on|comprehensive|thoughtful)(?:, [\w-]+)? approach|tailored to(?= (?:your|the|meet|fit|each|every|businesses|individual|you)\b)|(?:pride ourselves|take (?:great )?pride in|takes (?:great )?pride in)|peace of mind|trusted (?:partner|advisor|adviser|name|source|team)|(?:a )?partner you can trust|(?:you|clients|customers|families|guests) can (?:count on|rely on)|every step of the (?:way|process)|look no further|above and beyond|passionate about|(?:a|our|with) passion for|you can focus on|stands? the test of time|(?:create|creating|make|making) (?:lasting |unforgettable )?memories|memories that last|unforgettable|like never before|nestled|your gateway to|tells a story|second to none|one-stop|end-to-end|hassle-free|stress-free|worry-free|top-notch|state-of-the-art|unparalleled|unmatched|time-honou?red|breathtaking|stunning|delightful|in good hands|rest easy|sets? (?:us|you|them|it|a business|your business|our \w+) apart|what (?:truly )?sets|thrive|thrives|thriving|win-win|mak(?:e|es|ing) a (?:real )?difference|invested in your success|(?:support|drive|ensure|fuel) your success|(?:full|wide|comprehensive) (?:suite|range|selection|variety) of|a (?:wide )?variety of|(?:i|we)(?:'re| are| am) (?:so |truly )?(?:thrilled|excited|delighted|honou?red) to|(?:can't|cannot) wait to|hope this (?:message|email|note) finds you|wanted to reach out|(?:feel free|don't hesitate) to|exciting news|(?:i'm|we're) so grateful|here's to the next|(?:i'd|we'd) love to hear your|clarity and confidence|lasting relationships|rooted in|navigat(?:e|es|ing)(?= (?:the|your|complex|every|any|through|this|our|five|multiple|different|today's)\b)|your (?:[\w-]+ )?journey|founded on (?:a|the) (?:\w+ )?(?:simple )?(?:idea|premise|belief|principle|mission)|we (?:truly )?believe(?= (?:every|that every|in|life|everyone|great|good)\b)|we understand(?= (?:that|how|the|your)\b)|(?:taste|see|feel) the (?:[\w-]+ )?difference|(?:the|a) perfect (?:place|spot|way|choice|fit|gift|blend|setting|backdrop|glass)|(?:a|the) (?:great|perfect|ideal) (?:opportunity|time) to|thank you (?:so much )?for choosing|(?:a|our) (?:wide|curated|carefully curated) (?:collection|selection)|curated|handpicked|crafted with|excellence)\b/gi,
+      '"{hit}" is what every business site says.', 'Say what you actually do, the way you\'d say it to a customer.'],
+    // T-81 VOICE-BENCH-1: warm-up openers d doesn't read (ai_dev-2's "No matter the size", -6's "Whatever stage",
+    // -8's "Whatever the occasion", -12's "From ... to ...,", -19's "Welcome to ..., where", -20's "Discover").
+    ['k', /^(?:Whatever (?:the|your|stage|you)\b|No matter (?:the|what|how|where|who|if)\b|From [^,.?!:]{3,60} to [^,.?!:]{3,60},|Welcome to [^,.?!]{2,60}, where\b|Discover (?:the|our|why|how|what)\b|Experience (?:the|our)\b|Say goodbye to\b|Introducing\b|Looking for (?:a|an|the)\b)/g,
+      '"{hit}" warms up instead of starting.', 'Start with the point.'],
+    // T-81 VOICE-BENCH-1: the frame "There's a difference between X and Y" (chatgpt-8).
+    ['n', /\b(?:there's|there is) (?:a|an) (?:big |real |huge |important |key )?difference between\b|\bthe difference between [^.?!]{2,60} (?:is|comes down to)\b/gi,
+      '"{hit}" frames a point instead of making it.', 'Say which side you stand on.']
   ];
   var L2 = ['guess', /\b(?:something|things|stuff|content|solutions|your needs|unique needs|everything you need|(?:what|the (?:\w+ )?(?:that|which))(?: (?:really|actually|truly))? matters?(?: most)?|quality|value)\b/gi,
     '"{hit}" makes the reader guess.', 'Name the real thing: which one, how many, or what it was last time.'];
@@ -219,6 +246,8 @@ function djNw(s){return String(s).replace(/(^|[\s(“"'‘])([A-Za-z0-9]+-[A-Za-
     f: [/\b([\w'\u2019-]+(?: [\w'\u2019-]+){0,3}), ([\w'\u2019-]+(?: [\w'\u2019-]+){0,3})(?:,? (?:and|or) ([\w'\u2019-]+(?: [\w'\u2019-]+){0,2})|, ([\w'\u2019-]+(?: [\w'\u2019-]+){0,2}))/g,
       'Three in a row is a rhythm AI loves.', 'Keep the one you\'d miss.'],
     g: ['Asking a question and answering it yourself is a stage move.', 'On a page, just answer.'],
+    j: ['"It\'s not this, it\'s that" is the most copied shape in AI writing, even split across two sentences.', 'Say the second half on its own.'],   // T-81 VOICE-BENCH-1
+    m: ['Three sentences in a row that start the same way read like a speech.', 'Say it once, in one sentence.'],   // T-81 VOICE-BENCH-1
     h: ['Three short sentences in a row reads like a slogan.', 'Join two of them.']
   };
   var MAX_WORDS = 3000;
@@ -274,7 +303,20 @@ function djNw(s){return String(s).replace(/(^|[\s(“"'‘])([A-Za-z0-9]+-[A-Za-
     var lo = function (w) { return w.toLowerCase(); };
     if (WHO.test(B[0]) && WHO.test(C[0]) && A.some(function (w) { return WHO.test(w); })) return true;
     if (A.length > 1 && B.length > 1 && C.length > 1 && lo(A[0]) === lo(B[0]) && lo(B[0]) === lo(C[0])) return true;
-    return B.length === 1 && [A[A.length - 1], B[0], C[0]].filter(adj).length >= 2;
+    if (B.length === 1 && [A[A.length - 1], B[0], C[0]].filter(adj).length >= 2) return true;
+    // T-81 VOICE-BENCH-1: nouns too, where they're a rhythm: three items straight after a colon that names a count or
+    // a set ("three priorities: accessibility, accountability, and ...", chatgpt-7), or two of three items that are one
+    // abstract noun each ("trust, transparency, and personalized service", ai_dev-3). "Bread, coffee and the odd pie."
+    // stays a plain list.
+    var before = m.input.slice(0, m.index);
+    if (/:\s*$/.test(before) && COUNTED.test(before)) return true;
+    return [A, B, C].filter(function (x) { return x.length === 1 && abstract(x[0]); }).length >= 2;
+  }
+  var COUNTED = /\b(?:two|three|four|five|3|4|5|priorities|values|pillars|principles|promises|goals|things|words|ingredients|focus areas|beliefs|commitments)\b[^:.?!]{0,30}:\s*$/i;
+  var ABSTRACT = /^(?:trust|care|comfort|style|convenience|growth|learning|quality|integrity|passion|love|hospitality|clarity|confidence|peace|excellence|honesty|respect|innovation|creativity|community|connection|craftsmanship|expertise|reliability|value|warmth|joy|purpose|freedom|balance|simplicity|transparency|accountability|accessibility|collaboration|efficiency|sustainability|flexibility|consistency|precision|dedication|commitment)$/i;
+  function abstract(w) {
+    w = String(w || '').toLowerCase().replace(/[^a-z]/g, '');
+    return ABSTRACT.test(w) || (w.length > 6 && /(?:tion|sion|ity|ness|ment|ance|ence|ship)$/.test(w));
   }
 
   function finds(re, s) {
@@ -293,9 +335,17 @@ function djNw(s){return String(s).replace(/(^|[\s(“"'‘])([A-Za-z0-9]+-[A-Za-
   var OK_CAPS = ['I', "I'm", "I'll", "I've", "I'd", 'I\u2019m', 'I\u2019ll', 'I\u2019ve', 'I\u2019d'];
   // T-41 play pass: a sentence holding a web or email address is the business's own, so it never fails the swap test.
   var ADDR = /https?:\/\/|\bwww\.|\b[\w-]+\.(?:com|org|net|edu|gov|io|co|us|biz|info|shop|app|dev|studio)\b|[\w.+-]+@[\w-]+\./i;
+  // T-81 VOICE-BENCH-1: a number in words ("three weeks", "eleven minutes") or a measure is as specific as a digit.
+  var NUMW = /\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|dozen|half)\b|\b(?:one|a|an) (?:minute|hour|day|week|month|year|mile|block|dozen)\b|\b(?:minutes|hours|days|weeks|months|years|miles|feet|inches|pounds|ounces|gallons|acres|degrees|blocks|loaves)\b/i;
+  // T-81 VOICE-BENCH-1: the guess rule skips a technical compound ("null value", "market value", "air quality",
+  // "content type") and, after the first sentence, a word that points back at what came before ("That's the stuff",
+  // "this thing", "those things").
+  var TECH = /\b(?:null|default|market|face|book|resale|cash|fair|present|future|residual|return|boolean|numeric|string|key|initial|max|maximum|min|minimum|absolute|expected|nominal|property|stock|nutritional|air|water|sound|image|video|print|build|data|signal|audio|fat|sugar|alcohol|moisture|caffeine|protein)[\s-]$/i;
+  var TECH_AFTER = /^[\s-](?:control|assurance|type|length|filter|policy|moderation)\b/i;
+  var BACK = /(?:\b(?:this|that|these|those|such)(?: (?:kind of|sort of|little|same|whole))? |^(?:That|This|Those|These)(?:'s| is| are| was| were) (?:the|all the|exactly the|just the|what) (?:\w+ )?)$/i;
   function swap(s) {
     var w = words(s);
-    if (w.length < 8 || !CLAIM.test(s) || /[0-9$%]/.test(s) || ADDR.test(s)) return false;
+    if (w.length < 8 || !CLAIM.test(s) || /[0-9$%]/.test(s) || ADDR.test(s) || NUMW.test(s)) return false;   // T-81 VOICE-BENCH-1: NUMW (chatgpt-4)
     return !w.slice(1).some(function (x) {
       var core = x.replace(/^[^\p{L}\p{N}]+/u, '').replace(/[^\p{L}\p{N}'\u2019]+$/u, '');
       return /^\p{Lu}/u.test(core) && OK_CAPS.indexOf(core) < 0;
@@ -311,10 +361,19 @@ function djNw(s){return String(s).replace(/(^|[\s(“"'‘])([A-Za-z0-9]+-[A-Za-
     return m ? new Array(m[0].length + 1).join(' ') + c.slice(m[0].length) : c;
   }
 
+  // T-81 VOICE-BENCH-1: j, m and h each show the sentences after the marked one; a sentence is shown once.
+  function addRun(S, more) { S.run = S.run || []; more.forEach(function (t) { if (S.run.indexOf(t) < 0) S.run.push(t); }); }
+
+  // T-81 VOICE-BENCH-1: AI marks are every rule but guess and swap. Those two are clarity marks: real speech leans on
+  // "something" and "this thing" too, so they're shown apart, as a quieter second kind, and never counted as AI.
+  var CLARITY = {guess: 1, swap: 1};
+  function isAI(m) { return !CLARITY[m.rule]; }
+  window.voiceIsAI = isAI;
+
   function check(text) {
-    var sents = split(text).map(function (s) {
+    var sents = split(text).map(function (s, i) {
       var list = LIST.test(s);
-      return {text: s, words: words(list ? s.replace(LIST, '') : s).length, marks: [], list: list};
+      return {text: s, words: words(list ? s.replace(LIST, '') : s).length, marks: [], list: list, i: i};
     });
     sents.forEach(function (S) {
       var s = plainCopy(S.text);
@@ -329,7 +388,14 @@ function djNw(s){return String(s).replace(/(^|[\s(“"'‘])([A-Za-z0-9]+-[A-Za-
           S.marks.push({level: 1, rule: r[0], hit: at(h), at: h.at});
         });
       });
-      finds(L2[1], s).forEach(function (h) { S.marks.push({level: 2, rule: L2[0], hit: at(h), at: h.at}); });
+      finds(L2[1], s).forEach(function (h) {
+        if (TECH.test(s.slice(0, h.at)) || TECH_AFTER.test(s.slice(h.at + h.hit.length))) return;   // T-81 VOICE-BENCH-1: chatgpt-5's "null value"
+        if (S.i > 0 && BACK.test(s.slice(0, h.at))) return;   // T-81 VOICE-BENCH-1: chatgpt-6's "That's the stuff" points back
+        S.marks.push({level: 2, rule: L2[0], hit: at(h), at: h.at});
+      });
+      L5.forEach(function (r) {   // T-81 VOICE-BENCH-1: the new AI rules, i onward
+        finds(r[1], s.slice(lead)).forEach(function (h) { h.at += lead; S.marks.push({level: 1, rule: r[0], hit: at(h), at: h.at}); });
+      });
       // T-41 play pass: the swap test speaks only where the sentence already reaches for generic words (a level 1 or 2
       // mark); on its own it marked plain, specific talk like "We do cakes but we need a week."
       if (S.marks.length && swap(s)) S.marks.push({level: 3, rule: L3[0], hit: null, at: null});
@@ -347,13 +413,46 @@ function djNw(s){return String(s).replace(/(^|[\s(“"'‘])([A-Za-z0-9]+-[A-Za-
       if (/\?$/.test(S.text) && !ASK.test(plainCopy(S.text).trim().replace(HELLO, '')) && nx && nx.text.length <= 80 && /^(?:It|That|This|You|We|I|The)\b/.test(nx.text))
         S.marks.push({level: 4, rule: 'g', hit: null, at: null});
     });
+    // T-81 VOICE-BENCH-1, j: "It's not X, it's Y" across two sentences: a sentence that says what something isn't
+    // ("the objective isn't to...", "the biggest problem wasn't...") and a next one that says what it is ("It's to...",
+    // "It was that..."), or "We don't need X." then "We need Y." with the same person and verb (chatgpt-2, -4, -7).
+    var NEG_BE = /\b(?:isn't|is not|wasn't|was not|aren't|are not|weren't|were not)\b/i;
+    var IS_IT = /^(?:it's|it is|it was|it were|they're|they are|they were|that's|that is|this is|instead)\b/i;
+    var NEG_DO = /^(?:(?:but|and|so) )?(we|i|you|they|people|customers|clients|our \w+|the \w+) (?:don't|do not|doesn't|does not|didn't|did not|won't|will not|can't|cannot|shouldn't|should not) (?:just |only |really )?(\w+)/i;
+    sents.forEach(function (S, i) {
+      var nx = sents[i + 1];
+      if (!nx || S.list || nx.list || /\?$/.test(S.text)) return;
+      var a = plainCopy(S.text).trim(), b = plainCopy(nx.text).trim(), d = NEG_DO.exec(a);
+      var shape = (NEG_BE.test(a) && IS_IT.test(b)) ||
+        (d && new RegExp('^(?:(?:but|and|so) )?' + d[1].replace(/\s+/g, ' ') + " (?:(?:just|only|really|actually) )?" + d[2] + '\\b', 'i').test(b));
+      if (shape) { S.marks.push({level: 1, rule: 'j', hit: null, at: null}); addRun(S, [nx.text]); }
+    });
+    // T-81 VOICE-BENCH-1, m: three statements in a row that open with the same word ("If you call us... If we don't
+    // know... If we make a mistake..."); the start after a colon counts as the start (chatgpt-9). Questions and the
+    // plain openers (I, we, the...) don't count, so Josef's "What is mindless? What is repetitive?" isn't marked.
+    var PLAIN_OPEN = /^(?:i|we|you|they|he|she|it|the|a|an|this|that|my|our|your|and|but|so)$/i;
+    var opener = function (S) {
+      if (!S || S.list || /\?$/.test(S.text)) return '';
+      var t = plainCopy(S.text), c = t.lastIndexOf(': ');
+      var w = (c > -1 ? t.slice(c + 2) : t).trim().split(/\s+/)[0] || '';
+      w = w.replace(/[^\w']/g, '').toLowerCase();
+      return PLAIN_OPEN.test(w) ? '' : w;
+    };
+    for (var q = 0; q + 2 < sents.length; q++) {
+      var o = opener(sents[q]);
+      if (o && o === opener(sents[q + 1]) && o === opener(sents[q + 2])) {
+        sents[q].marks.push({level: 4, rule: 'm', hit: null, at: null});
+        addRun(sents[q], [sents[q + 1].text, sents[q + 2].text]);
+        q += 2;
+      }
+    }
     // h: three sentences in a row of 2 to 6 words each; the first of the three is marked, and the next run starts after them.
     // T-41 play pass: list lines are not sentences here, and the card shows all three sentences it means.
     var short = function (S) { return S && !S.list && S.words >= 2 && S.words <= 6; };
     for (var i = 0; i + 2 < sents.length; i++) {
       if (short(sents[i]) && short(sents[i + 1]) && short(sents[i + 2])) {
         sents[i].marks.push({level: 4, rule: 'h', hit: null, at: null});
-        sents[i].run = [sents[i + 1].text, sents[i + 2].text];
+        addRun(sents[i], [sents[i + 1].text, sents[i + 2].text]);
         i += 2;
       }
     }
@@ -396,12 +495,12 @@ function djNw(s){return String(s).replace(/(^|[\s(“"'‘])([A-Za-z0-9]+-[A-Za-
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
   var txt = function (s) { return djNw(esc(s)); };
   function reason(m) {
-    var r = m.level === 1 ? L1.filter(function (x) { return x[0] === m.rule; })[0].slice(2)
-      : m.level === 2 ? L2.slice(2) : m.level === 3 ? L3.slice(1) : (m.rule === 'f' ? L4.f.slice(1) : L4[m.rule]);
+    var own = L1.concat(L5).filter(function (x) { return x[0] === m.rule; })[0];   // T-81 VOICE-BENCH-1: L5 too
+    var r = own ? own.slice(2) : m.rule === 'guess' ? L2.slice(2) : m.rule === 'swap' ? L3.slice(1) : (m.rule === 'f' ? L4.f.slice(1) : L4[m.rule]);
     return r.map(function (x) { return x.replace('{hit}', m.hit == null ? '' : m.hit); });
   }
-  function marked(S) {   // the sentence, every matched stretch in a <mark> (joined where they touch)
-    var spans = S.marks.filter(function (m) { return m.hit; }).map(function (m) { return [m.at, m.at + m.hit.length]; })
+  function marked(S, marks) {   // the sentence, every matched stretch in a <mark> (joined where they touch)
+    var spans = marks.filter(function (m) { return m.hit; }).map(function (m) { return [m.at, m.at + m.hit.length]; })
       .sort(function (a, b) { return a[0] - b[0]; }), merged = [];
     spans.forEach(function (p) { var l = merged[merged.length - 1]; if (l && p[0] <= l[1]) l[1] = Math.max(l[1], p[1]); else merged.push(p.slice()); });
     var out = '', at = 0;
@@ -422,28 +521,41 @@ function djNw(s){return String(s).replace(/(^|[\s(“"'‘])([A-Za-z0-9]+-[A-Za-
       $('res-h').textContent = "This reads English only, so I can't check these words.";
       $('note').hidden = true;
       $('cards').innerHTML = '';
+      $('clar').hidden = true;   // T-81 VOICE-BENCH-1
       $('res').hidden = false;
       $('res-h').focus({preventScroll: true});
       $('res').scrollIntoView({block: 'start'});
       return;
     }
-    var hit = R.sentences.map(function (S, i) { S.i = i; return S; }).filter(function (S) { return S.marks.length; });
+    // T-81 VOICE-BENCH-1: AI marks and clarity marks apart. The heading counts sentences with an AI mark; the
+    // clarity marks follow under their own, quieter heading.
+    var kind = function (want) {
+      return R.sentences.map(function (S) { return {S: S, marks: S.marks.filter(function (k) { return isAI(k) === want; })}; })
+        .filter(function (x) { return x.marks.length; });
+    };
+    var hit = kind(true), clear = kind(false);
     // T-48: in the order they appear in the text (each card still lists its own marks worst first).
     var m = R.sentences.length, n = hit.length;
     // T-42 W1: the noun agrees with the count; W3: no mark but a flat rhythm says so.
     $('res-h').textContent = !n ? (R.rhythm ? 'No sentence has a mark, but the rhythm reads flat.'
-        : "Nothing jumped out. Read it out loud once anyway. If you wouldn't say it, cut it.")
+        : clear.length ? 'Nothing reads as AI.' : "Nothing jumped out. Read it out loud once anyway. If you wouldn't say it, cut it.")
       : n === 1 ? '1 of ' + m + (m === 1 ? ' sentence has a mark' : ' sentences has a mark') : n + ' of ' + m + ' sentences have marks';
     $('note').hidden = !R.rhythm;
-    $('cards').innerHTML = hit.map(function (S) {
-      var said = {};   // T-41 play pass: the same advice once per sentence (two long dashes gave it twice)
-      return '<li class="vcard"><p class="s">' + marked(S) + (S.run ? ' ' + S.run.map(txt).join(' ') : '') + '</p><ul class="vmarks">' + S.marks.map(function (k) {
-        var r = reason(k), key = r[0] + '\n' + r[1];
-        if (said[key]) return '';
-        said[key] = 1;
-        return '<li><p>' + txt(r[0]) + '</p><p class="try">' + txt(r[1]) + '</p></li>';
-      }).join('') + '</ul></li>';
-    }).join('');
+    var cards = function (list, ai) {
+      return list.map(function (x) {
+        var S = x.S, said = {};   // T-41 play pass: the same advice once per sentence (two long dashes gave it twice)
+        return '<li class="vcard' + (ai ? '' : ' clar') + '"><p class="s">' + marked(S, x.marks) + (ai && S.run ? ' ' + S.run.map(txt).join(' ') : '') + '</p><ul class="vmarks">' + x.marks.map(function (k) {
+          var r = reason(k), key = r[0] + '\n' + r[1];
+          if (said[key]) return '';
+          said[key] = 1;
+          return '<li><p>' + txt(r[0]) + '</p><p class="try">' + txt(r[1]) + '</p></li>';
+        }).join('') + '</ul></li>';
+      }).join('');
+    };
+    $('cards').innerHTML = cards(hit, true);
+    $('clar').hidden = !clear.length;
+    $('clar-h').textContent = clear.length === 1 ? '1 sentence makes the reader guess' : clear.length + ' sentences make the reader guess';
+    $('clar-cards').innerHTML = cards(clear, false);
     $('res').hidden = false;
     $('res-h').focus({preventScroll: true});
     $('res').scrollIntoView({block: 'start'});

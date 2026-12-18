@@ -6854,11 +6854,11 @@ T35_SAMPLE = ("Whether you're a small business or a growing nonprofit, we delive
               "loaves before 6 every morning, and the rye sells out by noon. Ready to take your business to the next level?")
 # The sample's marks, sentence by sentence, as Josef approved them: (level, rule, the matched words; None = the whole sentence).
 T35_SAMPLE_MARKS = [
-    [(1, 'd', "Whether you're"), (1, 'c', 'seamless'), (2, 'guess', 'solutions'), (2, 'guess', 'unique needs'), (3, 'swap', None)],
+    [(1, 'd', "Whether you're"), (1, 'c', 'seamless'), (1, 'i', 'tailored to'), (2, 'guess', 'solutions'), (2, 'guess', 'unique needs'), (3, 'swap', None)],   # T-81: + i
     [(1, 'b', "not just about marketing, it's")],
     [(1, 'c', 'leverages'), (1, 'c', 'cutting-edge'), (1, 'c', 'elevate'), (3, 'swap', None)],
     [(1, 'e', 'the secret:')],
-    [(2, 'guess', 'what matters most'), (3, 'swap', None)],   # T-41: the widened catch takes "most" too
+    [(1, 'i', 'you can focus on'), (2, 'guess', 'what matters most'), (3, 'swap', None)],   # T-41: the widened catch takes "most" too; T-81: + i
     [],
     [(1, 'c', 'next level'), (3, 'swap', None)],
 ]
@@ -7052,7 +7052,8 @@ def _t35_checks(TB):
           [s['text'] for s in q.evaluate(T35_VC_JS, 'Rye is 3.5 dollars! Is it good? Yes.')['sentences']] == ['Rye is 3.5 dollars!', 'Is it good?', 'Yes.'])
     # The page checks itself: its own words, line by line, give no mark.
     # (Every line of THE WORDS on its own, the sample and the reasons aside; the rhythm note is a reason.)
-    for ln in [v_ for k, v_ in T35_W.items() if k != 'rhythm'] + ['6 of 7 sentences have marks', '1 of 7 sentences has a mark', T35_CARD[3]]:   # T-42 W1
+    for ln in [v_ for k, v_ in T35_W.items() if k != 'rhythm'] + ['6 of 7 sentences have marks', '1 of 7 sentences has a mark', T35_CARD[3],   # T-42 W1
+               'Nothing reads as AI.', '4 sentences make the reader guess', '1 sentence makes the reader guess']:   # T-81: the clarity marks' words
         r_ = t35_marks(q.evaluate(T35_VC_JS, ln))
         check(f'T-35: the page checks itself: "{ln[:50]}" has no mark', not any(r_), str(r_))
     q.close()
@@ -7129,19 +7130,32 @@ def _t35_checks(TB):
         check(f'T-35: at {w}, and checks it at once: "6 of 7 sentences have marks"', S['res'] and S['head'] == '6 of 7 sentences have marks', S['head'])   # T-42 W1
         order = [T35_SAMPLE.split('. ')[i][:20] for i in (0, 1, 2, 3)]
         got_o = [c['s'][:20] for c in S['cards']]
-        check(f'T-35: at {w}, six cards, worst mark first, then by place: sentences 1, 2, 3, 4, 7, then 5',
-              got_o == order + ['Ready to take your b', 'We handle everything'], str(got_o))
+        # T-81: the AI cards are in the text's order (T-48), so sentence 5 (now marked by i) comes before 7.
+        check(f'T-35: at {w}, six cards, in the order of the text: sentences 1, 2, 3, 4, 5, then 7',
+              got_o == order + ['We handle everything', 'Ready to take your b'], str(got_o))
         c1 = S['cards'][0] if S['cards'] else {'marks': [], 'why': []}
-        check(f'T-35: at {w}, card 1 highlights "Whether you\'re", "seamless", "solutions", "unique needs" in bold',
-              [m[0] for m in c1['marks']] == ["Whether you're", 'seamless', 'solutions', 'unique needs'] and all(int(m[1]) >= 700 for m in c1['marks']), str(c1['marks']))
-        # Worst first: level 1 (c, then d: the rules run a to e), level 2 in the sentence's order, then level 3.
-        check(f'T-35: at {w}, card 1 lists five marks, worst first, each a WHY and a TRY line',
+        # T-81: an AI card highlights its AI marks only; "solutions" and "unique needs" move to the clarity cards.
+        check(f'T-35: at {w}, card 1 highlights "Whether you\'re", "seamless", "tailored to" in bold',
+              [m[0] for m in c1['marks']] == ["Whether you're", 'seamless', 'tailored to'] and all(int(m[1]) >= 700 for m in c1['marks']), str(c1['marks']))
+        # Worst first: level 1 (c, then d: the rules run a to e, then T-81's i), each a WHY and a TRY line.
+        check(f'T-35: at {w}, card 1 lists three AI marks, worst first, each a WHY and a TRY line',
               c1['why'] == [['"seamless" is one of the words AI reaches for.', 'Say what actually happens.'],
                             ["\"Whether you're\" warms up instead of starting.", 'Start with the point.'],
-                            ['"solutions" makes the reader guess.', 'Name the real thing: which one, how many, or what it was last time.'],
-                            ['"unique needs" makes the reader guess.', 'Name the real thing: which one, how many, or what it was last time.'],
-                            ['Any business could paste this on their own site without changing a word.', 'Add one thing only you have: a number, a name or a place.']],
+                            ['"tailored to" is what every business site says.', "Say what you actually do, the way you'd say it to a customer."]],
               str(c1['why']))
+        # T-81: the clarity marks, apart, under their own heading: sentences 1, 3, 5 and 7, card 1 with its guess and swap lines.
+        C = q.evaluate(r"""() => { const sp = s => (s || '').replace(/[\s\u00a0]+/g, ' ').trim(), sec = document.getElementById('clar');
+          return {shown: !!sec && !sec.closest('[hidden]'), head: sp(document.getElementById('clar-h').textContent),
+            cards: [...document.querySelectorAll('#clar-cards > li')].map(li => ({s: sp(li.querySelector('.s').textContent).slice(0, 20),
+              marks: [...li.querySelectorAll('mark')].map(m => sp(m.textContent)),
+              why: [...li.querySelectorAll('.vmarks > li')].map(x => sp(x.querySelector('p').textContent))}))}; }""")
+        check(f'T-35: at {w}, T-81: the clarity marks show apart: "4 sentences make the reader guess", sentences 1, 3, 5, 7',
+              C['shown'] and C['head'] == '4 sentences make the reader guess'
+              and [c['s'] for c in C['cards']] == [T35_SAMPLE.split('. ')[i][:20] for i in (0, 2, 4)] + ['Ready to take your b'], str(C)[:300])
+        check(f'T-35: at {w}, T-81: clarity card 1 highlights "solutions" and "unique needs", with its guess and swap lines',
+              C['cards'] and C['cards'][0]['marks'] == ['solutions', 'unique needs'] and C['cards'][0]['why'] == [
+                  '"solutions" makes the reader guess.', '"unique needs" makes the reader guess.',
+                  'Any business could paste this on their own site without changing a word.'], str(C['cards'][:1]))
         c2 = S['cards'][1] if len(S['cards']) > 1 else {'why': []}
         check(f'T-35: at {w}, card 2 says why and what instead for "It\'s not this, it\'s that"',
               c2['why'] == [['"It\'s not this, it\'s that" is the most copied shape in AI writing.', 'Say the second half on its own.']], str(c2['why']))
