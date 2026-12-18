@@ -164,6 +164,7 @@ a{color:#A93F17}a:hover{color:#16201C}
   // T-66 (H2-04): a box takes at most its maxlength; a longer answer put there by a script is never sent cut short.
   function tooLong(form) { return Array.prototype.some.call(form.querySelectorAll('[maxlength]'), function (el) { return el.value.length > el.maxLength; }); }
   var err = document.getElementById('cl-err');
+  var edited = false;   // T-84 FIX-SITE-1 F13c: set by the "Wrong email? Edit it." button
   var btn = document.getElementById('cl-send');
   document.getElementById('cl').addEventListener('submit', function (ev) {
     ev.preventDefault();
@@ -171,6 +172,8 @@ a{color:#A93F17}a:hover{color:#16201C}
     ['name', 'email', 'phone', 'org', 'note'].forEach(function (id) { f[id] = document.getElementById(id).value.trim(); });
     ['topic', 'days'].forEach(function (k) { if (picks[k]) f[k] = picks[k]; });
     f.email = clean(f.email);
+    // T-84 FIX-SITE-1 F13c: a send after "Wrong email? Edit it." tells Josef's inbox it's the same person (the visitor never sees it).
+    if (edited) f.note = 'Corrected email, same request as before.' + (f.note ? '\n' + f.note : '');
     var missing = [];
     if (!f.name) missing.push('your name');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) missing.push('an email I can reply to');
@@ -178,7 +181,9 @@ a{color:#A93F17}a:hover{color:#16201C}
     err.hidden = true;
     function failed() {
       btn.disabled = false; btn.textContent = 'Request my call →';
-      var lines = Object.keys(f).filter(function (k) { return f[k]; }).map(function (k) { return k + ': ' + f[k]; }).join('\n');
+      var shown = {}; Object.keys(f).forEach(function (k) { shown[k] = f[k]; });
+      if (edited) shown.note = shown.note.replace(/^Corrected email, same request as before\.\n?/, '');   // T-84 F13c: Josef's inbox only
+      var lines = Object.keys(shown).filter(function (k) { return shown[k]; }).map(function (k) { return k + ': ' + shown[k]; }).join('\n');
       err.innerHTML = 'That didn\'t go through, but your answers are still here. Try again, or <a href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Call request') + '&body=' + encodeURIComponent(lines) + '">send them by email</a> to ' + EMAIL + '.';
       err.hidden = false;
     }
@@ -205,6 +210,7 @@ a{color:#A93F17}a:hover{color:#16201C}
   });
   // T-66 (G4): "Wrong email? Edit it." brings the form back with every answer still in it.
   document.getElementById('cl-edit').addEventListener('click', function () {
+    edited = true;
     btn.disabled = false; btn.textContent = 'Request my call →';
     document.getElementById('cl-done').hidden = true;
     document.getElementById('cl').hidden = false;

@@ -598,7 +598,8 @@ CSS = r"""
 # T-66: a quick press waits out the Worker's 2.5 s check before sending (H2-01), a send with no
 # answer in 20 s counts as failed (H2-03), spaces and one pair of < > come off the email (H2-05),
 # and a refused email (by the page's check or the Worker's) stays in the box with REFUSED under
-# it, no mailto (H2-02).
+# it, no mailto (H2-02). T-84 (FIX-SITE-1 F12): any other failure no longer opens the mailto on its own; the box's
+# line shows call.html's failure sentence with the email link.
 JOIN_SCRIPT = r"""
 (function(){
 var ENDPOINT='%s';
@@ -635,17 +636,16 @@ document.querySelectorAll('form.jf').forEach(function(f){
         btn.textContent=label;
         if(res.ok){f.classList.add('done');ok.textContent=%s;return;}
         if(res.error==='email'){ok.textContent=%s;em.focus();return;}
-        var m=document.createElement('a');
-        m.href=f.getAttribute('action');
-        m.hidden=true;
-        document.body.appendChild(m);
-        m.click();
-        m.remove();
+        /* T-84 FIX-SITE-1 F12: any other failure says so in the box's own line, with call.html's sentence and an
+           email link that carries the typed email and the list, and opens no mail app on its own. */
+        var body='email: '+e+'\nlist: '+f.getAttribute('data-list');
+        var esc=function(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+        ok.innerHTML='That didn\'t go through, but your answers are still here. Try again, or <a href="'+esc(f.getAttribute('action')+'&body='+encodeURIComponent(body))+'">send them by email</a> to %s.';
       });
   });
 });
 })();
-""" % (ENDPOINT, json.dumps(REFUSED), json.dumps(JOINED), json.dumps(REFUSED))
+""" % (ENDPOINT, json.dumps(REFUSED), json.dumps(JOINED), json.dumps(REFUSED), EMAIL)
 
 # The build log with scripts on (T-42): the filter buttons show one project's lines or All;
 # "See all <N>" shows the rest of whatever the filter shows, N counted from it; the 8 newest

@@ -223,14 +223,14 @@ a{color:#A93F17}a:hover{color:#16201C}
       .map(function (c) { return value(c); });
     picks[key] = chosen.join(', ');
   }
-  // T-33 R5 (Nov 20, 2026): a chip with a data-value sends that (the old pile choices keep the words they
-  // always sent); every other chip sends its words, as before.
-  function value(c) { return c.hasAttribute('data-value') ? c.getAttribute('data-value') : c.textContent.trim(); }
+  // T-84 FIX-SITE-1 F13b: every chip sends the words on it, the ones the visitor saw (T-33 R5 sent a chip's
+  // data-value). A link made before this, carrying an old data-value, still picks its chip.
+  function value(c) { return c.textContent.replace(/\s+/g, ' ').trim(); }
   function preselect(key, label) {
     var group = document.querySelector('.chips[data-key="' + key + '"]');
     if (!group || !label) return;
     group.querySelectorAll('.chip').forEach(function (c) {
-      if (value(c) === label) toggle(group, key, group.hasAttribute('data-single'), c);
+      if (value(c) === label || c.getAttribute('data-value') === label) toggle(group, key, group.hasAttribute('data-single'), c);
     });
   }
 

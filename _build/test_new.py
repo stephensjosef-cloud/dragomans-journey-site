@@ -1777,7 +1777,8 @@ def s_join_lists():
             check(f'{tag}: no sideways scroll after success at {w}', q.evaluate('document.documentElement.scrollWidth - innerWidth') <= 0)
             if shoot:
                 f.scroll_into_view_if_needed(); q.screenshot(path=f'{SHOTS}/t10-{slug[:-5]}-ok-{w}.png')
-        # Failure (the Worker says no, or can't be reached): the mailto opens, the box stays as it was.
+        # Failure (the Worker says no, or can't be reached): T-84 FIX-SITE-1 F12: no mailto opens on its own; the box's line
+        # shows call.html's failure sentence with an email link whose body carries the typed email and the list.
         for how, mock in (('an error answer', mock_fail), ('no connection', mock_abort)):
             q = newpage(390); q.route('**/dj-intake.stephens-josef.workers.dev/**', mock); q.add_init_script(CATCH_MAILTO)
             q.goto((UN29 if slug == 'studio.html' else BASE) + slug); q.wait_for_timeout(300)   # T-29: as above
@@ -1785,11 +1786,12 @@ def s_join_lists():
             f.locator('input[name="email"]').fill('fan@example.com'); q.wait_for_timeout(2700)
             f.locator('button').click(); q.wait_for_timeout(600)
             got = q.evaluate('window.__mailto')
-            check(f'{tag}: on {how}, falls back to the mailto "List: {x["name"]}"', len(got) == 1 and got[0] == f.get_attribute('action')
-                  and _unquote(got[0].split('subject=', 1)[1]) == 'List: ' + x['name'], str(got))
+            link = f.locator('.jf-ok a').get_attribute('href') if f.locator('.jf-ok a').count() == 1 else ''
+            check(f'{tag}: on {how}, opens no mailto and offers the email link "List: {x["name"]}" with the typed email (T-84 F12)', got == []
+                  and link.startswith(f.get_attribute('action') + '&body=') and _unquote(link.split('&body=', 1)[1]) == 'email: fan@example.com\nlist: ' + x['list']['id'], str([got, link]))
             check(f'{tag}: on {how}, the box stays ready to try again', f.locator('input[name="email"]').is_visible()
                   and f.locator('button').is_enabled() and f.locator('button').inner_text() == x['list']['button']
-                  and f.locator('.jf-ok').inner_text().strip() == '')
+                  and f.locator('.jf-ok').inner_text().strip() == "That didn't go through, but your answers are still here. Try again, or send them by email to hello@dragomansjourney.com.")
             if how == 'an error answer' and shoot:
                 f.scroll_into_view_if_needed(); q.screenshot(path=f'{SHOTS}/t10-{slug[:-5]}-fail-390.png')
     check('join boxes: no long dash in the join script', '—' not in _studio.JOIN_SCRIPT and '–' not in _studio.JOIN_SCRIPT)
@@ -5472,10 +5474,10 @@ def s_t_29():
             f.locator('input[name="email"]').fill('fan@example.com'); q.wait_for_timeout(2700)
             f.locator('button').click(); q.wait_for_timeout(600)
             got = q.evaluate('window.__mailto')
-            check(f'T-29: {pid}: on {how}, falls back to the mailto "List: {x["name"]}" and the box stays ready to try again',
-                  len(got) == 1 and got[0] == f.get_attribute('action') and _unquote(got[0].split('subject=', 1)[1]) == 'List: ' + x['name']
+            check(f'T-29: {pid}: on {how}, opens no mailto, says it didn\'t go through, and the box stays ready to try again (T-84 F12)',
+                  got == [] and f.locator('.jf-ok a[href^="mailto:"]').count() == 1
                   and f.locator('input[name="email"]').is_visible() and f.locator('button').is_enabled() and f.locator('button').inner_text() == x['list']['button']
-                  and f.locator('.jf-ok').inner_text().strip() == '', str(got))
+                  and f.locator('.jf-ok').inner_text().strip().startswith("That didn't go through"), str(got))
             q.close()
 
 
@@ -6331,11 +6333,18 @@ def _t33_checks(TB):
         kv = dict(x.split('=', 1) for x in frag.split('&') if '=' in x)
         return _unquote(kv.get('pile', '')), st
 
+    tb_label = {p_[0]: p_[1] for p_ in picks}   # T-84 FIX-SITE-1 F13b: a choice sends the words on its button
     for (pid, _m_label), old_label in zip(mpicks, T33_R5_OLD):
-        was, _st = sent_local(MB, pid)
+        if pid == 'unsure':   # T-84 FIX-SITE-1 F13a: "Not sure yet" opens no questions (checked below)
+            continue
         now, st = sent_local(TB, pid)
-        check(f'T-33 R5: local.html, choice "{pid}" sends what it sent on origin/main ("{was}")', now == was and was == old_label, str([was, now]))
+        check(f'T-33 R5: local.html, choice "{pid}" sends the words on its button ("{tb_label[pid]}", T-84 F13b)', now == tb_label[pid], str([old_label, now]))
         check(f'T-33 R5: local.html, choice "{pid}" still opens the three questions', st[0] is False, str(st))
+    q = page33(1440)
+    load(q, TB + 'local.html')
+    q.click('button[data-pick="unsure"]')
+    check('T-84 F13a: local.html, "Not sure yet" keeps the Blueprint questions closed', q.evaluate('document.getElementById("intake").hidden') is True)
+    q.close()
     now, st = sent_local(TB, 'tool')
     check('T-33 R5: local.html, the new fourth choice sends its own value', now == T33_R5_NEWVAL, now)
     check('T-33 R5: local.html, the new fourth choice opens the three questions, shows no message box and marks no offer',
@@ -6373,7 +6382,7 @@ def _t33_checks(TB):
     new_index = {0: 0, 1: 1, 2: 2, 3: 4}   # the old four's places among the five
     for i, old_label in enumerate(T33_R5_OLD):
         was, now = sent_start(MB, i), sent_start(TB, new_index[i])
-        check(f'T-33 R5: start.html, "{T33_R5[new_index[i]]}" sends what "{old_label}" sent on origin/main', was == old_label and now == was, str([was, now]))
+        check(f'T-33 R5: start.html, "{T33_R5[new_index[i]]}" sends the words on it (T-84 F13b; origin/main sent "{old_label}")', was == old_label and now == T33_R5[new_index[i]], str([was, now]))
         check(f'T-33 R5: start.html, arriving with #pile={old_label} selects "{T33_R5[new_index[i]]}"', preselected(TB, old_label) == [T33_R5[new_index[i]]])
     check('T-33 R5: start.html, the new fourth choice sends its own value', sent_start(TB, 3) == T33_R5_NEWVAL)
     check('T-33 R5: start.html, arriving with the new value selects the new fourth choice', preselected(TB, T33_R5_NEWVAL) == [T33_R5[3]])

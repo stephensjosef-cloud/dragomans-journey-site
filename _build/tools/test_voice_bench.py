@@ -130,6 +130,8 @@ MUST_CATCH = [   # (passage, sentences named; any one of them carrying an AI mar
     ("chatgpt-7", ["three priorities: accessibility, accountability, and actually getting the work done"]),
     ("chatgpt-9", ["Here's what that actually means:"]),
     ("chatgpt-9", ["we pick up the phone.", "If we don't know the answer, we'll tell you.", "If we make a mistake, we'll fix it."]),
+    ("fix-a1", ["It's not about the money.", "It's about doing the job right."]),   # T-84 FIX-SITE-1 F2a
+    ("fix-a2", ["We've got you covered."]),   # T-84 FIX-SITE-1 F2b
 ]
 
 
@@ -146,6 +148,9 @@ def must_not(R):
     i = find(R, "chatgpt-4", "We spent three weeks trying to automate something")
     sw = [m for m in R["chatgpt-4"][i]["marks"] if m["rule"] == "swap"]
     out.append(('chatgpt-4: no swap test on "We spent three weeks ... eleven minutes ..."', not sw, sw))
+    for pid, lab in (("fix-h1", "the FAQ pair"), ("fix-h2", '"Open Monday \u2013 Friday, 7 \u2013 3."')):   # T-84 FIX-SITE-1 F2c, F1
+        got = [m for S in R[pid] for m in S["marks"]]
+        out.append((f"{pid}: no mark on {lab}", not got, got))
     return out
 
 

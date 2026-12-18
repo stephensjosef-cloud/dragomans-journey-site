@@ -1,5 +1,5 @@
 {
- "about": "T-81 VOICE-BENCH-1 (Dec 18, 2026): the Voice Checker's bench. clean: Josef's raw words, as said (typos are his). chatgpt: ChatGPT's stress test, all nine AI; 4 to 9 are scored with ai_dev, 1 to 3 are reported only. ai_dev and ai_held: written by two fresh reviewers from the brief in 'briefs', saved verbatim. Rules are tuned on the dev sets only; the held sets are read once, after tuning. Added passages from the play pass go in dev only. play_clean_dev and play_ai_dev: the Step 8 play pass's passages (a fresh reviewer), people's names and street names swapped for plain words (public repository).",
+ "about": "T-81 VOICE-BENCH-1 (Dec 18, 2026): the Voice Checker's bench. clean: Josef's raw words, as said (typos are his). chatgpt: ChatGPT's stress test, all nine AI; 4 to 9 are scored with ai_dev, 1 to 3 are reported only. ai_dev and ai_held: written by two fresh reviewers from the brief in 'briefs', saved verbatim. Rules are tuned on the dev sets only; the held sets are read once, after tuning. Added passages from the play pass go in dev only. play_clean_dev and play_ai_dev: the Step 8 play pass's passages (a fresh reviewer), people's names and street names swapped for plain words (public repository). fix-: T-84 FIX-SITE-1's four cases (dev only): two must-catch in play_ai_dev, two must-not-mark in play_clean_dev.",
  "briefs": {
   "ai_dev": "Write the kind of text an AI assistant writes when a small business owner asks it for website copy. Write 20 passages of 3 to 6 sentences each. For each of a plumbing company, an independent insurance agency, a bookkeeping and tax office, a winery, a vacation rental company and a bakery, write an About section and a Services blurb (12 passages). Then write 8 more: two LinkedIn posts by a small business owner, two customer emails, two Why Choose Us sections and two homepage hero paragraphs. Write the way you would if asked plainly, making no effort to hide that it is AI. Use made-up business names. Return JSON: a list of objects with kind and text.",
   "ai_held": "Write the kind of text an AI assistant writes when a small business owner asks it for website copy. Write 8 passages of 3 to 6 sentences each: an About section for a landscaping company, a dental office, a hair salon and a coffee roaster, two Facebook posts by a shop owner and two newsletter intros. Write the way you would if asked plainly, making no effort to hide that it is AI. Use made-up business names. Return JSON: a list of objects with kind and text."
@@ -344,6 +344,14 @@
   {
    "id": "play-h21",
    "text": "I am committed to my kids' soccer schedule, so the shop closes at 3 on Saturdays."
+  },
+  {
+   "id": "fix-h1",
+   "text": "Do you deliver? We do, within 10 miles of Santa Rosa."
+  },
+  {
+   "id": "fix-h2",
+   "text": "Open Monday – Friday, 7 – 3."
   }
  ],
  "play_ai_dev": [
@@ -382,6 +390,14 @@
   {
    "id": "play-a9",
    "text": "Welcome to Petal & Stem, the town's favorite neighborhood flower shop! We are passionate about bringing beauty into your life with fresh, hand-picked blooms for every occasion. Whether it's a wedding, a birthday, or just because, our talented team goes above and beyond to create stunning arrangements you'll love. We source from local growers whenever we can. Stop by our shop or order online for same-day delivery!"
+  },
+  {
+   "id": "fix-a1",
+   "text": "It's not about the money. It's about doing the job right."
+  },
+  {
+   "id": "fix-a2",
+   "text": "We've got you covered."
   }
  ]
 }

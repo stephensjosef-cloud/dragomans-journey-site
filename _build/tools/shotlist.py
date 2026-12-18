@@ -271,7 +271,8 @@ function render(){
   document.getElementById('when').hidden=!(d>=0&&d<=SOON);
   document.getElementById('days').textContent=d===0?'Today':d+(d===1?' day':' days');
   // T-48: under a week out there is no week before to post in, so film now and post on the day.
-  document.getElementById('dayslabel').textContent=d===0?(name+' is today. Post it this morning.'):('until '+name+', '+fmt(target)+(d<7?'. Film now and post on the day.':'. Film this week, post the week before.'));
+  // T-84 FIX-SITE-1 F9: under two weeks, "the week before" is this week or already gone, so the same line.
+  document.getElementById('dayslabel').textContent=d===0?(name+' is today. Post it this morning.'):('until '+name+', '+fmt(target)+(d<14?'. Film now and post on the day.':'. Film this week, post the week before.'));
   document.getElementById('strip').innerHTML=clips.map(function(c){return '<span class="r-'+c.role+'" style="flex:'+c.sec+'">'+c.no+'</span>'}).join('');
   document.getElementById('striplabel').textContent=st.len+' seconds, 10 clips. Hook first, the ask last.';
   document.getElementById('edit').innerHTML=clips.map(function(c){
