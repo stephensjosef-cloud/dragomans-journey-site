@@ -100,3 +100,51 @@ T-67b (Dec 8, 2026): Josef, after grading: "The AI explanation is too condescend
 
 ---
 
+## T-70 · The three plans on Local, and a Terms page (PLANS-1) · DONE (build)
+
+**Why:** Josef ruled three plans on Dec 8 (On call $50/month, AI Consultant $750/month, Fix call $200) and approved these exact words on Dec 11; when a layout call is close, favor the owner skimming on a phone who wants to know what each plan costs and gets.
+
+**Done when:** on branch trip/T-70 (pushed, main untouched): THE WORDS below are in the build sources and the built site, /terms.html exists with its share card, every page's footer links to it, every check below passed, and the T-70 receipt in _build/trip/QUEUE.md is filled in.
+
+**Receipt:**
+**Receipt:** Dec 11, 2026 (Pacific). DONE (build), on branch `trip/T-70`, not on main. No Worker touched.
+
+- **Branch and commits:** `trip/T-70` cut from origin/main `afb3c25`. `7083bc8` queue item. `19c7ab7` sources and the Terms card. `d39ca1e` built pages. `7b10752` sitemap. Then "T-70 receipt". main untouched.
+- **Where each W landed:** W1, W2, W3, W4 in `voice2.py`, the second strings of R2b-2 (line 412), R2-6 (372), R2b-3 (415) and T46-2d (307); final.py reads W4 into the FAQ data and W2 into the busywork offer's description. W5 in `tools/samples.py` (line 69), regenerating `_build/sample-blueprint.html`. W6 in `final.py` `terms_footer()`, run inside `t46_page()` so board.py's nightly Work rebuild carries it: beside the GitHub link in its style on Home, Local and Mainframe; the light footer's last item, in its email link's style (44px), on the other 13 footer pages and terms.html. W7 in `voice2.py` (T70-W7, line 768), a section `id="plans"` between How it works and the fit cards: voice2.py holds every word change on Local since the voice pass and already added a section the same way (R2-10, Nonprofits); plain.py and intent.py run before it, so they never see the words, and nothing after it changes words. 1c in `final.py` `local()` (the three plan h3s) and `offer()` ("$50 a month" is a UnitPriceSpecification). W8: `_build/terms.json`, `tools/terms.py`, `_build/terms.html`; terms.html joins build.py's sitemap list, og.py's pages, enhance.py's four page lists and final.py's DARK_PAGES; chrome.py's NAV_PAGES knows it (the bar needs that) but NAV_GROUPS does not.
+- **Build:** full build (README steps 2 to 6c, with `aikey.py`, `studio.py`, `samples.py` and `terms.py` first) in scratch clones outside the repo, Work's day pinned to 2026-12-09 (work.html's last build). A baseline of origin/main built the same way matched main's root except two lines the build drives: Local's "39 things shipped since Oct 5" became 41 (the Dec 9 board lines) and work.html's sitemap date. og.py, then a fresh rebuild; the sitemap from a rebuild after the pages were committed.
+- **3a PASS:** the five Removed strings are in no .html file; each Added string is once in its page's visible text; the plans section's text is exactly the W7 lines in order; terms.html's main is exactly the W8 lines, each its own element, one h1, seven h2; title and description as given.
+- **3b PASS:** Local's ld+json parses; offers: The Blueprint, the three build cards, AI Consultant (750, month), On call (50, month), Fix call (200); the busywork description is "then On call $50/month or AI Consultant $750/month"; the FAQ answer carries W4. The "expected 3 offer cards" check still counts the build cards.
+- **3c PASS:** 17 footers link /terms.html "Terms": main's 16 footer pages plus terms.html. Home, Local and Mainframe have it right after GitHub in GitHub's style. The 5 stubs are unchanged.
+- **3d PASS:** terms.html in sitemap.xml and llms.txt; `og/terms.png` 1200 by 630, reads "Terms" and the description; no other card changed.
+- **3e PASS:** against the baseline, only these differ: local.html, sample-blueprint.html, the one footer line on 14 other pages, terms.html and its card (new), sitemap.xml (terms.html, and every page's lastmod is Dec 11 because every page with a footer changed today), llms.txt (one line).
+- **3f PASS:** test_board ALL AS STATED (66 ok), test_holidays ALL AS STATED (43 ok), test_queue PASS.
+- **3g PASS:** Playwright's Chromium was already installed here, with the real Google fonts. Local's plans, busywork card, "Who owns what?" answer and footer, all of terms.html at 390 and 320, sample-blueprint's price table at 390: no sideways scroll, nothing outside the viewport. axe 4 on local, terms and sample-blueprint at 390: no violations, as on main. Screenshots in `_build/look-t70/` (not committed).
+- **3h PASS:** no U+2014 or U+2013 in any added line.
+- **The look:** plans at 390 and 320 read as one tall orange-bordered AI Consultant card, then On call, then Fix call; at 1440 the featured card on the left and the other two on the right. The AI Consultant heading breaks after the dot at 320. Terms reads as a plain one-column page. In the light footers "Terms" sits on its own row at 320 and at the right at 390. Nothing floating, cut off or overlapping.
+- **Older asserts updated:** none. `test_new.py` line 6185 names "support from $750/month", the T-33 wording, read through the undo helpers; nothing else names a changed string.
+- **Differed from this plan:** (1) W6: "every page's footer" has two kinds. Only Home, Local and Mainframe have a GitHub link; on the other footers the link is the last item in the email link's style. It is added in final.py's header step, not in each footer's template, so one place covers every footer and board.py. (2) The plans' h3s are clamp(30px, 3.4vw, 40px), not the build cards' 40px, and the AI Consultant price may wrap after the dot (final.py HELD), so nothing runs out at 320. (3) The featured card takes the matched card's border and shadow, not its 4px lift. (4) The small headings are h4s. (5) enhance.py's MENU_PAGES (the old phone menu, which final.py swaps for the one bar) lists terms.html because the header step needs it; it is not the menu. (6) Python writes CRLF on Windows; files were copied to the root with LF, which is what git stores. (7) Sitemap: every page's lastmod moved to Dec 11, as build.py writes it after a commit that changed every footer page. (8) Fresh reviewer: no step named one, so none ran. (9) Rule break: the first three commands (`cd`, fetch, merge-base) were chained with `&&`; no git write was chained. (10) Rule 8: this receipt took QUEUE.md past 120,000 bytes, so T-63, the oldest finished item, moved word for word to the end of `QUEUE-archive-4.md` and its Archive line.
+- **Josef, by hand:** after Claude's grading, say "push it" to put trip/T-70 on main (it sits on main's afb3c25).
+
+---
+
+## T-69 · Local's "month two" line, reworded (MONTH2-1) · DONE (build)
+
+**Why:** Josef, Dec 9: "Sounds like nobody you know makes no sense, why would AI EVER sound like people you know". The line meant that what a tool writes for a business drifts into generic AI writing; the new words say that plainly. Approved Dec 9 ("approve").
+
+**Done when:** on branch trip/T-69 (pushed, main untouched): the new sentence is in _build/voice2.py (L2) and local.html, the old one is gone from local.html, sitemap.xml's local.html date is the commit day, and this receipt is filled in.
+
+**Receipt:** Dec 9, 2026 (Pacific). DONE (build), on branch `trip/T-69`, not on main. No Worker touched.
+
+- **Branch and commits:** `trip/T-69` cut from origin/main `f094430`. `fc9b2b0` queue item. `263d71b` the edit (voice2 L2, local.html, sitemap). Then "T-69 receipt". main untouched.
+- **2a PASS:** `git grep -c "nobody you know" -- local.html` printed nothing.
+- **2b PASS:** the new sentence printed exactly `_build/voice2.py:1` and `local.html:1`.
+- **2c PASS:** `_build/voice2.py:1` ("nobody you know" is only in L2's first string, kept as the build's search text).
+- **2d PASS:** the diff against origin/main lists exactly `_build/trip/QUEUE.md`, `_build/voice2.py`, `local.html` and `sitemap.xml`.
+- **2e PASS:** one removed and one added line in each of local.html, sitemap.xml (local.html's lastmod 2026-12-08 to 2026-12-09) and voice2.py (the second string of L2 only). No em dash in any added line.
+- **2f PASS:** QUEUE.md is under 120000 bytes after this receipt, so nothing moved to an archive.
+- **No build, by plan (see the prompt's WHY NO BUILD).** local.html was edited by hand, the one generated page this job touches.
+- **The look:** left for Claude's grading.
+- **Differed from this plan:** (1) Gate 0a was first run with the old wording and stopped on untracked leftovers; this run used `--untracked-files=no` and those leftovers were left in place and never staged. (2) `echo $LASTEXITCODE` run as its own call printed nothing (each call is a new shell), so the merge-base check and the echo ran as two lines in one call; exit 0. (3) The queue item and the three edits were written by short PowerShell scripts that keep each file's line endings (QUEUE.md is CRLF), not by the edit tool. (4) The queue item commit left out the blank line between its `---` and the T-68 heading; this receipt commit adds it.
+- **Josef, by hand:** after Claude's grading, say "push it".
+
+---

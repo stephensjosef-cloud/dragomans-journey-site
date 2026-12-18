@@ -24,7 +24,7 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - `QUEUE-archive-2.md`: T-22, T-23, T-24, T-25, T-26, T-27, T-29, T-30, T-31, T-32, T-33, T-34
 - `QUEUE-archive-3.md`: T-35, T-36, T-37, T-38, T-39, T-40, T-41, T-42, T-43, T-44, T-45, T-52, T-51
 - `QUEUE-archive-4.md`: T-50, T-49, T-48, T-47, T-46, T-53, T-54, T-55, T-56, T-57, T-58, T-59, T-60, T-61, T-62, T-63, T-64
-- `QUEUE-archive-5.md`: T-65, T-66, T-67, T-68
+- `QUEUE-archive-5.md`: T-65, T-66, T-67, T-68, T-70, T-69
 
 ---
 
@@ -338,13 +338,72 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-81 · The Voice Checker, measured (VOICE-BENCH-1) · IN PROGRESS
+## T-81 · The Voice Checker, measured (VOICE-BENCH-1) · DONE (build)
 
 **Why:** Josef, Dec 17, 2026, after ChatGPT's stress test: "There is so much to learn here, let's learn all of it correctly". The checker is tuned against a bench of real human writing and AI writing, scored on passages it was never tuned on.
 
 **Done when:** test_voice_bench.py passes the score on dev and held-out; the page shows AI marks and clarity marks apart; nothing else on the site changed except what the inventory names.
 
-**Receipt:**
+**Receipt:** Dec 18, 2026 (Pacific). DONE (build), on branch `trip/T-81`, cut from `origin/main` `872e0e8` (the same commit as `trip/T-80`, the newest trip branch), not on main. Held-out passed on its one read.
+
+- **Score** (`python3 tools/test_voice_bench.py`; AI marks per sentence; clarity marks counted, never scored):
+
+  | Set | Baseline (872e0e8) | After tuning, held-out's one read | Final (after the play pass) |
+  |---|---|---|---|
+  | CLEAN dev (Josef's words; 15 passages, then 36 with the play pass) | 1 of 45 = 0.022 | 1 of 45 = 0.022 | 1 of 86 = 0.012 |
+  | CLEAN held (5) | 1 of 10 = 0.100 | 1 of 10 = 0.100 | 1 of 10 = 0.100 |
+  | AI dev (ai_dev 20 + chatgpt 4 to 9; 35 with the play pass) | 11 of 26 passages, 19 of 155 = 0.123 | 24 of 26, 117 of 155 = 0.755 | 32 of 35, 131 of 168 = 0.780 |
+  | AI held (8) | 5 of 8, 8 of 48 = 0.167 | 8 of 8, 26 of 48 = 0.542 | 8 of 8, 27 of 48 = 0.562 |
+
+  The one CLEAN held mark is the three-in-a-row rule on "each stage of song making, clearly and concisely where people" (there at the baseline too); it sits exactly on the 1-in-10 line. Must catch, all 7 now marked (none at the baseline): chatgpt-9's "committed to ... exceptional ... collaborative, client-centered approach" (i), chatgpt-2's and chatgpt-4's "isn't X. It's Y" pairs (j), chatgpt-7's "don't need X. We need Y" (j), "three priorities: accessibility, accountability, and ..." (f), "Here's what that actually means:" (e), the three "If ..." sentences (m). Must not mark, all 3 now clear (all 3 failed at the baseline): "null value", "That's the stuff I care about fixing.", the swap test on "three weeks ... eleven minutes". Sample: 6 of 7 sentences with an AI mark, 10 AI marks (was 5 of 7, 8). Report only: chatgpt-1 has no AI mark, chatgpt-2 gets j on "Either way, the objective isn't ...", chatgpt-3 gets h on "Better communication. Clearer expectations. Fewer unnecessary meetings."
+- **Rules** (all in `_build/tools/voicecheck.py`, each with a "T-81 VOICE-BENCH-1:" comment):
+  - e widened: also "Here's what that (actually) means:" and the like (chatgpt-9).
+  - i, new: stock brochure phrasing, each narrowed to the use AI reaches for ("committed/dedicated/devoted to" plus what's promised, "exceptional" before a business noun, "outstanding results", a sales adjective before "approach" or "process", "client-centered", "peace of mind", "every step of the way", "passionate about" with a business subject, the email and LinkedIn openers, and the rest in the list). The ai_dev passages that had no mark at all.
+  - j, new: "It's not X, it's Y" across two sentences: a "wasn't/isn't" sentence followed by "It's / It was / That's", or "We don't need X." then "We need Y." with the same person and verb (chatgpt-2, -4, -7).
+  - k, new: warm-up openers d doesn't read: "Whatever the ...", "No matter the ...", "From X to Y,", "Welcome to X, where", "Discover the", "Experience the".
+  - m, new: three statements in a row that open with the same word, counting the start after a colon (chatgpt-9). Questions and plain openers (I, we, the) don't count, so Josef's "What is mindless? What is repetitive?" stays clear.
+  - n, new: the frame "There's a difference between X and Y" (chatgpt-8).
+  - f (three in a row) aims at nouns too: three items right after a colon that names a count or a set, or two of three items that are one abstract noun each (chatgpt-7, ai_dev-3). "Bread, coffee and the odd pie." stays a plain list.
+  - h (three short sentences) skips a run that holds a number, a day or a measure: opening hours and "Most repairs take under an hour." are plain information (play pass).
+  - guess skips technical compounds ("null value", "market value", "air quality") and, after the first sentence, a word that points back ("That's the stuff", "this thing") (chatgpt-5, -6).
+  - swap counts a number in words or a measure as specific ("three weeks", "eleven minutes", "twice") (chatgpt-4).
+  - The new rules sit in their own list (L5), so `board_guard.py` reads rules a to e and the guess line exactly as before.
+- **Page words** (in Josef's voice, for his approval; nothing removed):
+  - Added, under the results: a second, quieter list headed "4 sentences make the reader guess" (or "1 sentence makes the reader guess"). Reader: someone whose text leans on vague words. Job: shows the clarity marks apart from the AI marks, since they aren't AI.
+  - Added heading "Nothing reads as AI." Reader: someone whose text has only clarity marks. Job: says the AI check came back clear before the clarity list.
+  - Added card lines: i '"{hit}" is stock brochure wording AI reaches for.' / "Say what you actually do, the way you'd say it to a customer."; j '"It's not this, it's that" is the most copied shape in AI writing, even split across two sentences.' / "Say the second half on its own."; m "Three sentences in a row that start the same way read like a speech." / "Say it once, in one sentence."; n '"{hit}" frames a point instead of making it.' / "Say which side you stand on." k reuses d's two lines. Reader: the visitor reading that card. Job: why the mark, and what to do.
+  - Changed, same words: the results heading ("6 of 7 sentences have marks") now counts sentences with an AI mark only; an AI card highlights its AI marks only.
+- **Files:** `_build/tools/voicecheck.py`, `_build/voicecheck.html`, `voicecheck.html` (copied from `_build/out-themed/`), new `_build/tools/voice_bench.json` and `_build/tools/test_voice_bench.py`, `_build/tools/test_board.py` (the sample check now allows T-81's added marks: every old mark is still there, in order), `_build/test_new.py` (T-35's sample marks for sentences 1 and 5; the card order, stale since T-48, now the text's order; card 1's highlights and lines; new checks for the clarity list and the page's new words), `_build/README.md` (one sentence on the bench), this file.
+- **Checks:** test_voice_bench PASSES (dev and held-out). test_board ALL AS STATED (74). test_fresh PASS. test_queue PASS. Board guard: rules a to e and guess over all 48 `shipped.json` lines, 0 newly marked. Build: RUNBOOK 3a full; `_build/out-themed/` against the root: only `voicecheck.html` and `sitemap.xml` (lastmod dates only) differ; copied `voicecheck.html` only; `og.py` not run (h1 and description unchanged). A baseline build from `872e0e8` against this one: only `voicecheck.html` differs. Browser pass with the real web fonts at 390 and 320 (fresh context each): chatgpt-9 shows 2 AI cards and 2 clarity cards, C141 shows "Nothing jumped out.", no sideways scroll, every control 48 px or taller, axe 0 violations. test_new's T-35 section stops early at the baseline (its un35 checks are stale), so its updated voice checker asserts were run from a standalone Playwright script: all pass.
+- **Looked at** (390 and 320): chatgpt-9 reads as two red-edged AI cards, then a grey-edged "2 sentences make the reader guess" list, then the closing line; nothing floats, overlaps or is cut off; each highlight sits on the words its line names. C141 reads as the plain "Nothing jumped out." result. A clarity-only text reads "Nothing reads as AI." then one grey card. Screenshots: project files `voice-bench-1/shots/final-voicecheck-{chatgpt-9,C141,sample,claritonly}-{390,320}.png`.
+- **Play pass** (a fresh reviewer): beat it with 8 brochure rewords and falsely marked 4 plain passages. Fixed where the bench agreed: "devoted to", "outstanding/remarkable/first-rate results", "cooperative, customer-oriented process", "hand in hand", "your success is our success", "true partners", "never an afterthought", "the people we serve"; "Exceptional weather" and "I'm passionate about old Volvos" no longer marked; hours and a phone repair list no longer read as a slogan. Its 21 plain and 9 AI passages joined the dev sets (names swapped for plain words). Still beats it: "Great results come from working together, and that is how we do business.", and misspellings ("commited", "excepshional"). Still confusing to a skimmer: two all-clear lines, whether a "guess" counts as a mark, a run card counting as one sentence, a sentence shown in both lists.
+- **Live pages, report only:** two lines gain an AI mark: index.html's hero line (three in a row on "banking, insurance and government", a false mark) and work.html's shirt name "I'm Delightful".
+- **Completion table:**
+
+  | Row | Answer | File or reason |
+  |---|---|---|
+  | 1 voicecheck.py | TOUCH | `_build/tools/voicecheck.py` |
+  | 2 voicecheck.html x2 | TOUCH | `_build/voicecheck.html`, `voicecheck.html` (rebuilt) |
+  | 3 board_guard.py | NOT APPLICABLE | unchanged; it still parses a to e and guess; 0 newly marked lines |
+  | 4 test_board.py | TOUCH | the sample check updated; passes |
+  | 5 test_new.py | TOUCH | T-35's voice checker asserts updated and listed above |
+  | 6 README voice checker paragraph | TOUCH | `_build/README.md`, one sentence on the bench |
+  | 7 page lead and meta description | NOT APPLICABLE | still true: it marks the sentences that give it away and says what to put there |
+  | 8 work.json card, llms.txt | NOT APPLICABLE | still true |
+  | 9 work.html Nov 21 line | NOT APPLICABLE | a dated history line |
+  | 10 the sample | NOT APPLICABLE | kept as is; scored in the bench (6 of 7) |
+  | 11 og/voicecheck.png | NOT APPLICABLE | h1 and description unchanged |
+  | 12 private tells.py | LATER | Claude syncs the private harness tells.py |
+  | 13 new: voice_bench.json, test_voice_bench.py | TOUCH | `_build/tools/` |
+  | 14 new: menu and "More free tools" links (chrome.py, every page) | NOT APPLICABLE | name and address unchanged |
+  | 15 new: enhance.py, build.py, final.py, og.py, RUNBOOK lists | NOT APPLICABLE | the page's name and place unchanged |
+  | 16 new: review/H-01 voicecheck scripts | NOT APPLICABLE | dated review record |
+  | 17 new: t35_undo.json, t46_undo.json | NOT APPLICABLE | past jobs' undo data |
+  | 18 new: shipped.json lines | NOT APPLICABLE | dated history; guard shows 0 newly marked |
+  | 19 new: sitemap.xml | NOT APPLICABLE | lastmod dates only, not copied |
+- **LATER:** Claude syncs the private harness tells.py.
+- **Josef by hand:** read the page words above, then say "push it". main moves by fast-forward only.
+- **Rule 8:** this receipt took QUEUE.md past 120,000 bytes, so T-69 and T-70, the oldest finished items with no open gate, moved word for word to the end of `QUEUE-archive-5.md` and its Archive line.
 
 ## T-80 · What the AI learns belongs to the client (OWN-1) · DONE (build)
 
@@ -541,55 +600,6 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - **Intent rule:** only THE WORDS. Added in Local's About section, for an owner deciding whether to trust Josef: W1 (his standard), W2 (what the checks do every time), W3 (where to check his record). Removed from the same two paragraphs: the two old sentences, replaced by Josef's Dec 11 words.
 - **Differed from this plan:** (1) 3b's "P1 style exactly" holds in out/; at the root theme.py's ink #17212B stands for #16201C. (2) Only local.html was copied to the root (see Build). (3) sitemap.xml did not change (see 3c). (4) The build steps ran from one small driver script that runs each step on its own and stops at the first failure. Rule break: gate 0b ran as `merge-base ...; echo` to print its exit code (read-only; no git write was chained). (5) The first baseline clone took local `main` (98eef4f), not origin/main; it was put on fa0fba9 before building. (6) Fresh reviewer: no step named one, so none ran. (7) test_new.py line 6027 (T33_R14_KEEP) starts "I taught myself to build software with AI." but holds the T-33 sentence, gone since L6; it names neither Removed string, so it was left.
 - **Josef, by hand:** after Claude's grading, say "push it" to put trip/T-71 on main (it sits on main's fa0fba9).
-
----
-
-## T-70 · The three plans on Local, and a Terms page (PLANS-1) · DONE (build)
-
-**Why:** Josef ruled three plans on Dec 8 (On call $50/month, AI Consultant $750/month, Fix call $200) and approved these exact words on Dec 11; when a layout call is close, favor the owner skimming on a phone who wants to know what each plan costs and gets.
-
-**Done when:** on branch trip/T-70 (pushed, main untouched): THE WORDS below are in the build sources and the built site, /terms.html exists with its share card, every page's footer links to it, every check below passed, and the T-70 receipt in _build/trip/QUEUE.md is filled in.
-
-**Receipt:**
-**Receipt:** Dec 11, 2026 (Pacific). DONE (build), on branch `trip/T-70`, not on main. No Worker touched.
-
-- **Branch and commits:** `trip/T-70` cut from origin/main `afb3c25`. `7083bc8` queue item. `19c7ab7` sources and the Terms card. `d39ca1e` built pages. `7b10752` sitemap. Then "T-70 receipt". main untouched.
-- **Where each W landed:** W1, W2, W3, W4 in `voice2.py`, the second strings of R2b-2 (line 412), R2-6 (372), R2b-3 (415) and T46-2d (307); final.py reads W4 into the FAQ data and W2 into the busywork offer's description. W5 in `tools/samples.py` (line 69), regenerating `_build/sample-blueprint.html`. W6 in `final.py` `terms_footer()`, run inside `t46_page()` so board.py's nightly Work rebuild carries it: beside the GitHub link in its style on Home, Local and Mainframe; the light footer's last item, in its email link's style (44px), on the other 13 footer pages and terms.html. W7 in `voice2.py` (T70-W7, line 768), a section `id="plans"` between How it works and the fit cards: voice2.py holds every word change on Local since the voice pass and already added a section the same way (R2-10, Nonprofits); plain.py and intent.py run before it, so they never see the words, and nothing after it changes words. 1c in `final.py` `local()` (the three plan h3s) and `offer()` ("$50 a month" is a UnitPriceSpecification). W8: `_build/terms.json`, `tools/terms.py`, `_build/terms.html`; terms.html joins build.py's sitemap list, og.py's pages, enhance.py's four page lists and final.py's DARK_PAGES; chrome.py's NAV_PAGES knows it (the bar needs that) but NAV_GROUPS does not.
-- **Build:** full build (README steps 2 to 6c, with `aikey.py`, `studio.py`, `samples.py` and `terms.py` first) in scratch clones outside the repo, Work's day pinned to 2026-12-09 (work.html's last build). A baseline of origin/main built the same way matched main's root except two lines the build drives: Local's "39 things shipped since Oct 5" became 41 (the Dec 9 board lines) and work.html's sitemap date. og.py, then a fresh rebuild; the sitemap from a rebuild after the pages were committed.
-- **3a PASS:** the five Removed strings are in no .html file; each Added string is once in its page's visible text; the plans section's text is exactly the W7 lines in order; terms.html's main is exactly the W8 lines, each its own element, one h1, seven h2; title and description as given.
-- **3b PASS:** Local's ld+json parses; offers: The Blueprint, the three build cards, AI Consultant (750, month), On call (50, month), Fix call (200); the busywork description is "then On call $50/month or AI Consultant $750/month"; the FAQ answer carries W4. The "expected 3 offer cards" check still counts the build cards.
-- **3c PASS:** 17 footers link /terms.html "Terms": main's 16 footer pages plus terms.html. Home, Local and Mainframe have it right after GitHub in GitHub's style. The 5 stubs are unchanged.
-- **3d PASS:** terms.html in sitemap.xml and llms.txt; `og/terms.png` 1200 by 630, reads "Terms" and the description; no other card changed.
-- **3e PASS:** against the baseline, only these differ: local.html, sample-blueprint.html, the one footer line on 14 other pages, terms.html and its card (new), sitemap.xml (terms.html, and every page's lastmod is Dec 11 because every page with a footer changed today), llms.txt (one line).
-- **3f PASS:** test_board ALL AS STATED (66 ok), test_holidays ALL AS STATED (43 ok), test_queue PASS.
-- **3g PASS:** Playwright's Chromium was already installed here, with the real Google fonts. Local's plans, busywork card, "Who owns what?" answer and footer, all of terms.html at 390 and 320, sample-blueprint's price table at 390: no sideways scroll, nothing outside the viewport. axe 4 on local, terms and sample-blueprint at 390: no violations, as on main. Screenshots in `_build/look-t70/` (not committed).
-- **3h PASS:** no U+2014 or U+2013 in any added line.
-- **The look:** plans at 390 and 320 read as one tall orange-bordered AI Consultant card, then On call, then Fix call; at 1440 the featured card on the left and the other two on the right. The AI Consultant heading breaks after the dot at 320. Terms reads as a plain one-column page. In the light footers "Terms" sits on its own row at 320 and at the right at 390. Nothing floating, cut off or overlapping.
-- **Older asserts updated:** none. `test_new.py` line 6185 names "support from $750/month", the T-33 wording, read through the undo helpers; nothing else names a changed string.
-- **Differed from this plan:** (1) W6: "every page's footer" has two kinds. Only Home, Local and Mainframe have a GitHub link; on the other footers the link is the last item in the email link's style. It is added in final.py's header step, not in each footer's template, so one place covers every footer and board.py. (2) The plans' h3s are clamp(30px, 3.4vw, 40px), not the build cards' 40px, and the AI Consultant price may wrap after the dot (final.py HELD), so nothing runs out at 320. (3) The featured card takes the matched card's border and shadow, not its 4px lift. (4) The small headings are h4s. (5) enhance.py's MENU_PAGES (the old phone menu, which final.py swaps for the one bar) lists terms.html because the header step needs it; it is not the menu. (6) Python writes CRLF on Windows; files were copied to the root with LF, which is what git stores. (7) Sitemap: every page's lastmod moved to Dec 11, as build.py writes it after a commit that changed every footer page. (8) Fresh reviewer: no step named one, so none ran. (9) Rule break: the first three commands (`cd`, fetch, merge-base) were chained with `&&`; no git write was chained. (10) Rule 8: this receipt took QUEUE.md past 120,000 bytes, so T-63, the oldest finished item, moved word for word to the end of `QUEUE-archive-4.md` and its Archive line.
-- **Josef, by hand:** after Claude's grading, say "push it" to put trip/T-70 on main (it sits on main's afb3c25).
-
----
-
-## T-69 · Local's "month two" line, reworded (MONTH2-1) · DONE (build)
-
-**Why:** Josef, Dec 9: "Sounds like nobody you know makes no sense, why would AI EVER sound like people you know". The line meant that what a tool writes for a business drifts into generic AI writing; the new words say that plainly. Approved Dec 9 ("approve").
-
-**Done when:** on branch trip/T-69 (pushed, main untouched): the new sentence is in _build/voice2.py (L2) and local.html, the old one is gone from local.html, sitemap.xml's local.html date is the commit day, and this receipt is filled in.
-
-**Receipt:** Dec 9, 2026 (Pacific). DONE (build), on branch `trip/T-69`, not on main. No Worker touched.
-
-- **Branch and commits:** `trip/T-69` cut from origin/main `f094430`. `fc9b2b0` queue item. `263d71b` the edit (voice2 L2, local.html, sitemap). Then "T-69 receipt". main untouched.
-- **2a PASS:** `git grep -c "nobody you know" -- local.html` printed nothing.
-- **2b PASS:** the new sentence printed exactly `_build/voice2.py:1` and `local.html:1`.
-- **2c PASS:** `_build/voice2.py:1` ("nobody you know" is only in L2's first string, kept as the build's search text).
-- **2d PASS:** the diff against origin/main lists exactly `_build/trip/QUEUE.md`, `_build/voice2.py`, `local.html` and `sitemap.xml`.
-- **2e PASS:** one removed and one added line in each of local.html, sitemap.xml (local.html's lastmod 2026-12-08 to 2026-12-09) and voice2.py (the second string of L2 only). No em dash in any added line.
-- **2f PASS:** QUEUE.md is under 120000 bytes after this receipt, so nothing moved to an archive.
-- **No build, by plan (see the prompt's WHY NO BUILD).** local.html was edited by hand, the one generated page this job touches.
-- **The look:** left for Claude's grading.
-- **Differed from this plan:** (1) Gate 0a was first run with the old wording and stopped on untracked leftovers; this run used `--untracked-files=no` and those leftovers were left in place and never staged. (2) `echo $LASTEXITCODE` run as its own call printed nothing (each call is a new shell), so the merge-base check and the echo ran as two lines in one call; exit 0. (3) The queue item and the three edits were written by short PowerShell scripts that keep each file's line endings (QUEUE.md is CRLF), not by the edit tool. (4) The queue item commit left out the blank line between its `---` and the T-68 heading; this receipt commit adds it.
-- **Josef, by hand:** after Claude's grading, say "push it".
 
 ---
 
