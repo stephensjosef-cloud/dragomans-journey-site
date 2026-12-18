@@ -24,7 +24,7 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - `QUEUE-archive-2.md`: T-22, T-23, T-24, T-25, T-26, T-27, T-29, T-30, T-31, T-32, T-33, T-34
 - `QUEUE-archive-3.md`: T-35, T-36, T-37, T-38, T-39, T-40, T-41, T-42, T-43, T-44, T-45, T-52, T-51
 - `QUEUE-archive-4.md`: T-50, T-49, T-48, T-47, T-46, T-53, T-54, T-55, T-56, T-57, T-58, T-59, T-60, T-61, T-62, T-63, T-64
-- `QUEUE-archive-5.md`: T-65, T-66, T-67, T-68, T-70, T-69
+- `QUEUE-archive-5.md`: T-65, T-66, T-67, T-68, T-70, T-69, T-71, T-72
 
 ---
 
@@ -554,52 +554,6 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
   4. Once those exist, tell Claude their public addresses, so a later job adds them to the schema's sameAs.
   5. After Claude's grading, say "push it" to put trip/T-75 on main (it sits on main's 6b7d35c).
 - FIX-T75b (Dec 12, 2026): proof links on sonoma-county.html were display:inline-flex, which dropped the spaces around the 40-reel span; now inline-block with 10px padding. Commits: b0e3d27 698bb9d.
-
----
-
-## T-72 · "Leland" becomes "grandpa" in Local's About (GRANDPA-1) · DONE (build)
-
-**Why:** Josef ruled on Dec 11 that his About paragraph names his grandpa by relation, the way it names his granny; the smallest change that does it is the right one.
-
-**Done when:** on branch trip/T-72 (pushed, main untouched): local.html reads "my granny and grandpa," where it read "my granny and Leland,", no page anywhere shows "Leland", every check passed, and the T-72 receipt in _build/trip/QUEUE.md is filled in.
-
-**Receipt:** Dec 11, 2026 (Pacific). DONE (build), on branch `trip/T-72`, not on main. No Worker touched. No browser here, and none installed.
-
-- **Branch and commits:** `trip/T-72` cut from origin/main `949deda` (the T-71 receipt). `79a4053` queue item. `67dae1e` source (T72-W1 in `voice2.py`). `dd0e650` built local.html. Then "T-72 receipt". main untouched.
-- **Where it landed:** `_build/voice2.py`, a new edit `T72-W1` after T71-W3, written with `t48()` like the T-71 edits (it fails if the new words are already there, and `text()` fails unless the old words match exactly once). The canvas (`_build/canvas/Main.dc.html`) still says "Leland", as the prompt ordered; voice2.py rewrites it in every build.
-- **Build:** README steps 2 to 6c (the ten tool scripts first, then dump.js, build.py, enhance, plain, intent, voice2, final, theme) in two scratch clones outside the repo, origin/main `949deda` and `67dae1e`. No og.py run. Only local.html was copied to the root; every other built file matched the baseline byte for byte.
-- **3a PASS:** local.html's visible text has "my granny and grandpa, two hardcore Alaskans" once and "Leland" 0 times. "Leland" is in none of the 26 tracked root .html, .txt or .xml files, nor in any other tracked file outside `_build/`.
-- **3b PASS:** out-themed/ of the branch against out-themed/ of the baseline: only local.html differs, on one line (paragraph 1 of Local's About, "Leland" to "grandpa"). The baseline matched main's local.html byte for byte, and the branch's local.html is that file with the one word changed (`git diff` on the root: 1 line). sitemap.xml unchanged: local.html's lastmod was already 2026-12-11.
-- **3c PASS:** test_board ALL AS STATED, test_holidays ALL AS STATED, test_queue PASS. test_new.py does not contain "Leland"; no assert updated.
-- **3d PASS:** no U+2014 or U+2013 in any line this job added.
-- **The look:** none needed (one word, no layout change), as the prompt said.
-- **Intent rule:** only W1. Removed from Local's About, paragraph 1: "Leland". Added: "grandpa", for a stranger reading who raised Josef: his grandpa named by relation, the way his granny is.
-- **Differed from this plan:** (1) Windows Python writes the built pages with CRLF; the baseline matched main's blob once line endings were made LF, so the root local.html was written with LF, as the commit holds it. (2) Rule 8: QUEUE.md was 119,690 bytes, so T-64 (with T-64b), the oldest finished item with no gate, moved word for word to the end of `QUEUE-archive-4.md` and its Archive line, before the queue item went in. (3) The build ran from one small driver script that runs each step as its own process and stops at the first failure. (4) "Leland" still stands in files that are not pages: the untracked stale `_build/out/` and `_build/out-themed/` (old local builds, not committed, not served), `_build/canvas/Main.dc.html` (the canvas, left alone as ordered), and `_build/t46_undo.json` (old test data). (5) Fresh reviewer: no step named one, so none ran. (6) Rule break: one test command ran as `cd _build && python -I tools/test_board.py`; no git write was chained.
-- **Josef, by hand:** after Claude's grading, say "push it" to put trip/T-72 on main (it sits on main's 949deda).
-
----
-
-## T-71 · Local's photo uncropped, and the About words (PHOTO-1) · DONE (build)
-
-**Why:** Local's About photo renders as a 420 by 1200 strip (the img's height="1200" attribute beats aspect-ratio, so object-fit crops the sides), and Josef approved new About words on Dec 11 that show his standard through what he does every time and a record anyone can check.
-
-**Done when:** on branch trip/T-71 (pushed, main untouched): the photo shows whole at 4:5, THE WORDS are on local.html, every check passed, and the T-71 receipt in _build/trip/QUEUE.md is filled in.
-
-**Receipt:** Dec 11, 2026 (Pacific). DONE (build), on branch `trip/T-71`, not on main. No Worker touched.
-
-- **Branch and commits:** `trip/T-71` cut from origin/main `fa0fba9`. `113cb88` queue item. `4c6addb` sources. `a286ab7` built local.html. Then "T-71 receipt". main untouched.
-- **Where it landed:** P1 in `enhance.py` line 309. W1 to W3 in `voice2.py` as T71-W1, T71-W2 and T71-W3 (lines 771 to 782), after T70-W7, so after plain.py's line 172, R2-5 and L6, which write the two paragraphs today. W3's paragraph has W2's style; its link has the "See the build log" link's color (`#F07A4E` in the source, `#A93F17` after theme.py), no nowrap.
-- **Build:** README steps 2 to 6c (aikey.py, studio.py, samples.py, terms.py first) in two scratch clones outside the repo, origin/main and this branch. No og.py run. Only local.html was copied to the root: every other built file matched the root byte for byte except work.html's studio.py stamp and `data-built` (Dec 9 to Dec 11, a date the build drives), so work.html stays as committed.
-- **3a PASS:** W1, W2, W3 each once in local.html's visible text, in order; the text between paragraph 2 and "Josef" is exactly W1 W2 W3. Neither Removed string is in any root .html file. "build log" is `<a href="work.html#log">`; work.html has `id="log"` (the log list).
-- **3b PASS:** in out/ the img's style is P1 exactly; at the root theme.py writes #16201C as #17212B, as on every page. No object-fit; width 960 and height 1200 kept. Rendered: 520 by 650 at 1440, 358 by 447.5 at 390, 288 by 360 at 320 (h/w 1.2500 each). main renders 420 by 1200, 358 by 1200, 288 by 1200.
-- **3c PASS:** against the origin/main baseline only local.html differs (the img, W1, W2, W3's new paragraph). sitemap.xml unchanged: local.html's lastmod was already 2026-12-11 (T-70) and this commit is Dec 11 too. The baseline matched main's root except work.html's build date.
-- **3d PASS:** test_board ALL AS STATED, test_holidays ALL AS STATED, test_queue PASS. test_new.py names neither Removed string nor the old img style; nothing updated.
-- **3e PASS:** Playwright's headless Chromium was already here, with the real web fonts (Barlow, Barlow Semi Condensed, JetBrains Mono loaded). The About section at 1440, 390 and 320: no sideways scroll. axe 4.10.3 (the suite's pinned copy) on local.html at all three widths: no violations, as on main.
-- **3f PASS:** no U+2014 or U+2013 in any added line.
-- **The look:** at 390 and 320 the photo reads as Josef standing whole, cap to shoes, mountains and a glacier behind him, the column's full width, then the five paragraphs and "Josef". At 1440 the photo is 520 wide on the left, the words on the right. Nothing floating, cut off or overlapping; "build log" is underlined orange on its own two words (an inline link, 23 px tall, like Local's other inline links). Screenshots in `_build/look-t71/` (not committed).
-- **Intent rule:** only THE WORDS. Added in Local's About section, for an owner deciding whether to trust Josef: W1 (his standard), W2 (what the checks do every time), W3 (where to check his record). Removed from the same two paragraphs: the two old sentences, replaced by Josef's Dec 11 words.
-- **Differed from this plan:** (1) 3b's "P1 style exactly" holds in out/; at the root theme.py's ink #17212B stands for #16201C. (2) Only local.html was copied to the root (see Build). (3) sitemap.xml did not change (see 3c). (4) The build steps ran from one small driver script that runs each step on its own and stops at the first failure. Rule break: gate 0b ran as `merge-base ...; echo` to print its exit code (read-only; no git write was chained). (5) The first baseline clone took local `main` (98eef4f), not origin/main; it was put on fa0fba9 before building. (6) Fresh reviewer: no step named one, so none ran. (7) test_new.py line 6027 (T33_R14_KEEP) starts "I taught myself to build software with AI." but holds the T-33 sentence, gone since L6; it names neither Removed string, so it was left.
-- **Josef, by hand:** after Claude's grading, say "push it" to put trip/T-71 on main (it sits on main's fa0fba9).
 
 ---
 
