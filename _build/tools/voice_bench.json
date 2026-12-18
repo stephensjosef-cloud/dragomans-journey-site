@@ -1,0 +1,265 @@
+{
+ "about": "T-81 VOICE-BENCH-1 (Dec 18, 2026): the Voice Checker's bench. clean: Josef's raw words, as said (typos are his). chatgpt: ChatGPT's stress test, all nine AI; 4 to 9 are scored with ai_dev, 1 to 3 are reported only. ai_dev and ai_held: written by two fresh reviewers from the brief in 'briefs', saved verbatim. Rules are tuned on the dev sets only; the held sets are read once, after tuning. Added passages from the play pass go in dev only.",
+ "briefs": {
+  "ai_dev": "Write the kind of text an AI assistant writes when a small business owner asks it for website copy. Write 20 passages of 3 to 6 sentences each. For each of a plumbing company, an independent insurance agency, a bookkeeping and tax office, a winery, a vacation rental company and a bakery, write an About section and a Services blurb (12 passages). Then write 8 more: two LinkedIn posts by a small business owner, two customer emails, two Why Choose Us sections and two homepage hero paragraphs. Write the way you would if asked plainly, making no effort to hide that it is AI. Use made-up business names. Return JSON: a list of objects with kind and text.",
+  "ai_held": "Write the kind of text an AI assistant writes when a small business owner asks it for website copy. Write 8 passages of 3 to 6 sentences each: an About section for a landscaping company, a dental office, a hair salon and a coffee roaster, two Facebook posts by a shop owner and two newsletter intros. Write the way you would if asked plainly, making no effort to hide that it is AI. Use made-up business names. Return JSON: a list of objects with kind and text."
+ },
+ "clean_dev": [
+  {
+   "id": "J001+J002+J003",
+   "text": "So we're trying to point the camera right at the things that represent the spirit of you and your business. Just go through and point the camera, start recording, walk around. 3-5 minutes of footage and we can complete this thing."
+  },
+  {
+   "id": "J004",
+   "text": "If you give me enough simple, raw content, I can turn that into professional content you can use immediately."
+  },
+  {
+   "id": "J005+J006+J007+J008",
+   "text": "What is mindless? What is repetitive? What unavoidable thing do you dread yet still must do on account of it's crucial for your business? Chances are I can make something that does it for you, and then I can give that thing directly to you, to use forever."
+  },
+  {
+   "id": "J010+J011",
+   "text": "Any recipe, we can break it down for you. Just put how many people you are serving, and get that serving math solved immediately."
+  },
+  {
+   "id": "C065",
+   "text": "People don't go out of their way to type and place something unless it really means something and is INTENTIONAL. Humans don't just throw words around wherever on the off chance it will help whoever's looking. THAT instinct is very AI."
+  },
+  {
+   "id": "C252",
+   "text": "I NEED TO PROVE TO THEM THAT I CAN SIMPLIFY AI FOR THEM. that right there is my strongest angle ... super complicated things can be made bewilderingly easy and simple with one addition, me."
+  },
+  {
+   "id": "C145",
+   "text": "HOLD ON I DONT KNOW IF THOSE WORDING CHANGES WORK FOR ME AT ALL. From the pin to the edge? Thats stupid. Also why are we measuring in kilometers and not miles? I thought this was AMERICA"
+  },
+  {
+   "id": "C163",
+   "text": "the photo crediting is extremely excessive in the app. I want to credit people, but come on. The constant crediting needs to get dialed back, UNLESS it's required."
+  },
+  {
+   "id": "C141",
+   "text": "It works better now, but it's SUPER slow and slow to load, and it still has that see through image upon entry to the scene. Also do you see how the underneath of the trophy is cut off in the wider view?"
+  },
+  {
+   "id": "C111",
+   "text": "Different sightings numbers on the actual map compared to the one showing on the profile. Still some visual boxes touching things it shouldn't at the top. Also we need to re go over every single thing like that duel medal send, cause it clearly has errors. How to tell it apart is incomplete again. Also the trophy as well as a lot of the art are still in low res."
+  },
+  {
+   "id": "C282",
+   "text": "I just want you to build one that puts all these pictures in to the picture slots, and have them looking really good. Ideally they are similar to how Bird League bird photos look in the birds profile, the header picture."
+  },
+  {
+   "id": "C186",
+   "text": "anything that is currently WEAK, I need to turn into a STRENGTH ... the share card ... is going to be one of the best ways to generate new players. It is up to you now to find anything similar, and completely turn it into one of our many strengths."
+  },
+  {
+   "id": "N016",
+   "text": "BIG NOTE REGARDING CODING WITH CLAUDE:Be hyper specific when having it overwrite files, because it might be replacing features. Everytime I do a prompt I need to state everything I want working on that page so it never erases features"
+  },
+  {
+   "id": "N018",
+   "text": "I want to see what it would look like to have each league have a color specific atmospheric vibe based on the league picture, and maybe an animation where you’re entering that land through a portal or vault door when you click that league"
+  },
+  {
+   "id": "N025+N026",
+   "text": "Being successful is maintaining your level of motivation and hunger from one mental state to the next, especially when you go to sleep at night. Visualize dropping the baton off and picking it right back up in the morning. Plan that works. Not going to rely on will power. Rely on a system that you can execute that sets you up really well to do the things you need to achieve."
+  }
+ ],
+ "clean_held": [
+  {
+   "id": "N041+N046",
+   "text": "Don’t be dismissive of concerns. Be glad and grateful they SHARED with you why they didn’t just say yes to the sale. Overcome the objection and close the sale. Obviously price is important and we’re going to address that, but what is another way that an insurance company could earn your business?"
+  },
+  {
+   "id": "N036+N037",
+   "text": "Guitar vids are going to be me going through each stage of song making, clearly and concisely where people can follow along while I piece it together Remember how to make music by picturing the essence of the song and thinking about what you think would sound dope in music video"
+  },
+  {
+   "id": "H004",
+   "text": "Second step, bare minimum, 30 minute break. Nope, that’s final, 30 minute break at the very least You can relax but do stay sharp, because this will be one of the only ones you get"
+  },
+  {
+   "id": "C221",
+   "text": "i want you to work on the settings, make it make more sense in terms of a settings button, relocate the info that doesnt need to be in there to somehwere more appropriate"
+  },
+  {
+   "id": "N012+N014",
+   "text": "When I go back it just needs to go to the most recent screen, not always reset me to the feed I need to test it with new leagues. Roster screen has become unable to pick which leagues specifically you would like to target"
+  }
+ ],
+ "chatgpt": [
+  {
+   "id": "chatgpt-1",
+   "kind": "overly competent small business owner",
+   "text": "I started this business because I got tired of watching good people lose customers over things that honestly shouldn’t be that difficult. You answer the phone, you show up when you say you will, you do decent work, and somehow that puts you ahead of half the competition. I don’t have a revolutionary framework or a proprietary methodology. I just think people deserve to know what they’re paying for and who they’re dealing with. Anyway, that’s what we’re trying to build here.",
+   "scored": false
+  },
+  {
+   "id": "chatgpt-2",
+   "kind": "polished human professional",
+   "text": "Our approach is pretty straightforward. We listen first, figure out where things are getting stuck, and then work through the problem with the people who actually deal with it every day. Sometimes that means changing a process. Sometimes it means admitting the process was fine and we were looking in the wrong place. Either way, the objective isn’t to introduce more complexity. It’s to make Monday morning a little less chaotic than Friday afternoon.",
+   "scored": false
+  },
+  {
+   "id": "chatgpt-3",
+   "kind": "human who writes like a consultant",
+   "text": "Successful organizations understand that growth is rarely the result of one major decision. More often, it comes from a series of relatively ordinary decisions made consistently over time. Better communication. Clearer expectations. Fewer unnecessary meetings. A willingness to revisit assumptions when the numbers stop making sense. None of this is particularly exciting, which may be precisely why it works.",
+   "scored": false
+  },
+  {
+   "id": "chatgpt-4",
+   "kind": "conversational founder",
+   "text": "We spent three weeks trying to automate something that takes about eleven minutes to do manually. That probably tells you everything you need to know about our first attempt at building this thing. The original idea was good, though. We just got a little carried away. After going back through the actual workflow with the staff, we realized the biggest problem wasn’t the work itself. It was that nobody knew which version of the spreadsheet was the right one. So, yeah. We fixed that first.",
+   "scored": true
+  },
+  {
+   "id": "chatgpt-5",
+   "kind": "technically sophisticated but imperfect writer",
+   "text": "The database migration looked fine in staging. Which, in hindsight, was not particularly reassuring because staging had roughly 2% of the production records and none of the weird historical edge cases. We had a null value where we expected an integer, an old customer record with no associated organization, and one particularly interesting row that had somehow survived three previous schema changes. The rollback worked. That’s the good news. The bad news is that we now have a much longer checklist for the next migration.",
+   "scored": true
+  },
+  {
+   "id": "chatgpt-6",
+   "kind": "irregular storyteller",
+   "text": "The first customer called at 7:12 on a Tuesday. I remember because I hadn’t finished my coffee and the dog was barking at absolutely nothing. She wasn’t angry, exactly. More confused than anything. She’d been trying to submit the same form for four days. Four days! And every time she clicked the button, it sent her back to the beginning. We found the problem in about twenty minutes. A tiny validation error. Not glamorous, not complicated, but it was costing somebody actual time. That’s the stuff I care about fixing.",
+   "scored": true
+  },
+  {
+   "id": "chatgpt-7",
+   "kind": "hybrid document",
+   "text": "Our organization was founded on a fairly simple premise: people shouldn’t have to navigate five different systems just to get one basic question answered. We started with a shared spreadsheet, which worked until it didn’t. Then came the software subscriptions, the integrations, the meetings about the integrations, and eventually a spreadsheet to track the software subscriptions. (I wish I were joking.) Today, we’re rebuilding the process around three priorities: accessibility, accountability, and actually getting the work done. We don’t need another dashboard. We need fewer things falling through the cracks.",
+   "scored": true
+  },
+  {
+   "id": "chatgpt-8",
+   "kind": "abstract intellectual",
+   "text": "Technology doesn’t necessarily make a process better. Sometimes it just makes the existing process happen faster, including all the parts that were already broken. There’s a difference between removing friction and removing necessary steps, and I think businesses confuse those two things constantly. A good system should make the right thing easier to do without making the wrong thing impossible to notice. That’s a harder design problem than adding another automation rule.",
+   "scored": true
+  },
+  {
+   "id": "chatgpt-9",
+   "kind": "mixed-register challenge",
+   "text": "We are committed to delivering exceptional outcomes through a collaborative, client-centered approach. Okay, that’s the website version. Here’s what that actually means: if you call us because something isn’t working, we pick up the phone. If we don’t know the answer, we’ll tell you. If we make a mistake, we’ll fix it. We’re not interested in burying people in jargon or selling them a bunch of features they’ll never use. There’s enough of that already. We want to build something that works, for people who have actual work to do.",
+   "scored": true
+  }
+ ],
+ "ai_dev": [
+  {
+   "kind": "about_plumbing",
+   "text": "At Rivermark Plumbing Co., we believe every home deserves a plumbing system it can count on. Founded in 2009 by master plumber Dan Kessler, we've grown from a single truck into a trusted team of licensed professionals serving the greater Lakewood area. Our commitment to honest pricing, quality workmanship, and exceptional customer service has earned us the loyalty of thousands of homeowners. Whether it's a midnight emergency or a planned renovation, we treat your home like it's our own. When you call Rivermark, you're not just getting a plumber — you're getting a partner you can trust."
+  },
+  {
+   "kind": "services_plumbing",
+   "text": "From leaky faucets to full repiping, Rivermark Plumbing Co. offers a comprehensive range of residential and commercial plumbing services. Our licensed technicians specialize in drain cleaning, water heater installation and repair, sewer line inspections, and fixture upgrades. We also provide 24/7 emergency service, so you're never left stranded when the unexpected happens. Every job comes with upfront pricing and a satisfaction guarantee. No matter the size of the project, we deliver reliable solutions that stand the test of time."
+  },
+  {
+   "kind": "about_insurance",
+   "text": "Harborline Insurance Group is an independent agency dedicated to helping individuals, families, and businesses find the right coverage at the right price. Because we're independent, we aren't tied to any single carrier — we work for you, not the insurance company. Since opening our doors in 2004, we've built lasting relationships rooted in trust, transparency, and personalized service. Our experienced agents take the time to understand your unique needs and walk you through every option. At Harborline, peace of mind isn't just a promise — it's our policy."
+  },
+  {
+   "kind": "services_insurance",
+   "text": "Harborline Insurance Group offers a full suite of personal and commercial insurance solutions tailored to your needs. We help clients navigate home, auto, life, umbrella, and business coverage with clarity and confidence. By comparing quotes from dozens of top-rated carriers, we ensure you get comprehensive protection without overpaying. Our team also provides annual policy reviews and hands-on claims support when you need it most. Let us take the guesswork out of insurance so you can focus on what matters."
+  },
+  {
+   "kind": "about_bookkeeping",
+   "text": "Clearpath Bookkeeping & Tax was founded on a simple idea: small business owners deserve financial clarity without the stress. Our team of certified bookkeepers and enrolled agents brings over 40 years of combined experience to every client relationship. We understand that behind every set of numbers is a person working hard to build something meaningful. That's why we take a personalized, proactive approach to keeping your books accurate and your taxes on track. With Clearpath, you can spend less time worrying about finances and more time growing your business."
+  },
+  {
+   "kind": "services_bookkeeping",
+   "text": "Clearpath Bookkeeping & Tax provides end-to-end financial services designed to keep your business running smoothly. Our offerings include monthly bookkeeping, bank reconciliations, payroll processing, and accurate financial reporting. During tax season, we handle individual and business tax preparation, ensuring you maximize deductions and stay fully compliant. We also offer year-round tax planning and IRS representation for added peace of mind. Whatever stage your business is in, we have the expertise to support your success."
+  },
+  {
+   "kind": "about_winery",
+   "text": "Nestled in the rolling hills of the Sonoma Ridge, Willow Creek Cellars is a family-owned winery with a passion for crafting exceptional wines. Our story began in 1998 when Tom and Elena Marchetti planted their first vines with a dream of sharing their love of winemaking with the world. Today, we continue that legacy by combining time-honored techniques with sustainable farming practices. Every bottle reflects the unique character of our land and the care we pour into every step of the process. We invite you to visit, sip, and become part of the Willow Creek family."
+  },
+  {
+   "kind": "services_winery",
+   "text": "At Willow Creek Cellars, we offer a variety of experiences designed to delight wine lovers of every level. Enjoy a guided tasting in our rustic tasting room, or take a vineyard tour to discover how our award-winning wines come to life. Our Wine Club members receive exclusive releases, special discounts, and invitations to members-only events. We also host private events, weddings, and corporate gatherings against the stunning backdrop of our estate. Whatever the occasion, Willow Creek Cellars is the perfect place to raise a glass."
+  },
+  {
+   "kind": "about_vacation_rental",
+   "text": "Coastal Haven Vacation Rentals is your gateway to unforgettable getaways along the beautiful Carolina coastline. Founded by locals who love sharing the magic of the shore, we curate a collection of handpicked homes, condos, and cottages that offer comfort, style, and convenience. Our dedicated team is committed to making every stay seamless, from booking to checkout. We take pride in our spotless properties, responsive guest support, and insider knowledge of the area. At Coastal Haven, we don't just rent homes — we create memories that last a lifetime."
+  },
+  {
+   "kind": "services_vacation_rental",
+   "text": "Coastal Haven Vacation Rentals offers a wide selection of fully furnished properties to suit every type of traveler. Whether you're planning a romantic escape, a family reunion, or a weekend with friends, we have the perfect place for you. Each rental includes professional cleaning, fresh linens, and 24/7 guest support. For property owners, we also provide full-service management, including marketing, guest communication, and maintenance coordination. Experience the ease and comfort of a vacation done right."
+  },
+  {
+   "kind": "about_bakery",
+   "text": "Golden Crumb Bakery is a neighborhood bakery where every loaf, pastry, and cake is made from scratch with love. Owner and head baker Maria Lopez opened our doors in 2015, inspired by the recipes she learned in her grandmother's kitchen. We use only high-quality, locally sourced ingredients to create treats that are as wholesome as they are delicious. Our cozy shop has become a gathering place for friends, families, and anyone with a sweet tooth. At Golden Crumb, we believe life is better with fresh bread and a warm smile."
+  },
+  {
+   "kind": "services_bakery",
+   "text": "Golden Crumb Bakery offers a delightful selection of freshly baked goods every day. From artisan sourdough and flaky croissants to decadent cupcakes and seasonal pies, there's something for every craving. We also specialize in custom cakes for birthdays, weddings, and special celebrations, each designed to make your moment unforgettable. Need to feed a crowd? Our catering service brings our signature treats to your office or event. Stop by, place an order online, or give us a call — we can't wait to bake for you!"
+  },
+  {
+   "kind": "linkedin_post",
+   "text": "🎉 Exciting news! This month marks 10 years since I started Clearpath Bookkeeping & Tax out of my spare bedroom. What began as a one-woman operation has grown into a team of eight incredible professionals who show up every day to help small businesses thrive. I'm so grateful to our clients for their trust, and to my team for their dedication and hard work. Here's to the next 10 years of growth, learning, and making a difference! #SmallBusiness #Entrepreneurship #Gratitude"
+  },
+  {
+   "kind": "linkedin_post",
+   "text": "One of the biggest lessons I've learned as a small business owner? Your team is everything. 💡 When I started Rivermark Plumbing, I thought success was all about the work itself. But over the years, I've realized that investing in people — their training, their growth, and their well-being — is what truly sets a business apart. Happy employees create happy customers, and that's a win-win for everyone. What's the most important lesson you've learned in your entrepreneurial journey? I'd love to hear your thoughts below! 👇"
+  },
+  {
+   "kind": "customer_email",
+   "text": "Hi Sarah,\n\nThank you so much for choosing Coastal Haven Vacation Rentals for your upcoming stay! We're thrilled to welcome you to Seabreeze Cottage on June 14th. You'll receive your check-in instructions and door code 48 hours before arrival, and our team is available 24/7 should you have any questions. In the meantime, feel free to check out our local guide for our favorite restaurants and activities. We can't wait to help you make unforgettable memories by the shore!\n\nWarm regards,\nThe Coastal Haven Team"
+  },
+  {
+   "kind": "customer_email",
+   "text": "Hi Mark,\n\nI hope this message finds you well! I wanted to reach out and let you know that your homeowner's policy is coming up for renewal on March 1st. This is a great opportunity to review your coverage and make sure it still fits your needs, especially if you've made any recent updates to your home. I'd be happy to schedule a quick call to go over your options and see if there are any savings available. Please let me know a time that works best for you.\n\nBest regards,\nJenna Morales\nHarborline Insurance Group"
+  },
+  {
+   "kind": "why_choose_us",
+   "text": "Why choose Rivermark Plumbing Co.? It's simple: we put our customers first. Our licensed and insured technicians arrive on time, fully equipped, and ready to get the job done right the first time. We offer transparent, upfront pricing with no hidden fees, so you'll always know what to expect. Plus, with 24/7 emergency service and a 100% satisfaction guarantee, you can rest easy knowing you're in good hands. Experience the Rivermark difference today!"
+  },
+  {
+   "kind": "why_choose_us",
+   "text": "At Clearpath Bookkeeping & Tax, we understand that choosing a financial partner is a big decision. That's why we're committed to providing accurate, reliable, and personalized service you can count on. Our team stays up to date on the latest tax laws and regulations, so you never have to worry about compliance. We offer flexible packages tailored to businesses of all sizes, with clear communication every step of the way. With Clearpath, you gain more than a bookkeeper — you gain a trusted advisor invested in your success."
+  },
+  {
+   "kind": "homepage_hero",
+   "text": "Welcome to Golden Crumb Bakery, where every bite tells a story. Our handcrafted breads, pastries, and cakes are baked fresh every morning using time-honored recipes and the finest local ingredients. Whether you're grabbing your morning coffee and croissant or ordering a custom cake for life's biggest moments, we're here to make every day a little sweeter. Come taste the difference that passion and quality make."
+  },
+  {
+   "kind": "homepage_hero",
+   "text": "Discover the art of exceptional winemaking at Willow Creek Cellars. Set among the breathtaking hills of Sonoma Ridge, our family-owned estate offers award-winning wines, stunning views, and warm hospitality. Whether you're a seasoned connoisseur or just beginning your wine journey, there's a perfect glass waiting for you. Plan your visit today and experience the beauty of wine country like never before."
+  }
+ ],
+ "ai_held": [
+  {
+   "kind": "about_landscaping",
+   "text": "At Evergreen Ridge Landscaping, we believe that every outdoor space has the potential to become something truly special. Founded in 2009, our family-owned company has proudly served homeowners and businesses throughout the greater Maple Valley area for over 15 years. Our team of experienced professionals specializes in landscape design, hardscaping, seasonal maintenance, and sustainable irrigation solutions. Whether you're dreaming of a lush backyard retreat or a low-maintenance front yard that boosts curb appeal, we work closely with you to bring your vision to life. We're committed to quality craftsmanship, transparent pricing, and exceptional customer service every step of the way. Contact us today for a free consultation and let's create the outdoor space you've always wanted!"
+  },
+  {
+   "kind": "about_dental",
+   "text": "Welcome to Brightside Family Dental, where your smile is our top priority. Our compassionate team, led by Dr. Sarah Mitchell, is dedicated to providing comprehensive, high-quality dental care for patients of all ages in a warm and welcoming environment. From routine cleanings and preventive care to cosmetic treatments and restorative procedures, we offer a full range of services designed to keep your smile healthy and beautiful. We understand that visiting the dentist can feel stressful for some, which is why we take the time to listen to your concerns and ensure you feel comfortable throughout every visit. Using the latest dental technology, we strive to make your experience as efficient and pain-free as possible. Schedule your appointment today and discover the Brightside difference!"
+  },
+  {
+   "kind": "about_hair_salon",
+   "text": "At Luxe & Co. Hair Studio, we believe great hair is more than just a look — it's a feeling. Our talented team of stylists brings creativity, passion, and years of expertise to every cut, color, and style. Whether you're looking for a subtle refresh, a bold transformation, or the perfect look for a special occasion, we're here to help you look and feel your absolute best. We use only premium, salon-quality products that nourish your hair while delivering stunning, long-lasting results. Step into our relaxing, modern space and treat yourself to the personalized experience you deserve. Book your appointment today — we can't wait to meet you!"
+  },
+  {
+   "kind": "about_coffee_roaster",
+   "text": "Copper Kettle Coffee Roasters was born from a simple passion: a love for exceptional coffee and the people who enjoy it. We carefully source high-quality, ethically grown beans from small farms around the world, building lasting relationships with growers who share our commitment to sustainability. Every batch is small-batch roasted in-house to bring out the unique flavors and character of each origin. From bright, fruity Ethiopian single-origins to rich, chocolatey blends, there's something for every coffee lover to discover. We believe a great cup of coffee has the power to bring people together and make every morning a little brighter. Explore our offerings and find your new favorite brew today!"
+  },
+  {
+   "kind": "facebook_post",
+   "text": "🎉 Exciting news, friends! 🎉 We're thrilled to announce that our Holiday Sale starts THIS Saturday here at The Wren's Nest Gift Shop! Enjoy 20% off all handmade candles, cozy throws, and locally crafted gifts — perfect for everyone on your list. 🎁✨ As a small, locally owned business, your support truly means the world to us, and we couldn't do what we do without this amazing community. Stop by, say hello, and grab a free cup of hot cocoa while you shop! ☕❤️ #ShopSmall #HolidayGifts #SupportLocal"
+  },
+  {
+   "kind": "facebook_post",
+   "text": "Happy Monday, everyone! ☀️ We just restocked some of your absolute favorites here at Harbor Lane Books & Things, including the bestselling journals that flew off the shelves last month! 📚✨ We've also added a brand-new selection of locally made greeting cards that are perfect for any occasion. Whether you're treating yourself or shopping for someone special, we've got something you'll love. Come visit us this week and see what's new — we'd love to see your smiling faces! 😊 #ShopLocal #NewArrivals #SmallBusinessLove"
+  },
+  {
+   "kind": "newsletter_intro",
+   "text": "Hello and welcome to the December edition of the Evergreen Ridge newsletter! As the year comes to a close, we want to take a moment to thank each and every one of you for your continued trust and support. It has been an incredible year filled with beautiful projects, new friendships, and plenty of exciting growth for our team. In this issue, we'll be sharing some helpful winter lawn care tips, a sneak peek at our spring services, and a special offer just for our loyal subscribers. So grab a warm drink, get cozy, and dive in — we think you'll love what we have in store!"
+  },
+  {
+   "kind": "newsletter_intro",
+   "text": "Hi there, coffee lovers! ☕ Welcome to this month's edition of The Copper Kettle Brew Report, your go-to source for all things coffee. We're so excited to share some big updates with you, including the launch of our brand-new seasonal blend and a behind-the-scenes look at our latest sourcing trip. As always, we're incredibly grateful to have such a passionate community of coffee enthusiasts supporting our small business. Whether you've been with us from the very beginning or you're just joining us, we're so glad you're here. Let's dive in!"
+  }
+ ],
+ "play_clean_dev": [],
+ "play_ai_dev": []
+}
