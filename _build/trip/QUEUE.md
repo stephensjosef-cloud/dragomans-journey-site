@@ -338,6 +338,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-83 · The Recipe Scaler, Busywork Receipt and Reel Shot List speak to the six target businesses (RETARGET-1) · READY
+
+**Why:** Josef, Dec 16, 2026, 10:10 AM: the free tools must be "obviously not pointed at kids"; they speak to the six target businesses, and the program they came from appears only on Work. Words approved Dec 16 (10:13 AM) and Dec 18 (10:23 AM).
+
+**Done when:** the Scaler, the Receipt and the Shot List carry exactly the approved words; the Shot List has ten types; the Scaler's description and llms.txt line are new; every feature still works.
+
+**Receipt:** (empty)
+
+---
+
 ## T-82 · Five more problems on each sample Blueprint, and the bakery and menu lines (SAMPLES-2) · DONE (build)
 
 **Why:** Josef, Dec 17, 2026, 1:49 PM: five more problems per sample business ("reinforce the idea that ALL issues that can be solved by me will be"), and the Feature Complete Rule ("the menu still says bakery"). Words checked by BUGHUNT-SAMPLES-1 and approved 10:31 PM.
