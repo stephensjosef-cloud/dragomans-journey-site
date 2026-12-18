@@ -338,6 +338,14 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-81 · The Voice Checker, measured (VOICE-BENCH-1) · IN PROGRESS
+
+**Why:** Josef, Dec 17, 2026, after ChatGPT's stress test: "There is so much to learn here, let's learn all of it correctly". The checker is tuned against a bench of real human writing and AI writing, scored on passages it was never tuned on.
+
+**Done when:** test_voice_bench.py passes the score on dev and held-out; the page shows AI marks and clarity marks apart; nothing else on the site changed except what the inventory names.
+
+**Receipt:**
+
 ## T-80 · What the AI learns belongs to the client (OWN-1) · DONE (build)
 
 **Why:** Josef, Dec 17, 2026, picked option 1 of the "An AI you own" draft: the tool underneath stays Josef's, and the client owns the memory file and the playbooks it works from. Home and Local's FAQ say so. No "no training" claim, and the security page is not touched.
