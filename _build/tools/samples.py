@@ -23,6 +23,8 @@ bookkeeping and tax, winery, vacation rentals), each built on that business's be
 research, in his approved words. The bakery keeps the address; the other five are sample-blueprint-<type>.html.
 Each page has the same picker under the lede ("Pick a business like yours"), plain links between the six and
 one to start.html. The rows of "What it did" and "The price" keep the number on the label's line at every width.
+
+T-82 (SAMPLES-2, Dec 18, 2026): each page has "What else goes on the list" (more()) between the Day 14 plan and the report, five more problems in Josef's approved words; the bakery's title and h1 name it.
 """
 import html
 import pathlib
@@ -46,6 +48,9 @@ CSS = """.smp{display:grid;gap:20px}
 .pick a:hover{border-color:#16201C;color:#A93F17}
 .pick a[aria-current="page"]{background:#16201C;border-color:#16201C;color:#F2EDE1;box-shadow:inset 0 -4px 0 #E8592B}
 .next{font-weight:700}
+.more{list-style:none;margin:6px 0 0;padding:0;max-width:64ch}
+.more li{padding:10px 0;border-top:1px solid #CFC6B2}
+.more li:last-child{border-bottom:1px solid #CFC6B2}
 """
 
 def esc(s):
@@ -105,6 +110,15 @@ def report(did, held, saved, broke, nxt):
         "<h3>Next month</h3>", p(nxt),
     ]) + "</section>"
 
+# T-82 (SAMPLES-2, Dec 18, 2026): five more problems per sample, in Josef's words (vault:
+# samples-more-words-v2-2026-12-18.md, approved Dec 17, 10:31 PM). One panel with no day label, between the plan and the report.
+LEAD = "If I can take it off your plate, it goes on the list. Here's what else I'd write down on Day 1 for a business like this one. Each gets its own price before any work starts, and you pick the order."
+
+def more(*lines):
+    assert len(lines) == 5, "five lines per sample"
+    return panel("", "What else goes on the list",
+                 p(LEAD) + '<ul class="more">' + "".join(f"<li>{esc(x)}</li>" for x in lines) + "</ul>")
+
 LAUNCH = "The second Monday after you say go."
 BROKE = "If something breaks, it's written here with what I did about it. "
 
@@ -113,10 +127,10 @@ BROKE = "If something breaks, it's written here with what I did about it. "
 SAMPLES = {
     # 1. Bakery: wholesale delivery, credit and payment check (the live address, rewritten)
     "sample-blueprint.html": (
-        dict(title="Sample Blueprint",
+        dict(title="Sample Blueprint: bakery",   # T-82: names the bakery
              description="A sample of the plan you get on Day 14 of a Blueprint, for a made-up bakery.",
              kicker="Sample · a made-up bakery",
-             h1="A sample Blueprint",
+             h1="A sample Blueprint for a bakery",   # T-82
              lede="Say you run a bakery. Here's the Blueprint you'd hold on Day 14. The bakery and its numbers are made up. The days and the steps are the real ones."),
         blueprint(
             ("You deliver to 11 cafes six days a week, and you bill them every week.",
@@ -137,7 +151,13 @@ SAMPLES = {
              "Most took you a minute or two."),
             "Checking invoices went from about four hours a month to about 30 minutes.",
             BROKE + "Say a cafe starts ordering from a new email address: I add the address the same day.",
-            "Your new prices start on the 1st. I've added them to the check for every cafe.")),
+            "Your new prices start on the 1st. I've added them to the check for every cafe."),
+        more(
+            "A supplier swaps a brand. The new item's ingredients and allergens are flagged against every recipe and label that uses it, for you to check.",
+            "Catering bills you send checked against the signed order: hours, rentals and the final guest count.",
+            "What each recipe costs today, from your latest invoices, so you know which prices need to move.",
+            "Wholesale order changes buried in email, pulled into one list for the day's bake.",
+            "What gets thrown out by item and day, beside what sold, so each day's bake sheet fits.")),
     # 2. Plumbing: permit and rebate closeout check
     "sample-blueprint-plumbing.html": (
         dict(title="Sample Blueprint: plumbing company",
@@ -164,7 +184,13 @@ SAMPLES = {
              "Most took you a few minutes."),
             "Chasing paperwork went from about four hours a month to about 30 minutes with one page.",
             BROKE + "Say a rebate program changes its rules: I update the check the week it changes.",
-            "Two permits reach their deadline. They're at the top of the list.")),
+            "Two permits reach their deadline. They're at the top of the list."),
+        more(
+            "Paychecks that don't match the time punches. Before each payroll, hours in your field app are checked against payroll, daily overtime included, and any that differ come to you.",
+            "Warranty parts you paid for and never got credited, listed with each maker's claim deadline.",
+            "Parts used on a job that never made it onto the invoice, found from your supply house bills.",
+            "Callbacks, each with its job, tech and part, so the pattern behind them shows.",
+            "Supply house bills checked against your agreed prices, with each overcharge listed for a credit request.")),
     # 3. Insurance agency: commission statement check
     "sample-blueprint-insurance.html": (
         dict(title="Sample Blueprint: insurance agency",
@@ -191,7 +217,13 @@ SAMPLES = {
              "Most took you a few minutes."),
             "Statement work went from about two days a month to about three hours of checking.",
             BROKE + "Say a carrier changes its statement layout: I update the reader the same day.",
-            "Two carriers change their rates on the 1st. I've added the new rates to the check.")),
+            "Two carriers change their rates on the 1st. I've added the new rates to the check."),
+        more(
+            "Umbrella clients whose policies underneath no longer meet what the umbrella needs. A monthly list.",
+            "Renewals with a big price jump, listed as soon as the new price comes in, so you call before the client shops.",
+            "Open claims with no update in 30 days, listed so you can check in before the client calls.",
+            "Clients with one policy here and signs of more elsewhere, like a home with no car on file, ranked for a call.",
+            "Premiums you bill matched to client payments and the trust account, with anything that doesn't tie listed.")),
     # 4. Bookkeeping and tax: close check against each client's own books
     "sample-blueprint-bookkeeping.html": (
         dict(title="Sample Blueprint: bookkeeping and tax office",
@@ -218,7 +250,13 @@ SAMPLES = {
              "Most took you a few minutes."),
             "Monthly review went from about 45 minutes a client to about 20.",
             BROKE + "Say a client changes banks: I add the new account the same day.",
-            "Year-end close. Each client's list is ready the day their December statements land.")),
+            "Year-end close. Each client's list is ready the day their December statements land."),
+        more(
+            "Clients who have outgrown their fee: the hours your time tracker shows for each against what they pay.",
+            "Work delivered and never billed. Every return, extension and 1099 tied to an invoice line and a payment.",
+            "Changes a client made to a month you already closed, listed before anything is filed from it.",
+            "Tax notices, each logged with its client and its reply deadline the day you get a copy.",
+            "Bank feeds that stopped, across every client, caught before half a month goes missing.")),
     # 5. Winery: club run proof
     "sample-blueprint-winery.html": (
         dict(title="Sample Blueprint: winery",
@@ -247,7 +285,13 @@ SAMPLES = {
              "Most took you a minute or two."),
             "Checking a run went from about two days of spot checks to about three hours with one list.",
             BROKE + "Say your fulfillment house changes its report: I update the reader the same day.",
-            "The spring run starts on the 15th. Members who changed their address are listed already.")),
+            "The spring run starts on the 15th. Members who changed their address are listed already."),
+        more(
+            "Which tastings, days and staff bring members who stay a year, so you see where your best members come from.",
+            "Shipping bills checked line by line against each order and your rate card.",
+            "What each event really earned, from tickets and the wine bought that day.",
+            "Members about to leave: the ones who skipped a shipment or asked to pause, so someone calls first.",
+            "Restaurants and shops you sell to directly, flagged when one is past its usual reorder.")),
     # 6. Vacation rentals: owner statement checker
     "sample-blueprint-rentals.html": (
         dict(title="Sample Blueprint: vacation rental company",
@@ -274,10 +318,17 @@ SAMPLES = {
              "Most took you a few minutes."),
             "Statement checks went from about seven hours a month to about two.",
             BROKE + "Say a booking site changes its payout report: I update the reader the same day.",
-            "Three new homes join on the 1st. Their owners' contract terms are in already.")),
+            "Three new homes join on the 1st. Their owners' contract terms are in already."),
+        more(
+            "Occupancy tax traced from each booking to each home's quarterly return, with what the platforms already paid, before you file.",
+            "Guest reviews that mention something broken or missing, turned into a fix list for each home.",
+            "Guest damage you can still claim, listed with its deadline, the photos and the receipt.",
+            "Cleaning and laundry bills checked against the turnovers that really happened.",
+            "Owner questions answered from the bookings and statements, drafted for your yes.")),
 }
 
-PAGES = {slug: dict(head, body=picker(slug) + bp + rep) for slug, (head, bp, rep) in SAMPLES.items()}
+# T-82 (SAMPLES-2, Dec 18, 2026): the new section sits between the plan and the report.
+PAGES = {slug: dict(head, body=picker(slug) + bp + mo + rep) for slug, (head, bp, rep, mo) in SAMPLES.items()}
 
 def build(out_dir):
     for slug, k in PAGES.items():

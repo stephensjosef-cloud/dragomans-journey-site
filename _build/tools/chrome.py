@@ -331,7 +331,7 @@ NAV_GROUPS = (
     ("For small businesses", (
         ("local.html", "The Local route", "AI tools for Sonoma County businesses"),
         # T-77: the county page folded into Local
-        ("sample-blueprint.html", "A sample Blueprint", "See one for a made-up bakery"),
+        ("sample-blueprint.html", "A sample Blueprint", "See one for a business like yours"),   # T-82 (SAMPLES-2, Dec 18, 2026): all six samples
         ("start.html", "Start a Blueprint", "Two weeks, fixed price"),
         ("call.html", "Free 15-minute call", ""))),
     ("For COBOL migrations", (
