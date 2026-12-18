@@ -1211,7 +1211,7 @@ def s_free_tools():
     q = newpage(1440); q.goto(BASE + 'receipt.html'); q.wait_for_timeout(300)
     check('receipt starts with 3 lines', q.locator('#rows .row2').count() == 3)   # T-18: the lines sit on the receipt
     check('receipt default total $9,750', '$9,750' in q.inner_text('#paper'), q.inner_text('#paper')[:300])
-    q.click('[data-p="11"]'); q.wait_for_timeout(100)
+    q.click('[data-p="14"]'); q.wait_for_timeout(100)   # T-83: the keep-human chore moved from 11 to 14
     check('keep-human chore adds nothing to come back', '$6,225' in q.inner_text('#paper'))
     href = q.get_attribute('#bring', 'href')
     check('receipt hands off to start with never=', href.startswith('start.html#pile=') and '&never=' in href, href[:80])
@@ -1222,10 +1222,10 @@ def s_free_tools():
           q.locator('.chips[data-key="pile"] .chip[aria-pressed="true"]').count() == 1)
     q = newpage(1440); q.goto(BASE + 'scaler.html'); q.wait_for_timeout(300)
     out = q.inner_text('#out')
-    check('scaler default x3', q.inner_text('#fac').strip() == '\u00d73', q.inner_text('#fac'))
-    check('scaler 1/2 cup milk x3 = 1 1/2 cups', '1 1/2 cups' in out, out[:300])
-    check('scaler 1 1/2 tbsp x3 = 4 1/2 tbsp', '4 1/2 tbsp' in out, out[:300])
-    q.fill('#kids', '40'); q.wait_for_timeout(100)
+    check('scaler default x1.5 (T-83: serves 8)', q.inner_text('#fac').strip() == '\u00d71.5', q.inner_text('#fac'))
+    check('scaler 2 cups flour x1.5 = 3 cups (T-83)', '3 cups' in out, out[:300])
+    check('scaler 1 tbsp baking powder x1.5 = 1 1/2 tbsp (T-83)', '1 1/2 tbsp' in out, out[:300])
+    q.fill('#kids', '60'); q.wait_for_timeout(100)   # T-83: x4 now (was 40 at serves 4)
     check('scaler warns about batches past x3', 'batches' in q.inner_text('#warn'))
 
 
@@ -1987,8 +1987,8 @@ def s_intent_pass_2():
     # N15: the scaler intro.
     # T-18 S25 replaced the intro; it still leaves "Kids count as half a portion." out.
     check('N15: the scaler intro drops "Kids count as half a portion."', 'Kids count as half a portion.' not in site['scaler']
-          and "Paste a recipe and say who's eating. You get amounts you can actually measure." in _html.unescape(site['scaler']))
-    check('N15: the line under the boxes still says it', 'A kid counts as half a portion.' in site['scaler'])
+          and "Paste a recipe and say how many you're serving. You get amounts you can actually measure." in _html.unescape(site['scaler']))   # T-83
+    check('N15: the line under the boxes still says it', 'A half portion is a tasting plate or a side.' in site['scaler'])   # T-83
 
     # N16: the shot list countdown shows from 42 days out to the day itself, and not before.
     def shot_at(when, nonprofit=False):

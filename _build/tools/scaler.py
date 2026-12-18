@@ -39,21 +39,21 @@ BODY = r"""
     <section class="panel noprint" aria-labelledby="r-h">
       <h2 id="r-h" class="label">Paste the ingredients</h2>
       <label for="rec" style="position:absolute;left:-9999px">Ingredients, one per line</label>
-      <textarea id="rec" style="min-height:260px">2 ripe bananas
-2 large eggs
-1 cup rolled oats
-1/2 cup milk
-1 tsp baking powder
-1/2 tsp cinnamon
-1 1/2 tbsp butter, for the pan
-pinch of salt</textarea>
+      <textarea id="rec" style="min-height:260px">2 cups flour
+1/3 cup sugar
+1 tbsp baking powder
+1/2 tsp salt
+1/2 cup cold butter
+2/3 cup cream
+1 large egg
+1 cup blueberries</textarea>
       <p class="private" style="margin-top:8px">{HINT}</p>
       <div class="who">
-        <label><span>Recipe serves</span><input id="serves" type="number" min="1" step="1" value="4"></label>
-        <label><span>Grown-ups</span><input id="adults" type="number" min="0" step="1" value="2"></label>
-        <label><span>Kids</span><input id="kids" type="number" min="0" step="1" value="20"></label>
+        <label><span>Recipe serves</span><input id="serves" type="number" min="1" step="1" value="8"></label>
+        <label><span>Full portions</span><input id="adults" type="number" min="0" step="1" value="2"></label>
+        <label><span>Half portions</span><input id="kids" type="number" min="0" step="1" value="20"></label>
       </div>
-      <p class="private" style="margin-top:8px">A kid counts as half a portion. Set grown-ups to the whole group if everyone eats like a grown-up.</p>
+      <p class="private" style="margin-top:8px">A half portion is a tasting plate or a side. Set full portions to the whole group if everyone gets a full plate.</p>
     </section>
 
     <section class="panel" aria-labelledby="o-h" aria-live="polite">
@@ -66,7 +66,7 @@ pinch of salt</textarea>
         <button type="button" class="btn" id="copy">Copy the shopping list</button>
         <button type="button" class="btn ghost" id="print">Print it</button>
       </div>
-      <p class="private" style="margin-top:10px">This scales amounts. It does not check allergens: a person who knows the kids does that.</p>
+      <p class="private" style="margin-top:10px">This scales amounts. It does not check allergens: the person who knows your guests does that.</p>
     </section>
   </div>
 """
@@ -244,10 +244,11 @@ render();
 
 write(sys.argv[1], "scaler.html",
       title="Recipe Scaler",
-      description="A free recipe scaler for classrooms, kitchens and events: paste any ingredient list, set grown-ups and kids, and get amounts you can actually measure.",   # T-51 (Nov 29, 2026, Josef's pick): 160 characters or fewer
+      description="A free recipe scaler for bakeries, caterers and events: paste any ingredient list, set full and half portions, and get amounts you can actually measure.",   # T-51 (Nov 29, 2026, Josef's pick): 160 characters or fewer. T-83 (Dec 18, 2026): aimed at bakeries and caterers
       kicker="Free tool",
       h1="Any recipe.<br>Any crowd.",
-      lede="Paste a recipe and say who's eating. You get amounts you can actually measure.",
+      lede="Paste a recipe and say how many you're serving. You get amounts you can actually measure.",
       css=CSS, body=BODY, script=SCRIPT,
-      cta_h="Built from a real kitchen", cta_p="This is one trick from a cooking app I'm building for a Sonoma County children's nonprofit. If your program has a binder of recipes or lessons, start with a free 15-minute call.",
-      cta_href="call.html", cta_btn="Free 15-minute call")
+      cta_h="Scaling is the easy part", cta_p="If you bake or cater for other businesses, the money hides in deliveries, credits and payments. See what a Blueprint would find for a bakery.",
+      cta_href="call.html", cta_btn="Free 15-minute call",
+      cta_href2="sample-blueprint.html", cta_btn2="See a sample for a bakery")   # T-83: the second link

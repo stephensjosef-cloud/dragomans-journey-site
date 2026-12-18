@@ -251,7 +251,7 @@ TAIL = MORE_LINE + """  <section aria-labelledby="more-h" class="noprint" style=
       <p style="margin:0;font-size:18px;color:#C9D2CB">{cta_p}</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:12px">
-      <a href="{cta_href}" style="display:inline-flex;align-items:center;min-height:56px;padding:0 24px;background:#E8592B;color:#0E1B17;text-decoration:none;font-weight:700;border-radius:2px">{cta_btn}</a>
+      <a href="{cta_href}" style="display:inline-flex;align-items:center;min-height:56px;padding:0 24px;background:#E8592B;color:#0E1B17;text-decoration:none;font-weight:700;border-radius:2px">{cta_btn}</a>{cta2}
     </div>
   </section>
 """
@@ -284,6 +284,16 @@ def page(**k):
             k[key] = nobreak(k[key])
     if "<span" in k.get("cta_btn", ""):
         k["cta_btn"] = "<span>" + k["cta_btn"] + "</span>"   # the button is a flex box: one item
+    # T-83 (Dec 18, 2026): an optional second link after the first, in the same row (cta_href2, cta_btn2).
+    # A page that doesn't pass it builds exactly as before.
+    k["cta2"] = ""
+    if k.get("cta_btn2"):
+        b2 = nobreak(k["cta_btn2"])
+        if "<span" in b2:
+            b2 = "<span>" + b2 + "</span>"
+        k["cta2"] = ('\n      <a href="' + k["cta_href2"] + '" style="display:inline-flex;align-items:center;min-height:56px;padding:0 24px;'
+                     'background:transparent;border:1.5px solid #E9EEE9;color:#E9EEE9;text-decoration:none;font-weight:700;border-radius:2px">'
+                     + b2 + '</a>')
     if k.get("more"):
         k["more"] = keep_dots(k["more"])
     k["mt_pad"] = MT_PAD
