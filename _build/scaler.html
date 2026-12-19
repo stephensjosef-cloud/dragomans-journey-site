@@ -114,8 +114,8 @@ td.note b{color:#A93F17;font-weight:600}
       <p class="private" style="margin-top:8px">One ingredient per line, any format: <span style="white-space: nowrap">1 1/2 cups</span>, <span style="white-space: nowrap">1½ cups</span>, <span style="white-space: nowrap">3 Tbsp</span>, <span style="white-space: nowrap">200 g</span>, <span style="white-space: nowrap">2 large eggs.</span></p>
       <div class="who">
         <label><span>Recipe serves</span><input id="serves" type="number" min="1" step="1" value="8"></label>
-        <label><span>Full portions</span><input id="adults" type="number" min="0" step="1" value="2"></label>
-        <label><span>Half portions</span><input id="kids" type="number" min="0" step="1" value="20"></label>
+        <label><span>Full portions</span><input id="adults" type="number" min="0" step="1" value="16"></label>
+        <label><span>Half portions</span><input id="kids" type="number" min="0" step="1" value="16"></label>
       </div>
       <p class="private" style="margin-top:8px">A half portion is a tasting plate or a side. Set full portions to the whole group if everyone gets a full plate.</p>
     </section>
@@ -329,7 +329,7 @@ function render(){
   var showF=st.batch==='one'&&batches>1?f/batches:f;
   document.getElementById('fac').textContent='×'+(Math.round(f*100)/100);
   document.getElementById('facl').innerHTML=amtNw(esc((Math.round(portions*10)/10)+(portions===1?' portion':' portions')+' from a recipe that serves '+serves+'.'));
-  document.getElementById('warn').innerHTML=batches>1?'<p class="warn"><b>'+amtNw('Make it in '+batches+' batches.')+'</b> Most home pots, pans and mixing bowls top out at two or three times a recipe. Past that, things cook unevenly and pans crowd. Switch to "One batch" for the amounts per round.</p>':'';
+  document.getElementById('warn').innerHTML=batches>1?'<p class="warn"><b>'+amtNw('Make it in '+batches+' batches.')+'</b> Most pots, pans and mixers top out at two or three times a recipe. Past that, things cook unevenly and pans crowd. Switch to "One batch" for the amounts per round.</p>':'';
   document.getElementById('batchrow').hidden=batches<2;
   if(batches<2)st.batch='all';
   document.querySelectorAll('[data-b]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.b===st.batch))});

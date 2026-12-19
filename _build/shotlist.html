@@ -106,7 +106,7 @@ h1.big{text-wrap:balance}
     <div style="padding:clamp(24px,4vw,52px) 0 clamp(36px,5vw,64px);display:flex;flex-direction:column;gap:16px;max-width:880px">
       <span class="kick">Free tool</span>
       <h1 class="big" style="font-size:clamp(52px,7.4vw,104px)">What to film for your reel</h1>
-      <p style="margin:0;max-width:56ch;font-size:clamp(18px,1.6vw,21px);color:#C9D2CB">Tell me what you run. You get 10 clips to film, in the order you walk your shop.</p>
+      <p style="margin:0;max-width:56ch;font-size:clamp(18px,1.6vw,21px);color:#C9D2CB">Tell me what you run. You get 10 clips to film, in the order you walk through your business.</p>
     </div>
   </div>
 </header>
@@ -212,7 +212,7 @@ var TYPES = {
   ['p','The finished plate from straight above, held for three seconds.'],
   ['o','Your sign or menu board.'],
   ['d','You, one line: the dish and the day to come in.']]},
- shop:{label:'Shop or boutique', thing:'the find', spots:{f:'The floor',c:'The counter',b:'The back room',o:'Outside'}, clips:[
+ shop:{label:'Shop or boutique', thing:'the find', caps:{how:{call:'Come see it in person'}}, spots:{f:'The floor',c:'The counter',b:'The back room',o:'Outside'}, clips:[
   ['f','Your best seller being picked up off the shelf, close.'],
   ['o','Walking in through your door, camera at chest height.'],
   ['c','Wrapping, tagging or bagging something.'],
@@ -223,7 +223,7 @@ var TYPES = {
   ['o','Your window display, the whole thing.'],
   ['o','Your storefront with a little of the block around it.'],
   ['c','You, one line: what\'s new and why this Saturday.']]},
- salon:{label:'Salon, barber or studio', thing:'the work', spots:{ch:'The chair',s:'Your station',d:'The front desk',o:'Outside'}, clips:[
+ salon:{label:'Salon, barber or studio', thing:'the work', caps:{door:{call:'Book your next visit'},how:{call:'Book your next visit'}}, spots:{ch:'The chair',s:'Your station',d:'The front desk',o:'Outside'}, clips:[
   ['ch','The first snip or the first brushstroke, close.'],
   ['o','Your door from the sidewalk.'],
   ['s','Your tools laid out, then your hand picking one up.'],
@@ -234,7 +234,7 @@ var TYPES = {
   ['ch','The finished result, turned slowly.'],
   ['d','Your name on the wall or the door.'],
   ['d','You, one line: who it\'s for and how to book.']]},
- trades:{label:'Trades or repair', thing:'the fix', spots:{t:'The truck',j:'The job',b:'The bench',o:'Out front'}, clips:[
+ trades:{label:'Trades or repair', thing:'the fix', caps:{door:{call:'Call us for a quote'},how:{hook:'How the fix really gets done',call:'Call us for a quote'}}, spots:{t:'The truck',j:'The job',b:'The bench',o:'Out front'}, clips:[
   ['j','The before: the broken thing, up close.'],
   ['t','Pulling up, or the van doors opening.'],
   ['j','Your hands on the tool, starting the work.'],
@@ -245,7 +245,7 @@ var TYPES = {
   ['j','The after, from the exact spot you shot the before.'],
   ['t','Your name on the truck or your shirt.'],
   ['t','You, one line: what you fix and how to reach you.']]},
- winery:{label:'Winery or tasting room', thing:'the wine', spots:{v:'The vineyard',c:'The cellar',t:'The tasting bar',o:'Out front'}, clips:[
+ winery:{label:'Winery or tasting room', thing:'the wine', caps:{door:{call:'Come taste with us this Saturday'},how:{call:'Come taste it at the bar'}}, spots:{v:'The vineyard',c:'The cellar',t:'The tasting bar',o:'Out front'}, clips:[
   ['c','Close on motion: wine hitting the glass, or a barrel being topped. Sound on.'],
   ['o','The drive in or the tasting room door, someone walking up.'],
   ['v','Your hands on the vines: a pruning cut in winter, a cluster at harvest.'],
@@ -256,7 +256,7 @@ var TYPES = {
   ['t','The glass held up to the window, turned slowly so the color shows.'],
   ['o','Your sign or your gate, {light}.'],
   ['t','You, one line: what\'s pouring this weekend and how to join the club.']]},
- rental:{label:'Vacation rental home', thing:'the stay', spots:{o:'The drive',i:'The rooms',k:'The kitchen',d:'The deck or view'}, clips:[
+ rental:{label:'Vacation rental home', thing:'the stay', caps:{door:{call:'Book your stay'},how:{hook:'How the stay gets ready for you',call:'Book your stay'},people:{call:'Book your stay'}}, spots:{o:'The drive',i:'The rooms',k:'The kitchen',d:'The deck or view'}, clips:[
   ['d','The view, or the door swinging open onto it. Start on movement, not a still room.'],
   ['o','Pulling up the drive, camera at the windshield. Keep the house number and the lockbox out of frame.'],
   ['k','Your hands setting the welcome note on the counter.'],
@@ -267,7 +267,7 @@ var TYPES = {
   ['i','One slow walk from the front door to the best room, no cuts.'],
   ['o','The house from the drive, {light}.'],
   ['i','You, one line: the open dates and where to book.']]},
- office:{label:'Office (insurance, bookkeeping)', thing:'the work', spots:{d:'Your desk',m:'The meeting table',f:'The front desk',o:'Outside'}, clips:[
+ office:{label:'Office (insurance, bookkeeping)', thing:'the work', caps:{door:{hook:'This is who handles it for you',call:'Call or stop by this week'},how:{hook:'How the work really gets done',call:'Call or stop by this week'}}, spots:{d:'Your desk',m:'The meeting table',f:'The front desk',o:'Outside'}, clips:[
   ['d','Close on motion: a pen signing, or a stack squared on the desk. Keep client names and numbers off screen.'],
   ['o','Your door from the sidewalk, someone walking in.'],
   ['d','Your hands on the keyboard or the calculator, tight.'],
@@ -278,7 +278,7 @@ var TYPES = {
   ['m','The finished folder slid across the table, face down.'],
   ['f','Your name on the door or the wall.'],
   ['f','You, one line: who you help and how to reach you.']]},
- gym:{label:'Gym or class', thing:'the class', spots:{o:'Outside',w:'The whiteboard wall',f:'The floor',d:'The front desk'}, clips:[
+ gym:{label:'Gym or class', thing:'the class', caps:{door:{call:'Come try a class this Saturday'},how:{call:'Come try a class'}}, spots:{o:'Outside',w:'The whiteboard wall',f:'The floor',d:'The front desk'}, clips:[
   ['f','One rep, close: the bar leaving the floor, or feet landing.'],
   ['o','The door at class time, people walking in.'],
   ['f','Chalk, tape or gloves going on.'],
@@ -315,7 +315,7 @@ var LIGHT={
  mid:{label:'Midday',tip:'Hard sun makes harsh shadows. Shoot the outside clips in shade and the inside ones away from skylights.'},
  pm:{label:'Evening',tip:'Turn on every light you have. Keep windows behind the camera, never behind the person.'}
 };
-var st={type:'shop',goal:'door',len:30,light:'am'};
+var st={type:'cafe',goal:'door',len:30,light:'am'};
 // T-50 H-52: the lap runs in the order of each type's spots, so a gym starts outside at class time and a
 // trades job starts at the truck, before the work. H-49: {light} in a clip follows the light picked.
 var LIT={am:'in daylight',mid:'in daylight',pm:'with its lights on'};
@@ -336,6 +336,9 @@ function shoot(T,clips){   // T-48: [[spot, [clip, ...]], ...] in one lap, each 
 
 function captions(role){
   var T=TYPES[st.type], g=st.goal, thing=T.thing;
+  // T-85 WORDS-R1: a type's own line for a goal and role, when it has one; else the goal's line.
+  var own=(T.caps||{})[g];
+  if(own&&own[role])return own[role];
   var M={
    door:{hook:'This is why it\'s worth the trip',reveal:'This is '+thing+'.',call:'Come see us this Saturday'},
    how:{hook:'How '+thing+' really gets made',process:'No shortcuts here',reveal:'Start to finish',call:'Come try it fresh'},
@@ -363,7 +366,8 @@ function plan(){
 }
 function render(){
   chips('c-type',Object.keys(TYPES).map(function(k){return [k,TYPES[k].label]}),'type');
-  chips('c-goal',Object.keys(GOALS).map(function(k){return [k,GOALS[k].label]}),'goal');
+  // T-85 WORDS-R1: "Ask for support" is a goal only while Nonprofit program is picked.
+  chips('c-goal',Object.keys(GOALS).filter(function(k){return k!=='give'||st.type==='nonprofit'}).map(function(k){return [k,GOALS[k].label]}),'goal');
   chips('c-len',LENS.map(function(n){return [n,n+' seconds']}),'len');
   chips('c-light',Object.keys(LIGHT).map(function(k){return [k,LIGHT[k].label]}),'light');
   var T=TYPES[st.type], y=new Date().getFullYear();
@@ -401,7 +405,7 @@ document.addEventListener('click',function(e){
   if(b){var k=b.dataset.k,v=b.dataset.v,had=document.activeElement===b;
     if(k==='type'){
       if(v==='nonprofit'){if(st.goal!=='give'){autoGoal=st.goal;st.goal='give'}}
-      else if(autoGoal&&st.goal==='give'){st.goal=autoGoal;autoGoal=null}
+      else if(st.goal==='give'){st.goal=autoGoal||'door';autoGoal=null}   // T-85: give never outlasts Nonprofit
     }
     if(k==='goal')autoGoal=null;
     st[k]=k==='len'?+v:v;render();
