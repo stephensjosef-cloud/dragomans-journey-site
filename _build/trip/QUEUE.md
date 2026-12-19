@@ -338,13 +338,30 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-85 · The free tools finish the retarget (WORDS-R1) · READY
+## T-85 · The free tools finish the retarget (WORDS-R1) · DONE (build)
 
 **Why:** Josef, Dec 19, 2026, 1:32 PM: "approved", on the WORDS-R1 list. The free tools speak to the target businesses (ruled Dec 16); the bug hunt of Dec 18 found what RETARGET-1 left.
 
 **Done when:** the four tools carry exactly the approved words and behaviour; every feature still works.
 
-**Receipt:** (empty)
+**Receipt:** Dec 19, 2026, 1:38 to 1:50 PM (Pacific). DONE (build), on branch `trip/T-85`, cut from origin/main `669d159` (T-84 plus the Dec 18 build log), not on main. No Worker touched or called. Run in a Claude Code cloud session standing in for Duet.
+
+- **Commits:** `7ee0817` queue item. `872422a` sources (`tools/shotlist.py`, `tools/scaler.py`, `tools/receipt.py`, `tools/voicecheck.py`, `test_new.py` older asserts). `d3448b2` rebuilt pages (shotlist, scaler, receipt, voicecheck at the root and in `_build`; sitemap.xml). Then "T-85 receipt".
+- **Shot List:** intro (item 1); default type `cafe`; "Ask for support" rendered only while Nonprofit program is picked; leaving Nonprofit with give gives back the earlier goal, or door; a `caps` field per type holds items 2 to 6, `captions()` uses it first, else the goal's line as before.
+- **Scaler:** item 8 in the batch warning; Full portions 16, Half portions 16 (24 portions, x3). **Receipt:** payback line only when 1 to 52 weeks. **Voice Checker:** item 11 in SAMPLE.
+- **Build:** RUNBOOK 3a full build, twice (the second after the root copy, from a fresh out/). og.py not run. sitemap.xml: the four pages' lastmod set to 2026-12-19 by hand, the rest kept. `_build/work.html` left as committed (only the build's date stamp moved).
+- **4a PASS:** against a baseline build of origin/main, out/ and out-themed/ differ only in the four pages and sitemap.xml (their four dates); every other file byte for byte the same. freshness.json unchanged.
+- **4b PASS:** items 1, 8 and 11 once each, removed lines gone; 30 type x goal caption rows (driven in jsdom) match the list or the old goal line, every other caption unchanged; Nonprofit x give "Give on Giving Tuesday, Dec 1". No dash, "!" (outside code) or emoji added.
+- **4c PASS:** 21 jsdom checks (Cafe or bakery and three goals on load; Nonprofit four, give picked; Nonprofit then Winery gives back the earlier goal; copy text and countdown follow the shown goal; Scaler x3, 24 portions; Receipt payback at 52 shows, 53 and 0 hide).
+- **4d PASS:** test_voice_bench passes, the same as at 0h (21 ok; sample 6 of 7, 10 AI marks).
+- **4e PASS:** test_fresh, 23 pages, 110 items. **4f PASS:** test_board ALL AS STATED; test_queue PASS; test_launch 23 ok; test_holidays only "(f) real, All", the same on origin/main.
+- **4g PASS:** axe-core 4.10 (WCAG 2.1 A/AA and best practice) at 390 on the four pages: no violations, baseline and new.
+- **4h:** fresh reviewer (Playwright, new context) at 390 with the quoted brief. No caption from this list read as wrong; it named older words outside this list for a later round (in the report in Josef's project files, not here).
+- **Looked at** (Playwright Chromium, real web fonts), 390 and 320: the Shot List on load, Nonprofit picked, Vacation rental home's clips; the Scaler's result on load. No sideways scroll, nothing cut off or overlapping, chips 44 px tall. Shots in the project files (t85-shots), not in the repo.
+- **Older asserts updated** (`test_new.py`, not run): scaler defaults (x3, 6 cups, 3 tbsp), the Shot List intro, T35_SAMPLE.
+- **Josef, by hand:**
+  1. On your iPhone, open https://dragomansjourney.com/shotlist.html, tap "Vacation rental home" and read the last caption.
+  2. Tap "Nonprofit program" and check "Ask for support" appears, then tap "Winery or tasting room" and check it's gone.
 
 ---
 
