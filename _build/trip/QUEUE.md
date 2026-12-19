@@ -338,6 +338,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-85 · The free tools finish the retarget (WORDS-R1) · READY
+
+**Why:** Josef, Dec 19, 2026, 1:32 PM: "approved", on the WORDS-R1 list. The free tools speak to the target businesses (ruled Dec 16); the bug hunt of Dec 18 found what RETARGET-1 left.
+
+**Done when:** the four tools carry exactly the approved words and behaviour; every feature still works.
+
+**Receipt:** (empty)
+
+---
+
 ## T-84 · The 13 code fixes from the site bug hunt (FIX-SITE-1) · DONE (build)
 
 **Why:** the 2026-12-18 full site bug hunt found 13 fixes that change behaviour only; a visitor gets a right answer and keeps what they typed.
