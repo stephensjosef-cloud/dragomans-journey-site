@@ -172,7 +172,7 @@ function renderReceipt(){
     /* T-50 H-02, H-03: the finish date carries its year, and shows only when there are hours to finish */
     (fin?'<p style="margin:0">Done all at once, starting New Year\'s Day, you\'d finish on</p><p class="big2">'+fin.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'</p><hr>':'')+
     '<div class="rl tot"><span>You could get back</span><span>'+money(c.back*c.rate)+'</span></div><div class="rl"><span>Hours</span><span>'+hrs(c.back)+'</span></div>'+
-    (payback?'<p style="margin:10px 0 0">At that pace, a Build from $3,000 would pay for itself in about <b>'+payback+' week'+(payback===1?'':'s')+'</b>.</p>':'')+
+    (payback>=1&&payback<=52?'<p style="margin:10px 0 0">At that pace, a Build from $3,000 would pay for itself in about <b>'+payback+' week'+(payback===1?'':'s')+'</b>.</p>':'')+
     '<hr><p class="c">KEEP THIS RECEIPT<br>THANK YOU FOR COUNTING</p>';
   updateBring(c);
 }

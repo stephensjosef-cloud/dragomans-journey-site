@@ -1222,9 +1222,9 @@ def s_free_tools():
           q.locator('.chips[data-key="pile"] .chip[aria-pressed="true"]').count() == 1)
     q = newpage(1440); q.goto(BASE + 'scaler.html'); q.wait_for_timeout(300)
     out = q.inner_text('#out')
-    check('scaler default x1.5 (T-83: serves 8)', q.inner_text('#fac').strip() == '\u00d71.5', q.inner_text('#fac'))
-    check('scaler 2 cups flour x1.5 = 3 cups (T-83)', '3 cups' in out, out[:300])
-    check('scaler 1 tbsp baking powder x1.5 = 1 1/2 tbsp (T-83)', '1 1/2 tbsp' in out, out[:300])
+    check('scaler default x3 (T-85: 16 and 16, serves 8)', q.inner_text('#fac').strip() == '\u00d73', q.inner_text('#fac'))
+    check('scaler 2 cups flour x3 = 6 cups (T-85)', '6 cups' in out, out[:300])
+    check('scaler 1 tbsp baking powder x3 = 3 tbsp (T-85)', '3 tbsp' in out, out[:300])
     q.fill('#kids', '60'); q.wait_for_timeout(100)   # T-83: x4 now (was 40 at serves 4)
     check('scaler warns about batches past x3', 'batches' in q.inner_text('#warn'))
 
@@ -2172,7 +2172,7 @@ def s_t_18():
 
     # The words, exactly once where they are in the page itself, and the old ones gone.
     NEW_LINES = {
-        'shotlist': ["Tell me what you run. You get 10 clips to film, in the order you walk your shop.", "What do you run?",
+        'shotlist': ["Tell me what you run. You get 10 clips to film, in the order you walk through your business.", "What do you run?",
                      "Change the details", "Your 10 clips. Film them in this order.", "Start at the top of the list and film as you go. You never walk back.",   # T-19 W13, W14
                      "How it gets cut together"],
         'captions': ["Type the words that go on your video. See them on a phone, and find out if people can read them before they're gone.", "Change how it looks",   # T-19 W17
@@ -6857,7 +6857,7 @@ def _t34_checks(TB):
 # Run on the themed root, as T-34. The un35() proof stands in for rerunning the older sections (Josef's Nov 20 ruling).
 T35_PAGES = ['captions.html', 'checkup.html', 'local.html', 'receipt.html', 'scaler.html', 'shotlist.html', 'studio.html', 'work.html']
 T35_TOOL_PAGES = ['voicecheck.html', 'receipt.html', 'shotlist.html', 'captions.html', 'scaler.html', 'checkup.html']
-T35_SAMPLE = ("Whether you're a small business or a growing nonprofit, we deliver seamless solutions tailored to your unique needs. "
+T35_SAMPLE = ("Whether you're a small business or a growing team, we deliver seamless solutions tailored to your unique needs. "
               "It's not just about marketing, it's about building real connections. Our team leverages cutting-edge tools to elevate "
               "your brand. Here's the secret: consistency. We handle everything so you can focus on what matters most. We bake 60 "
               "loaves before 6 every morning, and the rye sells out by noon. Ready to take your business to the next level?")

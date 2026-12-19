@@ -115,7 +115,7 @@ SCRIPT = r"""
   var RANGE_L = new RegExp('(?:(?:^|[^\\w.])\\$?\\d{1,4}(?:[:.]\\d{2})?(?:\\s?[ap]\\.?m\\.?)?|\\b' + DAYS + '\\.?|\\b(?:noon|midnight))\\s*$', 'i');
   var RANGE_R = new RegExp('^\\s*(?:\\$?\\d{1,4}(?:[:.]\\d{2})?(?:\\s?[ap]\\.?m\\.?)?(?!\\w)|' + DAYS + '\\b|noon\\b|midnight\\b)', 'i');
   var MAX_WORDS = 3000;
-  var SAMPLE = "Whether you're a small business or a growing nonprofit, we deliver seamless solutions tailored to your unique needs. It's not just about marketing, it's about building real connections. Our team leverages cutting-edge tools to elevate your brand. Here's the secret: consistency. We handle everything so you can focus on what matters most. We bake 60 loaves before 6 every morning, and the rye sells out by noon. Ready to take your business to the next level?";
+  var SAMPLE = "Whether you're a small business or a growing team, we deliver seamless solutions tailored to your unique needs. It's not just about marketing, it's about building real connections. Our team leverages cutting-edge tools to elevate your brand. Here's the secret: consistency. We handle everything so you can focus on what matters most. We bake 60 loaves before 6 every morning, and the rye sells out by noon. Ready to take your business to the next level?";
 
   function words(s) { var w = String(s).trim().split(/\s+/); return w[0] ? w : []; }
 
