@@ -574,7 +574,7 @@ def main(src, dst):
     shutil.copytree(src, dst)
     bad = []
     for name in sorted(os.listdir(src)):
-        if not name.endswith('.html'):
+        if not name.endswith('.html') or name == 'would-you-sign-it.html':   # T-88: its colors follow the time of night (tools/signit.py)
             continue
         with open(os.path.join(src, name), encoding='utf-8', newline='') as f:
             html = f.read()

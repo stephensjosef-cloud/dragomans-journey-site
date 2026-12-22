@@ -22,3 +22,4 @@
 - [Sample Blueprint: winery · Dragoman's Journey](https://dragomansjourney.com/sample-blueprint-winery.html): A sample of the plan you get on Day 14 of a Blueprint, for a made-up winery and its wine club.
 - [Sample Blueprint: vacation rental company · Dragoman's Journey](https://dragomansjourney.com/sample-blueprint-rentals.html): A sample of the plan you get on Day 14 of a Blueprint, for a made-up vacation rental company.
 - [Terms · Dragoman's Journey](https://dragomansjourney.com/terms.html): How paid work, the plans and the free tools work at Dragoman's Journey.
+- [Would you sign it? · Dragoman's Journey](https://dragomansjourney.com/would-you-sign-it.html): Play a night at a made-up bank. AI translated the old program, every test passed, and it needs your signature before it goes live at 6:00 AM.

@@ -852,6 +852,19 @@ t48('mainframe.html', '{"k": "Raises an error", "v": "Yes, partway through"}',
 t48('mainframe.html', 'The COBOL ran on a free compiler, not a mainframe.',
     'The COBOL ran on a free compiler, not a mainframe, and I made the mainframe-format file on a PC.', ref='T87-W5')
 
+# ---------------- T-88 (SIGN-IT-1, Dec 22, 2026): the playable page's card, above the exhibits ----------------
+SIGN_IT = '''      <a href="would-you-sign-it.html" class="signit" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); max-width: 820px; background: #FBF9F4; border: 1px solid #12161F; color: #12161F; text-decoration: none">
+        <img src="images/would-you-sign-it.jpg" width="1000" height="560" alt="A bank with one lit window on a dark street" style="display: block; width: 100%; height: 100%; object-fit: cover">
+        <span style="display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; padding: 24px">
+          <strong style="font-family: 'Newsreader', Georgia, serif; font-weight: 300; font-size: 32px; line-height: 1.05">Would you sign it?</strong>
+          <span style="font-size: 18px">It's 2:00 AM at a made-up bank. AI's translation passed every test, and it needs your signature before it goes live.</span>
+          <span style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; background: #12161F; color: #F4F1EA; font-weight: 600">Play the night →</span>
+        </span>
+      </a>
+
+'''
+t48('mainframe.html', '      <div role="tablist" aria-label="Exhibits"', SIGN_IT + '      <div role="tablist" aria-label="Exhibits"', ref='T88-W1')
+
 # ---------------- write ----------------
 if problems:
     print('VOICE: %d edit(s) missed, nothing written:' % len(problems))

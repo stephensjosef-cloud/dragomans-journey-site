@@ -421,6 +421,9 @@ def add_pages():
     (OUT / "gallery").mkdir(exist_ok=True)
     for jpg in sorted((HERE / "assets" / "gallery").glob("*.jpg")):
         shutil.copy(jpg, OUT / "gallery" / jpg.name)
+    # T-88: the picture on Mainframe's "Would you sign it?" card (tools/signit_card.mjs)
+    (OUT / "images").mkdir(exist_ok=True)
+    shutil.copy(HERE / "assets" / "would-you-sign-it.jpg", OUT / "images" / "would-you-sign-it.jpg")
     # T-27: the ChuckleFits shelf's photos, _build/assets/shelf/ to images/shelf/, byte for byte.
     (OUT / "images" / "shelf").mkdir(parents=True, exist_ok=True)
     for jpg in sorted((HERE / "assets" / "shelf").glob("*.jpg")):

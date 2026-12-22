@@ -251,3 +251,31 @@ T-67b (Dec 8, 2026): Josef, after grading: "The AI explanation is too condescend
 - FIX-T75b (Dec 12, 2026): proof links on sonoma-county.html were display:inline-flex, which dropped the spaces around the 40-reel span; now inline-block with 10px padding. Commits: b0e3d27 698bb9d.
 
 ---
+
+## T-77 · The Sonoma County page folds back into Local, and the sample Blueprint speaks to the reader (MERGE-2) · DONE (build)
+
+**Why:** Josef, Dec 14, 2026, 3:56 PM: "adding the Sonoma county page deconsolidated it, and now it's spread out again", and the sample Blueprint "starts referring to "she" very definitively like it's a real person". Ruled 3:58 PM, words approved 4:01 PM.
+
+**Done when:** one Local page in the menu with the county page's place, towns and question folded in; /sonoma-county.html forwards to Local; the sample Blueprint reads to "you" with SAMPLE on every card.
+
+**Receipt:** Dec 14, 2026 (Pacific). DONE (build), on branch `trip/T-77`, cut from origin/main `f4c4f9b`, not on main. No Worker touched or called.
+
+- **Commits:** `b1986cf` T-65 and T-66 moved word for word to the new `QUEUE-archive-5.md` (house rule 8; adding T-77 would have passed 120,000 bytes). `0e861c6` queue item. `0fea593` sources (M1 `tools/chrome.py`; M3, M4, M6 `voice2.py`; M5 `canvas/Main.dc.html`, with `intent.py`'s FAQ count guard 8 to 9; M7 `tools/moved.py`, `publish.sh`'s 301 line, `build.py`, `enhance.py`, `final.py` (TOWNS, Local's areaServed, sonoma() to `retired/final_sonoma.py`), `tools/og.py`, README 4g; `sonoma.json`, `tools/sonoma.py`, the template and `assets/og/sonoma-county.png` moved to `_build/retired/`). `6da78c8` sample words B1 to B15. `1ed031a` older asserts and one comment (the root `og/sonoma-county.png` move to `_build/retired/og/` landed here, staged earlier). `bdf9550` rebuilt pages. `e5cb3bb` sitemap dates (build.py dates pages by their commit day, which is UTC here). Then "T-77 receipt".
+- **Build:** README steps 2 to 6c with the ten tool scripts (sonoma.py no longer runs); og.py not run. Baseline: the same build of origin/main in a scratch clone outside the repo, with sonoma.py. A fresh rebuild after the commits matches every root file byte for byte.
+- **4a PASS:** against the baseline, only: the Sonoma County menu item, gone and nothing else, on the 17 other pages with the menu and work.html; local.html (M3, M4, M5, M6, areaServed, the new FAQ entry, the other questions renumbered with the first one open as before); sample-blueprint.html (B1 to B15); sonoma-county.html (the stub); llms.txt and sitemap.xml (its line gone; sitemap dates moved to Dec 15 on the 17 changed pages); og/sonoma-county.png moved. local.html's "44 things shipped" line is in the baseline too (the Dec 13 board line), as is work.html's build stamp.
+- **4b PASS:** "Santa Rosa · Sonoma County" once, right above the h1; M4, M5's question and answer exact; "anywhere in Sonoma County" not in a link; one h1; FAQPage's first Question is M5's, its answer equals the visible one (7 questions, 7 buttons); areaServed is the county ("Sonoma County, California", as sonoma() built it) and the nine towns in M4's order, each containedInPlace the county.
+- **4c PASS:** B1, B4 to B11, B13, B15 (and B14's line) exact; the four SAMPLE labels and the four headings there; no "she" or "her" in the visible text; id="report" once.
+- **4d PASS:** the stub forwards (refresh 0 to local.html), canonical https://dragomansjourney.com/local.html, robots noindex. No other built page, llms.txt or sitemap.xml has "sonoma-county".
+- **4e PASS:** no U+2014, U+2013 or banned word in any added word. Technical matches only: "!" in `!=` and the studio.py stamp comment, and "only" in an unchanged FAQ answer whose line moved with the renumbering.
+- **4f PASS:** test_board ALL AS STATED, test_queue PASS, test_launch ALL AS STATED (23 ok). test_holidays has one WRONG, "(f) real, All", the same on a clean origin/main `f4c4f9b`.
+- **4g PASS:** all 57 internal links on local.html and sample-blueprint.html (the menu included) resolve to a built file and id; "See a sample report" lands on sample-blueprint.html#report.
+- **The look:** no browser here, so no screenshots. Claude's browser pass: local.html top at 390 and 320; its fit list and first two questions at 390; sample-blueprint.html top and report heading at 390 and 320; the menu open at 390.
+- **Older asserts updated:** `test_new.py` 1372 (Local's areaServed: the county and nine towns), 2421 (NAV_WANT: no Sonoma County item); `tools/test_board.py` 300 (six moved stubs, was five).
+- **Josef, by hand:**
+  1. On your iPhone, open https://dragomansjourney.com/local.html and read the top of the page, "We're a good fit if" and the first question.
+  2. Tap Menu and check Sonoma County is gone.
+  3. Open https://dragomansjourney.com/sample-blueprint.html and read it top to bottom.
+  4. Open https://dragomansjourney.com/sonoma-county.html and check it lands on Local.
+  5. Still owed: Bing Webmaster Tools, then Google Search Console (add and verify dragomansjourney.com, submit https://dragomansjourney.com/sitemap.xml), then Bing Places, Google Business Profile and Apple Business Connect as a service-area business with the home address hidden, each with its website link set to https://dragomansjourney.com/local.html.
+
+---

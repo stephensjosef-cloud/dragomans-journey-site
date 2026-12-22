@@ -123,6 +123,10 @@
    "text": "Two different AIs translated the same COBOL interest program. The code, the prompts and every miss are published for anyone to rerun.",
    "links": [
     [
+     "would-you-sign-it.html",
+     "Play the night it goes live →"
+    ],
+    [
      "https://github.com/stephensjosef-cloud/cobol-behavioral-equivalence",
      "Open the repo ↗"
     ]

@@ -62,7 +62,7 @@ def business(url):
 
 
 problems = []
-pages = {f.name: f.read_text(encoding='utf-8') for f in sorted(OUT.glob('*.html'))} if OUT else {}
+pages = {f.name: f.read_text(encoding='utf-8') for f in sorted(OUT.glob('*.html')) if f.name != 'would-you-sign-it.html'} if OUT else {}   # T-88: written below
 before = dict(pages)
 
 # The Web Analytics snippet, in the form Cloudflare's docs give it
@@ -657,6 +657,11 @@ if __name__ == '__main__':
             problems.append(problem)
     for name in HELD:
         pages[name] = held_wraps(name, pages[name])
+    # T-88: the playable page has its own colors and words, so no pass above touches it; it only takes the site's bar.
+    import signit
+    pages[signit.SLUG] = signit.page(chrome.nav_bar(signit.SLUG), T46_CSS + chrome.NAV_CSS)
+    if CF_BEACON_TOKEN:
+        pages[signit.SLUG] = pages[signit.SLUG].replace('</body>', BEACON % CF_BEACON_TOKEN + '</body>')
     llms = llms_txt()
 
     # ---------------- write ----------------
@@ -666,7 +671,7 @@ if __name__ == '__main__':
             print('  ' + p)
         sys.exit(1)
     for name in pages:
-        if pages[name] != before[name]:
+        if pages[name] != before.get(name):
             (OUT / name).write_text(pages[name], encoding='utf-8')
     (OUT / 'llms.txt').write_text(llms, encoding='utf-8')
     # T-57: the four moved addresses (tools/moved.py), written last so no menu, sitemap or llms.txt line reaches them.
