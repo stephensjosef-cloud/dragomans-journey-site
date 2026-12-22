@@ -840,6 +840,18 @@ t48('mainframe.html', "So far I've compared the code. Running all three versions
 t48('mainframe.html', 'The mistakes they made were the kind that look correct.',
     'Most of the mistakes looked correct.', ref='T86-W11')
 
+# ---------------- T-87 (EXHIBIT-2, Dec 21, 2026): Exhibit C and the Limits line say what the mainframe-format test found ----------------
+t48('mainframe.html', 'The other translation flagged the character set as a question instead of guessing.',
+    'The other translation flagged the character set as a question. I followed its note and gave it the same accounts in mainframe format. It paid no interest to anyone and showed no error.', ref='T87-W1')
+t48('mainframe.html', 'It got the amount right on all 10,000 ordinary test accounts. It took one odd record to find this.',
+    'Both got every amount right on 10,000 ordinary test accounts. Neither handled the same accounts in mainframe format.', ref='T87-W2')
+t48('mainframe.html', '{"k": "Fields affected", "v": "Account number"}',
+    '{"k": "Fields affected", "v": "Account number, account type"}', ref='T87-W3')
+t48('mainframe.html', '{"k": "Raises an error", "v": "Yes, partway through"}',
+    '{"k": "Raises an error", "v": "Only Translation 2"}', ref='T87-W4')
+t48('mainframe.html', 'The COBOL ran on a free compiler, not a mainframe.',
+    'The COBOL ran on a free compiler, not a mainframe, and I made the mainframe-format file on a PC.', ref='T87-W5')
+
 # ---------------- write ----------------
 if problems:
     print('VOICE: %d edit(s) missed, nothing written:' % len(problems))

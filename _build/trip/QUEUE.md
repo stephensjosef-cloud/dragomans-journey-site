@@ -338,6 +338,22 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-87 · Exhibit C says what the mainframe-format test found (EXHIBIT-2) · DONE (build)
+
+**Why:** Exhibit C credited Translation 1 with flagging the character set. The public checker now feeds it the same accounts in mainframe format, and following its own note still pays no interest to anyone. Josef saw the full removed-and-added list and said "push" for the COBOL repo and a build of these words, Dec 21, 2026, 10:07 PM.
+
+**Done when:** Exhibit C and the Limits line say what `checker/REPORT.md` in the COBOL repo shows, and no other page changes.
+
+**Receipt:** Dec 21, 2026 (Pacific). DONE (build), on branch `trip/T-87`, cut from origin/main `1382e6e`, not on main. No Worker touched. Run in a Claude Code cloud session.
+
+- **Sources:** `voice2.py`, five edits (T87-W1 to W5). Rebuilt `mainframe.html`; its `sitemap.xml` date was already 2026-12-21.
+- **Build:** RUNBOOK 3a full build. Against the build of origin/main, out/ and out-themed/ differ only in `mainframe.html`. og.py not run: the headline and description didn't change.
+- **Checks PASS:** test_fresh, test_board, test_queue. axe at 390 and 320 on Exhibits B, C and D: no violations. No sideways scroll, no script errors.
+- **Looked at** (Playwright Chromium, real web fonts): Exhibit C and the Limits line at 390 and 320.
+- **Josef, by hand:** once it's live, open https://dragomansjourney.com/mainframe.html on your iPhone, tap Exhibit C and read it.
+
+---
+
 ## T-86 · Exhibits C and D match the public checker's run (EXHIBIT-1) · DONE (build)
 
 **Why:** the public COBOL repo now runs all three programs on the same files. The run showed that Exhibits C and D, and the Limits line, said things that aren't true. Josef saw the main changes and the full list and said "push it" for the repo and a build of these words, Dec 21, 2026, 9:29 PM.
