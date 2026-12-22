@@ -45,7 +45,7 @@ BODY = r"""
       <input id="site" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="yourbusiness.com" required>
       <button type="submit" class="btn hot" id="go">Check it</button>
     </form>
-    <p class="private" style="margin-top:10px">This checks your public page the way a visitor's phone would.</p>
+    <p class="private" style="margin-top:10px">This reads the one page you type in and checks the booking and contact links a customer would tap.</p>
     <p class="stat" id="msg" role="status" aria-live="polite" style="margin-top:10px"></p>
   </section>
 
@@ -97,6 +97,9 @@ var CHECKUP_URL = 'https://dj-checkup.stephens-josef.workers.dev/';   // the dj-
     donate: "people who tap it can't give", menu: "people who tap it can't see your menu", schedule: "people who tap it can't find a time",
     appointment: "people who tap it can't make an appointment", reserve: "people who tap it can't reserve"
   };
+  // T-90: the note's words for each kind the Worker names (its ACTION_WORDS), in the note's order.
+  var KINDS = [['book', 'booking'], ['order', 'ordering'], ['contact', 'contact'], ['donate', 'donate'], ['menu', 'menu'],
+    ['schedule', 'schedule'], ['appointment', 'appointment'], ['reserve', 'reserve']];
   var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
 
   var ERR = {
@@ -215,10 +218,13 @@ var CHECKUP_URL = 'https://dj-checkup.stephens-josef.workers.dev/';   // the dj-
     $('oks1').innerHTML = good.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('');
     var looked = links.length;
     var untested = links.filter(function (l) { return l.status === 'script' || l.status === 'unchecked' || l.status === 'refused'; }).length;
+    // T-90: the note names only the kinds of button it found, in this order.
+    var kinds = KINDS.filter(function (k) { return links.some(function (l) { return l.kind === k[0]; }); }).map(function (k) { return k[1]; });
+    var named = kinds.length > 1 ? kinds.slice(0, -1).join(', ') + ' or ' + kinds[kinds.length - 1] : kinds.join('');
     $('note1').textContent = looked
-      ? 'I tried every button and link that looks like booking, ordering, contact, donate, menu, schedule, appointment or reserve: ' + looked + ' in all' +
+      ? 'I tried every button and link that looks like ' + named + ': ' + looked + ' in all' +
         (untested ? ', ' + untested + " of them I couldn't test from here" : '') + '.'
-      : "I couldn't find a button for booking, ordering, contact, donating, a menu, a schedule, appointments or reservations on this page.";
+      : "I couldn't find a button for booking, ordering, contact, a menu, a schedule, appointments or reservations on this page.";
     return nSite;
   }
 
