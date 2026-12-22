@@ -355,6 +355,23 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-89 · The count: does everybody sign it? (SIGN-IT-2) · DONE (build), GATED (Worker)
+
+**Why:** "Would you sign it?" is more interesting when you can see what everybody else did, and the count is how Josef learns whether the page gets played. Asked for Dec 22, 2026, 1:01 PM ("move everything else forward").
+
+**Done when:** the ending has a button that adds the visitor's first night to a count and shows it, nothing is sent before the press (house rule 6), and no other page changes.
+
+**Gate:** Josef sets up the `dj-count` Worker (RUNBOOK 9e, five steps). Before main moves, open its address and see `dj-count is running`. Without it, the button says the count didn't answer.
+
+**Receipt:** Dec 22, 2026 (Pacific). DONE (build), on branch `trip/T-89`, cut from origin/main `9197a8d`, not on main. No Worker deployed; its answers are stubbed in the tests. Run in a Claude Code cloud session.
+
+- **Sources:** `signit/page.html` (the box), new `worker/count.js` and `worker/test_count.mjs`, `tools/test_signit.mjs`; README 4h, RUNBOOK 9e. On the site only `would-you-sign-it.html` differs.
+- **How it counts:** one word per browser, for the first night only (kept in the browser, so a replay or a reload can't change it or add it twice). Under 20 nights it shows only how many are in. From one address, 10 asks a minute and 30 nights a day.
+- **Checks PASS:** test_count (25), test_signit (every ending, the count's answers, a refused and a lost answer, coming back; axe clean at 320, 375, 390 and 1440), test_fresh, test_queue.
+- **Looked at** (Playwright Chromium, real web fonts): the box before, after, under 20 and failed, at 320, 390 and 1440. A fresh reviewer tried to cheat it and skimmed it; all five findings fixed (a reload could swap the first night, no daily limit, a lost answer could count twice, unclear words before and after). Not checked: an iPhone, Safari, a real Worker.
+
+---
+
 ## T-87 · Exhibit C says what the mainframe-format test found (EXHIBIT-2) · DONE (build)
 
 **Why:** Exhibit C credited Translation 1 with flagging the character set. The public checker now feeds it the same accounts in mainframe format, and following its own note still pays no interest to anyone. Josef saw the full removed-and-added list and said "push" for the COBOL repo and a build of these words, Dec 21, 2026, 10:07 PM.

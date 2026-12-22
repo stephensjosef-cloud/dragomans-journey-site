@@ -1,5 +1,6 @@
 // Plays would-you-sign-it.html (T-88) to every ending at 320, 375, 390 and 1440 and checks what a person would hit:
-// script errors, sideways scroll, clipped words, the ending each choice leads to, and the menu. Exits 1 on a miss.
+// script errors, sideways scroll, clipped words, the ending each choice leads to, the menu, and the count (T-89), whose
+// Worker is stubbed here: no press reaches the real one. Exits 1 on a miss.
 // From _build/, after a build:  NODE_PATH=$(npm root -g) node tools/test_signit.mjs [folder for pictures] [axe.min.js]
 import {createRequire} from 'module';
 import {fileURLToPath} from 'url';
@@ -25,6 +26,9 @@ const NAMES = {
 async function play(w, h, name, steps) {
   const at = `${w} ${name}`, p = await browser.newPage({viewport: {width: w, height: h}, reducedMotion: 'reduce'});
   p.on('pageerror', e => bad.push(`${at}: ${e.message}`));
+  const sent = [], tally = {ok: true, total: 1204, signed: 731, fixed: 88, overruled: 214, held: 171};
+  let answer = tally;
+  await p.route(/workers\.dev/, r => { sent.push(r.request().method() + ' ' + r.request().postData()); return answer ? r.fulfill({json: answer, headers: {'access-control-allow-origin': '*'}}) : r.abort(); });
   await p.goto(url);
   await p.evaluate(() => document.fonts.ready);
   const look = async (what) => {   // .next is left out: the hand-drawn ring around its button hangs outside it on purpose
@@ -62,12 +66,43 @@ async function play(w, h, name, steps) {
   if (await p.textContent('#head') !== head) bad.push(`${at}: the wrong ending`);
   if (!(await p.textContent('.end .sheet')).includes('Paid' + paid)) bad.push(`${at}: the wrong amount paid`);
   await look('3-ending');
+  // The count: nothing is sent before the press, one word on it, and only the first night goes in.
+  const says = (what, words) => p.waitForFunction(w => document.getElementById('count').innerText.replace(/\s+/g, ' ').includes(w), words, {timeout: 2000}).catch(() => bad.push(`${at}: the count doesn't say ${what}`));
+  if (sent.length) bad.push(`${at}: something was sent before the button was pressed`);
+  if (name === 'signed') {   // leaving and coming back knowing the answer doesn't change how the first night ended
+    await p.reload();
+    for (const s of ['#c-file', '#b1', '#no', '[data-why=type]']) await p.click(s);
+    await says('the first night after a reload', 'Add your first night as "signed it"');
+  }
+  if (name === 'held') {     // the Worker says no: the word is sent again
+    answer = {ok: false}; await p.click('#add'); await says('it failed', "didn't answer"); await look('4-count-failed');
+    if (await p.textContent('#add') !== 'Add mine to the count') bad.push(`${at}: a refused night can't be added again`);
+    answer = tally;
+  }
+  if (name === 'overruled') {   // no answer at all: it may have gone in, so trying again only looks
+    answer = null; await p.click('#add'); await says('it failed', "didn't answer"); answer = tally; await p.click('#add'); await says('the count', 'Stopped it 171');
+    if (sent.join() !== 'POST overruled,POST look' || (await p.innerText('#count')).includes('is in as')) bad.push(`${at}: a lost answer sent "${sent.join()}"`);
+    return p.close();
+  }
+  if (name === 'fixed') answer = {...tally, total: 7};
+  sent.length = 0;
+  await p.dblclick('#add').catch(() => {});
+  await says('the result', name === 'fixed' ? 'is in as "said no, and it went live anyway". There are 7 so far.' : 'First nights counted 1,204 Signed it 731 Said no, and it went live anyway 302 Stopped it 171');
+  if (sent.join() !== 'POST ' + name) bad.push(`${at}: sent "${sent.join()}"`);
+  if (await p.evaluate(() => document.activeElement.id) !== 'counted') bad.push(`${at}: focus was lost after the count`);
+  await look('5-counted');
   if (name === 'signed') {
     await p.click('.dj-menubtn');
     if (!await p.isVisible('.dj-nav')) bad.push(`${at}: the menu didn't open`);
     await p.keyboard.press('Escape');
     await p.click('#again');
     if (!/^2:00\sAM$/.test(await p.textContent('#time')) || await p.textContent('h1') !== 'Would you sign it?') bad.push(`${at}: the night didn't start over`);
+    for (const s of ['#c-file', '#b1', '#no', '[data-why=type]']) await p.click(s);
+    if (await p.$('#add') || sent.length !== 1) bad.push(`${at}: a second night could be added`);
+    await p.reload();   // coming back another day: the count shows without adding to it
+    for (const s of ['#c-file', '#b1', '#no', '[data-why=type]', '#add']) await p.click(s);
+    await says('the result to somebody who came back', 'Stopped it 171 Your first night is in as "signed it".');
+    if (sent.join() !== 'POST signed,POST look') bad.push(`${at}: coming back sent "${sent.join()}"`);
   }
   await p.close();
 }

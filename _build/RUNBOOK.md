@@ -18,6 +18,7 @@ Short version: **every change goes through the build pipeline on its own branch,
 | The prompt that runs one job | `_build/trip/RUN.md` (written for Claude Code; section 4 below has the same prompt for other helpers). |
 | Form handler | `_build/worker/intake.js` and its paste-in twin `intake.deployed.js`. A Cloudflare Worker, `dj-intake`, that emails every form to Josef. How to run, redeploy and fix it: section 9. |
 | Website Checkup tool's backend | `_build/worker/checkup.js`, Cloudflare Worker `dj-checkup`. |
+| The count in "Would you sign it?" | `_build/worker/count.js`, Cloudflare Worker `dj-count`, with a D1 database: section 9e. |
 | The build log on the Work page | `_build/shipped.json` (lines), `_build/studio.json` (products), `_build/work.json` (page words), `_build/holidays.json`. |
 | The nightly build log job | Not in this repo. A scheduled task in Josef's Claude account, "DJ build log nightly", 9:47 PM Los Angeles time. How it works and how to run it without Claude: section 10. |
 | Terms page words | `_build/terms.json`. |
@@ -195,6 +196,7 @@ These are dashboard or account steps no helper can do from the repo. Each one's 
 | T-12 | Paste the Cloudflare Web Analytics snippet so the visit counter can go on. |
 | T-10 | Paste `worker/intake.deployed.js` into the `dj-intake` Worker in Cloudflare (Workers & Pages, dj-intake, Edit code, paste, Deploy). Until then join boxes fall back to email. |
 | T-04 | Deploy the `dj-checkup` Worker changes the same way, if any are pending. |
+| T-89 | Make the `dj-count` database and Worker (section 9e) before the branch goes live. |
 | T-15 | Switch hosting from GitHub Pages to Cloudflare. |
 | T-03, T-05, T-06, T-07, T-13, T-14, T-28 | Decisions or content only Josef can give. |
 | Any job | Say "push it" to put a finished branch on `main`. |
@@ -207,7 +209,7 @@ These are dashboard or account steps no helper can do from the repo. Each one's 
 
 1. **A page looks wrong after a push.** Find the last good commit on `main` (`git log --oneline -10`). Make a branch, `git revert <bad commit>`, push the branch, and ask Josef to say "push it". Do not force-push `main`.
 2. **Forms stop arriving.** Open the Cloudflare dashboard, Workers & Pages, `dj-intake`, and check its logs. The site's forms fall back to opening an email, so visitors can still reach Josef. Forms never send from a preview address, only from the real site's address. The full checklist is section 9d.
-3. **Website Checkup stops answering.** Same, for the `dj-checkup` Worker. Its address is set once in `tools/chrome.py` (`checkup_url()`).
+3. **Website Checkup stops answering.** Same, for the `dj-checkup` Worker. Its address is set once in `tools/chrome.py` (`checkup_url()`). If "Would you sign it?" says its count didn't answer, open the `dj-count` address (section 9e): it says what's wrong.
 4. **The build stops with a color it doesn't know.** `theme.py` refuses unknown colors on purpose. Give the color a role in `theme.py` and note it in the Receipt.
 5. **The build stops naming a voice or intent edit that missed.** A word on the page changed under an approved edit. Read the edit's ID in `voice2.py` or `intent.py` and fix the source, never delete the edit to get past it.
 
@@ -296,6 +298,22 @@ Look at what the Worker answers. In the browser, open the site's form page, pres
 | `400` `{"error":"form"}`, `"json"`, `"missing <field>"`, `"email"` or `"list"` | The page sent something the Worker does not expect. Usually a page and the Worker are out of step after a change. | Compare the page's form with `FORMS` and `LISTS` in `intake.js`. A new join list must be added to `LISTS` and redeployed. |
 | `502` `{"error":"send"}` | The Worker ran but the email could not go out. | Check, in this order: the `SEB` binding still exists with that exact name; Email Routing is still on for the domain; Josef's inbox is still verified as a destination. Then **Workers & Pages**, **dj-intake**, **Logs** (turn on the live log and send the form again) for Cloudflare's own error. |
 | `200` `{"ok":true}` but no email | Either it was treated as a bot (the hidden box was filled, or the form was sent within 2.5 seconds of opening, which the Worker answers with ok on purpose and never sends), or the email was delivered and filtered. | Wait 3 seconds before sending a test. Check Gmail's Spam and All Mail for the subject. |
+
+### 9e. The count Worker, `dj-count` (T-89)
+
+It counts how first nights end in "Would you sign it?". It keeps a day, a word and a number. The code is `_build/worker/count.js`; `node _build/worker/test_count.mjs` checks it with no network. Its address, `https://dj-count.stephens-josef.workers.dev/`, is `COUNT_URL` in `_build/signit/page.html`.
+
+**Set it up** (Josef only, about 5 minutes; the button names are from Cloudflare's D1 "Get started" page, read Dec 22, 2026):
+
+1. Open https://dash.cloudflare.com/?to=/:account/workers/d1 and select **Create Database**. Name it `dj-count`. Select **Create**.
+2. Open https://dash.cloudflare.com/?to=/:account/workers-and-pages and select **Create application**, **Start with Hello World!**, **Get started**. Name it exactly `dj-count`. Select **Deploy**.
+3. On the new Worker, open the **Bindings** tab. Select **Add binding**, **D1 database**, **Add binding**. Type `DB` as the variable name, choose `dj-count`, and select **Add binding**.
+4. Select **Edit code** (the **</>** icon). Select all the code there, delete it, and paste all of `count.js`. Select **Deploy**. If it only offers **Save**, select that, then **Deployments**, **Deploy version**, **Deploy**.
+5. Open https://dj-count.stephens-josef.workers.dev/. It should say `dj-count is running. Nights counted: 0`. Opening it the first time makes the table, so don't skip this.
+
+**Read it:** open the same address. It shows the totals, then each day. The count can be padded by somebody with time on their hands, so look for a day that jumps before publishing a number.
+
+**Start over at zero:** Cloudflare, D1, `dj-count`, **Console**, run `DELETE FROM nights;`.
 
 ---
 

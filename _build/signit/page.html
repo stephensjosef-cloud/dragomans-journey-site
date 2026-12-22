@@ -87,6 +87,7 @@ dt{color:var(--soft)}dd{flex:none;margin:0;font:700 16px/1.5 var(--mono);text-al
 .ans{background:#eef2ea;padding:12px 14px;margin-block:4px 6px}.ans.hit{background:#dbe7f5}.ans b{display:block;margin-top:6px}
 .end{display:grid;gap:34px}.end .lead{gap:16px}.end .sheet{align-content:start}.end h3{font-size:26px}
 .done b{position:absolute;left:0;bottom:8px;font:700 30px/1 var(--head)}.done{position:relative;height:84px;border-bottom:2px solid var(--ink)}.sheet .zero{color:var(--rust);font-size:24px}
+.sheet .count{border-top:2px solid var(--ink);padding-top:18px;margin-top:4px;display:grid;gap:12px;justify-items:start}.count h3{font-size:22px}.count dl{width:100%}.count dt{line-height:1.3;padding-top:2px}.count dt,.count dd{align-self:center}
 .owed{border-top:2px solid var(--ink);padding-top:14px;display:grid;gap:6px}
 .close{background:var(--ink);color:var(--paper);padding:28px 24px;display:grid;gap:14px;justify-items:start}.close h3{font-size:30px}.close p:last-child{color:var(--mist);font-size:16px}
 .close .btn{display:inline-flex;align-items:center;text-decoration:none;background:var(--paper);color:var(--ink);border-color:var(--paper);margin-block:12px}
@@ -249,6 +250,7 @@ function ending(){
  <div class="owed"><p id="owed" aria-live="polite"></p></div></div>
  <div class="sheet"><h2>${held?'The old program, run at 6:00 AM':'The new program, run at 6:00 AM'}</h2><dl><div><dt>Accounts</dt><dd>${BANK.accounts}</dd></div><div><dt>Errors</dt><dd>0</dd></div><div><dt>Owed to ${BANK.savers} savers</dt><dd>${BANK.owed}</dd></div><div><dt>Paid</dt><dd${held?'':' class="zero"'}>${held?BANK.owed:'$0.00'}</dd></div></dl>
  <div><div class="done">${held?'<b>Not signed</b>':`<svg viewBox="0 0 320 92" preserveAspectRatio="none" aria-hidden="true"><path class="ink" d="${signed?S.sig:LEAD}"/></svg>`}</div><p class="small">${held?`You found it by ${clock(S.t)}`:signed?`Signed by you at ${clock(S.t)}`:'Signed by somebody else at 5:58\u00a0AM'}</p></div>
+ ${COUNT_URL?'<div class="count" id="count"></div>':''}
 </div>
  <div class="lead why"><h3>What happened</h3>
  <p>Savings accounts are marked with a D. A PC and a mainframe, the big central computer a bank like this runs on, store that D as different codes. On a PC it's 44, and on a mainframe it's C4.</p>
@@ -257,9 +259,33 @@ function ending(){
  <div class="acts"><span class="next"><button class="go" id="again">Go back to 2:00 AM</button>${held?'':RING}</span></div></div>
  <div class="lead small real"><p>The bank and its people are made up. Both programs are real, and so is the way the new one failed. Every number came from running them on a PC, and I haven't run the COBOL on a real mainframe. It rounds the monthly rate first, so a calculator can be a cent off. <a href="https://github.com/stephensjosef-cloud/cobol-behavioral-equivalence">See the code and run it yourself</a></p></div>
  <div class="close"><h3>Has moving off an old system ever fooled you like this?</h3><p>Tell me what happened. If it becomes the next night, I'll change the names and show you first.</p><span class="next"><a class="btn" href="mailto:hello@dragomansjourney.com">hello@dragomansjourney.com</a>${held?RING:''}</span><p>I'm Josef Stephens. I build a tool that runs the old program and the new one on the same real data and flags every difference before it goes live. <a href="/mainframe.html">See how it works</a></p></div></div>`;
- owed(p);
+ owed(p);count();
 }
 function owed(p){$('owed').textContent=`${p.n}, ${p.look}, has ${p.bal} saved at ${p.rate}. That's ${p.owed} for the month, and ${S.end==='held'?'it was there in the morning.':'none of it came.'}`}
+// The count (T-89): how first nights end. Nothing is sent until the button is pressed, and then one word goes to the dj-count
+// Worker (_build/worker/count.js). This browser remembers how the first night ended and whether it went in, so a replay
+// can't change it and coming back doesn't add it twice. With no address here, the ending has no count.
+const COUNT_URL='https://dj-count.stephens-josef.workers.dev/';
+const ENDED={signed:'signed it',fixed:'said no, and it went live anyway',overruled:'said no, and it went live anyway',held:'stopped it'};
+const ENOUGH=20;
+const kept=(k,v)=>{try{if(v)localStorage.setItem('signit-'+k,v);return localStorage.getItem('signit-'+k)}catch{return v}};
+let first=kept('first'),added=kept('added'),tally=null,asking=false;   // added: 'yes', or 'maybe' when the answer never came back
+if(!ENDED[first])first=added=null;
+function count(note=''){
+ const box=$('count');if(!box)return;
+ const row=(k,v)=>`<div><dt>${k}</dt><dd>${v.toLocaleString('en-US')}</dd></div>`,mine=added==='yes'?`Your first night is in as "${ENDED[first]}".`:'';
+ box.innerHTML=`<h3 id="counted" tabindex="-1">Does everybody sign it?</h3>${!tally?`${added?mine&&`<p>${mine}</p>`:`<p>Add your first night as "${ENDED[first]}" and see the count so far.</p>`}${note?`<p class="note" role="alert">${note}</p>`:''}<button id="add"${asking?' disabled':''}>${asking?'One moment':added?'Show me the count':'Add mine to the count'}</button>`
+  :tally.total<ENOUGH?`<p>${mine} There ${tally.total===1?'is 1':'are '+tally.total} so far. At ${ENOUGH}, this shows how many signed.</p>`
+  :`<dl>${row('First nights counted',tally.total)}${row('Signed it',tally.signed)}${row('Said no, and it went live anyway',tally.fixed+tally.overruled)}${row('Stopped it',tally.held)}</dl>${mine&&`<p class="small">${mine}</p>`}`}`;
+}
+async function add(){
+ let r=null;asking=true;count();
+ try{r=await(await fetch(COUNT_URL,{method:'POST',body:added?'look':first,signal:AbortSignal.timeout(10000)})).json()}catch{}
+ if(!added&&(!r||r.ok))added=kept('added',r?'yes':'maybe');   // no answer: it may have gone in, so trying again only looks
+ if(r&&r.ok)tally=r;
+ asking=false;count(tally?'':"The count didn't answer. Try again in a minute.");
+ if($('count')&&document.activeElement.matches('body,main'))$(tally?'counted':'add').focus({preventScroll:true});
+}
 let lastNo=-1e3;
 // Redraws the checks with what was tapped still under the finger, then scrolls just enough to show the whole answer.
 function answer(id,tapped){
@@ -272,7 +298,7 @@ function answer(id,tapped){
 }
 const HOME=$('main').innerHTML;
 function all(){if(S.end)ending();else{sheet();checks()}street();sky()}
-function finish(end){S.end=end;all();scrollTo({top:0,behavior:'instant'});$('head').focus({preventScroll:true})}
+function finish(end){S.end=end;first=first||kept('first',end);all();scrollTo({top:0,behavior:'instant'});$('head').focus({preventScroll:true})}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,[data-who]');if(!b)return;const d=b.dataset;
  if(d.check){const c=CHECKS.find(c=>c[0]===d.check);S.t+=c[2];S.did.push(c[0]);S.note='';checks();sky();$('c-'+c[0]).focus()}
@@ -282,6 +308,7 @@ document.addEventListener('click',e=>{
  else if(b.id==='redo'){S.sig='';sheet();$('pad').focus({preventScroll:true})}
  else if(b.id==='no'){if(e.timeStamp-lastNo<500)return;lastNo=e.timeStamp;S.refuse=!S.refuse;S.note='';sheet();S.refuse?$('ask').focus():$('no').focus()}
  else if(d.why){S.why=d.why;finish(d.why==='number'?'fixed':REASONS[d.why]?'held':'overruled')}
+ else if(b.id==='add')add()
  else if(b.id==='again'){S=fresh();$('main').innerHTML=HOME;all();scrollTo({top:0,behavior:'instant'});$('main').focus({preventScroll:true})}
  else if(d.who){S.who=+d.who;document.querySelectorAll('.who').forEach((g,i)=>g.setAttribute('aria-pressed',i===S.who));owed(PEOPLE[S.who]);const p=PEOPLE[S.who];$('when').textContent=`${p.n} ${S.end==='held'?'got':'was owed'} ${p.owed}`}
 });
