@@ -816,6 +816,28 @@ t48('local.html', 'The tool underneath is mine, and you can keep using it for go
     'The playbooks and the memory file it works from are yours too: plain files in your account that any builder can pick up.',
     ref='T80-W2')
 
+# ---------------- T-86 (EXHIBIT-1, Dec 21, 2026): Exhibits C and D and the Limits line match the public checker's run ----------------
+t48('mainframe.html', 'The silent damage</button>',
+    'The letter that stopped it</button>', ref='T86-W1')
+t48('mainframe.html', '"title": "Damage with no error message."',
+    '"title": "One accented letter stopped the run."', ref='T86-W2')
+t48('mainframe.html', 'One translation read the text with the wrong character set. Special characters in names and account numbers turned into junk, and nothing complained.',
+    'One translation expected plain English letters only. An accented letter in an account number stopped it with an error, and the accounts after it were never reported.', ref='T86-W3')
+t48('mainframe.html', 'The number fields were fine, so the damage landed in exactly the fields nobody checks with math.',
+    'It got the amount right on all 10,000 ordinary test accounts. It took one odd record to find this.', ref='T86-W4')
+t48('mainframe.html', '"v": "US-ASCII, silently"',
+    '"v": "Assumed US-ASCII"', ref='T86-W5')
+t48('mainframe.html', '{"k": "Fields affected", "v": "Text only"}',
+    '{"k": "Fields affected", "v": "Account number"}', ref='T86-W6')
+t48('mainframe.html', '{"k": "Raises an error", "v": "No"}',
+    '{"k": "Raises an error", "v": "Yes, partway through"}', ref='T86-W7')
+t48('mainframe.html', 'An early version of my test program described the input file the wrong way. Both AIs believed it, read numbers as text, and every field after the account type landed in the wrong place.',
+    "An early version of my test program said the input file was lines of text. It isn't. Both AIs believed it. The one I published reports the first account, loses the rest and shows no error.", ref='T86-W8')
+t48('mainframe.html', '"v": "Fields in the wrong place"',
+    '"v": "1 of 3 accounts reported"', ref='T86-W9')
+t48('mainframe.html', "So far I've compared the code. Running all three versions on the same data file and comparing the output hasn't been done yet.",
+    'All three versions have now run on the same data. The COBOL ran on a free compiler, not a mainframe.', ref='T86-W10')
+
 # ---------------- write ----------------
 if problems:
     print('VOICE: %d edit(s) missed, nothing written:' % len(problems))

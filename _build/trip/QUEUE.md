@@ -338,6 +338,22 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-86 · Exhibits C and D match the public checker's run (EXHIBIT-1) · DONE (build)
+
+**Why:** the public COBOL repo now runs all three programs on the same files. The run showed that Exhibits C and D, and the Limits line, said things that aren't true. Josef saw the main changes and the full list and said "push it" for the repo and a build of these words, Dec 21, 2026, 9:29 PM.
+
+**Done when:** mainframe.html says what `checker/REPORT.md` in that repo shows, and no other page changes.
+
+**Receipt:** Dec 21, 2026 (Pacific). DONE (build), on branch `trip/T-86`, cut from origin/main `67a3571`, not on main. No Worker touched. Run in a Claude Code cloud session.
+
+- **Sources:** `voice2.py`, ten edits (T86-W1 to W10); `freshness.json`, the "So far I've compared the code" item replaced by the finished run. Rebuilt `mainframe.html`; its `sitemap.xml` date set by hand to 2026-12-21.
+- **Build:** RUNBOOK 3a full build. Against a baseline build of origin/main, out/ and out-themed/ differ only in `mainframe.html`. og.py not run: the headline and description didn't change.
+- **Checks PASS:** test_fresh, test_board, test_queue. axe at 390 and 320 on Exhibits B, C and D: no violations. No sideways scroll, no script errors.
+- **Looked at** (Playwright Chromium, real web fonts): Exhibits C and D and the Limits line at 390 and 320.
+- **Josef, by hand:** on your iPhone, open https://dragomansjourney.com/mainframe.html, tap Exhibit C, then Exhibit D, and read both.
+
+---
+
 ## T-85 · The free tools finish the retarget (WORDS-R1) · DONE (build)
 
 **Why:** Josef, Dec 19, 2026, 1:32 PM: "approved", on the WORDS-R1 list. The free tools speak to the target businesses (ruled Dec 16); the bug hunt of Dec 18 found what RETARGET-1 left.
