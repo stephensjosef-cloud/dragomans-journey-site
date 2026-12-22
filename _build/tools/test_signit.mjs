@@ -72,11 +72,11 @@ async function play(w, h, name, steps) {
   if (name === 'signed') {   // leaving and coming back knowing the answer doesn't change how the first night ended
     await p.reload();
     for (const s of ['#c-file', '#b1', '#no', '[data-why=type]']) await p.click(s);
-    await says('the first night after a reload', 'Add your first night as "signed it"');
+    await says('the first night after a reload', 'The first time you played, you signed it. Add that answer');
   }
   if (name === 'held') {     // the Worker says no: the word is sent again
     answer = {ok: false}; await p.click('#add'); await says('it failed', "didn't answer"); await look('4-count-failed');
-    if (await p.textContent('#add') !== 'Add mine to the count') bad.push(`${at}: a refused night can't be added again`);
+    if (await p.textContent('#add') !== 'Add my answer') bad.push(`${at}: a refused night can't be added again`);
     answer = tally;
   }
   if (name === 'overruled') {   // no answer at all: it may have gone in, so trying again only looks
@@ -87,7 +87,7 @@ async function play(w, h, name, steps) {
   if (name === 'fixed') answer = {...tally, total: 7};
   sent.length = 0;
   await p.dblclick('#add').catch(() => {});
-  await says('the result', name === 'fixed' ? 'is in as "said no, and it went live anyway". There are 7 so far.' : 'First nights counted 1,204 Signed it 731 Said no, and it went live anyway 302 Stopped it 171');
+  await says('the result', name === 'fixed' ? 'is in as "said no, and it went live anyway". That makes 7, and once I have 20' : 'Answers so far 1,204 Signed it 731 Said no, and it went live anyway 302 Stopped it 171');
   if (sent.join() !== 'POST ' + name) bad.push(`${at}: sent "${sent.join()}"`);
   if (await p.evaluate(() => document.activeElement.id) !== 'counted') bad.push(`${at}: focus was lost after the count`);
   await look('5-counted');
@@ -101,7 +101,7 @@ async function play(w, h, name, steps) {
     if (await p.$('#add') || sent.length !== 1) bad.push(`${at}: a second night could be added`);
     await p.reload();   // coming back another day: the count shows without adding to it
     for (const s of ['#c-file', '#b1', '#no', '[data-why=type]', '#add']) await p.click(s);
-    await says('the result to somebody who came back', 'Stopped it 171 Your first night is in as "signed it".');
+    await says('the result to somebody who came back', 'Stopped it 171 Your answer is in as "signed it".');
     if (sent.join() !== 'POST signed,POST look') bad.push(`${at}: coming back sent "${sent.join()}"`);
   }
   await p.close();

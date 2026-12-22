@@ -111,6 +111,6 @@
     {"id": "sample-winery-more-shipping", "page": "sample-blueprint-winery.html", "text": "Shipping bills checked line by line", "kind": "durable", "source": "the sample Blueprint (made-up example)", "why": "a made-up example on a page that says so"},
     {"id": "sample-bakery-more-catering", "page": "sample-blueprint.html", "text": "Catering bills you send checked against the signed order", "kind": "durable", "source": "the sample Blueprint (made-up example)", "why": "a made-up example on a page that says so"},
     {"id": "sample-bakery-more-recipe-cost", "page": "sample-blueprint.html", "text": "What each recipe costs today", "kind": "durable", "source": "the sample Blueprint (made-up example)", "why": "a made-up example on a page that says so"},
-    {"id": "sign-it-tonight", "page": "would-you-sign-it.html", "text": "Tonight it's yours.", "kind": "durable", "source": "the playable page (made-up bank)", "why": "The night in the game, not a date."}
+    {"id": "sign-it-tonight", "page": "would-you-sign-it.html", "text": "tonight that's you.", "kind": "durable", "source": "the playable page (made-up bank)", "why": "The night in the game, not a date."}
   ]
 }

@@ -857,7 +857,7 @@ SIGN_IT = '''      <a href="would-you-sign-it.html" class="signit" style="displa
         <img src="images/would-you-sign-it.jpg" width="1000" height="560" alt="A bank with one lit window on a dark street" style="display: block; width: 100%; height: 100%; object-fit: cover">
         <span style="display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; padding: 24px">
           <strong style="font-family: 'Newsreader', Georgia, serif; font-weight: 300; font-size: 32px; line-height: 1.05">Would you sign it?</strong>
-          <span style="font-size: 18px">It's 2:00 AM at a made-up bank. AI's translation passed every test, and it needs your signature before it goes live.</span>
+          <span style="font-size: 18px">This is a short game I made. It's 2:00 AM at a made-up bank, AI translated the bank's program and it passed every test, and now it needs your signature before it goes live.</span>
           <span style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; background: #12161F; color: #F4F1EA; font-weight: 600">Play the night →</span>
         </span>
       </a>

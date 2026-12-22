@@ -109,9 +109,9 @@ dt{color:var(--soft)}dd{flex:none;margin:0;font:700 16px/1.5 var(--mono);text-al
   <div class="left" id="left">
     <div class="lead">
       <h1>Would you sign it?</h1>
-      <p class="made">A short game. Made-up bank, real programs.</p>
+      <p class="made">This is a short game I made. The bank is made up, and both programs in it are real.</p>
       <p>At 6:00 this bank's new program takes over and pays 6,051 savers their interest for the month. AI translated it from COBOL, a language from 1959 that still runs much of banking, insurance and government.</p>
-      <p>The project lead needs a signature before it goes live. Tonight it's yours.</p>
+      <p>The project lead needs somebody to sign off before it goes live, and tonight that's you.</p>
       <noscript><p>This is a game, and it needs JavaScript turned on. You can read what it's built on in <a href="https://github.com/stephensjosef-cloud/cobol-behavioral-equivalence">the public code</a>.</p></noscript>
     </div>
     <section class="sheet" id="sheet" aria-label="Sign-off sheet"></section>
@@ -219,7 +219,7 @@ const LEAD='M30 58C30 20 70 16 66 40S34 60 58 62S96 30 104 34S92 66 110 58S140 4
 function result(id){
  const said=S.said[id],ans=said?`<p class="ans${said.hit?' hit':''}" id="ans-${id}">${said.text}${said.hit?`<b>${said.more||"That's a reason not to sign."}</b>`:''}</p>`:'';
  if(id==='more')return `<div class="big">10,000 of 10,000</div><p>New accounts this time, and every line still matches the old program down to the last character.</p>`;
- if(id==='hand')return `<p>By hand, $200.57 at 3.5% earns 58 cents for the month. The COBOL rounds the monthly rate first, so it pays 59.</p><div class="out"><span>Old program 0.59</span><span>New program 0.59</span></div><p>The AI copied even that.</p>`;
+ if(id==='hand')return `<p>By hand, $200.57 at 3.5% earns 58 cents for the month. The COBOL rounds the monthly rate first, so it pays 59.</p><div class="out"><span>Old program 0.59</span><span>New program 0.59</span></div><p>The AI copied that too.</p>`;
  if(id==='log')return `<p>The last line each program wrote:</p><div class="out"><small>Old program</small><span>${BANK.total}</span><small>New program</small><span>${BANK.total}</span></div><p>The same 8,412 accounts, the same 162 overdrawn, and no errors.</p>`;
  if(id==='report')return `<p>The first five accounts in the new program's report. They're all savings, which is type D. Tap anything that looks wrong.</p><div class="rows"><div class="cols"><span>Account</span><span>Type</span><span>Balance now</span></div>${PEOPLE.map((p,i)=>`<div><span class="small">${p.n} started with ${p.bal}</span><div class="ln">${p.line.map((x,k)=>`<button class="t${said&&said.at===i+'-'+k?` on" aria-describedby="ans-${id}`:''}" id="t${i}-${k}" data-tap="${i}-${k}">${x}</button>`).join('')}</div>${said&&+said.at[0]===i?ans:''}</div>`).join('')}</div>`;
  return `<p>Computers store letters as codes. This is Irene Okafor's account the way the test files store it, and the way it arrived tonight from the mainframe, the big central computer the old program runs on. The new program only pays interest when the type is 44. Tap the line that would trip it up.</p><div class="by"><div class="h"><span></span><span>Test file</span><span>Tonight's file</span></div>${BYTES.map((r,i)=>`<button class="t${said&&said.at===i?` on" aria-describedby="ans-${id}`:''}" id="b${i}" data-byte="${i}"><b>${r[0]}</b><span>${r[1]}</span><span>${r[2]}</span></button>${said&&said.at===i?ans:''}`).join('')}</div>`;
@@ -236,7 +236,7 @@ function tap(v){
  S.said.report={at:v,text,hit:true,more:k?'':MORE};
 }
 function byte(i){
- const text=['The account number is stored differently in the two files, so the new program would print it garbled.','Both of those mean D, the mark for a savings account. The test files store a D as 44, and the mainframe stores it as C4. The new program waits for a 44 that never comes, so it skips the account.','The balance is the same in both files, so the new program reads it right.','The rate is the same in both files, so the new program reads it right.'][i];
+ const text=['The account number is stored differently in the two files, so the new program would print it garbled.','Both of those mean D, the mark for a savings account. The test files store a D as 44, and the mainframe stores it as C4. The new program only knows the 44, so it skips the account.','The balance is the same in both files, so the new program reads it right.','The rate is the same in both files, so the new program reads it right.'][i];
  if(i===0)find('number');if(i===1)find('type');S.said.file={at:i,text,hit:i<2,more:i?'':MORE};
 }
 function ending(){
@@ -257,8 +257,8 @@ function ending(){
  <p>Both programs were tested on a PC, so every D in the tests was a 44. Tonight's file came off the mainframe. The new program looked for a 44 and never found one, so it skipped every saver.</p>
  <p>The practice run's counts matched because they only count accounts and overdrafts. Nobody added up the interest.${held?'':' The missing money was in the line-by-line report the whole time.'}</p>
  <div class="acts"><span class="next"><button class="go" id="again">Go back to 2:00 AM</button>${held?'':RING}</span></div></div>
- <div class="lead small real"><p>The bank and its people are made up. Both programs are real, and so is the way the new one failed. Every number came from running them on a PC, and I haven't run the COBOL on a real mainframe. It rounds the monthly rate first, so a calculator can be a cent off. <a href="https://github.com/stephensjosef-cloud/cobol-behavioral-equivalence">See the code and run it yourself</a></p></div>
- <div class="close"><h3>Has moving off an old system ever fooled you like this?</h3><p>Tell me what happened. If it becomes the next night, I'll change the names and show you first.</p><span class="next"><a class="btn" href="mailto:hello@dragomansjourney.com">hello@dragomansjourney.com</a>${held?RING:''}</span><p>I'm Josef Stephens. I build a tool that runs the old program and the new one on the same real data and flags every difference before it goes live. <a href="/mainframe.html">See how it works</a></p></div></div>`;
+ <div class="lead small real"><p>I made up the bank and the people in it. Both programs are real, and this is really how the new one failed. I got every number by running them on a PC, and I haven't run the COBOL on a real mainframe. The COBOL rounds the monthly rate first, so if you check me with a calculator you can be a cent off. <a href="https://github.com/stephensjosef-cloud/cobol-behavioral-equivalence">See the code and run it yourself</a></p></div>
+ <div class="close"><h3>Has moving off an old system ever fooled you like this?</h3><p>Tell me what happened. If it becomes the next night, I'll change the names and show you first.</p><span class="next"><a class="btn" href="mailto:hello@dragomansjourney.com">hello@dragomansjourney.com</a>${held?RING:''}</span><p>I'm Josef Stephens, and I'm not a thirty-year mainframe veteran. I build a tool that runs the old program and the new one on the same real data, and it flags every difference before the new one goes live. <a href="/mainframe.html">See how it works</a></p></div></div>`;
  owed(p);count();
 }
 function owed(p){$('owed').textContent=`${p.n}, ${p.look}, has ${p.bal} saved at ${p.rate}. That's ${p.owed} for the month, and ${S.end==='held'?'it was there in the morning.':'none of it came.'}`}
@@ -273,10 +273,10 @@ let first=kept('first'),added=kept('added'),tally=null,asking=false;   // added:
 if(!ENDED[first])first=added=null;
 function count(note=''){
  const box=$('count');if(!box)return;
- const row=(k,v)=>`<div><dt>${k}</dt><dd>${v.toLocaleString('en-US')}</dd></div>`,mine=added==='yes'?`Your first night is in as "${ENDED[first]}".`:'';
- box.innerHTML=`<h3 id="counted" tabindex="-1">Does everybody sign it?</h3>${!tally?`${added?mine&&`<p>${mine}</p>`:`<p>Add your first night as "${ENDED[first]}" and see the count so far.</p>`}${note?`<p class="note" role="alert">${note}</p>`:''}<button id="add"${asking?' disabled':''}>${asking?'One moment':added?'Show me the count':'Add mine to the count'}</button>`
-  :tally.total<ENOUGH?`<p>${mine} There ${tally.total===1?'is 1':'are '+tally.total} so far. At ${ENOUGH}, this shows how many signed.</p>`
-  :`<dl>${row('First nights counted',tally.total)}${row('Signed it',tally.signed)}${row('Said no, and it went live anyway',tally.fixed+tally.overruled)}${row('Stopped it',tally.held)}</dl>${mine&&`<p class="small">${mine}</p>`}`}`;
+ const row=(k,v)=>`<div><dt>${k}</dt><dd>${v.toLocaleString('en-US')}</dd></div>`,mine=added==='yes'?`Your answer is in as "${ENDED[first]}".`:'';
+ box.innerHTML=`<h3 id="counted" tabindex="-1">Does everybody sign it?</h3>${!tally?`${added?mine&&`<p>${mine}</p>`:`<p>${first===S.end?'You':'The first time you played, you'} ${ENDED[first]}. Add ${first===S.end?'your':'that'} answer in with everybody else's and I'll show you the count so far.</p>`}${note?`<p class="note" role="alert">${note}</p>`:''}<button id="add"${asking?' disabled':''}>${asking?'One moment':added?'Show me the count':'Add my answer'}</button>`
+  :tally.total<ENOUGH?`<p>${mine} That makes ${tally.total}, and once I have ${ENOUGH} I'll show you how many signed.</p>`
+  :`<dl>${row('Answers so far',tally.total)}${row('Signed it',tally.signed)}${row('Said no, and it went live anyway',tally.fixed+tally.overruled)}${row('Stopped it',tally.held)}</dl><p class="small">${mine} I only count the first time you play.</p>`}`;
 }
 async function add(){
  let r=null;asking=true;count();
