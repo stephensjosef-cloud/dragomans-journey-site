@@ -346,7 +346,7 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 **Receipt:** Dec 21, 2026 (Pacific). DONE (build), on branch `trip/T-86`, cut from origin/main `67a3571`, not on main. No Worker touched. Run in a Claude Code cloud session.
 
-- **Sources:** `voice2.py`, ten edits (T86-W1 to W10); `freshness.json`, the "So far I've compared the code" item replaced by the finished run. Rebuilt `mainframe.html`; its `sitemap.xml` date set by hand to 2026-12-21.
+- **Sources:** `voice2.py`, eleven edits (T86-W1 to W11; W11, the line above the exhibits, added on Josef's 9:32 PM "push it"); `freshness.json`, the "So far I've compared the code" item replaced by the finished run. Rebuilt `mainframe.html`; its `sitemap.xml` date set by hand to 2026-12-21.
 - **Build:** RUNBOOK 3a full build. Against a baseline build of origin/main, out/ and out-themed/ differ only in `mainframe.html`. og.py not run: the headline and description didn't change.
 - **Checks PASS:** test_fresh, test_board, test_queue. axe at 390 and 320 on Exhibits B, C and D: no violations. No sideways scroll, no script errors.
 - **Looked at** (Playwright Chromium, real web fonts): Exhibits C and D and the Limits line at 390 and 320.

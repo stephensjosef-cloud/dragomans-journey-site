@@ -837,6 +837,8 @@ t48('mainframe.html', '"v": "Fields in the wrong place"',
     '"v": "1 of 3 accounts reported"', ref='T86-W9')
 t48('mainframe.html', "So far I've compared the code. Running all three versions on the same data file and comparing the output hasn't been done yet.",
     'All three versions have now run on the same data. The COBOL ran on a free compiler, not a mainframe.', ref='T86-W10')
+t48('mainframe.html', 'The mistakes they made were the kind that look correct.',
+    'Most of the mistakes looked correct.', ref='T86-W11')
 
 # ---------------- write ----------------
 if problems:
