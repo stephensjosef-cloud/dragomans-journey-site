@@ -338,13 +338,28 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-90 · The pages agree with each other, and three tools stop overclaiming (WORDS-R2) · READY
+## T-90 · The pages agree with each other, and three tools stop overclaiming (WORDS-R2) · DONE (build)
 
 **Why:** Josef, Dec 22, 2026, 3:06 PM: "go ahead", on the WORDS-R2 and R3 list. The bug hunt of Dec 18 found prices, terms and tool messages that disagree with each other or with the code.
 
 **Done when:** every approved line is on its page and its old line is gone; the decoder names a field it can't read instead of decoding it as COMP-3; every feature still works.
 
-**Receipt:**
+**Receipt:** Dec 22, 2026, 3:23 to 3:30 PM (Pacific). DONE (build), on branch `trip/T-90`, cut from origin/main `9197a8d` (T-88), not on main. No Worker touched or called. Run in Claude Duet.
+
+- **Commits:** `b57db7c` queue item (with T-78 moved word for word to `QUEUE-archive-5.md`, house rule 8). `1243b7c` sources (`plain.py`, `voice2.py`, `enhance.py`, `start.html`, `terms.json`, `tools/samples.py`, `work.json`, `shipped.json`, `comp3.html`, `tools/checkup.py`, `freshness.json`, `test_new.py` older asserts). `5948fe2` rebuilt pages. Then "T-90 receipt".
+- **Decoder:** `usageOf()` reads the usage as whole words; `SAY` holds the four messages; `parsePic()` returns `{say}` and `decode()` and `encode()` show it alone. **Checkup:** `KINDS` names only the kinds found. **Freshness:** new `local-fix-30-days`; `terms-aikey-date` and `terms-updated` (text and sha256) moved.
+- **Build:** RUNBOOK 3a full build, twice (the second after the root copy, from a fresh out/). og.py not run. sitemap.xml at the root: the 13 changed pages' lastmod set to 2026-12-22, the rest kept.
+- **4a PASS:** against a baseline build of origin/main, out/ and out-themed/ differ only in the 13 pages and sitemap.xml (their dates); the other 75 files byte for byte the same.
+- **4b PASS:** each new line once on its page, each old line gone from every root page; Home's link still goes to /call.html; no dash, visible "!" or emoji added; no root page still says "any family", "school or youth" or "the date each one was checked".
+- **4c PASS:** all 34 cases, and 24 page checks in jsdom (default field, four examples, four messages in both directions, shared links with a bare picture).
+- **4d PASS:** five made-up link lists; "donate" only with a donate link, "donating" never.
+- **4e PASS:** test_fresh, 24 pages, 112 items.
+- **4f PASS:** test_board ALL AS STATED; test_queue PASS; test_launch 23 ok; test_holidays 1 WRONG, "(f) real, All", the same on origin/main.
+- **4g, 4h:** no browser here. Screenshots: no browser here. The Look Rule spots and the fresh reviewer are for Claude's browser pass.
+- **Older asserts updated** (`test_new.py`, not run): line 69 (Local's app line) and line 1821 (the Checkup's line under the box).
+- **Josef, by hand:**
+  1. On your iPhone, open https://dragomansjourney.com/local.html#plan-fix and read the Fix call card.
+  2. Open https://dragomansjourney.com/comp3.html, type PIC S9(7)V99 in "Picture clause" and check it says the line doesn't say COMP-3.
 
 ---
 
