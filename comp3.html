@@ -197,7 +197,30 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
   // T-50 H-11, H-12: the usage is looked for in the whole line, quoted text aside, so "VALUE ZERO COMP." is
   // still a binary field; with PIC in the line, the picture is the one word after it, so OCCURS, VALUE and
   // other clauses around it don't matter. A picture may start at V ("SV9(5)", "V99").
+  // T-90: the usage is read as whole words over the whole line, quoted text aside, so USAGE may come before PIC and a
+  // data name like DISPLAY-AMT is not a usage. A bare picture (no PIC) is still taken as COMP-3.
+  var SAY = {
+    display: 'This field is DISPLAY (zoned decimal). This decoder reads packed decimal (COMP-3) only.',
+    none: "This line doesn't say COMP-3. If the field is packed, check for USAGE COMP-3 on the groups above it, then add COMP-3 to this line and try again.",
+    float: 'COMP-1 and COMP-2 are floating point. This decoder reads packed decimal (COMP-3) only.',
+    scaled: "P scaling isn't handled yet, so this decoder can't give you the right value for this picture."
+  };
+  function usageOf(raw) {
+    var s = String(raw).toUpperCase().replace(/'[^']*'|"[^"]*"/g, ' ');
+    var words = s.split(/\s+/).map(function (w) { return w.replace(/[.,;]+$/, ''); });
+    var has = function (rx) { return words.some(function (w) { return rx.test(w); }); };
+    if (has(/^(?:COMP(?:UTATIONAL)?-3|PACKED-DECIMAL)$/)) return 'packed';
+    if (has(/^COMP(?:UTATIONAL)?-[12]$/)) return 'float';
+    if (has(/^(?:BINARY|COMP(?:UTATIONAL)?(?:-[45])?)$/)) return 'binary';
+    var m = s.match(/(?:^|\s)PIC(?:TURE)?\s+(?:IS\s+)?(\S+)/);
+    if (m && !/^S?[9VP\d()]+$/.test(m[1].replace(/[.,;]+$/, ''))) return '';   // not a number: parsePic says it can't read it
+    if (has(/^DISPLAY$/)) return 'display';
+    return m ? 'none' : '';
+  }
   function parsePic(raw) {
+    var use = usageOf(raw);
+    if (use === 'binary') return { binary: true };
+    if (SAY[use]) return { say: SAY[use] };
     var s = String(raw).toUpperCase().replace(/'[^']*'|"[^"]*"/g, ' ');
     var at = s.search(/\bPIC(?:TURE)?\s/);
     if (at >= 0) s = s.slice(at);
@@ -207,6 +230,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
     else s = s.replace(/\bVALUES?\b[\s\S]*$/, '').replace(/\.\s*$/, '')
       .replace(/COMPUTATIONAL-3|COMP-3|PACKED-DECIMAL|USAGE|PICTURE|PIC|\bIS\b/g, '')
       .replace(/[\s.]/g, '');
+    if (/^S?(?:V?(?:P(?:\(\d+\))?)+(?:9(?:\(\d+\))?)+|(?:9(?:\(\d+\))?)+(?:P(?:\(\d+\))?)+V?)$/.test(s)) return { say: SAY.scaled };
     var m = s.match(/^(S)?((?:9(?:\(\d+\))?)*)(?:V((?:9(?:\(\d+\))?)*))?$/);
     if (!m) return null;
     function count(part) {
@@ -298,6 +322,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
     lastVal = null;
     var pic = parsePic($('pic').value);
     if (pic && pic.binary) { $('out').innerHTML = BINARY; return; }
+    if (pic && pic.say) { $('out').innerHTML = '<p class="warn">' + nw(esc(pic.say)) + '</p>'; return; }
     var hex = cleanHex($('in').value).toUpperCase();
     var out = [];
     if (!pic) out.push('<p class="warn">I can\'t read that picture clause. Try something like <span class="mono">S9(7)V99</span>.</p>');
@@ -346,6 +371,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
     var typed = String($('in').value).trim();
     var raw = typed.replace(/[$,\s]/g, '');
     if (pic && pic.binary) { $('out').innerHTML = BINARY; return; }
+    if (pic && pic.say) { $('out').innerHTML = '<p class="warn">' + nw(esc(pic.say)) + '</p>'; return; }
     if (!pic) { $('out').innerHTML = '<p class="warn">I can\'t read that picture clause. Try something like <span class="mono">S9(7)V99</span>.</p>'; return; }
     // T-50 H-14: a comma only ever separates thousands, so "3,5" is asked about, never read as 35.
     if (/,/.test(typed) && !/^[+-]?\$?\s*\d{1,3}(?:,\d{3})+(?:\.\d*)?$/.test(typed.replace(/\s/g, ''))) { $('out').innerHTML = '<p class="warn">Use a point for decimals, like <span class="mono">3.5</span>. A comma here only separates thousands.</p>'; return; }
