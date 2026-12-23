@@ -338,6 +338,23 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-92 · Three bird shirts replace the archived ones on the shelf (SHELF-1) · DONE (build)
+
+**Why:** Josef, Dec 22, 2026: That's Coo, I Hold A Grudge and Bird Watchin Buddies left the shop, so their shelf links now land on a collection page. The three replacements are Claude's pick, for Josef to confirm.
+
+**Done when:** the shelf shows only products on sale, each link opens its own shop page, and nothing else on the site changed.
+
+**Receipt:** Dec 22, 2026 (Pacific). DONE (build), on branch `trip/T-92`, cut from origin/main `6464598`, not on main. No Worker touched.
+
+- **Changed:** `studio.json`'s first three shelf products are Owl Obsessed, Northern Shovelers and Ornithology ("Heavyweight tee", "From $34"). Their photos are the shop's own, 480 px with a small white margin. The three old photos moved to `_build/retired/shelf/`.
+- **PASS:** all six shelf links answer 200 on their own page, every size in stock, prices match the shop. No other page names the archived shirts.
+- **PASS:** against a build of origin/main, only `work.html` and the shelf photos differ. Root `sitemap.xml` left as it is (work.html already says Dec 22).
+- **PASS:** Chromium with the real fonts at 320, 390 and 1440: no sideways scroll, all six photos load; axe 0 at 390 and 1440. Card screenshots looked at.
+- **PASS:** test_queue, test_fresh. test_new.py's T-27 list describes the Nov 18 shelf and was already out of date (prices); not changed, not run.
+- **Josef, by hand:** look at the shelf, then say "push it".
+
+---
+
 ## T-90 · The pages agree with each other, and three tools stop overclaiming (WORDS-R2) · DONE (build)
 
 **Why:** Josef, Dec 22, 2026, 3:06 PM: "go ahead", on the WORDS-R2 and R3 list. The bug hunt of Dec 18 found prices, terms and tool messages that disagree with each other or with the code.
