@@ -351,6 +351,7 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - **Engine:** refuses.js 35 passed; samples.js agrees with the game's numbers (6,051 savers, $179,610.31); planted.py 40 pairs, 443 planted differences, 0 pairs read wrong; cobol_oracle.py 25 layouts, 2,744 values against GnuCOBOL, 0 wrong. Never run on a file from a real mainframe, and the page says so.
 - **Page:** test_proof.mjs PASS: own files, both Save buttons, three nights at 320, 375, 390 and 1440, nothing past the edge, axe clean, nothing sent out but the font request.
 - **Other checks:** test_fresh, test_queue, test_board and test_launch pass. Two freshness items added.
+- **Ownership words, Dec 23 (T93-W2 to W4):** Josef picked "I own it, they use it for good" on the card "Who owns the Mainframe Checker after a client pays for it?" Three Mainframe lines that said the Checker is the client's now say they can use it forever, and so does the Proof Machine's last box. The Checker's line in Mainframe's structured data follows.
 - **The look:** a fresh reviewer at 320, 375, 390 and 1440. Fixed: amounts splitting across lines, totals running together, account numbers losing their front zeros, a line that sounded like the paid work was free, file boxes that didn't say to choose a file.
 - **Not checked:** a real iPhone, Safari, a screen reader, a file from a real mainframe.
 - **Josef, by hand, after "push it":** on your iPhone, open https://dragomansjourney.com/proof-machine.html, tap each of the three nights, then tap "Save this page".

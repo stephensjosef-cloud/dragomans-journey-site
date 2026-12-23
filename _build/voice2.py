@@ -875,6 +875,11 @@ t48('mainframe.html', "Fixing that line, along with a second change I didn't con
 t48('mainframe.html', "and it checks your vendor's work the same way it checks mine.</p>",
     """and it checks your vendor's work the same way it checks mine. If you have both files from one night, my free <a href="proof-machine.html" style="color: #F07A4E; white-space: nowrap">Proof Machine</a> will compare them and show you what doesn't match.</p>""", ref='T93-W1')
 
+# T-93: Josef owns the Checker and the client uses it for good (Josef, Dec 23, 2026, picked on the card "Who owns the Mainframe Checker after a client pays for it?")
+t48('mainframe.html', 'yours to keep and rerun', 'use it forever', ref='T93-W3')   # first: t48 skips an edit whose new words are already on the page
+t48('mainframe.html', 'I build the tool that checks them, and you keep it.', 'I build the tool that checks them, and you can use it forever.', ref='T93-W2')
+t48('mainframe.html', 'The checker I build is yours, and it runs without me.', 'The checker I build stays mine, but you can use it forever, with or without me.', ref='T93-W4')
+
 # ---------------- write ----------------
 if problems:
     print('VOICE: %d edit(s) missed, nothing written:' % len(problems))
