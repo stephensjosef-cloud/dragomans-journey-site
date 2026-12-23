@@ -765,7 +765,7 @@ PLANS = (
     '\n'
     '      <article id="plan-fix" style="' + PLAN_CARD + 'border: 2px solid #16201C; box-shadow: 6px 6px 0 #16201C">\n'
     '        <h3 style="' + PLAN_H3 + '">Fix call · $200, no plan needed</h3>\n'
-    "        <p style=\"margin: 0\">Fixes are free for 30 days after I hand a tool over. After that, this is for any tool I built when you're not on a plan. The $200 is paid up front and covers finding the problem and up to an hour of fixing. Past that, $150 an hour or a quote before I go on. I reply within five business days. Four months of On call costs the same as one Fix call.</p>\n"
+    "        <p style=\"margin: 0\">Fixes are free for 30 days after you sign off on a tool. After that, this is for any tool I built when you're not on a plan. The $200 is paid up front and covers finding the problem and up to an hour of fixing. Past that, $150 an hour or a quote before I go on. I reply within five business days. Four months of On call costs the same as one Fix call.</p>\n"
     '      </article>\n'
     '\n'
     '    </div>\n'
