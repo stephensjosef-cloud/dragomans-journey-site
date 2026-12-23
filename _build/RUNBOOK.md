@@ -196,7 +196,6 @@ These are dashboard or account steps no helper can do from the repo. Each one's 
 | T-12 | Paste the Cloudflare Web Analytics snippet so the visit counter can go on. |
 | T-10 | Paste `worker/intake.deployed.js` into the `dj-intake` Worker in Cloudflare (Workers & Pages, dj-intake, Edit code, paste, Deploy). Until then join boxes fall back to email. |
 | T-04 | Deploy the `dj-checkup` Worker changes the same way, if any are pending. |
-| T-89 | Make the `dj-count` database and Worker (section 9e), so the count can be switched on. |
 | T-15 | Switch hosting from GitHub Pages to Cloudflare. |
 | T-03, T-05, T-06, T-07, T-13, T-14, T-28 | Decisions or content only Josef can give. |
 | Any job | Say "push it" to put a finished branch on `main`. |
@@ -303,12 +302,12 @@ Look at what the Worker answers. In the browser, open the site's form page, pres
 
 It counts how first nights end in "Would you sign it?". It keeps a day, a word and a number. The code is `_build/worker/count.js`; `node _build/worker/test_count.mjs` checks it with no network. Its address, `https://dj-count.stephens-josef.workers.dev/`, is `COUNT_URL` in `_build/signit/page.html`.
 
-**Set it up** (Josef only, about 5 minutes; the button names are from Cloudflare's D1 "Get started" page, read Dec 22, 2026):
+**It's set up** (Dec 22, 2026). To make it again (Josef only, about 5 minutes):
 
 1. Open https://dash.cloudflare.com/?to=/:account/workers/d1 and select **Create Database**. Name it `dj-count`. Select **Create**.
 2. Open https://dash.cloudflare.com/?to=/:account/workers-and-pages and select **Create application**, **Start with Hello World!**, **Get started**. Name it exactly `dj-count`. Select **Deploy**.
 3. On the new Worker, open the **Bindings** tab. Select **Add binding**, **D1 database**, **Add binding**. Type `DB` as the variable name, choose `dj-count`, and select **Add binding**.
-4. Select **Edit code** (the **</>** icon). Select all the code there, delete it, and paste all of `count.js`. Select **Deploy**. If it only offers **Save**, select that, then **Deployments**, **Deploy version**, **Deploy**.
+4. Select **Edit code** (the **</>** icon). Select all the code there, delete it, and paste all of `count.js`. Select **Deploy**. If it only offers **Save**, select that, then **Deployments**, **Deploy version**, **Deploy**. Then in **Settings**, **Observability**, untick **Include Invocation logs** and select **Deploy**: those logs can hold visitors' addresses.
 5. Open https://dj-count.stephens-josef.workers.dev/. It should say `dj-count is running. Nights counted: 0`. Opening it the first time makes the table, so don't skip this.
 
 **Read it:** open the same address. It shows the totals, then each day. The count can be padded by somebody with time on their hands, so look for a day that jumps before publishing a number.

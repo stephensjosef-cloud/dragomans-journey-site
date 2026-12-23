@@ -398,7 +398,7 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-89 · The count: does everybody sign it? (SIGN-IT-2) · DONE (build), GATED (Worker)
+## T-89 · The count: does everybody sign it? (SIGN-IT-2) · DONE (build)
 
 **Why:** "Would you sign it?" is more interesting when you can see what everybody else did, and the count is how Josef learns whether the page gets played. Asked for Dec 22, 2026, 1:01 PM ("move everything else forward").
 
@@ -406,15 +406,15 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 **Done when:** the ending has a button that adds the visitor's first night to a count and shows it, nothing is sent before the press (house rule 6), and no other page changes.
 
-**Gate:** the count is built and switched off. Josef sets up the `dj-count` Worker (RUNBOOK 9e, five steps). When its address says `dj-count is running`, put the address in `COUNT_URL` in `signit/page.html`, rebuild, run `tools/test_signit.mjs` and push. He said "push it" for the words and the count together, 5:18 PM, Dec 22; the address had nothing on it yet, so the words went first.
+**Went live in two steps** (Josef, "push it", 5:18 PM, Dec 22): the words that evening (`6464598`), then the count once its Worker answered.
 
-**Receipt:** Dec 22, 2026 (Pacific). DONE (build), on branch `trip/T-89`, cut from origin/main `9197a8d`, not on main. Main (T-90, `beb95e6`) merged in before the push. No Worker deployed; its answers are stubbed in the tests. Run in a Claude Code cloud session.
+**Receipt:** Dec 22, 2026 (Pacific). DONE (build), on branch `trip/T-89`. The count is switched on from origin/main `303f3b7`. Josef's Cloudflare account has the `dj-count` Worker and database, set up in the browser Dec 22, 9:04 PM, with per-visit logs off because they can hold visitors' addresses. The tests stub its answers. Run in a Claude Code cloud session.
 
 - **Sources:** `signit/page.html` (the box), new `worker/count.js` and `worker/test_count.mjs`, `tools/test_signit.mjs`; README 4h, RUNBOOK 9e. On the site only `would-you-sign-it.html` and the game's card on `mainframe.html` differ.
 - **How it counts:** one word per browser, for the first night only (kept in the browser, so a replay or a reload can't change it or add it twice). Under 20 nights it shows only how many are in. From one address, 10 asks a minute and 30 nights a day.
 - **Words:** six live lines in the game, the card on Mainframe (`voice2.py` T88-W1) and the count's own lines, rewritten and pair-tested against the old ones with three fresh readers a round. In its last round each new line was picked as clearer, and as more like Josef, by at least two of the three. One `freshness.json` text follows.
 - **Checks PASS:** test_count (25), test_signit (every ending, the count's answers, a refused and a lost answer, coming back; axe clean at 320, 375, 390 and 1440), test_fresh, test_queue.
-- **Looked at** (Playwright Chromium, real web fonts): the box before, after, under 20 and failed, at 320, 390 and 1440. A fresh reviewer tried to cheat it and skimmed it; all five findings fixed (a reload could swap the first night, no daily limit, a lost answer could count twice, unclear words before and after). Not checked: an iPhone, Safari, a real Worker.
+- **Looked at** (Playwright Chromium, real web fonts): the box before, after, under 20 and failed, at 320, 390 and 1440. A fresh reviewer tried to cheat it and skimmed it; all five findings fixed (a reload could swap the first night, no daily limit, a lost answer could count twice, unclear words before and after). Not checked: an iPhone, Safari.
 
 ---
 
