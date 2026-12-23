@@ -43,6 +43,43 @@ async function tricks() {
   await p.close();
 }
 
+// The page's part of T-94: asking for a missing copybook, asking what each code means, DB2, VSAM, floating point, two-byte text.
+async function harder() {
+  const p = await b.newPage({ viewport: { width: 320, height: 844 } }), errs = []; p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url); await p.waitForSelector('.rep');
+  const t = (s) => p.textContent(s), go = async (id = '#run') => { await p.click(id); await p.waitForFunction(() => document.getElementById('run').textContent === 'Compare the two files'); await p.waitForTimeout(150); };
+  const pick = async (o, n, lay) => { await p.setInputFiles('#fileold', o); await p.setInputFiles('#filenew', n); await p.fill('#layold', lay); };
+  const hx = (h) => Buffer.from(h.replace(/ /g, ''), 'hex').toString('latin1'), fits = async (at) => { const x = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]); if (x[0] > x[1]) bad.push('own files, ' + at + ': scrolls sideways'); };
+  const axe = async (at) => { if (!axeFile) return; await p.evaluate(fs.readFileSync(axeFile, 'utf8')); (await p.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] }).then((r) => r.violations.map((x) => x.id + ' ' + x.nodes[0].target)))).forEach((s) => bad.push(`own files, ${at}: axe ${s}`)); };
+  const snap = async (n) => { if (shots) await (await p.$('#own')).screenshot({ path: `${shots}/own-${n}.png` }); };
+  // a copybook inside a copybook, and a table that changes length
+  await pick(w('a.dat', '0001200100002000002100300'), w('a.csv', 'ACCT_NO,N,AMT(1),AMT(2)\n1,2,1.00,2.00\n2,1,3.00,\n'), '01 R.\n   COPY ACCT.\n'); await go();
+  assert(/pulls in ACCT/.test(await t('#err'))); await p.fill('[data-book=ACCT]', 'not a copybook.'); await go(); assert(/level number/.test(await t('#err')) && await p.isVisible('[data-book=ACCT]'), 'a bad copybook can be fixed'); await p.fill('[data-book=ACCT]', '05 ACCT-NO PIC 9(4).\nCOPY AMTS.'); await go(); assert(/pulls in AMTS/.test(await t('#err')), await t('#err'));
+  await fits('copybooks'); await axe('copybooks'); await snap('copybooks');
+  await p.fill('[data-book=AMTS]', '05 N PIC 9.\n05 AMT PIC 9(3)V99 OCCURS 1 TO 3 DEPENDING ON N.'); await go(); assert.equal(await t('#head'), 'Everything it checked matches. 1 field wasn’t checked.', await t('#err') + await t('#head')); assert(/10 to 15 bytes a record/.test(await t('.rep')), await t('.rep')); assert(/own counts/.test(await t('.rep')) && /A blank in the new file/.test(await t('.rep')));
+  // three kinds of record, told apart by a field
+  const kinds = '01 HEAD-REC.\n05 KIND PIC X.\n05 RUN-NO PIC 9(4).\n01 DETAIL-REC.\n05 FILLER PIC X.\n05 ACCT-NO PIC 9(3).\n05 AMT PIC S9(5)V99 COMP-3.\n01 TRAILER-REC.\n05 FILLER PIC X.\n05 HOW-MANY PIC 9(2).';
+  const rec = (h) => hx((h.replace(/ /g, '').length / 2 + 4).toString(16).padStart(4, '0') + '0000' + h), three = (amt) => rec('C8F1F2F3F4') + rec('C4F0F0F1' + amt) + rec('C4F0F0F20000100D') + rec('E3F0F2');
+  await pick(w('k1.dat', three('0012345C')), w('k2.dat', three('0012346C')), kinds); await go(); assert(/3 kinds of record/.test(await t('#err')), await t('#err'));
+  await p.selectOption('#ask select', 'by KIND'); assert.deepEqual(await p.$$eval('[data-code]', (x) => x.map((e) => e.dataset.code + e.value)), ['D1', 'H0', 'T2']); await fits('kinds'); await axe('kinds'); await snap('kinds');
+  await go(); if (await t('#err')) { assert(/isn’t different|isn’t in every|Pick what/.test(await t('#err')), await t('#err')); await p.selectOption('#s-key', 'position'); await go('#again'); }
+  assert.equal(await t('#head'), '1 of 4 records doesn’t match.'); assert(/KIND decided what each record means: "H" is HEAD-REC \(1\), "D" is DETAIL-REC \(2\)/.test(await t('.rep')), await t('.rep')); assert(/\$123\.45/.test(await t('.rep')));
+  await p.selectOption('#s-key', 'KIND'); assert(!(await p.isVisible('.rep')), 'a changed setting takes the old report away');
+  // a REDEFINES has to be answered before anything is compared
+  await pick(w('r1.dat', hx('F1F1 E2 D7C1C9C4 F1F2 D5 0012345C')), w('r2.dat', hx('F1F1 E2 D7C1C9C4 F1F2 D5 0012355C')), '01 R.\n05 ACCT-NO PIC 99.\n05 KIND PIC X.\n05 NOTE PIC X(4).\n05 AMT REDEFINES NOTE PIC S9(5)V99 COMP-3.'); await go();
+  assert(/NOTE has more than one meaning/.test(await t('#err')), await t('#err')); assert(!(await p.isVisible('.rep'))); await p.selectOption('#ask select', 'by KIND'); await p.selectOption('#ask select', 'by ACCT-NO'); await p.selectOption('#ask select', 'by KIND'); assert.deepEqual(await p.$$eval('[data-code]', (x) => x.map((e) => e.dataset.code + e.value)), ['N1', 'S0']);
+  await go(); assert.equal(await t('#err') + await t('#head'), '1 of 2 accounts doesn’t match.');
+  // a DB2 unload with a null, against a CSV
+  await pick(w('u.dat', hx('F0F0F1 00 12345C F0F0F2 6F 00000C')), w('u.csv', 'ID,BAL\n001,123.45\n002,0\n'), "LOAD DATA LOG NO INDDN SYSREC00 INTO TABLE P.ACCT ( ID POSITION(1:3) CHAR(3), BAL POSITION(5:7) DECIMAL(5,2) NULLIF(4)='?' )"); await go();
+  assert.equal(await t('#err') + await t('#head'), 'The totals match to the penny. 1 record is different.'); assert(/\(not there\)/.test(await t('.rep')) && /Only the new file has it/.test(await t('#one')), await t('#one'));
+  // a VSAM file printed by IDCAMS, floating point, and Japanese text
+  const list = 'LISTING OF DATA SET -A.B\nKEY OF RECORD - F0F0F1\n000000  F0F0F142 7B733345 57457540                                                   *001.........*\nIDC0005I NUMBER OF RECORDS PROCESSED WAS 1\n';
+  await pick(w('v.txt', list), w('v.csv', Buffer.from('ID,RATE,CITY\n001,123.45,東京\n').toString('latin1')), '01 R.\n05 ID PIC X(3).\n05 RATE COMP-1.\n05 CITY PIC G(2) USAGE DISPLAY-1.\n05 FILLER PIC X.'); await go();
+  assert(/don’t know the language/.test(await t('.rep')), await t('#err')); await p.selectOption('#s-enc0', '939'); await go('#again');
+  const seen = await t('.rep'); assert(/IBM’s own floating point/.test(seen) && /IDCAMS listing/.test(seen), seen + await t('#err')); assert(/^Everything it checked matches/.test(await t('#head')) && /Fields compared: ID, RATE, CITY/.test(seen), seen);
+  await fits('settings'); await axe('settings'); await snap('settings');
+  assert.deepEqual(errs, []); await p.close();
+}
+
 async function look(width) {
   const p = await b.newPage({ viewport: { width, height: width > 1000 ? 900 : 844 } });
   p.on('pageerror', (e) => bad.push(`${width}: ${e.message}`));
@@ -63,7 +100,7 @@ async function look(width) {
   }
   await p.close();
 }
-await Promise.all([tricks().catch((e) => bad.push('own files: ' + e.message)), ...[320, 375, 390, 1440].map(look)]);
+await Promise.all([harder().catch((e) => bad.push('harder files: ' + e.message)), tricks().catch((e) => bad.push('own files: ' + e.message)), ...[320, 375, 390, 1440].map(look)]);
 await b.close();
 bad.forEach((s) => console.log('FAIL ' + s));
 console.log(bad.length ? `${bad.length} wrong` : 'PASS test_proof: own files, both Save buttons, three nights at 320, 375, 390 and 1440' + (axeFile ? ', axe clean' : ''));

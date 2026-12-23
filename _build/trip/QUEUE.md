@@ -700,3 +700,18 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 **Build:** each item on his list, smallest change that fixes it, in the tool's `.py` source. Retest and look at both widths.
 
 **Receipt:**
+
+---
+
+## T-94 · The Proof Machine reads what it couldn't (PROOF-2) · DONE (build)
+
+**Why:** Josef, Dec 23, 2026, about the page's "What it can't read yet" list: "lets make it so it can do all this".
+
+**Done when:** each of the five lines is something the page reads, checked against a real COBOL compiler or files made by separate code; what a browser can't do stays on the page in plain words; nothing else on the site changes.
+
+**Receipt:** Dec 23, 2026 (Pacific). DONE (build), on branch `trip/T-94`, cut from `trip/T-93` `91dde52`, not on main. No Worker touched or called.
+
+- **What it reads now:** OCCURS DEPENDING ON, SYNC, COPY (it asks for each missing copybook), COMP-1 and COMP-2, two-byte text, REDEFINES and several 01 records picked by a field, DB2 unloads through their LOAD statement, and IDCAMS PRINT listings. It can't open VSAM or DB2 itself, and says so.
+- **Checks:** refuses.js 94; samples.js; planted.py 443 planted differences, 0 wrong; cobol_oracle.py 2,856 values; shapes.py 180 layouts and 86,590 values; exports.py 720 files and 36,888 values; 0 wrong in all. test_proof.mjs passes at 320, 375, 390 and 1440, axe clean. Against T-93's build only `proof-machine.html` differs. og.py, test_site.py and run_tests.py not run.
+- **Fresh reviewers:** two. One tried to fool the engine and got a clean match out of 16 kinds of differing files; 15 are fixed and each has a test in refuses.js. The other walked the page as a first-timer; the six must-fixes are done.
+- **Known:** code page 937 has 189 characters with two codes each, and both codes read as the same letter. GnuCOBOL places SYNC differently from IBM inside table rows and past 9 digits, so those follow IBM's manual and hand-worked layouts. No file from a real mainframe, DB2 or VSAM has been read. Not checked: a real iPhone, Safari, a screen reader.
