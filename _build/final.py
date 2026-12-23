@@ -62,7 +62,7 @@ def business(url):
 
 
 problems = []
-pages = {f.name: f.read_text(encoding='utf-8') for f in sorted(OUT.glob('*.html')) if f.name != 'would-you-sign-it.html'} if OUT else {}   # T-88: written below
+pages = {f.name: f.read_text(encoding='utf-8') for f in sorted(OUT.glob('*.html')) if f.name not in ('would-you-sign-it.html', 'proof-machine.html')} if OUT else {}   # T-88, T-93: written below
 before = dict(pages)
 
 # The Web Analytics snippet, in the form Cloudflare's docs give it
@@ -662,6 +662,9 @@ if __name__ == '__main__':
     pages[signit.SLUG] = signit.page(chrome.nav_bar(signit.SLUG), T46_CSS + chrome.NAV_CSS)
     if CF_BEACON_TOKEN:
         pages[signit.SLUG] = pages[signit.SLUG].replace('</body>', BEACON % CF_BEACON_TOKEN + '</body>')
+    # T-93: the Proof Machine, the same way, and never with the visit counter (its page blocks every connection).
+    import proof
+    pages[proof.SLUG] = proof.page(chrome.nav_bar(proof.SLUG), T46_CSS + chrome.NAV_CSS)
     llms = llms_txt()
 
     # ---------------- write ----------------

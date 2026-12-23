@@ -871,6 +871,10 @@ t48('mainframe.html', '      <div role="tablist" aria-label="Exhibits"', SIGN_IT
 t48('mainframe.html', "Fixing that line, along with a second change I didn't control for, took both from unusable to mostly correct.",
     'I fixed that line and added some comments, and both came out mostly correct. Then I wanted to know which change did it, so I had Claude translate each version ten times. With the wrong line, none of the ten got the 10,000 test accounts right. With only that line fixed, all ten did.', ref='T91-W1')
 
+# ---------------- T-93 (PROOF-1, Dec 23, 2026): the Proof Machine, linked where a side-by-side run comes up ----------------
+t48('mainframe.html', "and it checks your vendor's work the same way it checks mine.</p>",
+    """and it checks your vendor's work the same way it checks mine. If you have both files from one night, my free <a href="proof-machine.html" style="color: #F07A4E; white-space: nowrap">Proof Machine</a> will compare them and show you what doesn't match.</p>""", ref='T93-W1')
+
 # ---------------- write ----------------
 if problems:
     print('VOICE: %d edit(s) missed, nothing written:' % len(problems))

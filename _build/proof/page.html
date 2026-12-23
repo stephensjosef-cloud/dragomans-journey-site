@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Proof Machine · Dragoman's Journey</title>
+<meta name="description" content="Compare the old system's file with the new system's, one record at a time, and get a page you can sign or refuse. It reads copybooks and packed decimals.">
+<link rel="canonical" href="https://dragomansjourney.com/proof-machine.html">
+<meta property="og:title" content="Proof Machine">
+<meta property="og:description" content="Compare the old system's file with the new system's, one record at a time, and get a page you can sign or refuse.">
+<meta property="og:site_name" content="Dragoman's Journey">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dragomansjourney.com/proof-machine.html">
+<meta property="og:image" content="https://dragomansjourney.com/og/proof-machine.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The totals match to the penny. 8 accounts are different.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Barlow:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#17212b;--card:#f7f9f3;--chart:#e4ecd8;--blue:#1c5fa8;--orange:#e8592b;--rust:#a93f17;--soft:#4f5a63;--line:#9baa90;--mist:#b9c3cc;--paper:#f7f9f3;--head:"Barlow Semi Condensed","Arial Narrow",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--chart);color:var(--ink);font:18px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.wrap,.foot>div{max-width:1240px!important;margin:auto;padding:0 clamp(16px,4vw,48px)}:where(main) :is(p,li,.wrongs span){text-wrap:pretty}
+:where(main) :is(h1,h2,h3){font-family:var(--head);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,64px);line-height:.98}h1 span{display:block}h1 span+span{margin-top:.12em}h2{font-size:clamp(30px,4vw,40px)}h3{font-size:22px}
+:where(main) p{margin:0;max-width:34em}
+:where(main) :is(button,select,input,textarea){font:600 18px/1.25 Barlow,system-ui,sans-serif;color:inherit;border:2px solid var(--ink);border-radius:0;background:var(--card);min-height:48px;padding:9px 16px}
+:where(main) button{cursor:pointer;touch-action:manipulation}:where(main) button:hover{color:var(--rust)}
+.go{background:var(--ink);color:var(--card);min-height:52px;padding:10px 24px}.go:hover{color:var(--card);background:#2e3a47}
+select,input,textarea{font-weight:400;font-size:17px;width:100%}input[type=checkbox],input[type=radio]{width:24px;height:24px;min-height:0;margin:0;accent-color:var(--blue);flex:none}
+textarea{font:14px/1.5 var(--mono);min-height:190px;white-space:pre;overflow:auto;resize:vertical}
+:where(main,.foot) :focus-visible{outline:3px solid var(--blue);outline-offset:3px}[tabindex="-1"]:focus-visible{outline:0}
+.top a{color:inherit;font-weight:600;text-underline-offset:4px}.top a:hover{color:var(--rust)}.small{font-size:16px;color:var(--soft)}
+section{padding:36px 0}
+.top{display:grid;gap:26px 48px;padding:36px 0 26px}
+.top>div{display:grid;gap:16px;align-content:start}
+.nights{display:flex;flex-wrap:wrap;gap:8px}.nights button{min-height:52px}.nights [aria-pressed=true]{background:var(--ink);color:var(--card)}
+.sheet{background:var(--card);border:2px solid var(--ink);padding:22px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px 0 8px 14px;border-bottom:1px solid #17212b33;vertical-align:baseline}
+th{font:600 16px/1.2 var(--head);color:var(--soft)}th:first-child,td:first-child{text-align:left;padding-left:0}
+.controls td{font:700 16px/1.4 var(--mono);white-space:nowrap}.controls td:first-child{font:400 17px/1.3 Barlow,sans-serif;white-space:normal}.controls .same{font:600 16px Barlow,sans-serif;color:var(--blue)}.bad{color:var(--rust)!important}
+.wrongs{display:flex;align-items:baseline;gap:12px;padding-top:14px;font-size:18px;line-height:1.2}.wrongs b{flex:none;font:700 46px/1 var(--head);color:var(--rust)}.wrongs.ok b{color:var(--blue)}
+.map{display:grid;gap:10px;padding-bottom:30px}.map canvas{display:block;width:100%;cursor:pointer;touch-action:manipulation}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}.key i{display:inline-block;width:12px;height:12px;background:var(--rust);margin-right:7px}.key i.g{background:#a9b99b}
+.look{display:grid;gap:24px 40px;padding:0 0 36px}
+.one{display:grid;gap:14px;align-content:start}.one header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.one nav{display:flex;gap:8px}.one nav button{min-width:48px;padding:8px 14px;font-size:16px}
+.cmp{display:grid;gap:14px}.cmp>div{border-top:1px solid #17212b33;padding-top:12px;display:grid;gap:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two span{display:block;font-size:15px;color:var(--soft)}.two b{font:700 clamp(17px,4.6vw,26px)/1.25 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap}.two small{display:block;font:13px/1.5 var(--mono);color:var(--soft);overflow-wrap:anywhere}
+.gap{color:var(--rust);font-weight:600}
+.list{display:grid;align-content:start;gap:12px}.list ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list button{width:100%;display:grid;grid-template-columns:1fr auto;gap:4px 14px;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 12px;font-weight:400;min-height:52px;align-items:center}.list button[aria-pressed=true]{background:var(--ink);color:var(--card)}.list button b{font:700 15px var(--mono);white-space:nowrap}
+.paper{border-top:2px solid var(--ink);background:#d4dfc5}
+.paper .wrap{display:grid;gap:22px}.side{display:grid;gap:12px;align-content:start;justify-items:start}.acts{display:flex;flex-wrap:wrap;gap:12px}
+.own .wrap{display:grid;gap:22px}
+.slots{display:grid;gap:20px}.slot{display:grid;gap:12px;align-content:start}.slot label{font-weight:600}.slot .drop{border:2px dashed var(--ink);background:var(--card);padding:18px;display:grid;gap:6px;cursor:pointer;min-height:96px;align-content:center;font-weight:400}.slot .drop b{font:700 22px/1.1 var(--head);overflow-wrap:anywhere}.slot .drop.over{background:#dbe7f5;border-color:var(--blue)}.slot .drop.has{border-style:solid}
+.drop input{position:absolute;width:1px;height:1px;min-height:0;padding:0;opacity:0}.drop:focus-within{outline:3px solid var(--blue);outline-offset:3px}
+.pick{border:0;padding:0;margin:0;display:grid;gap:2px}.pick legend{padding:0;font-weight:600}.pick label,.tick{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400}
+.next{position:relative;display:inline-block;margin:10px 14px;justify-self:start}.next svg{position:absolute;inset:-13px -16px;width:calc(100% + 32px);height:calc(100% + 26px);pointer-events:none;overflow:visible}.next path{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.err{color:var(--rust);font-weight:600;max-width:40em}.err:empty{display:none}
+.set{display:grid;gap:18px}.set .grid{display:grid;gap:14px 24px}.set label>span{display:block;font-weight:600;font-size:16px;margin-bottom:4px;overflow-wrap:anywhere}
+.cant{border-top:1px solid var(--line);padding-top:20px;display:grid;gap:10px}.cant ul{margin:0;padding-left:1.1em;max-width:42em}.cant li{margin-bottom:4px}
+.close{background:var(--ink);color:var(--card)}.close .wrap{display:grid;gap:16px;justify-items:start}.close a{color:var(--card);font-weight:600;text-underline-offset:4px;display:inline-flex;min-height:48px;align-items:center}.close a:hover{color:#f07a4e}
+.foot{background:var(--ink);color:var(--mist);border-top:1px solid #33424f;font-size:16px}.foot>div{padding-block:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px}.foot span,.foot a{display:inline-flex;align-items:center;min-height:44px}.foot a{color:var(--mist);margin-right:20px}.foot a:last-child{margin:0}.foot a:hover{color:var(--paper)}
+[hidden]{display:none!important}
+@media(min-width:900px){.paper .wrap{grid-template-columns:816px 1fr}.paper h2:not(.rep h2){grid-column:1/-1}.top .sheet{align-self:start;margin-top:8px}.top{grid-template-columns:1.1fr 1fr;padding-top:52px}.look{grid-template-columns:1.25fr 1fr}.slots{grid-template-columns:1fr 1fr;gap:32px}.set .grid{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:420px){.sheet{padding:18px 15px}.controls td{font-size:13.5px}th,td{padding-left:8px}.nights button{flex:1 1 100%;text-align:left}}
+@media(max-width:420px){.controls thead{display:none}.controls tr{display:grid;border-bottom:1px solid #17212b33;padding:8px 0}.controls td{border:0;padding:0;font-size:16px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}.controls td:first-child{grid-column:1/-1;font-size:16px}.controls td:not(:first-child)::before{display:inline-block;width:2.8em;font:400 15px Barlow,sans-serif;color:var(--soft)}.controls td:nth-child(2)::before{content:'Old ';}.controls td:nth-child(3)::before{content:'New ';}}
+@media(max-width:360px){.nights button{font-size:17px}}
+@media print{body>*:not(main),main>*:not(.paper),.paper .wrap>*:not(#report){display:none!important}.paper .wrap{display:block;max-width:none;padding:0}body,.paper{background:#fff;border:0;padding:0}section{padding:0}}
+</style>
+<style id="reportcss">
+.rep{background:#fff;color:#17212b;font:15px/1.45 Barlow,Arial,sans-serif;max-width:816px;padding:34px 38px;border:2px solid #17212b}
+.rep *{box-sizing:border-box;min-width:0}
+.rep h2{font:700 30px/1.05 "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;margin:0 0 4px}
+.rep h3{font:700 18px/1.1 "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;margin:18px 0 4px}
+.rep p{margin:0 0 4px;max-width:none}.rep .v{font-weight:600;font-size:17px;color:#a93f17}.rep .v.ok{color:#1c5fa8}
+.rep table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.rep th,.rep td{font:14px/1.35 Barlow,Arial,sans-serif;color:#17212b;text-align:right;padding:5px 0 5px 12px;border-bottom:1px solid #c3cabd;vertical-align:baseline;overflow-wrap:anywhere}.rep th{font-weight:600;color:#4f5a63;overflow-wrap:normal}.rep .n,.rep td.n *{white-space:nowrap}.rep td:first-child{overflow-wrap:break-word}.rep th:first-child,.rep td:first-child{text-align:left;padding-left:0}
+.rep code{font:12px/1.4 "JetBrains Mono",Consolas,monospace;overflow-wrap:anywhere}.rep .m{white-space:pre-wrap}
+.rep small{font-size:.92em;color:#4f5a63}.rep .each td:nth-child(2),.rep .each th:nth-child(2){text-align:left;padding-left:14px}.rep .hash td{text-align:left}.rep .hash td:first-child{white-space:nowrap;padding-right:10px}
+.rep .sign{border-top:2px solid #17212b;margin-top:20px;padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}.rep .sign p{grid-column:1/-1}.rep .sign div{border-bottom:1px solid #17212b;height:44px;display:flex;align-items:flex-end;color:#4f5a63;font-size:13px;padding-bottom:3px}
+.rep .box{display:inline-block;width:15px;height:15px;border:1.5px solid #17212b;margin:0 7px 0 0;vertical-align:-2px}.rep .ch{display:inline-block;white-space:nowrap;margin-right:24px}
+@media(max-width:560px){.rep{padding:20px 15px}.rep h2{font-size:26px}.rep th,.rep td{font-size:12.5px;padding-left:6px}.rep .each td:nth-child(2) small,.rep td:not(:first-child) small{display:block}.rep .sign{gap:8px 14px}}
+@media(max-width:360px){.rep{padding:18px 11px}.rep td,.rep th{font-size:11.5px;padding-left:4px}.rep .each td:nth-child(2),.rep .each th:nth-child(2){padding-left:6px}}
+@media print{@page{size:letter;margin:.5in}.rep{border:0;padding:0;max-width:none;font-size:12px}.rep h2{font-size:24px}.rep h3{margin-top:10px;font-size:15px}.rep th,.rep td{font-size:11.5px;padding-top:3px;padding-bottom:3px}.rep code{font-size:9.5px}.rep .sign{margin-top:12px;gap:4px 24px;break-inside:avoid}.rep tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<!-- the site's bar and menu: tools/proof.py -->
+<main id="main">
+<div class="wrap" id="result" aria-live="polite">
+  <div class="top">
+    <div>
+      <h1 id="head" tabindex="-1"><span>The totals match to the penny.</span> <span>8 accounts are different.</span></h1>
+      <p id="what">The Proof Machine compares the old system’s file with the new system’s, one account at a time.</p><p id="story"></p>
+      <div class="nights" id="nights" role="group" aria-label="Sample nights"></div>
+      <p class="small" id="madeup">I made up the bank, and I ran a small COBOL program to get the old file’s balances. <a href="#own">Use your own files instead</a></p>
+    </div>
+    <div class="sheet" id="controls"></div>
+  </div>
+  <div class="map" id="mapbox"><canvas id="map" role="img"></canvas><div class="key small" id="mapkey"></div></div>
+  <div class="look" id="look"><div class="one sheet" id="one"></div><div class="list"><h3 id="listhead"></h3><ol id="list"></ol><p class="small" id="listmore"></p></div></div>
+</div>
+<section class="paper"><div class="wrap">
+  <h2>The sign-off page</h2>
+  <div id="report"></div>
+  <div class="side"><button id="save">Save this page</button><button id="savecsv">Save the full list as a spreadsheet</button><p class="small" id="saved" role="status"></p></div>
+</div></section>
+<section class="own" id="own"><div class="wrap">
+  <h2>Now use two of your own files</h2>
+  <p>They’re read right here in your browser and don’t get sent anywhere. I haven’t run this on a real mainframe’s files yet, only on files I made. A free COBOL compiler wrote some of them.</p>
+  <div class="slots">
+    <div class="slot">
+      <label class="drop" id="dropold"><input type="file" id="fileold"><b>Choose the old system’s file</b><span class="small">Sent in binary, with fixed length records (RECFM=FB)</span></label>
+      <label for="layold">Its record layout (the copybook)</label>
+      <textarea id="layold" spellcheck="false" autocomplete="off" placeholder="01 ACCOUNT-RECORD.
+  05 ACCT-NO  PIC X(10).
+  05 BALANCE  PIC S9(9)V99 COMP-3."></textarea>
+    </div>
+    <div class="slot">
+      <label class="drop" id="dropnew"><input type="file" id="filenew"><b>Choose the new system’s file</b><span class="small">From the same night, made from the same input</span></label>
+      <fieldset class="pick"><legend>How it’s laid out</legend>
+        <label><input type="radio" name="kind" value="table" id="k1">Columns, like a CSV</label>
+        <label><input type="radio" name="kind" value="same" id="k2" checked>The same layout as the old file</label>
+        <label><input type="radio" name="kind" value="own" id="k3">Its own layout</label></fieldset>
+      <textarea id="laynew" spellcheck="false" autocomplete="off" aria-label="The new file’s record layout" hidden></textarea>
+    </div>
+  </div>
+  <div class="next"><button class="go" id="run">Compare the two files</button><svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M22 9C70 0 150 1 184 14c22 12 10 34-30 41C105 63 40 60 14 46-6 34 4 16 40 7"/></svg></div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="sheet set" id="set" hidden></div>
+  <div class="cant"><h3>What it can’t read yet</h3><ul>
+    <li>Records that change length from one to the next (OCCURS DEPENDING ON)</li>
+    <li>Layouts that use SYNC, or that pull in another copybook</li>
+    <li>VSAM or DB2 directly. Copy the data out to a flat file first.</li>
+    <li>Floating point (COMP-1, COMP-2) and two-byte characters. It skips those fields and says so on the report.</li>
+    <li>REDEFINES that change from record to record. You can pick one meaning for the whole file. If any of them holds packed or binary numbers and you don’t pick, it skips that space and says so.</li>
+  </ul></div>
+</div></section>
+<section class="close"><div class="wrap"><h2>Your files are probably messier than this</h2><p>I’m Josef Stephens, in Santa Rosa, California. Chances are I can build one that fits them, for a price we agree on before I start. It runs on your own computers, and it’s yours to keep.</p><a href="mainframe.html">How that works, and what it costs</a></div></section>
+</main>
+<footer class="foot"><div><span>Dragoman's Journey · Santa Rosa, California</span><div><a href="mailto:hello@dragomansjourney.com">hello@dragomansjourney.com</a><a href="tel:+17073948719">707-394-8719</a><a href="/terms.html">Terms</a></div></div></footer>
+<script>/*ENGINE*/</script>
+<script>/*SAMPLES*/</script>
+<script>const NIGHT = '/*NIGHT*/';</script>
+<script>
+{
+const $ = (i) => document.getElementById(i), esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const num = (n) => Number(n).toLocaleString('en-US'), few = (n, w) => num(n) + ' ' + w + (n === 1 ? '' : 's');
+const P = Proof, S = Samples;
+let R = null, meta = null, sel = 0, busy = false, rows = null, own = { old: null, neu: null };
+
+/* ---------- saying what was found ---------- */
+const noun = () => (/ACC/i.test(R.key.join()) ? 'account' : 'record');
+const isMoney = (s) => s.money;
+const amt = (s, v) => (isMoney(s) && s.scale === 2 ? (v < 0n ? '-$' : '$') + P.fixedPoint(v < 0n ? -v : v, s.scale, true) : P.fixedPoint(v, s.scale, s.scale > 0));
+const sums = () => { const m = R.stats.filter((s) => isMoney(s)); return m.length ? m : []; };
+const totalsSame = () => R.countOld === R.countNew && sums().length > 0 && sums().every((s) => s.totalOld === s.totalNew && !s.unreadOld && !s.unreadNew);
+function headline() {
+  if (R.verdict === 'match') return 'Every ' + noun() + ' matches.';
+  if (R.verdict === 'match-with-gaps') return 'Everything it checked matches. ' + few(R.leftOut.length, 'field') + (R.leftOut.length === 1 ? ' wasn’t' : ' weren’t') + ' checked.';
+  if (totalsSame() && !R.missing && !R.extra) return 'The totals match to the penny. ' + few(R.changed, noun()) + (R.changed === 1 ? ' is different.' : ' are different.');
+  if ((R.changed > 0) + (R.missing > 0) + (R.extra > 0) > 1) return num(R.findings.length) + ' ' + noun() + 's don’t match.';
+  if (R.changed) return num(R.changed) + ' of ' + num(R.countOld) + ' ' + noun() + 's ' + (R.changed === 1 ? 'doesn’t' : 'don’t') + ' match.';
+  if (R.missing) return few(R.missing, noun()) + (R.missing === 1 ? ' is' : ' are') + ' missing from the new file.';
+  return 'The new file has ' + few(R.extra, noun()) + ' the old one doesn’t.';
+}
+const kinds = () => [[R.changed - unreadPaired(), 'with a different value'], [unreadPaired(), 'that couldn’t be read'], [R.missing, 'missing from the new file'], [R.extra, 'only in the new file']].filter(([n]) => n);
+const unreadPaired = () => (R.unreadPaired ??= R.findings.reduce((n, f) => n + (f.kind === 'unreadable'), 0));
+const recNo = (f) => (f.o >= 0 ? num(f.o + 1) : num(f.n + 1));
+function who(f) {
+  const side = f.o >= 0 ? 0 : 1, r = side ? f.n : f.o;
+  if (R.byPlace) return 'Record ' + recNo(f);
+  return R.key.map((k) => P.show(R, R.pairs.findIndex((p) => p.name === k), r, side).text.trim()).join(' ');
+}
+const main = (f) => { const m = f.fields.find((i) => R.stats[i].money); return m === undefined ? f.fields[0] : m; };
+function gapText(f, i) {
+  const a = P.show(R, i, f.o, 0), b = P.show(R, i, f.n, 1), s = R.stats[i];
+  if (!a.read || !b.read) return a.read ? 'The new file’s value can’t be read as a number' : b.read ? 'The old file’s value can’t be read as a number' : 'Neither value can be read as a number';
+  if (!s.number) return 'The text is different';
+  const d = b.value - a.value; return amt(s, d < 0n ? -d : d) + (d < 0n ? ' lower' : ' higher');
+}
+const short = (f) => f.kind === 'missing' ? 'missing' : f.kind === 'extra' ? 'extra' : f.kind === 'unreadable' ? 'can’t be read' : gapText(f, main(f)).replace('The text is different', R.pairs[main(f)].name);
+const seen = (t) => t.replace(/^ +/, (m) => '␣'.repeat(m.length)).replace(/[\u0000-\u001f\u007f-\u009f]/g, (c) => '[' + c.charCodeAt(0).toString(16).padStart(2, '0') + ']');
+const val = (s, x) => !x.read ? x.text + (x.hex ? '' : x.text.trim() ? '' : '(blank)') : s.money && s.scale === 2 ? amt(s, x.value) : x.text === '' ? '(blank)' : s.number ? x.text : seen(x.text);
+
+// Totals that disagree come first, so a short list never hides one.
+const moneyFirst = () => { const off = (s) => s.totalOld !== s.totalNew || s.high || s.low; return [...sums().filter(off), ...sums().filter((s) => !off(s))]; };
+function controls() {
+  const line = (n, a, b, same) => `<tr><td>${esc(n)}</td><td>${esc(a)}</td><td class="${same ? '' : 'bad'}">${esc(b)}</td></tr>`;
+  let h = `<table class="controls"><thead><tr><th>The usual check</th><th>Old</th><th>New</th></tr></thead><tbody>` + line('Records', num(R.countOld), num(R.countNew), R.countOld === R.countNew);
+  for (const s of moneyFirst().slice(0, 3)) h += line('Total ' + s.name, P.fixedPoint(s.totalOld, s.scale, true), P.fixedPoint(s.totalNew, s.scale, true), s.totalOld === s.totalNew);
+  const n = R.findings.length;
+  h += `</tbody></table><div class="wrongs ${n ? '' : 'ok'}"><b>${num(n)}</b><span>${n === 1 ? noun() + ' that doesn’t match' : noun() + 's that don’t match'} when you check them one by one</span></div>`;
+  if (sums().length > 3) h += `<p class="small">${few(sums().length - 3, 'more total')} on the sign-off page below</p>`;
+  h += `<p class="small">${R.byPlace ? 'Matched by their order in the files' : 'Matched on ' + esc(R.key.join(' + '))}</p>`;
+  $('controls').innerHTML = h;
+}
+
+/* ---------- every record as a square ---------- */
+let grid = null;
+function drawMap() {
+  const c = $('map'), w = c.clientWidth; if (!w || !R) return;
+  const n = R.countOld, first = R.rowOffset.old, dpr = window.devicePixelRatio || 1, maxH = w < 600 ? 190 : 210;
+  let cell = 12; while (cell > 5 && Math.ceil(n / Math.floor(w / cell)) * cell > maxH) cell--;
+  const cols = Math.floor(w / cell), rowsMax = Math.floor(maxH / cell), per = Math.max(1, Math.ceil(n / (cols * rowsMax))), cells = Math.ceil(n / per), h = Math.ceil(cells / cols) * cell;
+  c.width = w * dpr; c.height = h * dpr; c.style.height = h + 'px';
+  const x = c.getContext('2d'); x.scale(dpr, dpr); x.clearRect(0, 0, w, h);
+  const hit = new Map(); R.findings.forEach((f, i) => { if (f.o >= 0) { const k = Math.floor((f.o - first) / per), z = hit.get(k); if (z) z.n++; else hit.set(k, { i, n: 1 }); } });
+  const at = (k) => [(k % cols) * cell, Math.floor(k / cols) * cell];
+  x.fillStyle = '#a9b99b'; for (let k = 0; k < cells; k++) if (!hit.has(k)) { const [a, b] = at(k); x.fillRect(a, b, cell - 1, cell - 1); }
+  x.fillStyle = '#a93f17'; const lone = hit.size < cells / 30;
+  for (const [k, z] of hit) { const [a, b] = at(k); x.globalAlpha = lone ? 1 : 0.25 + 0.75 * z.n / Math.min(per, n - k * per); if (lone) x.fillRect(a - 2, b - 2, cell + 3, cell + 3); else x.fillRect(a, b, cell - 1, cell - 1); }
+  x.globalAlpha = 1;
+  const f = R.findings[sel]; if (f && f.o >= 0) { const [a, b] = at(Math.floor((f.o - first) / per)); x.strokeStyle = '#17212b'; x.lineWidth = 2; x.strokeRect(Math.max(1, a - 5), Math.max(1, b - 5), cell + 9, cell + 9); }
+  grid = { cols, cell, per, hit, w };
+  c.setAttribute('aria-label', num(n) + ' ' + noun() + 's in file order, ' + num(R.findings.length) + ' marked as not matching. The list below has the same ones.');
+  $('mapkey').innerHTML = `<span>${per === 1 ? 'One square per ' + noun() : 'Each square is ' + num(per) + ' ' + noun() + 's'}, in the order they’re in the file</span>` + (R.findings.length ? `<span><i></i>Doesn’t match${per > 1 && hit.size >= cells / 30 ? ', darker when more of them don’t' : ''}</span>` : '') + (hit.size < cells ? `<span><i class="g"></i>Matches</span>` : '');
+}
+$('map').addEventListener('click', (e) => {
+  if (!grid) return; const b = $('map').getBoundingClientRect(), cx = Math.floor((e.clientX - b.left) / grid.cell), cy = Math.floor((e.clientY - b.top) / grid.cell);
+  let best, far = 99; const reach = Math.ceil(24 / grid.cell);
+  for (let y = cy - reach; y <= cy + reach; y++) for (let x = cx - reach; x <= cx + reach; x++) { const i = x >= 0 && x < grid.cols && y >= 0 ? grid.hit.get(y * grid.cols + x) : undefined, d = Math.hypot(x - cx, y - cy); if (i !== undefined && d < far) { far = d; best = i.i; } }
+  if (best !== undefined) choose(best);
+});
+new ResizeObserver(() => drawMap()).observe($('mapbox'));
+
+/* ---------- one record, close up ---------- */
+function twoSides(f, i) {
+  const a = P.show(R, i, f.o, 0), b = P.show(R, i, f.n, 1), s = R.stats[i], p = R.pairs[i];
+  const w = (c, r) => { const x = c.where(r); return x.hex !== undefined ? 'byte ' + num(x.byte + 1) + ': ' + (x.hex.length > 60 ? x.hex.slice(0, 60) + '…' : x.hex) : 'column ' + x.column; };
+  return `<div><h3>${esc(p.name)}</h3><div class="two"><div><span>Old</span><b>${esc(val(s, a))}</b><small>${esc(w(p.old, f.o))}</small></div><div><span>New</span><b>${esc(val(s, b))}</b><small>${esc(w(p.neu, f.n))}</small></div></div><p class="gap">${esc(gapText(f, i))}</p></div>`;
+}
+const others = (f) => { const side = f.o >= 0 ? 0 : 1, r = side ? f.n : f.o; return R.pairs.map((p, i) => [p, i]).filter(([p, i]) => !R.stats[i].key && !f.fields.includes(i)).slice(0, 4).map(([p, i]) => p.name + ' ' + (val(R.stats[i], P.show(R, i, r, side)).trim() || '(blank)')).join(' · '); };
+function drawOne() {
+  const f = R.findings[sel], n = R.findings.length;
+  if (!f) return;
+  const words = f.kind === 'missing' ? `<p class="gap">It’s in the old file and not in the new one.</p>` : f.kind === 'extra' ? `<p class="gap">It’s in the new file and has no partner in the old one.</p>` : '';
+  $('one').innerHTML = `<header><h3>${sel === 0 ? 'The first one' : num(sel + 1) + ' of ' + num(n)}</h3>${n > 1 ? `<nav><button id="prev" aria-label="Previous">Back</button><button id="nxt">Next</button></nav>` : ''}</header>
+  <div><h2>${esc(who(f))}</h2><p class="small">Record ${recNo(f)} in the ${f.o >= 0 ? 'old' : 'new'} file</p></div>${words}<div class="cmp">${f.fields.slice(0, 12).map((i) => twoSides(f, i)).join('')}</div>${f.fields.length > 12 ? `<p>And ${num(f.fields.length - 12)} more fields.</p>` : ''}<p class="small">${f.fields.length ? 'Same in both: ' : ''}${esc(others(f))}</p>`;
+  if (n > 1) { $('prev').onclick = () => { choose((sel + n - 1) % n); $('prev').focus(); }; $('nxt').onclick = () => { choose((sel + 1) % n); $('nxt').focus(); }; }
+}
+const SHOWN = 8;
+function drawList() {
+  const from = Math.min(Math.max(0, sel - SHOWN + 1), Math.max(0, R.findings.length - SHOWN));
+  const page = R.findings.slice(from, from + SHOWN);
+  $('listhead').textContent = R.findings.length > SHOWN ? num(from + 1) + ' to ' + num(from + page.length) + ' of ' + num(R.findings.length) : 'All ' + num(R.findings.length);
+  $('list').innerHTML = page.map((f, k) => `<li><button data-i="${from + k}" aria-pressed="${from + k === sel}"><span>${esc(who(f))}</span><b>${esc(short(f))}</b></button></li>`).join('');
+  $('listmore').textContent = R.findings.length > SHOWN ? 'The spreadsheet further down has them all.' : '';
+}
+$('list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { choose(+b.dataset.i); const x = $('list').querySelector('[aria-pressed=true]'); if (x) x.focus(); } });
+function choose(i) { sel = i; drawOne(); drawList(); drawMap(); }
+
+/* ---------- the one-page report ---------- */
+const ENC = { '037': 'EBCDIC 037', 1047: 'EBCDIC 1047', 500: 'EBCDIC 500', 1140: 'EBCDIC 1140', ascii: 'ASCII' };
+const kindOf = (s) => (s.type === 'table' ? { ',': 'comma', '\t': 'tab', '|': 'bar', ';': 'semicolon' }[s.sep] + '-separated text' : ENC[s.encoding] + ', ' + num(s.layout.length) + ' bytes a record');
+const cut = (s) => esc(s).replace(/([_.-])/g, '$1<wbr>'); // a long file name breaks at its own marks
+function report() {
+  const t = moneyFirst(), sk = R.skip, skipped = [[sk.oldFirst, 'first', 'old'], [sk.oldLast, 'last', 'old'], [sk.newFirst, 'first', 'new'], [sk.newLast, 'last', 'new']].filter((x) => x[0]);
+  const row = (c) => '<tr>' + c.map((x) => `<td${/^(<span class="m">)?[-$\d.,]{1,16}( \*)?(<|$)/.test(x) ? ' class="n"' : ''}>${x}</td>`).join('') + '</tr>', head = (c) => '<thead><tr>' + c.map((x) => `<th>${x}</th>`).join('') + '</tr></thead>';
+  let h = `<div class="rep"><h2>${esc(meta.title)}</h2><p class="v ${R.findings.length ? '' : 'ok'}">${esc(headline())}</p><p>Compared ${esc(meta.when)}</p>
+  <table>${head(['', 'Old file', 'New file'])}<tbody>${row(['Name', cut(meta.oldName), cut(meta.newName)])}${row(['Read as', esc(kindOf(R.old)), esc(kindOf(R.neu))])}${row(['Records', num(R.countOld), num(R.countNew)])}${t.slice(0, 8).map((s) => row(['Total ' + esc(s.name), amt(s, s.totalOld) + (s.unreadOld ? ' *' : ''), amt(s, s.totalNew) + (s.unreadNew ? ' *' : '')])).join('')}</tbody></table>`;
+  if (t.length > 8) h += `<p>${few(t.length - 8, 'more total')} not shown. ${t.slice(8).some((s) => s.totalOld !== s.totalNew) ? 'Some of them don’t agree.' : 'They all agree.'}</p>`;
+  if (t.some((s) => s.unreadOld || s.unreadNew)) h += `<p>* ${few(t.reduce((n, s) => n + s.unreadOld + s.unreadNew, 0), 'amount')} couldn’t be read, so the totals leave them out.</p>`;
+  if (R.findings.length) {
+    h += `<h3>What doesn’t match</h3><p>${kinds().map(([n, w]) => esc(few(n, noun()) + ' ' + w)).join('. ')}.</p>`;
+    const off = t.filter((s) => s.high || s.low || s.missing || s.extra).slice(0, 6);
+    const gone = off.some((s) => s.missing || s.extra);
+    if (off.length) h += `<table>${head(['Money', 'New is lower', 'New is higher'].concat(gone ? ['Missing records add up to', 'Extra records add up to'] : []))}<tbody>${off.map((s) => row([esc(s.name), amt(s, s.low) + ' <small>in ' + num(s.lowCount) + '</small>', amt(s, s.high) + ' <small>in ' + num(s.highCount) + '</small>'].concat(gone ? [amt(s, s.missing), amt(s, s.extra)] : []))).join('')}</tbody></table>`;
+    const list = R.findings.slice(0, 8);
+    h += `<h3>${R.findings.length > 8 ? 'The first 8' : 'Each one'}, in file order</h3><table class="each">${head(['Record', esc(R.byPlace ? 'Field' : R.key.join(' + ') + ', field'), 'Old', 'New'])}<tbody>${list.map((x) => { const i = x.fields.length ? main(x) : -1; return row([recNo(x) + (x.o < 0 ? ' (new)' : ''), `<span class="w">${R.byPlace ? '' : esc(who(x)) + ' '}</span>` + (i < 0 ? '' : '<small>' + esc(R.pairs[i].name) + (x.fields.length > 1 ? ' and ' + (x.fields.length - 1) + ' more' : '') + '</small>'), i < 0 ? (x.o >= 0 ? 'present' : 'missing') : `<span class="m">${esc(val(R.stats[i], P.show(R, i, x.o, 0)))}</span>`, i < 0 ? (x.o >= 0 ? 'missing' : 'present') : `<span class="m">${esc(val(R.stats[i], P.show(R, i, x.n, 1)))}</span>`]); }).join('')}</tbody></table>`;
+  }
+  const notes = [R.byPlace ? 'Records were matched by their order in the files.' : 'Records were matched on ' + R.key.join(' + ') + (R.sameOrder ? ', and they’re in the same order in both files.' : '. They are in a different order in the new file.'),
+    'Spaces at the end of text were ignored. Plus signs, unsigned numbers and minus zero were compared by their value.'];
+  if (R.pairs.some((p) => p.dates)) notes.push('Dates written like 2026-08-31 were read as 20260831.');
+  if (R.repeatOld || R.repeatNew) notes.push('Repeated ' + R.key.join(' + ') + ' values: ' + num(R.repeatOld) + ' in the old file, ' + num(R.repeatNew) + ' in the new one.');
+  if (R.badKeyOld || R.badKeyNew) notes.push(few(R.badKeyOld + R.badKeyNew, 'record') + ' had a matching field that couldn’t be read, so they count as missing or extra.');
+  h += `<h3>How it was compared</h3><p>${esc(notes.join(' '))}</p><p>Fields compared: ${esc(R.pairs.slice(0, 40).map((p) => p.name).join(', '))}${R.pairs.length > 40 ? ' and ' + num(R.pairs.length - 40) + ' more' : ''}.</p>
+  <h3>What wasn’t checked</h3><p>${R.leftOut.length ? esc(R.leftOut.slice(0, 12).map((x) => x.name + ' (' + x.why + ')').join(', ')) + (R.leftOut.length > 12 ? ' and ' + num(R.leftOut.length - 12) + ' more' : '') + '. ' : ''}${skipped.length ? 'What’s in the records you skipped: ' + skipped.map(([n, w, s]) => num(n) + ' at the ' + (w === 'first' ? 'start' : 'end') + ' of the ' + s + ' file').join(', ') + '. ' : ''}Whether the record layout is the right one, whether the old file was right, and whether both systems got the same input.</p>`;
+  if (meta.hash) h += `<h3>The exact files (SHA-256)</h3><table class="hash"><tbody><tr><td>Old</td><td><code>${meta.hash[0]}</code></td></tr><tr><td>New</td><td><code>${meta.hash[1]}</code></td></tr></tbody></table>`;
+  h += `<div class="sign"><p><span class="ch"><span class="box"></span>I accept the new file</span> <span class="ch"><span class="box"></span>I refuse it</span></p><div>Signature</div><div>Date</div><div>Name</div><div>Role</div></div></div>`;
+  $('report').innerHTML = h;
+}
+function csv() {
+  const cell = (s) => { s = String(s); if (/^[=+@\t\r]/.test(s) || (/^-/.test(s) && !/^-[\d.]+$/.test(s))) s = "'" + s; return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const out = [['finding', 'old record', 'new record', ...(R.byPlace ? ['record'] : R.key), 'field', 'old value', 'new value', 'new minus old'].map(cell).join(',')];
+  const raw = (i, r, side) => { const x = P.show(R, i, r, side); return x.read && R.stats[i].number ? P.fixedPoint(x.value, R.stats[i].scale) : x.text; };
+  for (const f of R.findings) {
+    const id = R.byPlace ? [recNo(f)] : R.key.map((k) => P.show(R, R.pairs.findIndex((p) => p.name === k), f.o >= 0 ? f.o : f.n, f.o >= 0 ? 0 : 1).text);
+    const base = [f.kind === 'unreadable' ? 'can’t be read' : f.kind, f.o >= 0 ? f.o + 1 : '', f.n >= 0 ? f.n + 1 : '', ...id];
+    if (!f.fields.length) out.push([...base, '', '', '', ''].map(cell).join(','));
+    for (const i of f.fields) { const a = P.show(R, i, f.o, 0), b = P.show(R, i, f.n, 1); out.push([...base, R.pairs[i].name, raw(i, f.o, 0), raw(i, f.n, 1), R.stats[i].number && a.read && b.read ? P.fixedPoint(b.value - a.value, R.stats[i].scale) : ''].map(cell).join(',')); }
+  }
+  return '\ufeff' + out.join('\r\n') + '\r\n';
+}
+async function save(filename, data, type) {
+  $('saved').textContent = '';
+  try {
+    const d = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
+    if (d) await d.save({ filename, data });
+    else { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+    $('saved').textContent = filename + (/html$/.test(filename) ? ' is saved. Open it to print it.' : ' is saved.');
+  } catch (e) { $('saved').textContent = 'It wasn’t saved.'; }
+}
+$('save').onclick = () => save('proof-report.html', '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><ti' + 'tle>' + esc(meta.title) + '</ti' + 'tle><style>body{margin:24px auto;max-width:816px;padding:0 12px}@media print{body{margin:0;padding:0}}' + $('reportcss').textContent + '</style></head><body>' + $('report').innerHTML + '</body></html>', 'text/html');
+$('savecsv').onclick = () => save('proof-differences.csv', csv(), 'text/csv');
+
+/* ---------- running a comparison ---------- */
+async function hashes(a, b) { try { const h = async (x) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', x)), (v) => v.toString(16).padStart(2, '0')).join(''); return [await h(a), await h(b)]; } catch (e) { return null; } }
+async function work(old, neu, opt, note) {
+  const it = P.compareSteps(old, neu, opt); let s, t = performance.now();
+  while (!(s = it.next()).done) if (performance.now() - t > 40) { note && note(s.value); await new Promise((r) => setTimeout(r)); t = performance.now(); }
+  return s.value;
+}
+function shown(on) { for (const x of [$('controls'), $('mapbox'), $('look'), document.querySelector('.paper')]) x.hidden = !on; }
+// A result never outlives the files it came from.
+function blank() { if (!meta || meta.sample) return; R = null; meta = null; shown(false); $('head').textContent = 'Nothing compared yet'; $('story').hidden = true; }
+function paint() {
+  shown(true);
+  sel = 0; $('head').innerHTML = esc(headline()).replace(/\. /g, '.</span> <span>').replace(/^/, '<span>') + '</span>'; $('story').innerHTML = esc(meta.story || '') + (meta.game ? ' <a href="would-you-sign-it.html">Play that night</a>' : ''); $('story').hidden = !meta.story; $('madeup').hidden = !meta.sample;
+  const n = R.findings.length; $('look').hidden = !n; $('what').hidden = !meta.sample; $('savecsv').hidden = !n;
+  controls(); if (n) { drawOne(); drawList(); } drawMap(); report(); $('saved').textContent = '';
+}
+const today = () => new Date().toLocaleString('en-US', { dateStyle: 'long', timeStyle: 'short' });
+const NIGHTS = [
+  ['slipped', 'The totals match', 'A made-up bank moved its nightly program off COBOL. The number of accounts came out the same and so did the total. But four deposits went to the next account over.'],
+  ['unpaid', 'The interest never came', 'AI translated the made-up bank’s program and every test passed. Then it paid no interest to anyone.'],
+  ['clean', 'A good night', 'The same made-up bank after the new system was fixed. This one you could sign.'],
+];
+$('nights').innerHTML = NIGHTS.map(([k, w]) => `<button data-k="${k}" aria-pressed="false">${w}</button>`).join('');
+$('nights').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) night(b.dataset.k); });
+async function night(k) {
+  if (!rows) {
+    const raw = Uint8Array.from(atob(NIGHT), (c) => c.charCodeAt(0));
+    rows = S.unpackNight(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+  }
+  const a = S.oldFile(rows, P.table('037')), b = S.newFile(rows, k), n = NIGHTS.find((x) => x[0] === k);
+  R = await work(P.openFixed(a, P.parseLayout(S.LAYOUT)), P.openTable(b), {});
+  meta = { title: 'Night balances, old system against new', oldName: 'NIGHTBAL.DAT', newName: 'night_balances.csv', when: today(), story: n[2], sample: true, game: k === 'unpaid', hash: await hashes(a, b) };
+  for (const x of $('nights').children) x.setAttribute('aria-pressed', x.dataset.k === k);
+  paint();
+}
+
+/* ---------- your own files ---------- */
+for (const [side, box, input] of [['old', 'dropold', 'fileold'], ['neu', 'dropnew', 'filenew']]) {
+  const take = (f) => { if (!f) return; own[side] = f; $(box).classList.add('has'); $(box).querySelector('b').textContent = f.name; $(box).querySelector('span').textContent = num(f.size) + ' bytes'; if (side === 'neu') { $(/\.(csv|tsv|tab)$/i.test(f.name) ? 'k1' : $('k3').checked ? 'k3' : 'k2').checked = true; kind(); } stale(); };
+  $(input).addEventListener('change', (e) => take(e.target.files[0]));
+  $(box).addEventListener('dragover', (e) => { e.preventDefault(); $(box).classList.add('over'); });
+  $(box).addEventListener('dragleave', () => $(box).classList.remove('over'));
+  $(box).addEventListener('drop', (e) => { e.preventDefault(); $(box).classList.remove('over'); take(e.dataTransfer.files[0]); });
+}
+const kind = () => { $('laynew').hidden = !$('k3').checked; };
+for (const k of ['k1', 'k2', 'k3']) $(k).addEventListener('change', () => { kind(); stale(); });
+let cfg = null; const stale = () => { cfg = null; $('set').hidden = true; $('err').textContent = ''; blank(); };
+for (const k of ['layold', 'laynew']) $(k).addEventListener('input', stale);
+const table = () => $('k1').checked;
+
+async function openBoth() {
+  if (!own.old || !own.neu) throw new P.ProofError(!own.old ? 'Pick the old system’s file first.' : 'Pick the new system’s file first.');
+  if (!$('layold').value.trim()) throw new P.ProofError('Paste the old file’s record layout. Without it the numbers can’t be read.');
+  if (!cfg) cfg = { enc: ['auto', 'auto'], views: [{}, {}], map: {}, key: null, money: null, skip: {} };
+  // Read the files again every time, in case they changed since the last run.
+  try { cfg.bytes = [new Uint8Array(await own.old.arrayBuffer()), new Uint8Array(await own.neu.arrayBuffer())]; } catch (e) { throw new P.ProofError('One of the files changed after you picked it. Pick both files again.'); }
+  const lay = (text, k, what) => { let l; try { l = P.parseLayout(text); } catch (e) { e.message = what + ' ' + e.message; throw e; } for (const a of l.areas) if (cfg.views[k][a.name] !== undefined) a.view = cfg.views[k][a.name]; return l; };
+  const wrap = (f, what) => { try { return f(); } catch (e) { if (e instanceof P.ProofError) e.message = what + ' ' + e.message; throw e; } };
+  const a = lay($('layold').value, 0, 'Old layout:'), b = table() ? null : lay($('k3').checked ? $('laynew').value : $('layold').value, 1, 'New layout:');
+  return [wrap(() => P.openFixed(cfg.bytes[0], a, { encoding: cfg.enc[0] }), 'Old file:'), wrap(() => table() ? P.openTable(cfg.bytes[1]) : P.openFixed(cfg.bytes[1], b, { encoding: cfg.enc[1] }), 'New file:')];
+}
+$('run').addEventListener('click', go);
+async function go() {
+  if (busy) return; busy = true; $('err').textContent = ''; blank(); const label = $('run').textContent; $('run').textContent = 'Reading the files';
+  let pair = null;
+  try {
+    await new Promise((r) => setTimeout(r, 20));
+    pair = await openBoth();
+    const opt = { map: cfg.map, key: cfg.key || undefined, money: cfg.money || undefined, skip: cfg.skip };
+    const res = await work(pair[0], pair[1], opt, (v) => { $('run').textContent = 'Comparing, ' + Math.round(v * 100) + '%'; });
+    R = res; meta = { title: own.old.name + ' against ' + own.neu.name, oldName: own.old.name, newName: own.neu.name, when: today(), hash: await hashes(cfg.bytes[0], cfg.bytes[1]) };
+    if (!cfg.key) cfg.key = res.byPlace ? 'position' : res.key; if (!cfg.money) cfg.money = res.money;
+    const hint = P.textTransferHint(res);
+    if (hint) meta.story = 'Most of the packed numbers in the ' + hint + ' file can’t be read. That usually means the file was sent as text. Ask for it again in binary.';
+    for (const x of $('nights').children) x.setAttribute('aria-pressed', false);
+    settings(pair); paint(); $('head').focus({ preventScroll: true }); $('result').scrollIntoView();
+  } catch (e) {
+    $('err').textContent = e instanceof P.ProofError ? e.message : 'Something broke on my side: ' + e.message;
+    if (pair) settings(pair); else if (cfg && !$('set').dataset.keep) $('set').hidden = true;
+  }
+  $('run').textContent = label; busy = false;
+}
+function settings([a, b]) {
+  const opts = (list, now) => list.map(([v, w]) => `<option value="${esc(v)}"${String(v) === String(now) ? ' selected' : ''}>${esc(w)}</option>`).join('');
+  const { pairs } = P.pairColumns(a, b, cfg.map), names = pairs.map((p) => p.name), key = Array.isArray(cfg.key) ? cfg.key : [], enc = [['auto', 'Work it out'], ['037', 'EBCDIC 037'], ['1047', 'EBCDIC 1047'], ['500', 'EBCDIC 500'], ['1140', 'EBCDIC 1140'], ['ascii', 'ASCII']];
+  const sel = (id, w, o) => `<label for="${id}"><span>${esc(w)}</span><select id="${id}">${o}</select></label>`;
+  let h = `<h3>What it guessed. Change anything that’s wrong and compare again.</h3><div class="grid">`;
+  h += sel('s-key', 'Match records on', opts([['position', 'Their order in the file'], ...names.map((n) => [n, n])], cfg.key === 'position' ? 'position' : key[0]) + (cfg.key ? '' : '<option value="" selected>Pick one</option>'));
+  h += sel('s-key2', 'And also on', opts([['', 'Nothing else'], ...names.map((n) => [n, n])], key[1] || ''));
+  h += sel('s-enc0', 'Old file’s characters' + (cfg.enc[0] === 'auto' ? ' (looks like ' + ENC[a.encoding] + ')' : ''), opts(enc, cfg.enc[0]));
+  if (b.type === 'fixed') h += sel('s-enc1', 'New file’s characters' + (cfg.enc[1] === 'auto' ? ' (looks like ' + ENC[b.encoding] + ')' : ''), opts(enc, cfg.enc[1]));
+  [a, b].forEach((s, k) => { if (s.type === 'fixed') s.layout.areas.forEach((x, i) => { h += sel('s-area' + k + '-' + i, x.name + ' in the ' + (k ? 'new' : 'old') + ' file means', opts([[-1, 'Skip it'], ...x.views.map((v, j) => [j, j ? v : v + ' (as first written)'])], x.view)); }); });
+  for (const [id, w] of [['oldFirst', 'Skip at the start of the old file'], ['oldLast', 'Skip at the end of the old file'], ['newFirst', 'Skip at the start of the new file'], ['newLast', 'Skip at the end of the new file']]) h += `<label for="s-${id}"><span>${w}</span><input id="s-${id}" type="number" min="0" inputmode="numeric" value="${cfg.skip[id] || 0}"></label>`;
+  h += `</div>`;
+  const nums = pairs.filter((p) => p.number);
+  if (nums.length) h += `<fieldset class="pick"><legend>Which fields are money</legend>${nums.map((p, i) => `<label><input type="checkbox" id="s-m${i}" data-money="${esc(p.name)}"${(cfg.money ? cfg.money.includes(p.name) : P.looksMoney(p)) ? ' checked' : ''}>${esc(p.name)}</label>`).join('')}</fieldset>`;
+  h += `<details><summary style="padding:11px 0;cursor:pointer;font-weight:600">Which fields go together</summary><div class="grid">${a.columns.map((c, i) => { const p = pairs.find((x) => x.name === c.name); return sel('s-f' + i, c.name, opts([['', 'Leave it out'], ...b.columns.map((x) => [x.name, x.name])], p ? p.neu.name : '')); }).join('')}</div></details><button id="again">Compare again</button>`;
+  $('set').innerHTML = h; $('set').hidden = false;
+  $('again').onclick = () => {
+    const k = $('s-key').value, k2 = $('s-key2').value; cfg.key = k === 'position' ? k : k ? (k2 && k2 !== k ? [k, k2] : [k]) : null;
+    cfg.enc = [$('s-enc0').value, $('s-enc1') ? $('s-enc1').value : 'auto'];
+    [a, b].forEach((s, q) => { if (s.type === 'fixed') s.layout.areas.forEach((x, i) => { cfg.views[q][x.name] = +$('s-area' + q + '-' + i).value; }); });
+    for (const id of ['oldFirst', 'oldLast', 'newFirst', 'newLast']) cfg.skip[id] = Math.max(0, Math.floor(+$('s-' + id).value || 0));
+    cfg.money = nums.length ? [...$('set').querySelectorAll('[data-money]')].filter((x) => x.checked).map((x) => x.dataset.money) : null;
+    a.columns.forEach((c, i) => { const v = $('s-f' + i).value; cfg.map[c.name] = v === '' ? null : v; });
+    go();
+  };
+}
+night('slipped').catch((e) => { $('head').textContent = 'The sample didn’t load.'; $('story').textContent = 'Your browser may be too old for it. You can still use your own files below.'; });
+}
+</script>
+</body>
+</html>

@@ -24,7 +24,7 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - `QUEUE-archive-2.md`: T-22, T-23, T-24, T-25, T-26, T-27, T-29, T-30, T-31, T-32, T-33, T-34
 - `QUEUE-archive-3.md`: T-35, T-36, T-37, T-38, T-39, T-40, T-41, T-42, T-43, T-44, T-45, T-52, T-51
 - `QUEUE-archive-4.md`: T-50, T-49, T-48, T-47, T-46, T-53, T-54, T-55, T-56, T-57, T-58, T-59, T-60, T-61, T-62, T-63, T-64
-- `QUEUE-archive-5.md`: T-65, T-66, T-67, T-68, T-70, T-69, T-71, T-72, T-76, T-75, T-77, T-78
+- `QUEUE-archive-5.md`: T-65, T-66, T-67, T-68, T-70, T-69, T-71, T-72, T-76, T-75, T-77, T-78, T-79, T-80
 
 ---
 
@@ -338,6 +338,25 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-93 · The Proof Machine, a free page that compares two files (PROOF-1) · DONE (build)
+
+**Why:** Josef, Dec 22, 2026, picked "Free page before the freeze" for the tool built that night. A bank or a county running old and new systems side by side can see which records don't match, and gets a page to sign or refuse. The paid Checker stays the thing sold.
+
+**Done when:** proof-machine.html is a page on the site with the site's menu and footer, linked from Mainframe; the engine's checks, the page's checks and axe pass; nothing else on the site changes.
+
+**Receipt:** Dec 22, 2026 (Pacific). DONE (build), on branch `trip/T-93`, cut from origin/main `2ef5bc2`, not on main. No Worker touched or called.
+
+- **What's new:** `proof-machine.html` (source `_build/proof/`, put together by `tools/proof.py`, README 4i), its share card (`tools/proof_card.mjs`), one sentence on Mainframe under the four steps (T93-W1), and its lines in `sitemap.xml` and `llms.txt`. No menu item. T-79 and T-80 moved word for word to the end of `QUEUE-archive-5.md` (size cap).
+- **Build:** RUNBOOK 3a full build. Against a baseline build of origin/main, out-themed/ differs only in `mainframe.html`, `sitemap.xml`, `llms.txt` and the two new files. og.py, test_site.py and run_tests.py not run.
+- **Engine:** refuses.js 35 passed; samples.js agrees with the game's numbers (6,051 savers, $179,610.31); planted.py 40 pairs, 443 planted differences, 0 pairs read wrong; cobol_oracle.py 25 layouts, 2,744 values against GnuCOBOL, 0 wrong. Never run on a file from a real mainframe, and the page says so.
+- **Page:** test_proof.mjs PASS: own files, both Save buttons, three nights at 320, 375, 390 and 1440, nothing past the edge, axe clean, nothing sent out but the font request.
+- **Other checks:** test_fresh, test_queue, test_board and test_launch pass. Two freshness items added.
+- **The look:** a fresh reviewer at 320, 375, 390 and 1440. Fixed: amounts splitting across lines, totals running together, account numbers losing their front zeros, a line that sounded like the paid work was free, file boxes that didn't say to choose a file.
+- **Not checked:** a real iPhone, Safari, a screen reader, a file from a real mainframe.
+- **Josef, by hand, after "push it":** on your iPhone, open https://dragomansjourney.com/proof-machine.html, tap each of the three nights, then tap "Save this page".
+
+---
+
 ## T-92 · Three bird shirts replace the archived ones on the shelf (SHELF-1) · DONE (build)
 
 **Why:** Josef, Dec 22, 2026: That's Coo, I Hold A Grudge and Bird Watchin Buddies left the shop, so their shelf links now land on a collection page. The three replacements are Claude's pick, for Josef to confirm.
@@ -638,46 +657,6 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - **LATER:** Claude syncs the private harness tells.py.
 - **Josef by hand:** read the page words above, then say "push it". main moves by fast-forward only.
 - **Rule 8:** this receipt took QUEUE.md past 120,000 bytes, so T-69 and T-70, the oldest finished items with no open gate, moved word for word to the end of `QUEUE-archive-5.md` and its Archive line.
-
-## T-80 · What the AI learns belongs to the client (OWN-1) · DONE (build)
-
-**Why:** Josef, Dec 17, 2026, picked option 1 of the "An AI you own" draft: the tool underneath stays Josef's, and the client owns the memory file and the playbooks it works from. Home and Local's FAQ say so. No "no training" claim, and the security page is not touched.
-
-**THE WORDS (approved Dec 17):**
-- Home, "What's yours stays yours.": the line under it gains "including what the AI learns about your business."
-- Local FAQ, "Who owns what?": after "The tool underneath is mine, and you can keep using it for good, with or without a plan." add "The playbooks and the memory file it works from are yours too: plain files in your account that any builder can pick up."
-
-**Done when:** both lines show once on their pages, the FAQPage data on Local carries the new sentence, and no other root file changes.
-
-**Receipt:** Dec 17, 2026 (Pacific). DONE (build), on branch `trip/T-80`, cut from `trip/T-79` `64a6dc9` (the newest trip branch), not on main.
-
-- **Sources:** `_build/voice2.py` T80-W1 (Home) and T80-W2 (Local), added at the end as new edits; V6 and T46-2d stay as written. `_build/test_new.py` T-17's V6 line now expects the T-80 words (the change this item asked for).
-- **Home wording:** to fit the added phrase, the line reads "Your accounts and your data, including what the AI learns about your business. It's in the contract." (was "Your accounts, your data, and it's in the contract.").
-- **Build:** RUNBOOK 3a, full. Compared `_build/out-themed/` against the root: only `index.html`, `local.html`, `sitemap.xml` (lastmod dates only) and `work.html` (build date stamp only) differ. Copied `index.html` and `local.html` only. `og.py` not run (no h1 or description changed).
-- **Checks:** script checks only (copy that doesn't move layout): each new sentence once in the visible page, the Local sentence once more in the FAQPage data, no em dash in either. test_fresh and test_queue pass. No look check, browser suite or full test run.
-- **Josef by hand:** read the two lines, then say "push it". main moves by fast-forward only; never the Merge button. This branch carries T-79 under it, so "push it" here sends T-79 too.
-
-## T-79 · Six sample Blueprints, one per target business, with a picker (SAMPLES-1) · DONE (build)
-
-**Why:** Josef, Dec 15, 2026: a sample Blueprint for each target business ("anyone ... could plop in their category and it would give them something that would somehow ADRESS THEIR REAL PROBLEMS"), built on his MOAT-1 research (2:38 PM "GO"), words approved 3:56 PM.
-
-**Done when:** six sample pages (bakery, plumbing, insurance agency, bookkeeping and tax, winery, vacation rentals) with the approved words and a picker on each; "What it did" rows even at every width; every new claim on freshness.json.
-
-**Receipt:** Dec 15, 2026 (Pacific). DONE (build), on branch `trip/T-79`, cut from origin/main `569d719`, not on main. No Worker touched or called. SAMPLES-1 stopped before its push (its fresh reviewer flagged report lines that didn't say who acted); FINISH-T79 changed those ten lines (words rev 2, approved 4:19 PM) and finished the run.
-
-- **Commits:** `49fcaaa` T-68 moved word for word to `QUEUE-archive-5.md` (house rule 8). `112778f` queue item. `92c3610` six sample Blueprints and the picker (`tools/samples.py`, chrome, enhance, build, final, og lists, freshness.json, five share cards, test_new.py page lists). `b283b63` rebuilt pages. `ff6e5d4` FINISH-T79: ten sample lines name who acted. `dd42f84` FINISH-T79: rebuilt pages. Then "T-79 receipt".
-- **Build:** RUNBOOK 3a full build both times; og.py run once in SAMPLES-1 for the five new cards only, not in FINISH-T79. test_site.py, run_tests.py and full test_new.py not run. A fresh rebuild after each pair of commits matches every root file byte for byte.
-- **SAMPLES-1 checks (as reported):** 4a PASS (against the baseline build, only the six pages, five share cards, sitemap.xml and llms.txt). 4b PASS (every line of the words file once on its page, 170 checks). 4c PASS (ledes say made up, every card label starts "SAMPLE ·", no she/her, no U+2014/U+2013, no "!"). 4d PASS (picker: seven links in order, aria-current on its own page, every internal link resolves, #report and Local's "See a sample report →" included). 4e PASS (test_fresh, 102 items; `--due` prints nothing). 4f PASS (test_board ALL AS STATED, test_queue PASS, test_launch 23 ok, test_holidays only "(f) real, All", the same on origin/main). 4g PASS from the CSS (picker links at least 48 by 48; no row runs off the side at 320 or 390).
-- **FINISH-T79 checks:** 3a PASS (against b283b63's built pages, each page differs only in its own lines: bakery 3, plumbing 1, insurance 2, bookkeeping 1, winery 1, rentals 2; other changed files: samples.py, freshness.json (one item's text), the six pages, their `_build` source copies, QUEUE.md). 3b PASS (rev 2 file, every line once, 170 checks). 3c PASS (no she/her, no U+2014/U+2013, no "!", every card label starts "SAMPLE ·"; bookkeeping's "Caught" number sits on its label's row at 320 and 390; at 320 it is about 5 px wider than its column by the CSS, so it may break after "about" inside the right column). 3d PASS (test_fresh, test_board, test_queue, test_launch; test_holidays only "(f) real, All", as on origin/main).
-- **Fresh reviewer:** SAMPLES-1: questions 1, 3 and 4 clean; question 2 quoted lines on all six pages (fixed by the ten lines). FINISH-T79: CLEAN on all six pages for questions 1 to 4. Notes it raised without flagging: each Day 1 "last year" story reads like a real case if seen out of context; the bakery h1 alone leaves out the business; plumbing's "Nothing is filed or sent for you" next to "waits for your yes"; bookkeeping's "every client gets a short list" could read as sent to clients; winery's $4,500 price and quarterly club with a monthly report.
-- **The look:** no browser here, so no screenshots. Claude's browser pass: each page's top with the picker and its "What it did" rows and "Next month" line at 390 and 320.
-- **Intent rule:** visible words: the approved words file (rev 2) on each page, the picker's heading and seven choices, five titles and descriptions. Removed: the bakery's old v1 lines.
-- **Josef, by hand:**
-  1. On your iPhone, open https://dragomansjourney.com/sample-blueprint.html and tap through all six choices in "Pick a business like yours".
-  2. Read the one closest to the business you'd most like to land first.
-- REPLAY-T79 (Dec 16, 2026): the Dec 15 build log commit `397a124` moved main, so the seven T-79 commits were replayed onto it with no conflicts (they touch none of its four files: `_build/shipped.json`, `_build/work.html`, `work.html`, `local.html`). New hashes, in the order above: `caa7015`, `d9cc762`, `704fc8f`, `44f1c1e`, `398658a`, `4f49d25`, `0f2ba77`; the old tip `186247d` is kept as local branch `keep-T79-186247d`. A rebuild matches every root file except two build-date stamps (sitemap lastmod and work.html's built date read Dec 16, not Dec 15); the committed Dec 15 files were kept. Rechecked: words rev 2 (170 checks), 4c/4d (73), the ten lines as built, test_fresh, test_board, test_queue, test_launch; test_holidays only "(f) real, All", as on main.
-
----
 
 ## T-13 · The first drop-in date · GATED
 

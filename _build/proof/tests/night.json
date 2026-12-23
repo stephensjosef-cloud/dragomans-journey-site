@@ -1,0 +1,109 @@
+{
+ "accounts": 8412,
+ "deposits": 6213,
+ "loans": 2199,
+ "savers": 6051,
+ "old_interest": "179610.31",
+ "new_interest": "0.00",
+ "new_savers_paid": 0,
+ "old_exit": 0,
+ "new_exit": 0,
+ "new_error": "",
+ "old_total": "PROCESSED=08412  OVERDRAWN=00162",
+ "new_total": "PROCESSED=08412  OVERDRAWN=00162",
+ "people": [
+  {
+   "name": "IRENE OKAFOR",
+   "before": "61400",
+   "old": "61609.79",
+   "new": "61400.00",
+   "rate": 4.1,
+   "owed": "209.79",
+   "old_line": "0040010000  D  BAL=     61609.79",
+   "new_line": "ððôððñðððð  Ä  BAL=     61400.00"
+  },
+  {
+   "name": "WALT DEMPSEY",
+   "before": "218500",
+   "old": "219273.86",
+   "new": "218500.00",
+   "rate": 4.25,
+   "owed": "773.86",
+   "old_line": "0040010007  D  BAL=    219273.86",
+   "new_line": "ððôððñððð÷  Ä  BAL=    218500.00"
+  },
+  {
+   "name": "LUPE ARREDONDO",
+   "before": "3842.16",
+   "old": "3850.16",
+   "new": "3842.16",
+   "rate": 2.5,
+   "owed": "8.00",
+   "old_line": "0040010014  D  BAL=      3850.16",
+   "new_line": "ððôððñððñô  Ä  BAL=      3842.16"
+  },
+  {
+   "name": "TOMASZ BIELAK",
+   "before": "12905.5",
+   "old": "12943.14",
+   "new": "12905.50",
+   "rate": 3.5,
+   "owed": "37.64",
+   "old_line": "0040010021  D  BAL=     12943.14",
+   "new_line": "ððôððñððòñ  Ä  BAL=     12905.50"
+  },
+  {
+   "name": "JUNE HATHAWAY",
+   "before": "471.18",
+   "old": "471.77",
+   "new": "471.18",
+   "rate": 1.5,
+   "owed": "0.59",
+   "old_line": "0040010028  D  BAL=       471.77",
+   "new_line": "ððôððñððòø  Ä  BAL=       471.18"
+  }
+ ],
+ "fixed": {
+  "exit": 0,
+  "accounts": 8412,
+  "first_line": "0040010000  Ä  BAL=     61400.00",
+  "paid": 0,
+  "numbers_clean": true
+ },
+ "test_1": {
+  "lines": 10001,
+  "same": true
+ },
+ "test_2": {
+  "lines": 10001,
+  "same": true
+ },
+ "by_hand": {
+  "start": "200.57",
+  "rate": 3.5,
+  "cobol": "D000000001  D  BAL=       201.16",
+  "java": "D000000001  D  BAL=       201.16"
+ },
+ "bytes": {
+  "number": [
+   "30 30 34 30 30 31 30 30 30 30",
+   "F0 F0 F4 F0 F0 F1 F0 F0 F0 F0"
+  ],
+  "name": [
+   "49 52 45 4E 45 20 4F 4B 41 46 4F 52",
+   "C9 D9 C5 D5 C5 40 D6 D2 C1 C6 D6 D9"
+  ],
+  "type": [
+   "44",
+   "C4"
+  ],
+  "balance": [
+   "00 00 61 40 00 0C",
+   "00 00 61 40 00 0C"
+  ],
+  "rate": [
+   "00 04 10 0C",
+   "00 04 10 0C"
+  ]
+ }
+}
