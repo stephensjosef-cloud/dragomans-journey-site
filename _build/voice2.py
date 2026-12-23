@@ -468,7 +468,7 @@ t48('index.html', '>The first step is small and the price is fixed.<',
     '>The first step is small and the price is agreed before it starts.<', ref='H3')
 # T-66 (G2, Dec 7, 2026): the first step is the free call, linked.
 t48('index.html', '>The first step is small and the price is agreed before it starts.<',
-    '>The first step is <a href="/call.html" style="color: #A93F17">a free 15-minute call</a>, and any price is agreed before work starts.<', ref='T66-2p')
+    '>We can start with <a href="/call.html" style="color: #A93F17">a free 15-minute call</a>, and any price is agreed before work starts.<', ref='T66-2p')
 t51_drop('index.html', ' Videos nobody edits, follow-ups nobody sends, the spreadsheet everyone avoids, the app you keep meaning to make.', ref='H4')
 t57_cut('index.html', '\n      <div style="display: flex; flex-direction: column; gap: 10px; max-width: 620px">\n        <span style="font-family: \'Newsreader\', Georgia, serif; font-weight: 300; font-size: clamp(28px, 3vw, 40px); line-height: 1.15; color: #E6E2D8">Dragoman <span class="pen">(n.)</span></span>',
         '\n      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">', ref='H5')
@@ -513,6 +513,8 @@ t48('local.html', 'the calls and bookings the reels bring in.</dd></div>\n      
 t48('local.html', 'before any family sees it.</dd></div>\n        </dl>',
     'before any family sees it.</dd></div>\n        </dl>'
     + T57_DATED % "In testing on the nonprofit's own phones since Nov 7, with over 700 tests.", ref='pull-3')
+# T-90 item 2 (Dec 22, 2026): after pull-3, so the older edits still find their text.
+t48('local.html', 'your staff try every update before any family sees it.', 'your staff try every update before a customer sees it.', ref='T90-W2')
 # L5: the Results section, and the script that only it used (tap a number for its source).
 t57_cut('local.html', '<!-- ============ RECEIPTS ============ -->\n', '<!-- ============ THE ROUTE ============ -->', ref='L5')
 t57_cut('local.html', '  // 1. Tap a number on a receipt to see where it comes from.\n', '  // 3. The picker opens three more questions', ref='L5')
@@ -763,7 +765,7 @@ PLANS = (
     '\n'
     '      <article id="plan-fix" style="' + PLAN_CARD + 'border: 2px solid #16201C; box-shadow: 6px 6px 0 #16201C">\n'
     '        <h3 style="' + PLAN_H3 + '">Fix call · $200, no plan needed</h3>\n'
-    "        <p style=\"margin: 0\">For a tool I built, when you're not on a plan. The $200 is paid up front and covers finding the problem and up to an hour of fixing. Past that, $150 an hour or a quote before I go on. I reply within five business days. Four months of On call costs the same as one Fix call.</p>\n"
+    "        <p style=\"margin: 0\">Fixes are free for 30 days after you sign off on a tool. After that, this is for any tool I built when you're not on a plan. The $200 is paid up front and covers finding the problem and up to an hour of fixing. Past that, $150 an hour or a quote before I go on. I reply within five business days. Four months of On call costs the same as one Fix call.</p>\n"
     '      </article>\n'
     '\n'
     '    </div>\n'

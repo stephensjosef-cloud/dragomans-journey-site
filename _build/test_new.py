@@ -66,7 +66,7 @@ T23_LINES = [   # (T-22's line, T-23's line)
      'She caught three things in the first rounds: uneven caption boxes, square corners and words left alone on a line. '
      'The engine now checks for all three on every reel.'),
     ('Your staff try every update before any family sees it.',
-     "It won't take a broken entry, like a recipe with no photo, and your staff try every update before any family sees it."),
+     "It won't take a broken entry, like a recipe with no photo, and your staff try every update before a customer sees it."),   # T-90 item 2
     ("The program's own recipes, in an app teachers cook from in class. iPhone, iPad, Android and the web.",
      "The program's own recipes, in an app teachers cook from in class, with a grocery list that scales to the class and "
      "pages that print like their own cards. iPhone, iPad, Android and the web."),
@@ -1818,7 +1818,7 @@ def s_checkup():
     CK_WANT = CK_ADDR if CK_LIVE else ''   # T-36: the Worker's address once it is live, empty before
     check('checkup: CHECKUP_URL is one constant at the top of the script (the Worker\'s address once live, T-36; empty before)', src.count(f"var CHECKUP_URL = '{CK_WANT}';") == 1
           and _re.search(r"<script>\s*function djToast[\s\S]*?\n\s*var CHECKUP_URL = '" + _re.escape(CK_WANT) + "';", src) is not None)
-    check('checkup: the line under the box', "This checks your public page the way a visitor's phone would.</p>" in src and 'Nothing is stored' not in src)   # T-38: the privacy line is cut
+    check('checkup: the line under the box', "This reads the one page you type in and checks the booking and contact links a customer would tap.</p>" in src and 'Nothing is stored' not in src)   # T-38: the privacy line is cut; T-90 item 10
     check('checkup: no long dash', '—' not in src and '–' not in src)
     work = urlopen(BASE + 'work.html').read().decode('utf-8')
     card = _re.search(r'<article class="card" data-k="([^"]*)">((?:(?!</article>).)*href="checkup\.html"(?:(?!</article>).)*)</article>', work, _re.S)

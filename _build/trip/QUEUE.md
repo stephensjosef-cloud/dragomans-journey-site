@@ -24,7 +24,7 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - `QUEUE-archive-2.md`: T-22, T-23, T-24, T-25, T-26, T-27, T-29, T-30, T-31, T-32, T-33, T-34
 - `QUEUE-archive-3.md`: T-35, T-36, T-37, T-38, T-39, T-40, T-41, T-42, T-43, T-44, T-45, T-52, T-51
 - `QUEUE-archive-4.md`: T-50, T-49, T-48, T-47, T-46, T-53, T-54, T-55, T-56, T-57, T-58, T-59, T-60, T-61, T-62, T-63, T-64
-- `QUEUE-archive-5.md`: T-65, T-66, T-67, T-68, T-70, T-69, T-71, T-72, T-76, T-75, T-77
+- `QUEUE-archive-5.md`: T-65, T-66, T-67, T-68, T-70, T-69, T-71, T-72, T-76, T-75, T-77, T-78
 
 ---
 
@@ -338,6 +338,32 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-90 · The pages agree with each other, and three tools stop overclaiming (WORDS-R2) · DONE (build)
+
+**Why:** Josef, Dec 22, 2026, 3:06 PM: "go ahead", on the WORDS-R2 and R3 list. The bug hunt of Dec 18 found prices, terms and tool messages that disagree with each other or with the code.
+
+**Done when:** every approved line is on its page and its old line is gone; the decoder names a field it can't read instead of decoding it as COMP-3; every feature still works.
+
+**Receipt:** Dec 22, 2026, 3:23 to 3:30 PM (Pacific). DONE (build), on branch `trip/T-90`, cut from origin/main `9197a8d` (T-88), not on main. No Worker touched or called. Run in Claude Duet.
+
+- **Commits:** `b57db7c` queue item (with T-78 moved word for word to `QUEUE-archive-5.md`, house rule 8). `1243b7c` sources (`plain.py`, `voice2.py`, `enhance.py`, `start.html`, `terms.json`, `tools/samples.py`, `work.json`, `shipped.json`, `comp3.html`, `tools/checkup.py`, `freshness.json`, `test_new.py` older asserts). `5948fe2` rebuilt pages. Then "T-90 receipt".
+- **Decoder:** `usageOf()` reads the usage as whole words; `SAY` holds the four messages; `parsePic()` returns `{say}` and `decode()` and `encode()` show it alone. **Checkup:** `KINDS` names only the kinds found. **Freshness:** new `local-fix-30-days`; `terms-aikey-date` and `terms-updated` (text and sha256) moved.
+- **Build:** RUNBOOK 3a full build, twice (the second after the root copy, from a fresh out/). og.py not run. sitemap.xml at the root: the 13 changed pages' lastmod set to 2026-12-22, the rest kept.
+- **4a PASS:** against a baseline build of origin/main, out/ and out-themed/ differ only in the 13 pages and sitemap.xml (their dates); the other 75 files byte for byte the same.
+- **4b PASS:** each new line once on its page, each old line gone from every root page; Home's link still goes to /call.html; no dash, visible "!" or emoji added; no root page still says "any family", "school or youth" or "the date each one was checked".
+- **4c PASS:** all 34 cases, and 24 page checks in jsdom (default field, four examples, four messages in both directions, shared links with a bare picture).
+- **4d PASS:** five made-up link lists; "donate" only with a donate link, "donating" never.
+- **4e PASS:** test_fresh, 24 pages, 112 items.
+- **4f PASS:** test_board ALL AS STATED; test_queue PASS; test_launch 23 ok; test_holidays 1 WRONG, "(f) real, All", the same on origin/main.
+- **4g, 4h:** no browser here. Screenshots: no browser here. The Look Rule spots and the fresh reviewer are for Claude's browser pass.
+- **Older asserts updated** (`test_new.py`, not run): line 69 (Local's app line) and line 1821 (the Checkup's line under the box).
+- **Follow-up, 4:10 PM (Pacific):** Josef ruled "Match Terms", so Local's Fix call card now reads "Fixes are free for 30 days after you sign off on a tool." (it said "after I hand a tool over"); the rest of item 3 stays, and Terms is unchanged. `b81fb05` source (`voice2.py`), `df514cc` local.html, then this line. Full build again: only local.html moved. 4a, 4b, 4e and 4f rerun, the same results as above. No browser here.
+- **Josef, by hand:**
+  1. On your iPhone, open https://dragomansjourney.com/local.html#plan-fix and read the Fix call card.
+  2. Open https://dragomansjourney.com/comp3.html, type PIC S9(7)V99 in "Picture clause" and check it says the line doesn't say COMP-3.
+
+---
+
 ## T-88 · Would you sign it? A playable page behind Exhibit C (SIGN-IT-1) · DONE (build)
 
 **Why:** Exhibit C tells people that an AI translation passed every test and still paid nobody. Josef asked for something creative and ambitious with that finding (Dec 21), found the game compelling and had it tuned against his rules (Dec 22), then said "approved" at 12:10 PM, Dec 22, 2026.
@@ -619,33 +645,6 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
   1. On your iPhone, open https://dragomansjourney.com/sample-blueprint.html and tap through all six choices in "Pick a business like yours".
   2. Read the one closest to the business you'd most like to land first.
 - REPLAY-T79 (Dec 16, 2026): the Dec 15 build log commit `397a124` moved main, so the seven T-79 commits were replayed onto it with no conflicts (they touch none of its four files: `_build/shipped.json`, `_build/work.html`, `work.html`, `local.html`). New hashes, in the order above: `caa7015`, `d9cc762`, `704fc8f`, `44f1c1e`, `398658a`, `4f49d25`, `0f2ba77`; the old tip `186247d` is kept as local branch `keep-T79-186247d`. A rebuild matches every root file except two build-date stamps (sitemap lastmod and work.html's built date read Dec 16, not Dec 15); the committed Dec 15 files were kept. Rechecked: words rev 2 (170 checks), 4c/4d (73), the ten lines as built, test_fresh, test_board, test_queue, test_launch; test_holidays only "(f) real, All", as on main.
-
----
-
-## T-78 · The site keeps its own dates and counts fresh (FRESH-1) · DONE (build)
-
-**Why:** Josef, Dec 14, 2026, 10:09 PM: "The 44 things and December 8th, two things that got stale really fast. We need to find all the points that do this, and put in place things that will keep it all fresh." Ruled "Yes" 10:13 PM.
-
-**Done when:** Local's count moves with every build-log line; every date, count, status and time word on the site is listed in _build/freshness.json with its source and re-check date; tools/test_fresh.py stops a build on an unlisted one and prints what is due.
-
-**Receipt:** Dec 15, 2026 (Pacific). DONE (build), on branch `trip/T-78`, cut from origin/main `d2daab1`, not on main. No Worker touched or called.
-
-- **Commits:** `417ca6f` T-67 moved word for word to the end of `QUEUE-archive-5.md` (house rule 8; adding T-78 would have passed 120,000 bytes). `0e77b6a` queue item and house rule 9. `5965e28` board.py refreshes Local's count line on every add, remove and build, inside the keep-and-restore guard; test_board cases L1 to L6. `a5e12df` the AI Key's checked line (W1, `_build/aikey.json`). `dc71869` `_build/freshness.json` (73 items), `tools/test_fresh.py`, README and RUNBOOK (section 11, nightly steps). `6822cee` rebuilt pages. Then "T-78 receipt".
-- **Build:** RUNBOOK 3a full build (the ten tool scripts, dump.js, build.py, enhance, plain, intent, voice2, final, theme); og.py, test_site.py, run_tests.py and full test_new.py not run. Baseline: the same build of origin/main `d2daab1` in a scratch clone outside the repo. A fresh rebuild after the commits matches every root file byte for byte.
-- **Local's count:** 44 on the live page before (stuck since Dec 8's build); 46 after, "46 things shipped since Oct 5", the same as Work's "46 things finished since Oct 5".
-- **5a PASS:** against the baseline build, only ai-key.html (W1) and sitemap.xml (work.html's date). Against origin/main's root files: ai-key.html (W1), local.html (the count line, 44 to 46), work.html (its build stamp and data-built date only).
-- **5b PASS:** "PASS test_fresh: 18 pages, 73 items (6 live, 16 recheck, 6 event, 45 durable), every stale-prone line listed". `--due` on Dec 15 prints nothing due; the first due items are aikey-checked and aikey-right-now on Jan 7, 2027.
-- **5c PASS:** in a scratch copy, `board.py add` moved Local and Work from 46 to 47 together, local.html changed in its count line only, test_fresh passed; `board.py remove` put every file back.
-- **5d PASS:** a scratch "right now" line on terms.html failed with `FAIL not listed: terms.html: time "right now" in: ...`; taking "So far I" out of mainframe.html failed with `FAIL listed but gone: mainframe-so-far`; changing terms.json's words without its date failed the terms check.
-- **5e PASS:** test_board ALL AS STATED (74 ok), test_queue PASS (under 120,000 bytes), test_launch ALL AS STATED (23 ok). test_holidays has one WRONG, "(f) real, All", the same on a clean origin/main `d2daab1`.
-- **5f PASS:** no U+2014, U+2013 or "!" in any added word; the only "!" is the studio.py stamp comment `<!--`. ai-key.html's visible text holds "Checked December 2026 against FTC and FBI warnings." once and no "December 8".
-- **The look:** no browser here, so no screenshots. Claude's browser pass: ai-key.html top at 390 and 320; local.html's count line at 390.
-- **Older asserts updated:** none (no test held "Last checked December 8" or "44 things").
-- **Intent rule:** visible words changed: W1 only, replacing "Last checked December 8, 2026, against FTC and FBI warnings."; Local's count number 44 to 46. Nothing else added or removed.
-- **Josef, by hand:**
-  1. On your iPhone, open https://dragomansjourney.com/local.html and check the build-log line shows the same number as https://dragomansjourney.com/work.html.
-  2. Open https://dragomansjourney.com/ai-key.html and read the checked line under the title.
-  3. Nothing else: the nightly job now keeps Local's count fresh and reports what is due; the monthly re-check runs on the 1st.
 
 ---
 

@@ -78,7 +78,7 @@ INTAKE = f"""
         <h3 style="margin: 0; {BIG}; font-size: clamp(26px, 2.6vw, 32px); line-height: 1">Three taps and I'll write your first email</h3>
         <span style="{MONO}; font-size: 13px; color: #93A39A">You can change anything before it sends.</span>
       </div>
-      {iq_group("q1", "What do you run?", ["A small business", "A nonprofit", "A school or youth program"])}
+      {iq_group("q1", "What do you run?", ["A small business", "A nonprofit"])}
       {iq_group("q2", "Who says yes to spending money?", ["I do", "Me and one other person", "A board or committee"])}
       {iq_group("q3", "When would you want to start?", ["This month", "In the next few months", "Just looking for now"])}
       <label style="display: flex; flex-direction: column; gap: 10px; max-width: 520px">
