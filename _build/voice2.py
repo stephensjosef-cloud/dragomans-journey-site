@@ -867,6 +867,10 @@ SIGN_IT = '''      <a href="would-you-sign-it.html" class="signit" style="displa
 '''
 t48('mainframe.html', '      <div role="tablist" aria-label="Exhibits"', SIGN_IT + '      <div role="tablist" aria-label="Exhibits"', ref='T88-W1')
 
+# ---------------- T-91 (EXHIBIT-3, Dec 22, 2026): Exhibit D says what the third test found ----------------
+t48('mainframe.html', "Fixing that line, along with a second change I didn't control for, took both from unusable to mostly correct.",
+    'I fixed that line and added some comments, and both came out mostly correct. Then I wanted to know which change did it, so I had Claude translate each version ten times. With the wrong line, none of the ten got the 10,000 test accounts right. With only that line fixed, all ten did.', ref='T91-W1')
+
 # ---------------- write ----------------
 if problems:
     print('VOICE: %d edit(s) missed, nothing written:' % len(problems))
