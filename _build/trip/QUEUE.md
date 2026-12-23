@@ -357,6 +357,7 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - **4f PASS:** test_board ALL AS STATED; test_queue PASS; test_launch 23 ok; test_holidays 1 WRONG, "(f) real, All", the same on origin/main.
 - **4g, 4h:** no browser here. Screenshots: no browser here. The Look Rule spots and the fresh reviewer are for Claude's browser pass.
 - **Older asserts updated** (`test_new.py`, not run): line 69 (Local's app line) and line 1821 (the Checkup's line under the box).
+- **Follow-up, 4:10 PM (Pacific):** Josef ruled "Match Terms", so Local's Fix call card now reads "Fixes are free for 30 days after you sign off on a tool." (it said "after I hand a tool over"); the rest of item 3 stays, and Terms is unchanged. `b81fb05` source (`voice2.py`), `df514cc` local.html, then this line. Full build again: only local.html moved. 4a, 4b, 4e and 4f rerun, the same results as above. No browser here.
 - **Josef, by hand:**
   1. On your iPhone, open https://dragomansjourney.com/local.html#plan-fix and read the Fix call card.
   2. Open https://dragomansjourney.com/comp3.html, type PIC S9(7)V99 in "Picture clause" and check it says the line doesn't say COMP-3.
