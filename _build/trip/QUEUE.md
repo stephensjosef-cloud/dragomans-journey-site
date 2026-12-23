@@ -338,6 +338,20 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
+## T-91 · Exhibit D says what the third test found (EXHIBIT-3) · DONE (build)
+
+**Why:** the public COBOL repo now has the third test. Exhibit D still said a second change wasn't controlled for.
+
+**Done when:** Exhibit D says what `third-test/RESULTS.md` in that repo shows, and no other page changes. Josef hasn't approved the words yet.
+
+**Receipt:** Dec 22, 2026 (Pacific). DONE (build), on branch `trip/T-91`, cut from origin/main `6464598`, not on main. No Worker touched.
+
+- **Sources:** `voice2.py`, one edit (T91-W1). Rebuilt `mainframe.html`; its `sitemap.xml` date was already 2026-12-22.
+- **Checks PASS:** full build, only `mainframe.html` differs from a build of origin/main. test_fresh, test_board, test_queue. axe at 390 and 320 on Exhibits B, C and D: no violations, no sideways scroll. Looked at Exhibit D at 390 and 320.
+- **Josef, by hand:** once it's live, tap Exhibit D at https://dragomansjourney.com/mainframe.html on your iPhone and read it.
+
+---
+
 ## T-90 · The pages agree with each other, and three tools stop overclaiming (WORDS-R2) · DONE (build)
 
 **Why:** Josef, Dec 22, 2026, 3:06 PM: "go ahead", on the WORDS-R2 and R3 list. The bug hunt of Dec 18 found prices, terms and tool messages that disagree with each other or with the code.
