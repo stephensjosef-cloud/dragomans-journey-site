@@ -196,7 +196,7 @@ These are dashboard or account steps no helper can do from the repo. Each one's 
 | T-12 | Paste the Cloudflare Web Analytics snippet so the visit counter can go on. |
 | T-10 | Paste `worker/intake.deployed.js` into the `dj-intake` Worker in Cloudflare (Workers & Pages, dj-intake, Edit code, paste, Deploy). Until then join boxes fall back to email. |
 | T-04 | Deploy the `dj-checkup` Worker changes the same way, if any are pending. |
-| T-89 | Make the `dj-count` database and Worker (section 9e) before the branch goes live. |
+| T-89 | Make the `dj-count` database and Worker (section 9e), so the count can be switched on. |
 | T-15 | Switch hosting from GitHub Pages to Cloudflare. |
 | T-03, T-05, T-06, T-07, T-13, T-14, T-28 | Decisions or content only Josef can give. |
 | Any job | Say "push it" to put a finished branch on `main`. |

@@ -389,9 +389,9 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 **Done when:** the ending has a button that adds the visitor's first night to a count and shows it, nothing is sent before the press (house rule 6), and no other page changes.
 
-**Gate:** Josef sets up the `dj-count` Worker (RUNBOOK 9e, five steps). Before main moves, open its address and see `dj-count is running`. Without it, the button says the count didn't answer.
+**Gate:** the count is built and switched off. Josef sets up the `dj-count` Worker (RUNBOOK 9e, five steps). When its address says `dj-count is running`, put the address in `COUNT_URL` in `signit/page.html`, rebuild, run `tools/test_signit.mjs` and push. He said "push it" for the words and the count together, 5:18 PM, Dec 22; the address had nothing on it yet, so the words went first.
 
-**Receipt:** Dec 22, 2026 (Pacific). DONE (build), on branch `trip/T-89`, cut from origin/main `9197a8d`, not on main. No Worker deployed; its answers are stubbed in the tests. Run in a Claude Code cloud session.
+**Receipt:** Dec 22, 2026 (Pacific). DONE (build), on branch `trip/T-89`, cut from origin/main `9197a8d`, not on main. Main (T-90, `beb95e6`) merged in before the push. No Worker deployed; its answers are stubbed in the tests. Run in a Claude Code cloud session.
 
 - **Sources:** `signit/page.html` (the box), new `worker/count.js` and `worker/test_count.mjs`, `tools/test_signit.mjs`; README 4h, RUNBOOK 9e. On the site only `would-you-sign-it.html` and the game's card on `mainframe.html` differ.
 - **How it counts:** one word per browser, for the first night only (kept in the browser, so a replay or a reload can't change it or add it twice). Under 20 nights it shows only how many are in. From one address, 10 asks a minute and 30 nights a day.

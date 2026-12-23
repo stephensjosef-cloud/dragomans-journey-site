@@ -13,7 +13,9 @@ const [shots, axeFile] = process.argv.slice(2);
 if (shots) fs.mkdirSync(shots, {recursive: true});
 const TYPES = {'.html': 'text/html', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml'};
 const server = http.createServer((q, r) => fs.readFile(path.join(root, path.normalize(q.url.split('?')[0])), (e, b) => {
-  r.writeHead(e ? 404 : 200, {'content-type': TYPES[path.extname(q.url)] || 'text/plain'}); r.end(b); })).listen(0);
+  r.writeHead(e ? 404 : 200, {'content-type': TYPES[path.extname(q.url.split('?')[0])] || 'text/plain'});
+  r.end(b && q.url === '/would-you-sign-it.html' ? b.toString().replace("const COUNT_URL=''", "const COUNT_URL='https://dj-count.stephens-josef.workers.dev/'") : b);   // the count is tested on, even while it's off
+})).listen(0);
 const url = `http://localhost:${server.address().port}/would-you-sign-it.html`;
 const bad = [];
 const browser = await chromium.launch();
@@ -110,6 +112,16 @@ const FILE = ['#c-report', '#t0-2', '#c-file', '#b1', '#no'], REPORT = ['#c-log'
 for (const [w, h] of [[320, 568], [375, 667], [390, 664], [1440, 900]]) {
   await Promise.all([play(w, h, 'signed', ['sign']), play(w, h, 'held', FILE), play(w, h, 'fixed', REPORT), play(w, h, 'overruled', ['#c-more', '#c-hand', '#no'])]);
 }
+// The page as it is built: with no address there is no count on the ending, and nothing is sent.
+const off = await browser.newPage(), asked = [];
+off.on('request', r => { if (r.url().includes('workers.dev')) asked.push(r.url()); });
+await off.goto(url + '?as-built');
+await off.focus('#pad');
+await off.keyboard.press('Enter');
+await off.click('#live');
+const on = (await off.content()).includes("const COUNT_URL='https"), box = !!await off.$('#count');
+if (box !== on || asked.length) bad.push(`as built, the count is ${on ? 'on' : 'off'} but its box is ${box ? 'there' : 'missing'} or it asked for something`);
+console.log(`as built, the count is ${on ? 'on' : 'off'}`);
 await browser.close();
 server.close();
 bad.forEach(b => console.log('FAIL ' + b));

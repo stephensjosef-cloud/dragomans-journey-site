@@ -264,8 +264,9 @@ function ending(){
 function owed(p){$('owed').textContent=`${p.n}, ${p.look}, has ${p.bal} saved at ${p.rate}. That's ${p.owed} for the month, and ${S.end==='held'?'it was there in the morning.':'none of it came.'}`}
 // The count (T-89): how first nights end. Nothing is sent until the button is pressed, and then one word goes to the dj-count
 // Worker (_build/worker/count.js). This browser remembers how the first night ended and whether it went in, so a replay
-// can't change it and coming back doesn't add it twice. With no address here, the ending has no count.
-const COUNT_URL='https://dj-count.stephens-josef.workers.dev/';
+// can't change it and coming back doesn't add it twice. With no address here, the ending has no count: put in
+// https://dj-count.stephens-josef.workers.dev/ once that address says it's running (RUNBOOK 9e).
+const COUNT_URL='';
 const ENDED={signed:'signed it',fixed:'said no, and it went live anyway',overruled:'said no, and it went live anyway',held:'stopped it'};
 const ENOUGH=20;
 const kept=(k,v)=>{try{if(v)localStorage.setItem('signit-'+k,v);return localStorage.getItem('signit-'+k)}catch{return v}};
