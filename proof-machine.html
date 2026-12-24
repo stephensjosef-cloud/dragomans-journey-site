@@ -33,7 +33,7 @@ h1{font-size:clamp(38px,6vw,64px);line-height:.98}h1 span{display:block}h1 span+
 :where(main) button{cursor:pointer;touch-action:manipulation}:where(main) button:hover{color:var(--rust)}
 .go{background:var(--ink);color:var(--card);min-height:52px;padding:10px 24px}.go:hover{color:var(--card);background:#2e3a47}
 select,input,textarea{font-weight:400;font-size:17px;width:100%}input[type=checkbox],input[type=radio]{width:24px;height:24px;min-height:0;margin:0;accent-color:var(--blue);flex:none}
-textarea{font:14px/1.5 var(--mono);min-height:190px;white-space:pre;overflow:auto;resize:vertical}
+textarea{font:14px/1.5 var(--mono);min-height:190px;white-space:pre;overflow:auto;resize:vertical}textarea::placeholder{color:var(--soft);opacity:1}
 :where(main,.foot) :focus-visible{outline:3px solid var(--blue);outline-offset:3px}[tabindex="-1"]:focus-visible{outline:0}
 .top a{color:inherit;font-weight:600;text-underline-offset:4px}.top a:hover{color:var(--rust)}.small{font-size:16px;color:var(--soft)}
 section{padding:36px 0}
@@ -160,6 +160,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
     <div>
       <h1 id="head" tabindex="-1"><span>The totals match to the penny.</span> <span>8 accounts are different.</span></h1>
       <p id="what">The Proof Machine compares the old system’s file with the new system’s, one account at a time.</p><p id="story"></p>
+      <p class="small" id="samples" hidden>Sample nights</p>
       <div class="nights" id="nights" role="group" aria-label="Sample nights"></div>
       <p class="small" id="madeup">I made up the bank, and I ran a small COBOL program to get the old file’s balances. <a href="#own">Use your own files instead</a></p>
     </div>
@@ -222,8 +223,8 @@ const fail = (msg) => { throw new ProofError(msg); };
 
 /* ---------- character sets ---------- */
 // Code page 037, one 4-digit Unicode value per byte. The other pages are listed as differences from it.
-const CP037 = '0000000100020003009c00090086007f0097008d008e000b000c000d000e000f0010001100120013009d000a00080087001800190092008f001c001d001e001f00800081008200830084000a0017001b00880089008a008b008c0005000600070090009100160093009400950096000400980099009a009b00140015009e001a002000a000e200e400e000e100e300e500e700f100a2002e003c0028002b007c002600e900ea00eb00e800ed00ee00ef00ec00df00210024002a0029003b00ac002d002f00c200c400c000c100c300c500c700d100a6002c0025005f003e003f00f800c900ca00cb00c800cd00ce00cf00cc0060003a002300400027003d002200d800610062006300640065006600670068006900ab00bb00f000fd00fe00b100b0006a006b006c006d006e006f00700071007200aa00ba00e600b800c600a400b5007e0073007400750076007700780079007a00a100bf00d000dd00de00ae005e00a300a500b700a900a700b600bc00bd00be005b005d00af00a800b400d7007b00410042004300440045004600470048004900ad00f400f600f200f300f5007d004a004b004c004d004e004f00500051005200b900fb00fc00f900fa00ff005c00f70053005400550056005700580059005a00b200d400d600d200d300d5003000310032003300340035003600370038003900b300db00dc00d900da009f';
-const CP_DIFF = {"1047": {"37": 133, "95": 94, "173": 91, "176": 172, "186": 221, "187": 168, "189": 93}, "500": {"74": 91, "79": 33, "90": 93, "95": 94, "176": 162, "186": 172, "187": 124}, "1140": {"159": 8364}};
+const CP037 = '0000000100020003009c00090086007f0097008d008e000b000c000d000e000f0010001100120013009d008500080087001800190092008f001c001d001e001f00800081008200830084000a0017001b00880089008a008b008c0005000600070090009100160093009400950096000400980099009a009b00140015009e001a002000a000e200e400e000e100e300e500e700f100a2002e003c0028002b007c002600e900ea00eb00e800ed00ee00ef00ec00df00210024002a0029003b00ac002d002f00c200c400c000c100c300c500c700d100a6002c0025005f003e003f00f800c900ca00cb00c800cd00ce00cf00cc0060003a002300400027003d002200d800610062006300640065006600670068006900ab00bb00f000fd00fe00b100b0006a006b006c006d006e006f00700071007200aa00ba00e600b800c600a400b5007e0073007400750076007700780079007a00a100bf00d000dd00de00ae005e00a300a500b700a900a700b600bc00bd00be005b005d00af00a800b400d7007b00410042004300440045004600470048004900ad00f400f600f200f300f5007d004a004b004c004d004e004f00500051005200b900fb00fc00f900fa00ff005c00f70053005400550056005700580059005a00b200d400d600d200d300d5003000310032003300340035003600370038003900b300db00dc00d900da009f';
+const CP_DIFF = {"1047": {"95": 94, "173": 91, "176": 172, "186": 221, "187": 168, "189": 93}, "500": {"74": 91, "79": 33, "90": 93, "95": 94, "176": 162, "186": 172, "187": 124}, "1140": {"159": 8364}};
 // The one-byte halves of the Asian pages, whole. Their two-byte halves come in twobyte.js.
 const CP_FULL = {"930": "0000000100020003009c00090086007f0097008d008e000b000c000d000e000f0010001100120013009d008500080087001800190092008f001c001d001e001f00800081008200830084000a0017001b00880089008a008b008c0005000600070090009100160093009400950096000400980099009a009b00140015009e001a0020ff61ff62ff63ff64ff65ff66ff67ff68ff6900a3002e003c0028002b007c0026ff6aff6bff6cff6dff6eff6ffffdff70fffd002100a5002a0029003b00ac002d002f00610062006300640065006600670068fffd002c0025005f003e003f005b0069006a006b006c006d006e006f00700060003a002300400027003d0022005dff71ff72ff73ff74ff75ff76ff77ff78ff79ff7a0071ff7bff7cff7dff7eff7fff80ff81ff82ff83ff84ff85ff86ff87ff88ff890072fffdff8aff8bff8c007e203eff8dff8eff8fff90ff91ff92ff93ff94ff950073ff96ff97ff98ff99005e00a2005c007400750076007700780079007aff9aff9bff9cff9dff9eff9f007b004100420043004400450046004700480049fffdfffdfffdfffdfffdfffd007d004a004b004c004d004e004f005000510052fffdfffdfffdfffdfffdfffd0024fffd0053005400550056005700580059005afffdfffdfffdfffdfffdfffd0030003100320033003400350036003700380039fffdfffdfffdfffdfffd009f", "939": "0000000100020003009c00090086007f0097008d008e000b000c000d000e000f0010001100120013009d008500080087001800190092008f001c001d001e001f00800081008200830084000a0017001b00880089008a008b008c0005000600070090009100160093009400950096000400980099009a009b00140015009e001a0020fffdff61ff62ff63ff64ff65ff66ff67ff6800a2002e003c0028002b007c0026ff69ff6aff6bff6cff6dff6eff6fff70ff7100210024002a0029003b00ac002d002fff72ff73ff74ff75ff76ff77ff78ff79fffd002c0025005f003e003fff7aff7bff7cff7dff7eff7fff80ff81ff820060003a002300400027003d0022fffd006100620063006400650066006700680069ff83ff84ff85ff86ff87ff88fffd006a006b006c006d006e006f007000710072ff89ff8aff8bff8cff8dff8e203e007e0073007400750076007700780079007aff8fff90ff91005bff92ff93005e00a300a5ff94ff95ff96ff97ff98ff99ff9aff9bff9cff9d005dff9eff9f007b004100420043004400450046004700480049fffdfffdfffdfffdfffdfffd007d004a004b004c004d004e004f005000510052fffdfffdfffdfffdfffdfffd005cfffd0053005400550056005700580059005afffdfffdfffdfffdfffdfffd0030003100320033003400350036003700380039fffdfffdfffdfffdfffd009f", "933": "0000000100020003009c00090086007f0097008d008e000b000c000d000e000f0010001100120013009d008500080087001800190092008f001c001d001e001f00800081008200830084000a0017001b00880089008a008b008c0005000600070090009100160093009400950096000400980099009a009b00140015009e001a0020fffdffa0ffa1ffa2ffa3ffa4ffa5ffa6ffa700a2002e003c0028002b007c0026fffdffa8ffa9ffaaffabffacffadffaeffaf00210024002a0029003b00ac002d002fffb0ffb1ffb2ffb3ffb4ffb5ffb6ffb700a6002c0025005f003e003f005bfffdffb8ffb9ffbaffbbffbcffbdffbe0060003a002300400027003d0022005d006100620063006400650066006700680069ffc2ffc3ffc4ffc5ffc6ffc7fffd006a006b006c006d006e006f007000710072ffcaffcbffccffcdffceffcf203e007e0073007400750076007700780079007affd2ffd3ffd4ffd5ffd6ffd7005efffd005cfffdfffdfffdfffdfffdfffdfffdffdaffdbffdcfffdfffdfffd007b004100420043004400450046004700480049fffdfffdfffdfffdfffdfffd007d004a004b004c004d004e004f005000510052fffdfffdfffdfffdfffdfffd20a9fffd0053005400550056005700580059005afffdfffdfffdfffdfffdfffd0030003100320033003400350036003700380039fffdfffdfffdfffdfffd009f", "935": "0000000100020003009c00090086007f0097008d008e000b000c000d000e000f0010001100120013009d008500080087001800190092008f001c001d001e001f00800081008200830084000a0017001b00880089008a008b008c0005000600070090009100160093009400950096000400980099009a009b00140015009e001a0020fffdfffdfffdfffdfffdfffdfffdfffdfffd00a3002e003c0028002b007c0026fffdfffdfffdfffdfffdfffdfffdfffdfffd002100a5002a0029003b00ac002d002ffffdfffdfffdfffdfffdfffdfffdfffd00a6002c0025005f003e003ffffdfffdfffdfffdfffdfffdfffdfffdfffd0060003a002300400027003d0022fffd006100620063006400650066006700680069fffdfffdfffdfffdfffdfffdfffd006a006b006c006d006e006f007000710072fffdfffdfffdfffdfffdfffd007e203e0073007400750076007700780079007afffdfffdfffdfffdfffdfffd005efffd005cfffdfffdfffdfffdfffdfffdfffd005b005dfffdfffdfffdfffd007b004100420043004400450046004700480049fffdfffdfffdfffdfffdfffd007d004a004b004c004d004e004f005000510052fffdfffdfffdfffdfffdfffd0024fffd0053005400550056005700580059005afffdfffdfffdfffdfffdfffd0030003100320033003400350036003700380039fffdfffdfffdfffdfffd009f", "937": "0000000100020003009c00090086007f0097008d008e000b000c000d000e000f0010001100120013009d008500080087001800190092008f001c001d001e001f00800081008200830084000a0017001b00880089008a008b008c0005000600070090009100160093009400950096000400980099009a009b00140015009e001a0020fffdfffdfffdfffdfffdfffdfffdfffdfffd00a2002e003c0028002b007c0026fffdfffdfffdfffdfffdfffdfffdfffdfffd00210024002a0029003b00ac002d002ffffdfffdfffdfffdfffdfffdfffdfffd00a6002c0025005f003e003ffffdfffdfffdfffdfffdfffdfffdfffdfffd0060003a002300400027003d0022fffd006100620063006400650066006700680069fffdfffdfffdfffdfffdfffdfffd006a006b006c006d006e006f007000710072fffdfffdfffdfffdfffdfffdfffd007e0073007400750076007700780079007afffdfffdfffdfffdfffdfffd005efffdfffdfffdfffdfffdfffdfffdfffdfffd005b005dfffdfffdfffdfffd007b004100420043004400450046004700480049fffdfffdfffdfffdfffdfffd007d004a004b004c004d004e004f005000510052fffdfffdfffdfffdfffdfffd005cfffd0053005400550056005700580059005afffdfffdfffdfffdfffdfffd0030003100320033003400350036003700380039fffdfffdfffdfffdfffd009f"};
 const TWO = { 930: 'ja', 939: 'ja', 933: 'ko', 935: 'zh-Hans', 937: 'zh-Hant' };
@@ -256,23 +257,43 @@ function pairText(b, p, z, lang) {
 }
 
 /* ---------- copybook ---------- */
+// What sits past column 72 of a card is its number or a remark, unless the line was never a card and simply runs long.
+const WORDS = /(^|[\s)])(PIC(TURE)?|COMP(UTATIONAL)?(-\d)?|BINARY|PACKED-DECIMAL|DISPLAY|OCCURS|TIMES|DEPENDING|INDEXED|ASCENDING|DESCENDING|VALUES?|USAGE|REDEFINES|REPLACING|SIGN|LEADING|TRAILING|SEPARATE|SYNC(HRONIZED)?|JUST(IFIED)?|BLANK)(?![-\w])/i;
+function past72(l) {
+  const left = l.slice(7, 72).trimEnd(), right = l.slice(72), t = right.trim();
+  if (!t || /\*>/.test(left)) return '';
+  const field = /^\d\d?\s+[:A-Z0-9]/i.test(t) && WORDS.test(t);
+  if (/\.$/.test(left)) return field ? right : ''; // the line was finished already
+  const quote = ['"', "'"].some((q) => left.split(q).length % 2 === 0 && right.includes(q));
+  const cut = l[71] !== ' ' && right[0] !== ' ' && /[().]/.test(t); // a word that runs over the edge, like X(1|0).
+  const wants = /(^|\s)(REDEFINES|OCCURS|TO|PIC(TURE)?|IS|ON|BY|VALUES?|USAGE|COPY|\d\d?)$/i.test(left) && /[-.]/.test(t); // a name out there, not a card number
+  if (!(t[0] === '.' || field || quote || cut || wants || WORDS.test(t) || /==/.test(t))) return '';
+  return quote || field ? right : right.replace(/^(.*?\.)(\s.*)$/, '$1'); // and what comes after its period is a remark again
+}
 // Takes the card columns and the comments off, and leaves plain text.
 function clean(text) {
-  const lines = text.replace(/\r\n?/g, '\n').split('\n').map((l) => l.replace(/\t/g, '    '));
+  const lines = text.replace(/\r\n?/g, '\n').split('\n').map((l) => l.replace(/\t/g, '    '))
+    .filter((l) => !/^(\S{6})?\s*(EJECT|SKIP[123]|TITLE\s+(["']).*\3)\s*\.?\s*$/i.test(l.slice(0, 72))) // these only space out a printed listing
+    .map((l) => l.replace(/^(?:\d{6})?\s*(?:\+\+INCLUDE|-INC)\s+([\w$#@-]+).*$/i, '       COPY $1.')); // Panvalet's and Librarian's own COPY
   const used = lines.filter((l) => l.trim());
   if (!used.length) fail('The layout is empty.');
   // Punched-card format: columns 1 to 6 are a sequence number, 7 is a marker, 73 on is ignored.
-  const first = used.find((l) => l[6] !== '*' && l[6] !== '/');
-  const fixed = !!first && used.every((l) => l.length < 7 || ' *-/dD'.includes(l[6])) && /^\s*(\d\d?|COPY|EXEC)\s/i.test(first.slice(7));
+  // A line with nothing but its number says nothing about the format, so the first line that holds something decides.
+  // A level number inside the first six columns, with a name after it, means these aren't cards: "01 H." with "        05 K PIC X." under it.
+  const note = (l) => l[6] === '*' || l[6] === '/', first = used.find((l) => !note(l) && l.slice(7, 72).trim());
+  const fixed = !!first && used.every((l) => l.length < 7 || ' *-/dD'.includes(l[6])) && /^\s*(\d\d?|COPY|EXEC)\s/i.test(first.slice(7)) && !used.some((l) => /^ {0,4}\d\d? +(?!\d\d? )[:A-Z]/i.test(l) && /^ {0,4}\d\d? /.test(l.slice(0, 7)));
   let out = '';
   for (const raw of lines) {
     let l = raw;
     if (fixed) {
       if ('*/dD'.includes(l[6])) continue; // comments, and debugging lines, which IBM's compiler skips too
       const cont = l[6] === '-';
-      l = l.slice(7, 72);
+      l = l.slice(7, 72) + past72(l);
       if (cont) { out = out.replace(/\s+$/, '') + l.trim().replace(/^["']/, ''); continue; }
-    } else if (/^\s*[*\/]/.test(l)) continue;
+    } else {
+      l = l.replace(/^\d{6}(?=[ *\/]|$)/, ''); // a line number: no level has six digits
+      if (/^\s*[*\/]/.test(l)) continue;
+    }
     // a "*>" comment, unless it sits inside a quoted value
     let q = null;
     for (let i = 0; i < l.length; i++) {
@@ -375,15 +396,18 @@ function parseLayout(text, opt = {}) {
   if (needs.length) { const e = new ProofError('This layout pulls in ' + needs.slice(0, 5).join(', ') + '. Paste ' + (needs.length === 1 ? 'that copybook' : 'those copybooks') + ' below and compare again.'); e.needs = needs; e.used = used; throw e; }
   const items = [];
   for (const st of statements(whole)) {
-    let s = st.replace(/\s+/g, ' ');
+    let s = st.replace(/[,;](?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim(); // a comma or semicolon in front of a space counts as a space
     if (/^COPY\b/i.test(s)) fail('I can’t read this COPY line: "' + s.slice(0, 60) + '"');
     if (/^(EXEC|SELECT|FD|SD|WORKING|FILE|DATA|LINKAGE|LOCAL)\b/i.test(s)) fail('This has program code in it ("' + s.slice(0, 30) + '"). Paste only the record layout, starting at its 01 line.');
     let m = /^(\d{1,2})(?: |$)/.exec(s);
     if (!m) fail('I expected a level number, like 05, at "' + s.slice(0, 40) + '"');
     const level = +m[1];
+    // Two pictures in one piece, or a second level number, means a period got lost, and the next field would vanish with it.
+    const runs = () => fail((/^\S+/.exec(s) || ['One line'])[0].toUpperCase() + ' has no period after it, so it runs into the next field.');
+    s = s.slice(m[0].length);
+    if ((' ' + s.replace(/"[^"]*"|'[^']*'/g, ' ') + ' ').toUpperCase().split(/ PIC(?:TURE)? /).length > (level === 88 || level === 66 ? 1 : 2)) runs();
     if (level === 88 || level === 66) continue;
     if (!((level >= 1 && level <= 49) || level === 77)) fail('Level ' + m[1] + ' isn’t a COBOL level number.');
-    s = s.slice(m[0].length);
     const vi = s.search(/(?<![-\w:])VALUES?(?![-\w:])/i); // the starting value never changes the shape of the record
     let rest = s;
     if (vi >= 0) {
@@ -405,6 +429,7 @@ function parseLayout(text, opt = {}) {
     if ((m = / PIC(?:TURE)?(?: IS)? (\S+)/.exec(U))) it.pic = m[1];
     else if (/ PIC(TURE)? /.test(U)) fail(name + ': the picture is missing.');
     const noPic = U.replace(/ PIC(?:TURE)?(?: IS)? \S+/, ' ').replace(/ REDEFINES \S+/, ' ').replace(/ DEPENDING (ON )?\S+( (OF|IN) \S+)?/, ' ').replace(/ INDEXED (BY )?\S+/, ' ').replace(/ (ASCENDING|DESCENDING) (KEY )?(IS )?\S+/, ' ');
+    if (/ \d\d? [:A-Z]/.test(noPic.replace(/ OCCURS (\d+ TO )?\d+( TIMES)?/, ' '))) runs();
     for (const [rx, u] of USAGE) if (rx.test(noPic)) { it.usage = u; break; }
     if (it.usage === 'refuse') fail(name + ': I can’t read that kind of field (' + noPic.trim().slice(0, 40) + ').');
     if ((m = / (LEADING|TRAILING)( SEPARATE)?/.exec(noPic))) it.sign = (m[1] === 'LEADING' ? 'lead' : 'trail') + (m[2] ? 'sep' : '');
@@ -519,7 +544,7 @@ function parseLayout(text, opt = {}) {
     if (fields.length >= 5000) fail('This layout has more than 5,000 fields. That’s past what I can read.');
     const f = Object.assign({ i: fields.length, item: it, ix, top, base: it.name, name: it.name + (ix.length ? '(' + ix.join(',') + ')' : ''), off, view }, p);
     if (p.kind === 'number') { delete f.kind; f.kind = p.store; }
-    f.pic = it.pic || ''; f.blankIsZero = f.kind === 'edited' && (it.blank || !/9/.test(it.pic.replace(/\(\d+\)/g, ''))); f.filler = it.name === 'FILLER';
+    f.pic = it.pic || ''; f.blankIsZero = f.kind === 'zoned' ? it.blank : f.kind === 'edited' && (it.blank || !/9/.test(it.pic.replace(/\(\d+\)/g, ''))); f.filler = it.name === 'FILLER';
     fields.push(f);
   }
   tops.forEach((r, n) => { types(r); size(r, 0, false); walk(r, 0, [], tops.length > 1 ? [[0, n, []]] : [], null, null, n); });
@@ -968,6 +993,7 @@ function reader(bytes, layout, enc, form) {
     return s.replace(/ +$/, '');
   }
   function value(f, p, z) { // the number in one field, as a whole number at the field's scale
+    if (f.kind === 'zoned' && f.blankIsZero) { let i = p; const e = Math.min(p + f.len, z); while (i < e && bytes[i] === pad) i++; if (i >= e) return 0n; }
     if (p + f.len > z && f.kind !== 'edited') return BAD;
     if (f.kind === 'packed') return readPacked(bytes, p, f.len);
     if (f.kind === 'binary') return readBinary(bytes, p, f.len, f.signed);
@@ -1204,7 +1230,7 @@ function openDelimited(bytes, layout, want) {
   let zero = 0, hi = 0; for (let i = 0; i < Math.min(bytes.length, 5000); i++) { zero += bytes[i] >= 0x20 && bytes[i] < 0x7f; hi += bytes[i] >= 0x81 && bytes[i] <= 0xf9; }
   const enc = want || (hi > zero ? '037' : 'utf8'), T = table(PC_SETS.includes(enc) ? 'ascii' : enc), eb = isEbcdic(enc);
   if (!bytes.length) fail('This file is empty.');
-  const text = eb ? reader(bytes, layout, enc).words({ len: bytes.length }, 0, bytes.length).replace(/\u0085/g, '\n') : decode(enc === 'ascii' ? 'utf8' : enc, bytes);
+  const text = eb ? reader(bytes, layout, enc).words({ len: bytes.length }, 0, bytes.length) : decode(enc === 'ascii' ? 'utf8' : enc, bytes);
   const mark = (m) => m.hex === undefined ? m.ch : T[m.hex], cols = layout.fields.filter((f) => !f.filler);
   const { rows } = splitTable(text, mark(layout.delimited.sep), mark(layout.delimited.quote));
   rows.forEach((x, i) => { if (x.length !== cols.length) fail('Record ' + comma(i + 1) + ' has ' + x.length + ' columns and the LOAD statement lists ' + cols.length + '.'); });
@@ -1226,7 +1252,7 @@ function splitTable(text, given, mark = '"') {
     if (q) { if (c === undefined) fail('A quote mark in this file is never closed.'); if (c === mark) { if (text[i + 1] === mark) { cell += mark; i++; } else q = false; } else cell += c; continue; }
     if (c === mark && cell === '' && !was) { q = was = true; continue; }
     if (c === d) { row.push(given && !was && cell === '' ? null : cell); cell = ''; was = false; continue; }
-    if (c === '\n' || c === '\r' || c === undefined) {
+    if (c === '\n' || c === '\r' || c === undefined || (given && c === '\u0085')) {
       if (c === '\r' && text[i + 1] === '\n') i++;
       row.push(given && !was && cell === '' ? null : cell); cell = '';
       if (row.length > 1 || row[0] || was) rows.push(row);
@@ -1244,7 +1270,7 @@ function openTable(bytes) {
   if (!text.trim()) fail('This file is empty.');
   const { sep, rows } = splitTable(text), names = rows.shift().map((x) => x.trim());
   if (!rows.length) fail('This file has column names and no records.');
-  const dup = names.find((x, i) => names.findIndex((y) => plain(y) === plain(x)) !== i);
+  const dup = names.find((x, i) => names.findIndex((y) => y.toUpperCase() === x.toUpperCase()) !== i);
   if (dup !== undefined) fail('Two columns are both called "' + dup + '".');
   const src = { type: 'table', sep, size: bytes.length, count: rows.length, rows, how: 'columns', leftOut: [] };
   src.columns = names.map((name, c) => ({
@@ -1255,17 +1281,34 @@ function openTable(bytes) {
 
 /* ---------- lining the two files up ---------- */
 const plain = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
-function pairColumns(old, neu, map = {}) {
+// Which new column goes with each old one: the same name first, then the same name written another way (D(1,11), d_1_11),
+// then the same letters and digits alone (ACCTNO). Letters alone can fit two, like D(1,11) and D(11,1), and then neither is picked.
+const turned = (a, b) => { const x = a.match(/\d+/g) || [], y = b.match(/\d+/g) || []; return x.length === y.length && x.some((n, i) => +n !== +y[i]); }; // D(1,11) and d_11_1
+function sameNames(olds, news, map) {
+  const at = olds.map(() => -1), used = new Set();
+  for (const how of [(s) => s.trim().toUpperCase(), (s) => s.toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, ''), plain]) {
+    const by = new Map(), mine = new Map(), put = (m, k, i) => { if (m.has(k)) m.get(k).push(i); else m.set(k, [i]); };
+    news.forEach((n, j) => { if (!used.has(j)) put(by, how(n), j); });
+    olds.forEach((o, i) => { if (at[i] < 0 && map[o] === undefined) put(mine, how(o), i); });
+    for (const [k, i] of mine) { const j = by.get(k); if (k && i.length === 1 && j && j.length === 1 && !turned(olds[i[0]], news[j[0]])) { at[i[0]] = j[0]; used.add(j[0]); } }
+  }
+  return at;
+}
+function pairColumns(old, neu, map = {}, soft = false) { // soft: skip a pick that can't stand, so the settings can still be drawn
   const pairs = [], leftOut = old.leftOut.map((x) => ({ ...x, side: 'old' })), used = new Set();
   for (const x of neu.leftOut) if (!leftOut.some((y) => y.name === x.name && y.why === x.why)) leftOut.push({ ...x, side: 'new' });
   // A field can be absent because it sits in a redefined space whose meaning nobody picked.
   const hidden = (src, name) => { const f = src.layout && src.layout.fields.find((x) => plain(x.label) === plain(name) && x.view.length); return f ? 'it’s one of the meanings of ' + src.layout.areas[f.view[0][0]].name + ', and that one isn’t picked' : null; };
+  const same = sameNames(old.columns.map((c) => c.name), neu.columns.map((c) => c.name), map), given = new Map();
+  for (const o of old.columns) if (map[o.name]) given.set(map[o.name], o.name); // what a person picked goes before what was worked out
+  const twice = (o) => { const l = neu.columns.filter((n) => plain(o.name) && plain(n.name) === plain(o.name) && !given.has(n.name)); return l.length > 1 ? 'it could be ' + l.slice(0, 3).map((n) => n.name).join(' or ') + ' in the new file. Pick the right one in the settings' : null; };
   old.columns.forEach((o, i) => {
     let j;
     if (map[o.name] !== undefined) j = map[o.name] === null ? -1 : neu.columns.findIndex((n) => n.name === map[o.name]);
-    else j = neu.columns.findIndex((n) => plain(n.name) === plain(o.name));
+    else { j = same[i]; if (j >= 0 && given.has(neu.columns[j].name)) { leftOut.push({ name: o.name, side: 'old', why: 'you gave its column, ' + neu.columns[j].name + ', to ' + given.get(neu.columns[j].name) }); return; } }
     if (o.kind === 'left') { leftOut.push({ name: o.name, side: 'old', why: o.why }); if (j >= 0) used.add(j); return; }
-    if (j < 0) { leftOut.push({ name: o.name, side: 'old', why: map[o.name] === null ? 'you left it out' : hidden(neu, o.name) || 'it isn’t in the new file' }); return; }
+    if (j < 0) { leftOut.push({ name: o.name, side: 'old', why: map[o.name] === null ? 'you left it out' : hidden(neu, o.name) || twice(o) || 'it isn’t in the new file' }); return; }
+    if (used.has(j) && soft) return;
     if (used.has(j)) fail('The new file’s column "' + neu.columns[j].name + '" is matched to two fields.');
     used.add(j);
     const n = neu.columns[j];
@@ -1273,7 +1316,7 @@ function pairColumns(old, neu, map = {}) {
     pairs.push({ name: o.name, old: o, neu: n, float: o.kind === 'float' || n.kind === 'float', number: false });
     const p = pairs[pairs.length - 1]; p.number = !p.float && (o.kind === 'number' || n.kind === 'number' || !!o.numberish || !!n.numberish);
   });
-  neu.columns.forEach((n, j) => { if (!used.has(j) && !leftOut.some((x) => plain(x.name) === plain(n.name))) leftOut.push({ name: n.name, side: 'new', why: hidden(old, n.name) || 'it isn’t in the old file' }); });
+  neu.columns.forEach((n, j) => { if (!used.has(j) && !leftOut.some((x) => (plain(x.name) || x.name) === (plain(n.name) || n.name))) leftOut.push({ name: n.name, side: 'new', why: hidden(old, n.name) || 'it isn’t in the old file' }); });
   return { pairs, leftOut };
 }
 
@@ -1285,6 +1328,7 @@ function numeric(pair, old, neu) {
     const other = c === pair.old ? pair.neu : pair.old;
     const get = (r) => {
       const t = c.text(r); if (t === NONE || (t === '' && (other.gaps || c.blankNone))) return NONE;
+      if (!t.trim() && other.field && other.field.blankIsZero) return { v: 0n, scale: 0 };
       const m = ymd && /^(\d{4})-(\d\d)-(\d\d)(?:[T ]00:00(:00(\.0+)?)?)?$/.exec(t.trim());
       if (m) { pair.dates = true; return { v: BigInt(m[1] + m[2] + m[3]), scale: 0 }; }
       return parseWritten(t);
@@ -1307,13 +1351,15 @@ function real(pair) {
     : (r) => { const t = c.text(r); return t === NONE || (t === '' && other.gaps) ? NONE : parseReal(t); };
   pair.a = side(pair.old, pair.neu); pair.b = side(pair.neu, pair.old);
   // The same storage on both sides has to hold the same number. Between two kinds, one step of the coarser one is allowed,
-  // and a number written out with enough digits stands for everything that rounds to it.
+  // and a number written out to 15 digits (7 for COMP-1) stands for everything that rounds to it. Seven digits can still lose
+  // money, so there it never covers more than half a cent: 0.3333333 is a third, and 1234567 isn't 1234567.38.
   const isF = (c) => c.kind === 'float' && !c.blankNone, isN = (c) => c.kind === 'number';
   const loose = (c, r, v, short) => {
     if (isF(c)) return step(v, c.len(r), c.form);
     if (isN(c)) return 0;
     const m = /^[-+]?(\d*)\.?(\d*)(?:E([-+]?\d+))?/i.exec(c.text(r).trim().replace(/,/g, '')), n = (m[1] + m[2]).replace(/^0+/, '').length;
-    return n >= (short ? 6 : 15) ? 0.5 * 10 ** (+(m[3] || 0) - m[2].length) : 0;
+    const half = 0.5 * 10 ** (+(m[3] || 0) - m[2].length);
+    return n >= 15 ? half : short && n >= 7 ? Math.min(half, 0.005) : 0;
   };
   pair.same = (a, b, r, n) => {
     if (a === b) return true;
@@ -1343,10 +1389,12 @@ function guessKey(pairs, old, from, to) {
 function* compareSteps(old, neu, opt = {}) {
   const { pairs, leftOut } = pairColumns(old, neu, opt.map);
   if (!pairs.length) fail('None of the field names in the two files match. Tell me which ones go together.');
+  // X'15' and X'25' both end a line, and outside EBCDIC they come out as the same character.
+  const eb = (s) => s.type === 'fixed' && isEbcdic(s.encoding), oneEnd = eb(old) !== eb(neu) ? (get) => (r) => { const v = get(r); return typeof v === 'string' && v.includes('\u0085') ? v.replace(/\u0085/g, '\n') : v; } : (get) => get;
   for (const p of pairs) { if (p.number) numeric(p, old, neu); else if (p.float) real(p); else {
     // a table can't tell "not there" from blank
     const soft = (c, o) => o.kind === 'written' && !o.blankNone && c.gaps ? (r) => { const v = c.text(r); return v === NONE ? '' : v; } : c.text;
-    p.a = soft(p.old, p.neu); p.b = soft(p.neu, p.old);
+    p.a = oneEnd(soft(p.old, p.neu)); p.b = oneEnd(soft(p.neu, p.old));
   } yield 0; }
   const sk = Object.assign({ oldFirst: 0, oldLast: 0, newFirst: 0, newLast: 0 }, opt.skip);
   const o0 = sk.oldFirst, o1 = old.count - sk.oldLast, n0 = sk.newFirst, n1 = neu.count - sk.newLast;
@@ -1488,7 +1536,7 @@ function oneFloat(a, b) {
 
 const needsTwoByte = (enc) => TWO[enc] && !DOUBLE[TWO[enc]] ? TWO[enc] : null; // the table to unpack before reading this character set
 
-const api = { looksMoney, ProofError, parseLayout, activeFields, openFixed, openTable, pairColumns, compare, compareSteps, fixedPoint, show, textTransferHint, BAD, NONE, parseWritten, table, setTwoByte, deciders, codes, needsTwoByte, oneFloat, FLOATS };
+const api = { looksMoney, plain, ProofError, parseLayout, activeFields, openFixed, openTable, pairColumns, compare, compareSteps, fixedPoint, show, textTransferHint, BAD, NONE, parseWritten, table, setTwoByte, deciders, codes, needsTwoByte, oneFloat, FLOATS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Proof = api;
 })(typeof self !== 'undefined' ? self : globalThis);
 </script>
@@ -1681,8 +1729,9 @@ function report() {
   if (R.pairs.some((p) => p.dates)) notes.push('Dates written like 2026-08-31 were read as 20260831.');
   if (R.repeatOld || R.repeatNew) notes.push('Repeated ' + R.key.join(' + ') + ' values: ' + num(R.repeatOld) + ' in the old file, ' + num(R.repeatNew) + ' in the new one.');
   if (R.badKeyOld || R.badKeyNew) notes.push(few(R.badKeyOld + R.badKeyNew, 'record') + ' had a matching field that couldn’t be read, so they count as missing or extra.');
-  const used = R.pairs.filter((p, i) => !R.stats[i].unused);
-  h += `<h3>How it was compared</h3><p>${esc(notes.join(' '))}</p><p>Fields compared: ${esc(used.slice(0, 40).map((p) => p.name).join(', '))}${used.length > 40 ? ' and ' + num(used.length - 40) + ' more' : ''}.</p>
+  if (R.pairs.some((p) => [p.old, p.neu].some((c) => c.field && c.field.blankIsZero && c.field.item.blank))) notes.push('Where the layout says BLANK WHEN ZERO, a blank counts as zero.');
+  const used = R.pairs.filter((p, i) => !R.stats[i].unused), hand = used.filter((p) => P.plain(p.old.name) !== P.plain(p.neu.name));
+  h += `<h3>How it was compared</h3><p>${esc(notes.join(' '))}</p><p>Fields compared: ${esc(used.slice(0, 40).map((p) => p.name).join(', '))}${used.length > 40 ? ' and ' + num(used.length - 40) + ' more' : ''}.</p>${hand.length ? `<p>Paired by hand: ${esc(hand.map((p) => p.old.name + ' with ' + p.neu.name).join(', '))}.</p>` : ''}
   <h3>What wasn’t checked</h3><p>${R.leftOut.length ? esc(R.leftOut.slice(0, 12).map((x) => x.name + ' (' + x.why + ')').join(', ')) + (R.leftOut.length > 12 ? ' and ' + num(R.leftOut.length - 12) + ' more' : '') + '. ' : ''}${skipped.length ? 'What’s in the records you skipped: ' + skipped.map(([n, w, s]) => num(n) + ' at the ' + (w === 'first' ? 'start' : 'end') + ' of the ' + s + ' file').join(', ') + '. ' : ''}Whether the record layout is the right one, whether the old file was right, and whether both systems got the same input.</p>`;
   if (meta.hash) h += `<h3>The exact files (SHA-256)</h3><table class="hash"><tbody><tr><td>Old</td><td><code>${meta.hash[0]}</code></td></tr><tr><td>New</td><td><code>${meta.hash[1]}</code></td></tr></tbody></table>`;
   h += `<div class="sign"><p><span class="ch"><span class="box"></span>I accept the new file</span> <span class="ch"><span class="box"></span>I refuse it</span></p><div>Signature</div><div>Date</div><div>Name</div><div>Role</div></div></div>`;
@@ -1724,7 +1773,7 @@ function shown(on) { for (const x of [$('controls'), $('mapbox'), $('look'), doc
 function blank() { if (!meta || meta.sample) return; R = null; meta = null; shown(false); $('head').textContent = 'Nothing compared yet'; $('story').hidden = true; }
 function paint() {
   shown(true);
-  sel = 0; $('head').innerHTML = esc(headline()).replace(/\. /g, '.</span> <span>').replace(/^/, '<span>') + '</span>'; $('story').innerHTML = esc(meta.story || '') + (meta.game ? ' <a href="would-you-sign-it.html">Play that night</a>' : ''); $('story').hidden = !meta.story; $('madeup').hidden = !meta.sample;
+  sel = 0; $('head').innerHTML = esc(headline()).replace(/\. /g, '.</span> <span>').replace(/^/, '<span>') + '</span>'; $('story').innerHTML = esc(meta.story || '') + (meta.game ? ' <a href="would-you-sign-it.html">Play that night</a>' : ''); $('story').hidden = !meta.story; $('madeup').hidden = !meta.sample; $('samples').hidden = !!meta.sample;
   const n = R.findings.length; $('look').hidden = !n; $('what').hidden = !meta.sample; $('savecsv').hidden = !n;
   controls(); if (n) { drawOne(); drawList(); } drawMap(); report(); $('saved').textContent = '';
 }
@@ -1847,12 +1896,21 @@ async function go() {
   } catch (e) {
     $('err').textContent = e instanceof P.ProofError ? e.message : 'Something broke on my side: ' + e.message;
     if (pair) settings(pair); else if (cfg && !$('set').dataset.keep) $('set').hidden = true;
+    const at = $('err').getBoundingClientRect(); if (at.top < 0 || at.bottom > innerHeight) $('err').scrollIntoView({ block: 'center' }); // the button that asked can be a long way below
   }
   $('run').textContent = label; busy = false;
 }
+// "Which fields go together" has a list for every old field, and each list holds every new one: a million lines when both files have 1,000 fields.
+// So a list starts with the line that's picked, and gets the rest when someone goes to open it.
+let choices = [];
+const fill = (e) => {
+  const s = e.target.closest('[data-map]'); if (!s || s.dataset.full) return; s.dataset.full = 1;
+  const now = s.value; s.innerHTML = ['', ...choices].map((x) => `<option value="${esc(x)}"${x === now ? ' selected' : ''}>${esc(x || 'Leave it out')}</option>`).join('');
+};
+for (const on of ['pointerover', 'pointerdown', 'focusin']) $('set').addEventListener(on, fill);
 function settings([a, b]) {
   const opts = (list, now) => list.map(([v, w]) => `<option value="${esc(v)}"${String(v) === String(now) ? ' selected' : ''}>${esc(w)}</option>`).join('');
-  const { pairs } = P.pairColumns(a, b, cfg.map), names = pairs.map((p) => p.name), key = Array.isArray(cfg.key) ? cfg.key : [], enc = [['auto', 'Work it out'], ...SETS];
+  const { pairs } = P.pairColumns(a, b, cfg.map, true), names = pairs.map((p) => p.name), key = Array.isArray(cfg.key) ? cfg.key : [], enc = [['auto', 'Work it out'], ...SETS];
   const sel = (id, w, o) => `<label for="${id}"><span>${esc(w)}</span><select id="${id}">${o}</select></label>`;
   let h = `<h3>What it guessed. Change anything that’s wrong and compare again.</h3><div class="grid">`;
   h += sel('s-key', 'Match records on', opts([['position', 'Their order in the file'], ...names.map((n) => [n, n])], cfg.key === 'position' ? 'position' : key[0]) + (cfg.key ? '' : '<option value="" selected>Pick one</option>'));
@@ -1864,8 +1922,9 @@ function settings([a, b]) {
   h += `</div>`;
   const nums = pairs.filter((p) => p.number);
   if (nums.length) h += `<fieldset class="pick"><legend>Which fields are money</legend>${nums.map((p, i) => `<label><input type="checkbox" id="s-m${i}" data-money="${esc(p.name)}"${(cfg.money ? cfg.money.includes(p.name) : P.looksMoney(p)) ? ' checked' : ''}>${esc(p.name)}</label>`).join('')}</fieldset>`;
-  h += `<details><summary style="padding:11px 0;cursor:pointer;font-weight:600">Which fields go together</summary><div class="grid">${a.columns.map((c, i) => { const p = pairs.find((x) => x.name === c.name); return sel('s-f' + i, c.name, opts([['', 'Leave it out'], ...b.columns.map((x) => [x.name, x.name])], p ? p.neu.name : '')); }).join('')}</div></details><button id="again">Compare again</button>`;
+  h += `<details><summary style="padding:11px 0;cursor:pointer;font-weight:600">Which fields go together</summary><div class="grid">${a.columns.map((c, i) => { const p = pairs.find((x) => x.name === c.name); return `<label for="s-f${i}"><span>${esc(c.name)}</span><select id="s-f${i}" data-map>${opts([['', 'Leave it out'], ...(p ? [[p.neu.name, p.neu.name]] : [])], p ? p.neu.name : '')}</select></label>`; }).join('')}</div></details><button id="again">Compare again</button>`;
   $('set').innerHTML = h; $('set').hidden = false; $('set').onchange = blank;
+  choices = b.columns.map((x) => x.name);
   const shownMap = a.columns.map((c, i) => $('s-f' + i).value);
   $('again').onclick = () => {
     const k = $('s-key').value, k2 = $('s-key2').value; cfg.key = k === 'position' ? k : k ? (k2 && k2 !== k ? [k, k2] : [k]) : null;

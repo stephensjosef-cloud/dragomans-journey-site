@@ -715,3 +715,19 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - **Checks:** refuses.js 94; samples.js; planted.py 443 planted differences, 0 wrong; cobol_oracle.py 2,856 values; shapes.py 180 layouts and 86,590 values; exports.py 720 files and 36,888 values; 0 wrong in all. test_proof.mjs passes at 320, 375, 390 and 1440, axe clean. Against T-93's build only `proof-machine.html` differs. og.py, test_site.py and run_tests.py not run.
 - **Fresh reviewers:** two. One tried to fool the engine and got a clean match out of 16 kinds of differing files; 15 are fixed and each has a test in refuses.js. The other walked the page as a first-timer; the six must-fixes are done.
 - **Known:** code page 937 has 189 characters with two codes each, and both codes read as the same letter. GnuCOBOL places SYNC differently from IBM inside table rows and past 9 digits, so those follow IBM's manual and hand-worked layouts. No file from a real mainframe, DB2 or VSAM has been read. Not checked: a real iPhone, Safari, a screen reader.
+
+## T-95 · The Proof Machine, looked at a second time (PROOF-3) · DONE (build)
+
+**Why:** Josef, Dec 23, 2026: "figure out what could have been executed better with extra, and then rerun". A tool that says two files match has to be right about it.
+
+**Done when:** every fault a second, harder look finds is fixed or written down, each fix has its own test, no layout the live page reads right comes out different, and nothing else on the site changes.
+
+**Receipt:** Dec 23, 2026 (Pacific). DONE (build), on branch `trip/T-95`, cut from main `2471842`, not on main. No Worker touched or called.
+
+- **It said "match" and was wrong (live today):** COMP-1 against a number written with six digits (123456 passed for 123456.4); X'15' and X'25' in text on code pages 037, 500 and 1140; two fields paired by hand, which the sign-off page never mentioned.
+- **It lost a field without a word (live today):** a missing period swallowed the next field; text past column 72 was cut.
+- **It refused or froze on good files (live today):** numbered lines with a blank one among them; any table of about 11 by 11 or more; EJECT, SKIP, TITLE, `++INCLUDE`, `-INC`; commas between clauses; BLANK WHEN ZERO on a plain picture; records with 1,000 fields or more; both buttons after one field was matched twice.
+- **Checks:** refuses.js 130 (36 new). samples.js, planted.py (685 planted, 0 wrong), cobol_oracle.py (6,768 values), shapes.py and exports.py: 0 wrong. test_proof.mjs passes at 320, 375, 390 and 1440, axe clean. 525 sample layouts from JRecord, an open-source project, old engine against new: 294 the same, 16 read now and refused before, 3 refused now because a period is missing, 0 read differently. Its files are not in this repository (LGPL). Against main's build only `proof-machine.html` differs. og.py, test_site.py and run_tests.py not run.
+- **Fresh reviewer:** one, told to force a false match. It found 16 more, five of them made by the first round of fixes. All 16 are fixed.
+- **Safari's engine:** WebKitGTK on Linux runs the sample nights, a comparison of two files and both Save buttons with no errors. That isn't an iPhone.
+- **Known:** two tables that change length, one after the other, are refused when the second one's count sits behind the first. No file from a real mainframe has been read. Not checked: a real iPhone, a screen reader.

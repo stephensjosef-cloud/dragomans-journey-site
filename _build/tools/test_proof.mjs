@@ -39,6 +39,19 @@ async function tricks() {
     const [d] = await Promise.all([p.waitForEvent('download'), p.click(id)]); assert.equal(d.suggestedFilename(), name);
     const s = fs.readFileSync(await d.path(), 'utf8'); assert(/BEN|NM/.test(s) && (name.endsWith('csv') || /^<!DOCTYPE html>.*<title>/.test(s)), name);
   }
+  // a record with 1,000 fields: the lists that say which fields go together stay short until someone opens one (T-95; 1,010,401 elements before)
+  const big = (x) => '0001' + '1'.repeat(1000) + '0002' + '1'.repeat(999) + x;
+  await pick(w('b1.txt', big(1)), w('b2.txt', big(3)), '01 R.\n05 ACCT-NO PIC 9(4).\n05 M OCCURS 100.\n10 D OCCURS 10 PIC 9.'); await go();
+  assert.equal(await t('#head'), '1 of 2 accounts doesn’t match.', await t('#err')); assert(await p.evaluate(() => document.querySelectorAll('*').length) < 15000, 'too many elements');
+  await p.click('#set summary'); await p.focus('#s-f1000'); assert.equal(await p.evaluate(() => document.querySelectorAll('#s-f1000 option').length), 1002); assert.equal(await p.inputValue('#s-f1000'), 'D(100,10)');
+  await p.selectOption('#s-f1000', ''); await go('#again'); assert.equal(await t('#head'), 'Everything it checked matches. 1 field wasn’t checked.', await t('#err')); assert.equal(await p.inputValue('#s-f1000'), '');
+  // fields paired by hand: the sign-off page says so, and a pick that can't stand leaves the page working, with its message in sight (T-95)
+  await pick(w('h1.txt', '0001005001000000020070020000'), w('h.csv', 'acct_no,bal,hold_amt\n0001,100.00,5.01\n'), '01 R.\n05 ACCT-NO PIC 9(4).\n05 BAL PIC 9(3)V99.\n05 HOLD-AMT PIC 9(3)V99.'); await go(); assert(!/Paired by hand/.test(await t('.rep')));
+  const map = async (i, v) => { if (!(await p.isVisible('#s-f1'))) await p.click('#set summary'); await p.focus('#s-f' + i); await p.selectOption('#s-f' + i, v); };
+  await map(1, 'hold_amt'); await go('#again'); assert(/Paired by hand: BAL with hold_amt\./.test(await t('.rep')) && /HOLD-AMT \(you gave its column, hold_amt, to BAL\)/.test(await t('.rep')), await t('#err'));
+  await map(2, 'hold_amt'); await go('#again'); assert(/matched to two fields/.test(await t('#err'))); assert(await p.evaluate(() => { const r = document.getElementById('err').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }), 'its message is off the screen');
+  await map(2, 'bal'); await go('#again'); assert(!/BLANK WHEN ZERO/.test(await t('.rep'))); assert(/Paired by hand: BAL with hold_amt, HOLD-AMT with bal\./.test(await t('.rep')), await t('#err')); assert(await p.isVisible('#samples'));
+  await pick(w('z1.txt', '0001     '), w('z.csv', 'acct_no,bal\n0001,0.00\n'), '01 R.\n05 ACCT-NO PIC 9(4).\n05 BAL PIC 9(3)V99 BLANK WHEN ZERO.'); await go(); assert.equal(await t('#head'), 'Every account matches.'); assert(/Where the layout says BLANK WHEN ZERO, a blank counts as zero\./.test(await t('.rep')));
   assert.deepEqual(errs, []); assert.deepEqual(sent, []);
   await p.close();
 }

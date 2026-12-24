@@ -33,7 +33,7 @@ h1{font-size:clamp(38px,6vw,64px);line-height:.98}h1 span{display:block}h1 span+
 :where(main) button{cursor:pointer;touch-action:manipulation}:where(main) button:hover{color:var(--rust)}
 .go{background:var(--ink);color:var(--card);min-height:52px;padding:10px 24px}.go:hover{color:var(--card);background:#2e3a47}
 select,input,textarea{font-weight:400;font-size:17px;width:100%}input[type=checkbox],input[type=radio]{width:24px;height:24px;min-height:0;margin:0;accent-color:var(--blue);flex:none}
-textarea{font:14px/1.5 var(--mono);min-height:190px;white-space:pre;overflow:auto;resize:vertical}
+textarea{font:14px/1.5 var(--mono);min-height:190px;white-space:pre;overflow:auto;resize:vertical}textarea::placeholder{color:var(--soft);opacity:1}
 :where(main,.foot) :focus-visible{outline:3px solid var(--blue);outline-offset:3px}[tabindex="-1"]:focus-visible{outline:0}
 .top a{color:inherit;font-weight:600;text-underline-offset:4px}.top a:hover{color:var(--rust)}.small{font-size:16px;color:var(--soft)}
 section{padding:36px 0}
@@ -98,6 +98,7 @@ th{font:600 16px/1.2 var(--head);color:var(--soft)}th:first-child,td:first-child
     <div>
       <h1 id="head" tabindex="-1"><span>The totals match to the penny.</span> <span>8 accounts are different.</span></h1>
       <p id="what">The Proof Machine compares the old system’s file with the new system’s, one account at a time.</p><p id="story"></p>
+      <p class="small" id="samples" hidden>Sample nights</p>
       <div class="nights" id="nights" role="group" aria-label="Sample nights"></div>
       <p class="small" id="madeup">I made up the bank, and I ran a small COBOL program to get the old file’s balances. <a href="#own">Use your own files instead</a></p>
     </div>
@@ -298,8 +299,9 @@ function report() {
   if (R.pairs.some((p) => p.dates)) notes.push('Dates written like 2026-08-31 were read as 20260831.');
   if (R.repeatOld || R.repeatNew) notes.push('Repeated ' + R.key.join(' + ') + ' values: ' + num(R.repeatOld) + ' in the old file, ' + num(R.repeatNew) + ' in the new one.');
   if (R.badKeyOld || R.badKeyNew) notes.push(few(R.badKeyOld + R.badKeyNew, 'record') + ' had a matching field that couldn’t be read, so they count as missing or extra.');
-  const used = R.pairs.filter((p, i) => !R.stats[i].unused);
-  h += `<h3>How it was compared</h3><p>${esc(notes.join(' '))}</p><p>Fields compared: ${esc(used.slice(0, 40).map((p) => p.name).join(', '))}${used.length > 40 ? ' and ' + num(used.length - 40) + ' more' : ''}.</p>
+  if (R.pairs.some((p) => [p.old, p.neu].some((c) => c.field && c.field.blankIsZero && c.field.item.blank))) notes.push('Where the layout says BLANK WHEN ZERO, a blank counts as zero.');
+  const used = R.pairs.filter((p, i) => !R.stats[i].unused), hand = used.filter((p) => P.plain(p.old.name) !== P.plain(p.neu.name));
+  h += `<h3>How it was compared</h3><p>${esc(notes.join(' '))}</p><p>Fields compared: ${esc(used.slice(0, 40).map((p) => p.name).join(', '))}${used.length > 40 ? ' and ' + num(used.length - 40) + ' more' : ''}.</p>${hand.length ? `<p>Paired by hand: ${esc(hand.map((p) => p.old.name + ' with ' + p.neu.name).join(', '))}.</p>` : ''}
   <h3>What wasn’t checked</h3><p>${R.leftOut.length ? esc(R.leftOut.slice(0, 12).map((x) => x.name + ' (' + x.why + ')').join(', ')) + (R.leftOut.length > 12 ? ' and ' + num(R.leftOut.length - 12) + ' more' : '') + '. ' : ''}${skipped.length ? 'What’s in the records you skipped: ' + skipped.map(([n, w, s]) => num(n) + ' at the ' + (w === 'first' ? 'start' : 'end') + ' of the ' + s + ' file').join(', ') + '. ' : ''}Whether the record layout is the right one, whether the old file was right, and whether both systems got the same input.</p>`;
   if (meta.hash) h += `<h3>The exact files (SHA-256)</h3><table class="hash"><tbody><tr><td>Old</td><td><code>${meta.hash[0]}</code></td></tr><tr><td>New</td><td><code>${meta.hash[1]}</code></td></tr></tbody></table>`;
   h += `<div class="sign"><p><span class="ch"><span class="box"></span>I accept the new file</span> <span class="ch"><span class="box"></span>I refuse it</span></p><div>Signature</div><div>Date</div><div>Name</div><div>Role</div></div></div>`;
@@ -341,7 +343,7 @@ function shown(on) { for (const x of [$('controls'), $('mapbox'), $('look'), doc
 function blank() { if (!meta || meta.sample) return; R = null; meta = null; shown(false); $('head').textContent = 'Nothing compared yet'; $('story').hidden = true; }
 function paint() {
   shown(true);
-  sel = 0; $('head').innerHTML = esc(headline()).replace(/\. /g, '.</span> <span>').replace(/^/, '<span>') + '</span>'; $('story').innerHTML = esc(meta.story || '') + (meta.game ? ' <a href="would-you-sign-it.html">Play that night</a>' : ''); $('story').hidden = !meta.story; $('madeup').hidden = !meta.sample;
+  sel = 0; $('head').innerHTML = esc(headline()).replace(/\. /g, '.</span> <span>').replace(/^/, '<span>') + '</span>'; $('story').innerHTML = esc(meta.story || '') + (meta.game ? ' <a href="would-you-sign-it.html">Play that night</a>' : ''); $('story').hidden = !meta.story; $('madeup').hidden = !meta.sample; $('samples').hidden = !!meta.sample;
   const n = R.findings.length; $('look').hidden = !n; $('what').hidden = !meta.sample; $('savecsv').hidden = !n;
   controls(); if (n) { drawOne(); drawList(); } drawMap(); report(); $('saved').textContent = '';
 }
@@ -464,12 +466,21 @@ async function go() {
   } catch (e) {
     $('err').textContent = e instanceof P.ProofError ? e.message : 'Something broke on my side: ' + e.message;
     if (pair) settings(pair); else if (cfg && !$('set').dataset.keep) $('set').hidden = true;
+    const at = $('err').getBoundingClientRect(); if (at.top < 0 || at.bottom > innerHeight) $('err').scrollIntoView({ block: 'center' }); // the button that asked can be a long way below
   }
   $('run').textContent = label; busy = false;
 }
+// "Which fields go together" has a list for every old field, and each list holds every new one: a million lines when both files have 1,000 fields.
+// So a list starts with the line that's picked, and gets the rest when someone goes to open it.
+let choices = [];
+const fill = (e) => {
+  const s = e.target.closest('[data-map]'); if (!s || s.dataset.full) return; s.dataset.full = 1;
+  const now = s.value; s.innerHTML = ['', ...choices].map((x) => `<option value="${esc(x)}"${x === now ? ' selected' : ''}>${esc(x || 'Leave it out')}</option>`).join('');
+};
+for (const on of ['pointerover', 'pointerdown', 'focusin']) $('set').addEventListener(on, fill);
 function settings([a, b]) {
   const opts = (list, now) => list.map(([v, w]) => `<option value="${esc(v)}"${String(v) === String(now) ? ' selected' : ''}>${esc(w)}</option>`).join('');
-  const { pairs } = P.pairColumns(a, b, cfg.map), names = pairs.map((p) => p.name), key = Array.isArray(cfg.key) ? cfg.key : [], enc = [['auto', 'Work it out'], ...SETS];
+  const { pairs } = P.pairColumns(a, b, cfg.map, true), names = pairs.map((p) => p.name), key = Array.isArray(cfg.key) ? cfg.key : [], enc = [['auto', 'Work it out'], ...SETS];
   const sel = (id, w, o) => `<label for="${id}"><span>${esc(w)}</span><select id="${id}">${o}</select></label>`;
   let h = `<h3>What it guessed. Change anything that’s wrong and compare again.</h3><div class="grid">`;
   h += sel('s-key', 'Match records on', opts([['position', 'Their order in the file'], ...names.map((n) => [n, n])], cfg.key === 'position' ? 'position' : key[0]) + (cfg.key ? '' : '<option value="" selected>Pick one</option>'));
@@ -481,8 +492,9 @@ function settings([a, b]) {
   h += `</div>`;
   const nums = pairs.filter((p) => p.number);
   if (nums.length) h += `<fieldset class="pick"><legend>Which fields are money</legend>${nums.map((p, i) => `<label><input type="checkbox" id="s-m${i}" data-money="${esc(p.name)}"${(cfg.money ? cfg.money.includes(p.name) : P.looksMoney(p)) ? ' checked' : ''}>${esc(p.name)}</label>`).join('')}</fieldset>`;
-  h += `<details><summary style="padding:11px 0;cursor:pointer;font-weight:600">Which fields go together</summary><div class="grid">${a.columns.map((c, i) => { const p = pairs.find((x) => x.name === c.name); return sel('s-f' + i, c.name, opts([['', 'Leave it out'], ...b.columns.map((x) => [x.name, x.name])], p ? p.neu.name : '')); }).join('')}</div></details><button id="again">Compare again</button>`;
+  h += `<details><summary style="padding:11px 0;cursor:pointer;font-weight:600">Which fields go together</summary><div class="grid">${a.columns.map((c, i) => { const p = pairs.find((x) => x.name === c.name); return `<label for="s-f${i}"><span>${esc(c.name)}</span><select id="s-f${i}" data-map>${opts([['', 'Leave it out'], ...(p ? [[p.neu.name, p.neu.name]] : [])], p ? p.neu.name : '')}</select></label>`; }).join('')}</div></details><button id="again">Compare again</button>`;
   $('set').innerHTML = h; $('set').hidden = false; $('set').onchange = blank;
+  choices = b.columns.map((x) => x.name);
   const shownMap = a.columns.map((c, i) => $('s-f' + i).value);
   $('again').onclick = () => {
     const k = $('s-key').value, k2 = $('s-key2').value; cfg.key = k === 'position' ? k : k ? (k2 && k2 !== k ? [k, k2] : [k]) : null;
