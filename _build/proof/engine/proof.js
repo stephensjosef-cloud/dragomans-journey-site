@@ -188,7 +188,7 @@ function parseLayout(text, opt = {}) {
     if (!m) fail('I expected a level number, like 05, at "' + s.slice(0, 40) + '"');
     const level = +m[1];
     // Two pictures in one piece, or a second level number, means a period got lost, and the next field would vanish with it.
-    const runs = () => fail((/^\S+/.exec(s) || ['One line'])[0].toUpperCase() + ' has no period after it, so it runs into the next field.');
+    const runs = () => fail('The line for ' + (/^\S+/.exec(s) || ['a field'])[0].toUpperCase() + ' has no period at the end, so it runs into the next field.');
     s = s.slice(m[0].length);
     if ((' ' + s.replace(/"[^"]*"|'[^']*'/g, ' ') + ' ').toUpperCase().split(/ PIC(?:TURE)? /).length > (level === 88 || level === 66 ? 1 : 2)) runs();
     if (level === 88 || level === 66) continue;
@@ -1084,13 +1084,13 @@ function pairColumns(old, neu, map = {}, soft = false) { // soft: skip a pick th
   for (const x of neu.leftOut) if (!leftOut.some((y) => y.name === x.name && y.why === x.why)) leftOut.push({ ...x, side: 'new' });
   // A field can be absent because it sits in a redefined space whose meaning nobody picked.
   const hidden = (src, name) => { const f = src.layout && src.layout.fields.find((x) => plain(x.label) === plain(name) && x.view.length); return f ? 'it’s one of the meanings of ' + src.layout.areas[f.view[0][0]].name + ', and that one isn’t picked' : null; };
-  const same = sameNames(old.columns.map((c) => c.name), neu.columns.map((c) => c.name), map), given = new Map();
-  for (const o of old.columns) if (map[o.name]) given.set(map[o.name], o.name); // what a person picked goes before what was worked out
-  const twice = (o) => { const l = neu.columns.filter((n) => plain(o.name) && plain(n.name) === plain(o.name) && !given.has(n.name)); return l.length > 1 ? 'it could be ' + l.slice(0, 3).map((n) => n.name).join(' or ') + ' in the new file. Pick the right one in the settings' : null; };
+  const same = sameNames(old.columns.map((c) => c.name), neu.columns.map((c) => c.name), map), given = new Set();
+  for (const o of old.columns) if (map[o.name]) given.add(map[o.name]); // what a person picked goes before what was worked out
+  const twice = (o) => { const l = neu.columns.filter((n) => plain(o.name) && plain(n.name) === plain(o.name) && !given.has(n.name)); return l.length > 1 ? 'the new file has ' + (l.length === 2 ? 'two' : l.length) + ' fields it could be, ' + (l.length > 2 ? 'such as ' : '') + l.slice(0, 2).map((n) => '"' + n.name + '"').join(' and ') + '. Pick the right one on the web page, under “Which fields go together”, and compare again' : null; };
   old.columns.forEach((o, i) => {
     let j;
     if (map[o.name] !== undefined) j = map[o.name] === null ? -1 : neu.columns.findIndex((n) => n.name === map[o.name]);
-    else { j = same[i]; if (j >= 0 && given.has(neu.columns[j].name)) { leftOut.push({ name: o.name, side: 'old', why: 'you gave its column, ' + neu.columns[j].name + ', to ' + given.get(neu.columns[j].name) }); return; } }
+    else { j = same[i]; if (j >= 0 && given.has(neu.columns[j].name)) { leftOut.push({ name: o.name, side: 'old', why: 'it’s in the old file, and nothing was paired with it' }); return; } }
     if (o.kind === 'left') { leftOut.push({ name: o.name, side: 'old', why: o.why }); if (j >= 0) used.add(j); return; }
     if (j < 0) { leftOut.push({ name: o.name, side: 'old', why: map[o.name] === null ? 'you left it out' : hidden(neu, o.name) || twice(o) || 'it isn’t in the new file' }); return; }
     if (used.has(j) && soft) return;
@@ -1101,7 +1101,8 @@ function pairColumns(old, neu, map = {}, soft = false) { // soft: skip a pick th
     pairs.push({ name: o.name, old: o, neu: n, float: o.kind === 'float' || n.kind === 'float', number: false });
     const p = pairs[pairs.length - 1]; p.number = !p.float && (o.kind === 'number' || n.kind === 'number' || !!o.numberish || !!n.numberish);
   });
-  neu.columns.forEach((n, j) => { if (!used.has(j) && !leftOut.some((x) => (plain(x.name) || x.name) === (plain(n.name) || n.name))) leftOut.push({ name: n.name, side: 'new', why: hidden(old, n.name) || 'it isn’t in the old file' }); });
+  const elsewhere = (n) => plain(n.name) && pairs.some((x) => plain(x.old.name) === plain(n.name)) ? 'it’s in the new file, and nothing was paired with it' : null; // its old field was given to another column
+  neu.columns.forEach((n, j) => { if (!used.has(j) && !leftOut.some((x) => (plain(x.name) || x.name) === (plain(n.name) || n.name))) leftOut.push({ name: n.name, side: 'new', why: hidden(old, n.name) || elsewhere(n) || 'it isn’t in the old file' }); });
   return { pairs, leftOut };
 }
 

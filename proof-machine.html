@@ -39,7 +39,7 @@ textarea{font:14px/1.5 var(--mono);min-height:190px;white-space:pre;overflow:aut
 section{padding:36px 0}
 .top{display:grid;gap:26px 48px;padding:36px 0 26px}
 .top>div{display:grid;gap:16px;align-content:start}
-.nights{display:flex;flex-wrap:wrap;gap:8px}.nights button{min-height:52px}.nights [aria-pressed=true]{background:var(--ink);color:var(--card)}
+.nights{display:flex;flex-wrap:wrap;gap:8px}.nights button{min-height:52px}#samples:not([hidden]){margin:28px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.nights[hidden]{display:none}.nights [aria-pressed=true]{background:var(--ink);color:var(--card)}
 .sheet{background:var(--card);border:2px solid var(--ink);padding:22px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px 0 8px 14px;border-bottom:1px solid #17212b33;vertical-align:baseline}
 th{font:600 16px/1.2 var(--head);color:var(--soft)}th:first-child,td:first-child{text-align:left;padding-left:0}
@@ -160,7 +160,6 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
     <div>
       <h1 id="head" tabindex="-1"><span>The totals match to the penny.</span> <span>8 accounts are different.</span></h1>
       <p id="what">The Proof Machine compares the old system’s file with the new system’s, one account at a time.</p><p id="story"></p>
-      <p class="small" id="samples" hidden>Sample nights</p>
       <div class="nights" id="nights" role="group" aria-label="Sample nights"></div>
       <p class="small" id="madeup">I made up the bank, and I ran a small COBOL program to get the old file’s balances. <a href="#own">Use your own files instead</a></p>
     </div>
@@ -168,6 +167,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
   </div>
   <div class="map" id="mapbox"><canvas id="map" role="img"></canvas><div class="key small" id="mapkey"></div></div>
   <div class="look" id="look"><div class="one sheet" id="one"></div><div class="list"><h3 id="listhead"></h3><ol id="list"></ol><p class="small" id="listmore"></p></div></div>
+  <p class="small" id="samples" hidden><button id="bank">Go back to the made-up bank</button> <span>This clears your result.</span></p>
 </div>
 <section class="paper"><div class="wrap">
   <h2>The sign-off page</h2>
@@ -403,7 +403,7 @@ function parseLayout(text, opt = {}) {
     if (!m) fail('I expected a level number, like 05, at "' + s.slice(0, 40) + '"');
     const level = +m[1];
     // Two pictures in one piece, or a second level number, means a period got lost, and the next field would vanish with it.
-    const runs = () => fail((/^\S+/.exec(s) || ['One line'])[0].toUpperCase() + ' has no period after it, so it runs into the next field.');
+    const runs = () => fail('The line for ' + (/^\S+/.exec(s) || ['a field'])[0].toUpperCase() + ' has no period at the end, so it runs into the next field.');
     s = s.slice(m[0].length);
     if ((' ' + s.replace(/"[^"]*"|'[^']*'/g, ' ') + ' ').toUpperCase().split(/ PIC(?:TURE)? /).length > (level === 88 || level === 66 ? 1 : 2)) runs();
     if (level === 88 || level === 66) continue;
@@ -1299,13 +1299,13 @@ function pairColumns(old, neu, map = {}, soft = false) { // soft: skip a pick th
   for (const x of neu.leftOut) if (!leftOut.some((y) => y.name === x.name && y.why === x.why)) leftOut.push({ ...x, side: 'new' });
   // A field can be absent because it sits in a redefined space whose meaning nobody picked.
   const hidden = (src, name) => { const f = src.layout && src.layout.fields.find((x) => plain(x.label) === plain(name) && x.view.length); return f ? 'it’s one of the meanings of ' + src.layout.areas[f.view[0][0]].name + ', and that one isn’t picked' : null; };
-  const same = sameNames(old.columns.map((c) => c.name), neu.columns.map((c) => c.name), map), given = new Map();
-  for (const o of old.columns) if (map[o.name]) given.set(map[o.name], o.name); // what a person picked goes before what was worked out
-  const twice = (o) => { const l = neu.columns.filter((n) => plain(o.name) && plain(n.name) === plain(o.name) && !given.has(n.name)); return l.length > 1 ? 'it could be ' + l.slice(0, 3).map((n) => n.name).join(' or ') + ' in the new file. Pick the right one in the settings' : null; };
+  const same = sameNames(old.columns.map((c) => c.name), neu.columns.map((c) => c.name), map), given = new Set();
+  for (const o of old.columns) if (map[o.name]) given.add(map[o.name]); // what a person picked goes before what was worked out
+  const twice = (o) => { const l = neu.columns.filter((n) => plain(o.name) && plain(n.name) === plain(o.name) && !given.has(n.name)); return l.length > 1 ? 'the new file has ' + (l.length === 2 ? 'two' : l.length) + ' fields it could be, ' + (l.length > 2 ? 'such as ' : '') + l.slice(0, 2).map((n) => '"' + n.name + '"').join(' and ') + '. Pick the right one on the web page, under “Which fields go together”, and compare again' : null; };
   old.columns.forEach((o, i) => {
     let j;
     if (map[o.name] !== undefined) j = map[o.name] === null ? -1 : neu.columns.findIndex((n) => n.name === map[o.name]);
-    else { j = same[i]; if (j >= 0 && given.has(neu.columns[j].name)) { leftOut.push({ name: o.name, side: 'old', why: 'you gave its column, ' + neu.columns[j].name + ', to ' + given.get(neu.columns[j].name) }); return; } }
+    else { j = same[i]; if (j >= 0 && given.has(neu.columns[j].name)) { leftOut.push({ name: o.name, side: 'old', why: 'it’s in the old file, and nothing was paired with it' }); return; } }
     if (o.kind === 'left') { leftOut.push({ name: o.name, side: 'old', why: o.why }); if (j >= 0) used.add(j); return; }
     if (j < 0) { leftOut.push({ name: o.name, side: 'old', why: map[o.name] === null ? 'you left it out' : hidden(neu, o.name) || twice(o) || 'it isn’t in the new file' }); return; }
     if (used.has(j) && soft) return;
@@ -1316,7 +1316,8 @@ function pairColumns(old, neu, map = {}, soft = false) { // soft: skip a pick th
     pairs.push({ name: o.name, old: o, neu: n, float: o.kind === 'float' || n.kind === 'float', number: false });
     const p = pairs[pairs.length - 1]; p.number = !p.float && (o.kind === 'number' || n.kind === 'number' || !!o.numberish || !!n.numberish);
   });
-  neu.columns.forEach((n, j) => { if (!used.has(j) && !leftOut.some((x) => (plain(x.name) || x.name) === (plain(n.name) || n.name))) leftOut.push({ name: n.name, side: 'new', why: hidden(old, n.name) || 'it isn’t in the old file' }); });
+  const elsewhere = (n) => plain(n.name) && pairs.some((x) => plain(x.old.name) === plain(n.name)) ? 'it’s in the new file, and nothing was paired with it' : null; // its old field was given to another column
+  neu.columns.forEach((n, j) => { if (!used.has(j) && !leftOut.some((x) => (plain(x.name) || x.name) === (plain(n.name) || n.name))) leftOut.push({ name: n.name, side: 'new', why: hidden(old, n.name) || elsewhere(n) || 'it isn’t in the old file' }); });
   return { pairs, leftOut };
 }
 
@@ -1703,7 +1704,8 @@ const cut = (s) => esc(s).replace(/([_.-])/g, '$1<wbr>'); // a long file name br
 function report() {
   const t = moneyFirst(), sk = R.skip, skipped = [[sk.oldFirst, 'first', 'old'], [sk.oldLast, 'last', 'old'], [sk.newFirst, 'first', 'new'], [sk.newLast, 'last', 'new']].filter((x) => x[0]);
   const row = (c) => '<tr>' + c.map((x) => `<td${/^(<span class="m">)?[-$\d.,]{1,16}( \*)?(<|$)/.test(x) ? ' class="n"' : ''}>${x}</td>`).join('') + '</tr>', head = (c) => '<thead><tr>' + c.map((x) => `<th>${x}</th>`).join('') + '</tr></thead>';
-  let h = `<div class="rep"><h2>${esc(meta.title)}</h2><p class="v ${R.findings.length ? '' : 'ok'}">${esc(headline())}</p><p>Compared ${esc(meta.when)}</p>
+  const hand = R.pairs.filter((p, i) => !R.stats[i].unused && P.plain(p.old.name) !== P.plain(p.neu.name)); // only a person pairs two different names
+  let h = `<div class="rep"><h2>${esc(meta.title)}</h2><p class="v ${R.findings.length ? '' : 'ok'}">${esc(headline())}</p>${hand.length ? `<p><b>Paired by hand, so check that they go together: ${esc(hand.map((p) => p.old.name + ' with ' + p.neu.name).join(', '))}.</b></p>` : ''}<p>Compared ${esc(meta.when)}</p>
   <table>${head(['', 'Old file', 'New file'])}<tbody>${row(['Name', cut(meta.oldName), cut(meta.newName)])}${row(['Read as', esc(kindOf(R.old)), esc(kindOf(R.neu))])}${row(['Records', num(R.countOld), num(R.countNew)])}${t.slice(0, 8).map((s) => row(['Total ' + esc(s.name), amt(s, s.totalOld) + (s.unreadOld ? ' *' : ''), amt(s, s.totalNew) + (s.unreadNew ? ' *' : '')])).join('')}</tbody></table>`;
   if (t.length > 8) h += `<p>${few(t.length - 8, 'more total')} not shown. ${t.slice(8).some((s) => s.totalOld !== s.totalNew) ? 'Some of them don’t agree.' : 'They all agree.'}</p>`;
   if (t.some((s) => s.unreadOld || s.unreadNew)) h += `<p>* ${few(t.reduce((n, s) => n + s.unreadOld + s.unreadNew, 0), 'amount')} couldn’t be read, so the totals leave them out.</p>`;
@@ -1730,8 +1732,8 @@ function report() {
   if (R.repeatOld || R.repeatNew) notes.push('Repeated ' + R.key.join(' + ') + ' values: ' + num(R.repeatOld) + ' in the old file, ' + num(R.repeatNew) + ' in the new one.');
   if (R.badKeyOld || R.badKeyNew) notes.push(few(R.badKeyOld + R.badKeyNew, 'record') + ' had a matching field that couldn’t be read, so they count as missing or extra.');
   if (R.pairs.some((p) => [p.old, p.neu].some((c) => c.field && c.field.blankIsZero && c.field.item.blank))) notes.push('Where the layout says BLANK WHEN ZERO, a blank counts as zero.');
-  const used = R.pairs.filter((p, i) => !R.stats[i].unused), hand = used.filter((p) => P.plain(p.old.name) !== P.plain(p.neu.name));
-  h += `<h3>How it was compared</h3><p>${esc(notes.join(' '))}</p><p>Fields compared: ${esc(used.slice(0, 40).map((p) => p.name).join(', '))}${used.length > 40 ? ' and ' + num(used.length - 40) + ' more' : ''}.</p>${hand.length ? `<p>Paired by hand: ${esc(hand.map((p) => p.old.name + ' with ' + p.neu.name).join(', '))}.</p>` : ''}
+  const used = R.pairs.filter((p, i) => !R.stats[i].unused);
+  h += `<h3>How it was compared</h3><p>${esc(notes.join(' '))}</p><p>Fields compared: ${esc(used.slice(0, 40).map((p) => p.name).join(', '))}${used.length > 40 ? ' and ' + num(used.length - 40) + ' more' : ''}.</p>
   <h3>What wasn’t checked</h3><p>${R.leftOut.length ? esc(R.leftOut.slice(0, 12).map((x) => x.name + ' (' + x.why + ')').join(', ')) + (R.leftOut.length > 12 ? ' and ' + num(R.leftOut.length - 12) + ' more' : '') + '. ' : ''}${skipped.length ? 'What’s in the records you skipped: ' + skipped.map(([n, w, s]) => num(n) + ' at the ' + (w === 'first' ? 'start' : 'end') + ' of the ' + s + ' file').join(', ') + '. ' : ''}Whether the record layout is the right one, whether the old file was right, and whether both systems got the same input.</p>`;
   if (meta.hash) h += `<h3>The exact files (SHA-256)</h3><table class="hash"><tbody><tr><td>Old</td><td><code>${meta.hash[0]}</code></td></tr><tr><td>New</td><td><code>${meta.hash[1]}</code></td></tr></tbody></table>`;
   h += `<div class="sign"><p><span class="ch"><span class="box"></span>I accept the new file</span> <span class="ch"><span class="box"></span>I refuse it</span></p><div>Signature</div><div>Date</div><div>Name</div><div>Role</div></div></div>`;
@@ -1773,7 +1775,8 @@ function shown(on) { for (const x of [$('controls'), $('mapbox'), $('look'), doc
 function blank() { if (!meta || meta.sample) return; R = null; meta = null; shown(false); $('head').textContent = 'Nothing compared yet'; $('story').hidden = true; }
 function paint() {
   shown(true);
-  sel = 0; $('head').innerHTML = esc(headline()).replace(/\. /g, '.</span> <span>').replace(/^/, '<span>') + '</span>'; $('story').innerHTML = esc(meta.story || '') + (meta.game ? ' <a href="would-you-sign-it.html">Play that night</a>' : ''); $('story').hidden = !meta.story; $('madeup').hidden = !meta.sample; $('samples').hidden = !!meta.sample;
+  sel = 0; $('head').innerHTML = esc(headline()).replace(/\. /g, '.</span> <span>').replace(/^/, '<span>') + '</span>'; $('story').innerHTML = esc(meta.story || '') + (meta.game ? ' <a href="would-you-sign-it.html">Play that night</a>' : ''); $('story').hidden = !meta.story; $('madeup').hidden = !meta.sample; $('samples').hidden = !!meta.sample; $('nights').hidden = !meta.sample; // next to someone's own result, a button that says "The totals match" reads like a finding
+ 
   const n = R.findings.length; $('look').hidden = !n; $('what').hidden = !meta.sample; $('savecsv').hidden = !n;
   controls(); if (n) { drawOne(); drawList(); } drawMap(); report(); $('saved').textContent = '';
 }
@@ -1785,6 +1788,7 @@ const NIGHTS = [
 ];
 $('nights').innerHTML = NIGHTS.map(([k, w]) => `<button data-k="${k}" aria-pressed="false">${w}</button>`).join('');
 $('nights').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) night(b.dataset.k); });
+$('bank').addEventListener('click', async () => { await night(NIGHTS[0][0]); $('head').focus({ preventScroll: true }); $('result').scrollIntoView(); });
 async function night(k) {
   if (!rows) {
     const raw = Uint8Array.from(atob(NIGHT), (c) => c.charCodeAt(0));

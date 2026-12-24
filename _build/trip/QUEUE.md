@@ -724,10 +724,10 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 **Receipt:** Dec 23, 2026 (Pacific). DONE (build), on branch `trip/T-95`, cut from main `2471842`, not on main. No Worker touched or called.
 
-- **It said "match" and was wrong (live today):** COMP-1 against a number written with six digits (123456 passed for 123456.4); X'15' and X'25' in text on code pages 037, 500 and 1140; two fields paired by hand, which the sign-off page never mentioned.
+- **It said "match" and was wrong (live today):** COMP-1 against a number written with six digits (123456 passed for 123456.4); X'15' and X'25' in text on code pages 037, 500 and 1140; two fields paired by hand, which the sign-off page never mentioned (now bold at its top).
 - **It lost a field without a word (live today):** a missing period swallowed the next field; text past column 72 was cut.
 - **It refused or froze on good files (live today):** numbered lines with a blank one among them; any table of about 11 by 11 or more; EJECT, SKIP, TITLE, `++INCLUDE`, `-INC`; commas between clauses; BLANK WHEN ZERO on a plain picture; records with 1,000 fields or more; both buttons after one field was matched twice.
 - **Checks:** refuses.js 130 (36 new). samples.js, planted.py (685 planted, 0 wrong), cobol_oracle.py (6,768 values), shapes.py and exports.py: 0 wrong. test_proof.mjs passes at 320, 375, 390 and 1440, axe clean. 525 sample layouts from JRecord, an open-source project, old engine against new: 294 the same, 16 read now and refused before, 3 refused now because a period is missing, 0 read differently. Its files are not in this repository (LGPL). Against main's build only `proof-machine.html` differs. og.py, test_site.py and run_tests.py not run.
-- **Fresh reviewer:** one, told to force a false match. It found 16 more, seven of them made by the first round of fixes. All 16 are fixed.
+- **Fresh reviewer:** one, told to force a false match. It found 16 more, seven of them made by the first round of fixes. All 16 are fixed. New words: read cold by three readers a round until all three passed.
 - **Safari's engine:** WebKitGTK on Linux runs the sample nights, a comparison of two files and both Save buttons with no errors. That isn't an iPhone.
 - **Known:** two tables that change length, one after the other, are refused when the second one's count sits behind the first. No file from a real mainframe has been read. Not checked: a real iPhone, a screen reader.
