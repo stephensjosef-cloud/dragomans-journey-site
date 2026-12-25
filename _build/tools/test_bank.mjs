@@ -1,5 +1,5 @@
 // Plays the built Move the Bank page (T-97): the whole visit at 320, 390 and 1280, everything open at 390, a visitor who presses
-// anything, that nothing is sent anywhere, and axe on every screen of the visit when it's given.
+// anything, the ways a reviewer caught it claiming too much, that nothing is sent anywhere, and axe on every screen of the visit when it's given.
 // From _build/, after a build:  NODE_PATH=$(npm root -g) node tools/test_bank.mjs [axe.min.js]
 // Safari's engine is its own run: node bank/tests/safari.js (needs apt-get install -y webkit2gtk-driver xvfb).
 import {createRequire} from 'module';
@@ -27,7 +27,7 @@ async function quiet(width) { // one visit, watching what leaves the page and ru
 }
 
 const nights = await Promise.allSettled([quiet(390), run('guided.js', page, '390'), run('guided.js', page, '320'), run('guided.js', page, '1280')]);
-const rest = await Promise.allSettled([quiet(1280), run('page.js', '', '390'), run('wander.js', '7', '4', '40')]);
+const rest = await Promise.allSettled([quiet(1280), run('page.js', '', '390'), run('wander.js', '7', '4', '40'), run('claims.js', page)]);
 const broke = [...nights, ...rest].filter((r) => r.status === 'rejected').map((r) => r.reason.message);
 if (broke.length) { console.error(broke.join('\n')); process.exit(1); }
 console.log('test_bank: all of it passed');

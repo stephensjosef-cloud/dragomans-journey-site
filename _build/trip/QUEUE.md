@@ -691,4 +691,16 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 **Done when:** a first-timer gets from one button to the end without help, every account is compared after every night by the Proof Machine's own engine, the page claims nothing it doesn't do, the licenses of the libraries inside it go out with it, Mainframe links it, and nothing else on the site changes. Not on the site until Josef says so.
 
-**Receipt:** 
+**Receipt:** Dec 25, 2026 (Pacific). DONE (build), on branch `trip/T-97`, cut from origin/main `4ff9c5d`, not on main. No Worker touched.
+
+- **What it is:** `move-the-bank.html`. Four COBOL programs, compiled for the browser, and a new Java system run a made-up bank's March side by side. A visitor runs one night, breaks the new one, sees it caught, runs the month, turns the old one off and sends somebody money. "Know COBOL?" opens the code, the report and the rest. README step 4j; `bank/README.md` has the rebuild steps.
+- **PASS, the numbers:** a clean rebuild made the same `cobol.js` and `bank.js`, byte for byte, and a `cobol.wasm` that differs only in its build time. 31 nights and 85,662 transactions came out the same in the browser builds and the ordinary ones. The six planted mistakes do the same thing each night with the Proof Machine's live engine as with the older copy. 360 awkward made-up nights, all the same.
+- **PASS, the page:** `tools/test_bank.mjs`: the whole visit at 320, 390 and 1280, everything open, 160 random presses, nothing sent anywhere, axe clean on nine screens at 390 and 1280. `bank/tests/safari.js` plays it in WebKitGTK 2.52.6 (Safari's engine on Linux). Mainframe: axe clean and no sideways scroll at 320, 390 and 1440. Screenshots looked at: 320, 390 and 1280.
+- **Fresh reviewer:** one, playing it as a first-timer and as someone out to catch it in a lie. It found that a second mistake got credited with the first one's damage, that a mistake nothing had set off got the all-clear, and that "Fix it and start over" didn't fix it, plus six smaller things. All nine are fixed and `bank/tests/claims.js` plays five of the paths again. The fixes had a second play by script only, not by a fresh reviewer.
+- **Words:** read cold by a baker, a nonprofit director, a plumber and a bank COBOL lead (Claude, playing the parts); the lines written after that by two of them. Mainframe got one new paragraph (`voice2.py` T97-W1) and lost nothing.
+- **PASS, nothing else:** against a build of origin/main only `mainframe.html`, `llms.txt` and `sitemap.xml` differ, plus the new page, its licenses and its share card. test_queue, test_fresh, test_board and test_launch pass. og.py, test_site.py and run_tests.py not run.
+- **Licenses:** it carries GnuCOBOL's library and GMP (LGPL 3) and TeaVM's (Apache 2.0). `move-the-bank-licenses.txt` has the full texts and where each source is, and the code to rebuild it with another copy is in `bank/`. The footer's "all my code" link works only once this is on main.
+- **Known:** on this Linux machine Safari's engine takes about 5 seconds for the first night and 20 to 40 for the month. No IBM mainframe has run the COBOL, and its files are ASCII.
+- **Not checked:** a real iPhone, Safari itself, Firefox, a screen reader.
+- **T-98** was built from the same main at the same time. Whichever goes second merges main first and rebuilds.
+- **Josef, by hand, after "push it":** on your iPhone, open https://dragomansjourney.com/move-the-bank.html and play it to the end once.

@@ -24,7 +24,7 @@
 :root{color-scheme:light;--ink:#17212b;--paper:#f7f9f3;--chart:#e4ecd8;--blue:#1c5fa8;--orange:#e8592b;--rust:#a93f17;--soft:#4f5a63;--line:#9baa90;--mist:#b9c3cc;
 --head:"Barlow Semi Condensed","Arial Narrow",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:130px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:116px}
 body{margin:0;background:var(--chart);color:var(--ink);font:18px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 :where(main) :is(h1,h2,h3){font-family:var(--head);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(40px,6.4vw,64px)}h2{font-size:clamp(30px,4.4vw,42px)}h3{font-size:24px}
@@ -89,8 +89,9 @@ details>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 @media(max-width:859px){.bar>div{grid-template-columns:minmax(0,1fr) auto}.cal{grid-column:1/-1;grid-row:2;gap:2px;height:14px}.bar b{font-size:22px}.bar button{padding-inline:12px;font-size:16px}html{scroll-padding-top:100px}}
 @media(max-width:480px){.next svg{inset:-12px -13px;width:calc(100% + 26px);height:calc(100% + 24px)}.room text{font-size:27px}.card{padding:18px 16px}main section{padding-block:34px}.bar .btns{gap:6px}.bar button{padding-inline:10px;font-size:15px}.bar .long{display:none}}
 .pair pre{white-space:pre-wrap;overflow-wrap:break-word}.line{display:block;padding-left:calc((var(--in) + 4)*1ch);text-indent:-4ch}.line span{white-space:nowrap}
-@media(max-width:859px){#try{position:sticky;bottom:0;width:100%;box-shadow:0 0 0 12px var(--paper)}}.paid .say{min-height:0}
+@media(max-width:859px){#try.stick{position:sticky;bottom:0;width:100%;box-shadow:0 0 0 12px var(--paper)}}.paid .say{min-height:0}
 @media(max-width:700px){.pair pre{font-size:12px;padding:12px 10px}}
+@media(min-width:860px) and (max-width:1080px){.send{grid-template-columns:1fr}}
 @media(max-width:480px){.send{grid-template-columns:1fr}#report{margin-inline:calc(-1*clamp(16px,4vw,48px));border-inline:0;padding:10px 6px!important}}
 @media(max-width:359px){.bar>div{column-gap:10px}.bar b{font-size:20px}.bar .btns{gap:5px}.bar button{padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -200,9 +201,9 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
   <div class="say" id="say" aria-live="polite"><h2>Each square is one customer’s account</h2><p>Tap anywhere on them to pick somebody.</p></div>
   <div class="then"><button class="go" id="step"></button></div>
   <div class="off-list" id="offs"></div>
-  <div class="dots"><canvas id="dots" role="img" aria-label="8,412 dots, one for each account"></canvas></div>
+  <div class="dots"><canvas id="dots" role="img" aria-label="8,412 squares, one for each account"></canvas></div>
   <p class="key" id="key"></p>
-  <div style="display:flex;flex-wrap:wrap;gap:10px"><button id="seen"></button></div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px"><button id="seen"></button><a id="to-code" href="#inside" style="display:inline-flex;align-items:center;min-height:48px" hidden>Read the COBOL and the Java</a></div>
 </section>
 
 <section class="wrap two" id="who" hidden aria-label="One customer">
@@ -217,7 +218,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
     <p id="m-say"></p>
     <form class="send" id="send"><label for="m-code">What to do<select id="m-code"></select></label><label for="m-amt">How much<input id="m-amt" inputmode="decimal" autocomplete="off" value="250.00"></label><button class="go" id="m-go">Add it to tonight</button></form>
     <p class="err" id="m-err" role="alert" hidden></p><p class="good" id="m-ok" role="status" hidden></p>
-    <p id="end" hidden>That’s the whole thing. Keep sending money, or press Start over.</p>
+    <p id="end" hidden>That’s the end of the demo. Next, read <a href="#limits">what this can’t tell you</a>, or see <a href="mainframe.html">how I work</a>.</p>
     <ul class="wait" id="wait"></ul>
     <label for="find">Find someone else<input id="find" autocomplete="off" placeholder="A name, like Walt" spellcheck="false"></label>
     <div class="hits" id="hits"></div>
@@ -230,6 +231,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
     <p>Pick a mistake to put in the new computer. The old one stays as it is. Then run a night and see if I catch it.</p>
     <div class="swap" id="swaps"></div>
     <button class="go" id="try" style="justify-self:start"></button>
+    <button class="quiet" id="again" style="justify-self:start" hidden>Start March over</button>
   </div>
   <form class="card" id="rules" autocomplete="off">
     <h2>Change the bank’s rules</h2>
@@ -386,7 +388,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) +
 const num = (n) => n.toLocaleString('en-US'), usd = (c) => (c < 0 ? '-$' : '$') + num(Math.floor(Math.abs(c) / 100)) + '.' + String(Math.abs(c) % 100).padStart(2, '0');
 const title = (s) => s.toLowerCase().replace(/(^|\s)\w/g, (c) => c.toUpperCase()), many = (n, one, more) => num(n) + ' ' + (n === 1 ? one : more || one + 's');
 const day = (d) => d > 31 ? 'April 1' : 'March ' + d;
-const NO = { 'OVER THE LIMIT': 'it’s more than the account is allowed to go over', 'ACCOUNT FROZEN': 'the account is frozen', 'ACCOUNT CLOSED': 'the account is closed', 'MORE THAN IS OWED': 'it’s more than they owe', 'TOO LARGE': 'the balance would be too big for its field', 'WRONG KIND OF ACCOUNT': 'it’s the wrong kind of account' };
+const NO = { 'OVER THE LIMIT': 'it would take the account past its overdraft limit', 'ACCOUNT FROZEN': 'the account is frozen', 'ACCOUNT CLOSED': 'the account is closed', 'MORE THAN IS OWED': 'it’s more than they owe', 'TOO LARGE': 'the balance would be too big for its field', 'WRONG KIND OF ACCOUNT': 'it’s the wrong kind of account' };
 const SWAPS = [
   ['ZERO_IS_OVERDRAWN', 'Charge a fee when the balance is exactly zero', 'return balance < 0;', 'return balance <= 0;'],
   ['ROUND_DOWN', 'Always round interest down', 'return Money.divideRounded(value, by);', 'return value / by;'],
@@ -411,8 +413,10 @@ let ask;
   worker.onmessage = ({ data }) => { const w = waiting.get(data.id); waiting.delete(data.id); if (w) data.error ? w[1](new Error(data.error)) : w[0](data); };
   worker.onerror = (e) => dead(e.message);
 }
-let people = [], who = 2, done = 0, last = null, past = [], extras = [], busy = false, stop = false, long = false, hush = 0, over = false, rules = structuredClone(W.RULES), shown = null, allMoves = false, all = false, know = false, named = -1, breaking = false, month = false, looking = false, fixed = false;
+let people = [], who = 2, done = 0, last = null, past = [], extras = [], busy = false, stop = false, long = false, hush = 0, over = false, rules = structuredClone(W.RULES), shown = null, allMoves = false, all = false, know = false, named = -1, breaking = false, month = false, looking = false, fixed = '';
 const swaps = Object.fromEntries(SWAPS.map(([k]) => [k, false])), broken = () => Object.values(swaps).filter(Boolean).length;
+// Each night remembers the mistakes it ran with. An account that came out wrong stays wrong, so a new mistake can't be judged on top of an old one.
+const planted = () => Object.keys(swaps).filter((k) => swaps[k]).join(), mixed = () => past.some((p) => p.changed && p.planted !== planted());
 function dead(why) { $('dead').hidden = false; $('dead').textContent = 'The bank couldn’t start in this browser. A newer Chrome, Safari, Edge or Firefox should run it. (' + why + ')'; $('first').textContent = 'Not running'; busy = true; bar(); }
 
 // ---- the dots
@@ -444,8 +448,8 @@ canvas.onclick = (e) => {
 function say(h, ...lines) { $('say').innerHTML = `<h2>${h}</h2>` + lines.filter(Boolean).map((l) => `<p>${l}</p>`).join(''); }
 function bar() {
   const left = 31 - done, clean = done === 31 && past.every((p) => !p.changed) && !broken();
-  $('date').textContent = (over ? 'April 1' : done === 31 ? 'March 31' : day(long ? done || 1 : done + 1)).replace(/March|April/, (m) => innerWidth < 360 ? m.slice(0, 3) : m);
-  $('run').textContent = over ? 'Start over' : done === 31 ? (clean ? 'Turn the old one off' : broken() ? 'Fix it and start over' : 'Start over') : done ? 'Run ' + day(done + 1) : 'Run the night';
+  $('date').textContent = (over ? 'April 1' : done === 31 ? 'March 31' : day((long || !all) && done ? done : done + 1)).replace(/March|April/, (m) => innerWidth < 360 ? m.slice(0, 3) : m);
+  $('run').textContent = over ? 'Start over' : done === 31 ? (clean ? 'Turn the old one off' : fresh() ? 'Start over with your mistake' : broken() ? 'Fix it and start over' : 'Start over') : done ? 'Run ' + day(done + 1) : 'Run the night';
   if (long) $('run').textContent = 'Stop here'; $('run').disabled = busy && !long || !people.length; $('rest').disabled = busy; $('first').disabled = busy || !people.length; $('rest').hidden = !all || done === 0 || left < 2;
   $('cal').innerHTML = Array.from({ length: 31 }, (_, i) => { const p = past[i]; return `<i class="${p ? (p.balances ? 'diff' : p.changed ? 'under' : 'same') : i === done && !long ? 'at' : ''}"></i>`; }).join('');
   const bad = past.filter((p) => p.changed).length; $('cal').setAttribute('aria-label', done ? many(done, 'night') + ' run, ' + (bad ? num(bad) + ' with differences' : 'all the same') : 'No nights run yet');
@@ -453,12 +457,14 @@ function bar() {
   const begun = all || done > 0 || busy && people.length > 0, clear = done && !busy && !over;
   $('start').hidden = begun && !over; $('field').classList.toggle('alone', !all && !breaking && !looking); $('field').hidden = !begun; $('bar').hidden = !(all || month); $('run').hidden = !all && !long; $('change').hidden = over || !(all || breaking); $('rules').hidden = $('money').hidden = $('limits').hidden = !all; $('inside').hidden = !know; $('swaps').classList.toggle('plain', !know); $('who').classList.toggle('one', !all); $('who').hidden = !(all || looking); $('open').hidden = know;
   $('seen').hidden = !(all || looking); $('seen').classList.toggle('go', over);
-  const go = clear && !all && !(breaking && done < 2) && !(done === 31 && broken() && next() === 'off');
+  const go = clear && !all && !(breaking && !past.some((p) => p.planted)) && !(done === 31 && broken() && next() === 'off');
   const wait1 = busy && !all && !long && begun; $('step').hidden = !go && !wait1; $('step').disabled = wait1; $('step').parentNode.classList.toggle('none', all || long); $('step').textContent = wait1 ? 'Checking…' : STEP[next()]; $('step2').textContent = STEP[next()]; $('step2').hidden = !go || !looking;
-  $('try').hidden = all; $('try').disabled = busy || !broken(); $('try').textContent = broken() ? 'Run ' + (done < 31 ? day(done + 1) : 'it again') : 'Pick one first'; $('run').parentNode.hidden = $('run').hidden && $('rest').hidden; $('cal').style.gridColumn = $('run').parentNode.hidden && innerWidth > 859 ? '2/-1' : ''; $('change').classList.toggle('one', !all); $('who').classList.toggle('paid', over); $('field').classList.toggle('paid', over);
+  $('try').hidden = all; $('try').disabled = busy || !broken(); $('try').textContent = !broken() ? 'Pick one first' : mixed() ? 'Start over with this one' : 'Run ' + (done < 31 ? day(done + 1) : 'it again');
+  const picking = $('step').hidden; $('try').classList.toggle('go', picking); $('try').classList.toggle('stick', picking); $('again').hidden = !all || over || !done || long; $('again').disabled = busy; $('to-code').hidden = !know; $('run').parentNode.hidden = $('run').hidden && $('rest').hidden; $('cal').style.gridColumn = $('run').parentNode.hidden && innerWidth > 859 ? '2/-1' : ''; $('change').classList.toggle('one', !all); $('who').classList.toggle('paid', over); $('field').classList.toggle('paid', over);
  $('m-go').disabled = busy || done === 31 && !over; for (const x of document.querySelectorAll('#swaps input, #rules input, #r-back')) x.disabled = busy; if (done === 31 && !over) $('m-say').textContent = 'March is over, so there’s no night left to put this in.';
 }
 const STEP = { fool: 'Now try to fool me', rest: 'Run the rest of March', fix: 'Fix it and run all of March', off: 'Turn the old one off' };
+const fresh = () => broken() && !past.some((p) => p.planted); // a mistake ticked after a month without one
 function next() { return past.some((p) => p.changed) ? 'fix' : done === 31 ? 'off' : breaking || month ? 'rest' : 'fool'; }
 const took = (r) => `The COBOL took ${Math.max(1, Math.round(r.cobolMs))} ms and the Java took ${Math.max(1, Math.round(r.javaMs))}.`;
 const WRONG = (r, n, more) => (r.interest ? `The interest is wrong on ${more ? 'another ' : ''}${many(n, 'account')}.` : `${more ? 'Another ' : ''}${many(n, 'account')} ${n === 1 ? 'has' : 'have'} something else on file that’s wrong.`)
@@ -473,11 +479,12 @@ function result(r, slow) {
     : say(`${day(r.day)}: every account came out the same`, `There were ${num(r.moved)} transactions to get through. I checked all ${num(r.count)} accounts and they match to the penny.`, own, !all ? 'Each square is a customer. Blue means their money came out the same on both computers.' : slow ? took(r) + (still.matches ? '' : ' I slowed the picture down so you can watch.') : '');
   else {
     const first = past.find((p) => p.changed).day, bal = past.find((p) => p.balances), under = r.changed - r.balances;
-    say(broken() > 1 ? `${day(r.day)}: the two don’t match` : r.balances ? broken() ? `${day(r.day)}: caught it` : `${day(r.day)}: ${many(r.balances, 'balance')} came out wrong` : `${day(r.day)}: caught it`,
+    const before = mixed();
+    say(broken() > 1 || before && broken() ? `${day(r.day)}: the two don’t match` : r.balances ? broken() ? `${day(r.day)}: caught it` : `${day(r.day)}: ${many(r.balances, 'balance')} came out wrong` : `${day(r.day)}: caught it`,
       r.balances ? (broken() ? many(r.balances, 'balance') + ' came out wrong. ' : '') + OFF(r) + (under ? ' ' + WRONG(r, under, true) : '')
         : WRONG(r, r.changed),
-      bal && bal.day > first ? `If I only checked balances, I’d have found this on ${day(bal.day)}. It started on ${day(first)}.` : '', own,
-      !broken() ? 'You put the line back, and these accounts still carry the mistake from before.' : '');
+      !before && bal && bal.day > first ? `If I only checked balances, I’d have found this on ${day(bal.day)}. It started on ${day(first)}.` : '', own,
+      !broken() ? 'You put the line back, and these accounts still carry the mistake from before.' : before ? 'Your last mistake is still throwing off some accounts, so I can’t tell which one did this. Start March over to try just the new one.' : '');
   }
 }
 const KEY = [['rest', 'Waiting', COLOR.rest], ['same', 'Same on both, busy today', COLOR.same], ['quiet', 'Same on both, quiet today', COLOR.quiet]];
@@ -501,17 +508,22 @@ async function run(count) {
   if (busy) return; busy = true; stop = false; const many31 = long = count > 1; month = month || many31; const told = []; named = -1; bar(); size(); $('offs').innerHTML = ''; $('room').classList.add('running');
   try {
     for (let k = 0; k < count && done < 31 && !stop; k++) {
-      const mine = extras; extras = []; wait();
+      const mine = extras; extras = []; wait(); $('m-err').hidden = true;
       if (!many31) { mark = new Uint8Array(N); swept = checked = -1; draw(); key(null); say(day(done + 1) + ': both are running', 'Each square is one customer. There are ' + num(N) + ' of them.'); }
       const r = await ask('night', { day: done + 1, rules, swaps, extras: mine.map((x) => ({ account: people[x.i][0], code: x.code, amount: x.amount, memo: x.memo })) }); told.push(...tell(r, mine)); r.told = told;
-      done++; past.push({ day: r.day, changed: r.changed || +!r.sameReport, balances: r.balances }); last = r; mark = r.mark;
+      done++; past.push({ day: r.day, changed: r.changed || +!r.sameReport, balances: r.balances, planted: planted() }); last = r; mark = r.mark;
       if (many31) { swept = checked = N; draw(); say(day(done) + (past.some((p) => p.changed) ? ': something’s off' : ': same so far'), many(past.length, 'night') + ' checked.'); bar(); await new Promise((ok) => setTimeout(ok, 0)); }
       else { await sweep((v) => { swept = v; }, 1100); say(day(done) + ': checking every account', num(N) + ' of them, the old one’s answer against the new one’s.'); await sweep((v) => { checked = v; }, 1300); }
     }
-    key(last); result(last, !many31); await offs(last); paper(last); if (done === 31 && past.every((p) => !p.changed)) say('31 nights, and never a penny apart', fixed ? 'That’s with your mistake taken out.' : '', 'A careful bank would run both a lot longer, through the end of a year, before it switched. This one’s made up, so go ahead.', last.told.join(' '));
+    key(last); result(last, !many31); await offs(last); paper(last); monthEnd();
     await show();
   } catch (e) { say('The bank stopped', esc(e.message)); done = 31; past.push({ day: done, changed: 1, balances: 1 }); }
   $('room').classList.remove('running'); busy = long = false; bar(); { const t = $('say').getBoundingClientRect(); if (many31 && !all || t.bottom > innerHeight || t.top < 0) glide('field'); } if (document.activeElement === document.body) $('run').focus({ preventScroll: true });
+}
+function monthEnd() { // what a month with no differences means depends on whether a mistake was in it
+  if (done < 31 || over || past.some((p) => p.changed)) return; const own = last.told.join(' ');
+  if (broken() && !fresh()) say('March 31: I didn’t catch your mistake', 'It’s in there, but nothing this month made it change anybody’s account. A month can miss things, so I also make up strange nights to look for them. They can’t catch everything either.', own);
+  else say('31 nights, and never a penny apart', fixed, fresh() ? 'Start over and I’ll look for the mistake you picked.' : 'A careful bank would run both a lot longer, through the end of a year, before it switched. This one’s made up, so go ahead.', own);
 }
 async function over31() {
   over = all = true; hush = performance.now() + 1500; extras = []; wait(); if (people[who][2] !== 'D' || people[who][3] !== 'A') who = 2; draw(); $('room').classList.add('off'); mark.fill(1); swept = checked = N; $('key').innerHTML = ''; ring(); bar(); size(); say('Who gets the money?', 'Tap anywhere on the squares to pick somebody.');
@@ -520,17 +532,18 @@ async function over31() {
 const H = $('h').textContent, HP = $('hp').textContent;
 function top0() { $('h').textContent = over ? 'The old computer is off' : H; $('hp').textContent = over ? 'The new one runs the bank now. I built the old one to do its work only at night, so a deposit had to wait. Send somebody money now and it’s there right away.' : HP; $('first').textContent = over ? 'Send somebody money' : 'Run one night'; if (over) scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' }); }
 async function again(keep) {
-  busy = true; bar(); fixed = false; if (!keep) for (const k in swaps) swaps[k] = false; ticks();
+  busy = true; bar(); fixed = ''; if (!keep) for (const k in swaps) swaps[k] = false; ticks();
   await ask('start'); done = 0; last = null; past = []; extras = []; over = looking = false; named = -1; top0(); mark = new Uint8Array(N); swept = checked = -1; $('room').classList.remove('off'); $('offs').innerHTML = ''; $('r-det').hidden = true; key(null); wait(); form();
-  say('It’s March 1 again', 'Same bank, same customers.'); busy = false; bar(); draw(); show(); $('field').scrollIntoView();
+  say('It’s March 1 again', JSON.stringify(rules) === JSON.stringify(W.RULES) ? 'Same bank, same customers.' : 'Same bank, same customers. Your change to the rules is still in.'); busy = false; bar(); draw(); show(); $('field').scrollIntoView();
 }
-$('run').onclick = () => { if (performance.now() < hush) return; if (long) { stop = true; hush = performance.now() + 700; } else if (over) again(); else if (done === 31) past.some((p) => p.changed) ? again() : broken() ? again(true) : over31(); else { $('field').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' }); run(1); } };
+$('run').onclick = () => { if (performance.now() < hush) return; if (long) { stop = true; hush = performance.now() + 700; } else if (over) again(); else if (done === 31) past.some((p) => p.changed) || broken() ? again(fresh()) : over31(); else { $('field').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' }); run(1); } };
 $('rest').onclick = () => { $('field').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' }); run(31); };
 $('first').onclick = () => { if (over) glide('field'); else if (done === 31) $('field').scrollIntoView(); else if (done) $('run').click(); else { $('first').disabled = $('run').disabled = $('open').disabled = true; $('room').classList.add('running'); setTimeout(() => { $('open').disabled = false; if (all) { $('run').disabled = false; $('run').click(); } else { $('field').hidden = false; glide('field'); run(1); } }, still.matches ? 0 : 1100); } };
 const glide = (id) => $(id).scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' });
 $('step').onclick = $('step2').onclick = async () => { if (busy || performance.now() < hush) return; const n = next(); hush = performance.now() + 600;
-  if (n === 'fool') { breaking = true; bar(); glide('change'); } else if (n === 'off') over31(); else { if (n === 'fix') { await again(); fixed = true; } if (n !== 'rest') breaking = false; month = true; bar(); glide('field'); run(31); } };
-$('try').onclick = async () => { if (busy) return; if (done === 31) { await again(true); } glide('field'); run(1); };
+  if (n === 'fool') { breaking = true; bar(); glide('change'); } else if (n === 'off') over31(); else { if (n === 'fix') { const many = broken() > 1; await again(); fixed = `That’s with your mistake${many ? 's' : ''} taken out.`; } if (n !== 'rest') breaking = false; month = true; bar(); glide('field'); run(31); } };
+$('again').onclick = () => { if (!busy) again(true); };
+$('try').onclick = async () => { if (busy) return; if (done === 31 || mixed()) { await again(true); } glide('field'); run(1); };
 $('open').onclick = () => { know = all = true; bar(); size(); if (last && !over) { key(last); draw(); } $(over ? 'inside' : 'field').scrollIntoView(); };
 
 // ---- one customer
@@ -554,6 +567,7 @@ function form() {
   $('m-say').textContent = over ? 'It happens the second you press the button.' : 'It goes into tonight’s work on both.'; $('m-go').textContent = over ? 'Do it now' : 'Add it to tonight'; $('m-err').hidden = $('m-ok').hidden = $('end').hidden = true; bar();
 }
 const cents = (t) => { const s = t.replace(/[$,\s]/g, ''); return /^\d{1,9}(\.\d{0,2})?$|^\.\d{1,2}$/.test(s) ? Math.round(+s * 100) : NaN; };
+$('m-amt').oninput = () => { $('m-err').hidden = true; };
 $('send').onsubmit = async (e) => {
   e.preventDefault(); if (busy || over && performance.now() < hush) return; $('m-ok').hidden = true; const amount = cents($('m-amt').value), code = $('m-code').value, bad = (t) => { $('m-err').hidden = !t; $('m-err').textContent = t; };
   if (!(amount > 0)) return bad('Type an amount from 0.01 to 999,999,999.99.');
@@ -573,14 +587,14 @@ const ruleOf = (r, k) => k[0] === 't' ? r.tiers[+k[1]][1] : r[k], shape = (k, v,
 function drawRules() { $('r-in').innerHTML = FIELDS.map(([k, t, by]) => `<label for="r-${k}">${t}<input id="r-${k}" data-k="${k}" inputmode="decimal" value="${shape(k, ruleOf(rules, k), by)}"></label>`).join(''); }
 $('r-in').oninput = () => {
   const next = structuredClone(rules); let wrong = '';
-  for (const [k, t, by, top] of FIELDS) { const s = $('r-' + k).value.replace(/[$,%\s]/g, ''), v = Math.round(+s * by), no = !/^\d*\.?\d*$/.test(s) || !/\d/.test(s) || v > top || Math.abs(+s * by - v) > 1e-6; $('r-' + k).setAttribute('aria-invalid', no); if (no) { wrong = wrong || `${t.replace(' (%)', '')}: use a number from 0 to ${num(top / by)}${by === 1 ? '' : by === 100 ? ', in dollars and cents' : ', with up to 3 decimals'}.`; continue; } if (k[0] === 't') next.tiers[+k[1]][1] = v; else next[k] = v; }
+  for (const [k, t, by, top] of FIELDS) { const s = $('r-' + k).value.replace(/[$,%\s]/g, ''), v = Math.round(+s * by), no = !/^\d*\.?\d*$/.test(s) || !/\d/.test(s) || v > top || Math.abs(+s * by - v) > 1e-6; $('r-' + k).setAttribute('aria-invalid', no); if (no) { wrong = wrong || `${t.replace(' (%)', '')}: use a ${by === 1 ? 'whole ' : ''}number from 0 to ${num(top / by)}${by === 1 ? '' : by === 100 ? ', in dollars and cents' : ', with up to 3 decimals'}.`; continue; } if (k[0] === 't') next.tiers[+k[1]][1] = v; else next[k] = v; }
   $('r-err').hidden = !wrong; $('r-err').textContent = wrong ? wrong + ' Until then I’ll use the last rules that worked.' : ''; if (!wrong) rules = next; $('r-back').hidden = !wrong && JSON.stringify(rules) === JSON.stringify(W.RULES);
 };
 $('rules').onsubmit = (e) => e.preventDefault();
 $('r-back').onclick = () => { rules = structuredClone(W.RULES); drawRules(); $('r-err').hidden = $('r-back').hidden = true; };
 $('swaps').innerHTML = SWAPS.map(([k, t, is, was]) => `<label><input type="checkbox" autocomplete="off" data-k="${k}"><b>${t}</b><code class="is">${esc(is)}</code><code class="was">${esc(was)}</code></label>`).join('');
 const ticks = () => document.querySelectorAll('#swaps input').forEach((x) => { x.checked = swaps[x.dataset.k]; }); addEventListener('pageshow', ticks); // Back can bring old ticks with it
-$('swaps').onchange = (e) => { if (performance.now() < hush) return ticks(); swaps[e.target.dataset.k] = e.target.checked; bar(); };
+$('swaps').onchange = (e) => { if (performance.now() < hush) return ticks(); swaps[e.target.dataset.k] = e.target.checked; bar(); monthEnd(); };
 
 // ---- the code and the report
 function piece([file, from, to]) { const s = SRC[file], a = s.indexOf(from); if (a < 0) throw new Error('No ' + from); const start = s.lastIndexOf('\n', a) + 1, end = s.indexOf(to, a) + to.length, t = s.slice(start, end).split('\n'), cut = Math.min(...t.filter((l) => l.trim()).map((l) => l.search(/\S/))); return t.map((l) => { const code = l.slice(cut).trimStart(); // a long line folds under itself, and never inside a name
