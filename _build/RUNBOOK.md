@@ -156,7 +156,7 @@ Josef writes each change as a numbered job in `_build/trip/QUEUE.md`: a `## T-NN
 
 ### The prompt for a non-Claude helper
 
-Paste this into Copilot (coding agent or agent mode), Gemini CLI, or any coding agent with access to the repo:
+Paste this into Copilot (coding agent or agent mode), Antigravity CLI, or any coding agent with access to the repo:
 
 ```
 Read _build/RUNBOOK.md first, then the house rules at the top of _build/trip/QUEUE.md.
@@ -227,7 +227,7 @@ What the repository itself does for paid work: a visitor fills in the call, brie
 The same rules are mirrored for each AI so any of them starts with them loaded:
 
 - **GitHub Copilot**: `.github/copilot-instructions.md` (Copilot Chat on github.com, in VS Code and Visual Studio, the Copilot coding agent and Copilot CLI read it on their own).
-- **Gemini CLI and Gemini Code Assist**: `_build/GEMINI.md`. Gemini loads it as soon as it reads anything in `_build/`, and the prompt in section 4 names it too. If you start Gemini CLI from the repo root and want it loaded up front, start it from `_build/` instead, or run `/memory reload` after the first file read.
+- **Google's helper**: `_build/GEMINI.md`. Google replaced Gemini CLI with Antigravity CLI in June 2026. Don't count on the file loading by itself: the prompt in section 4 names it, so paste that prompt first.
 - **Claude Code**: `_build/trip/RUN.md` and the house rules in `QUEUE.md`, as before.
 
 None of these files sit at the repository root on purpose: GitHub Pages publishes root `.md` files as pages, and `publish.sh` ships every root file.

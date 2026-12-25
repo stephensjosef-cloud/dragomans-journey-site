@@ -464,7 +464,7 @@ def list_rule():
         "one": "Our team leverages cutting-edge tools to elevate your brand.",
         "two": "We leverage tools. We bake bread at six. Our seamless service is robust.",
         "none": "We bake 60 loaves before 6 every morning, and the rye sells out by noon.",
-        "flat": " ".join(["We bake fresh bread here every single morning at six."] * 9),
+        "flat": " ".join(["We bake fresh bread here for every person in this town."] * 9),   # T-98: not a plain fact (an hour, a price), which may run even
         "es": "Hacemos pan cada mañana y el centeno se agota al mediodía. Abrimos de martes a domingo, y los sábados hay pan dulce para todos.",
     })
     line(w["one"]["head"] == "1 of 1 sentence has a mark", f'W1: one sentence  ->  "{w["one"]["head"]}"')

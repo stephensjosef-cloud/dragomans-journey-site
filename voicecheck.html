@@ -459,7 +459,7 @@ function djNw(s){return String(s).replace(/(^|[\s(“"'‘])([A-Za-z0-9]+-[A-Za-
     var short = function (S) { return S && !S.list && S.words >= 2 && S.words <= 6; };
     // T-81 play pass: a run that holds a number, a day or a measure is plain information ("Closed Mondays. Open Tuesday
     // through Sunday. Cash or card."; "Most repairs take under an hour."), not a slogan.
-    var FACT = /[0-9$%]|\b(?:mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?|weekdays?|weekends?|noon|midnight|hour|an hour|a\.m|p\.m)\b/i;
+    var FACT = /[0-9$%]|\b(?:mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?|weekdays?|weekends?|noon|midnight|hour|an hour|a\.m|p\.m|parking|cash|credit cards?)\b/i;
     var info = function (S) { return FACT.test(S.text) || NUMW.test(S.text); };
     for (var i = 0; i + 2 < sents.length; i++) {
       if (short(sents[i]) && short(sents[i + 1]) && short(sents[i + 2]) && !(info(sents[i]) || info(sents[i + 1]) || info(sents[i + 2]))) {
@@ -477,7 +477,9 @@ function djNw(s){return String(s).replace(/(^|[\s(“"'‘])([A-Za-z0-9]+-[A-Za-
     if (n.length >= 8) {
       var mean = n.reduce(function (a, b) { return a + b; }, 0) / n.length;
       var sd = Math.sqrt(n.reduce(function (a, b) { return a + (b - mean) * (b - mean); }, 0) / n.length);
-      flat = sd / mean < 0.45;
+      // T-98: a page of plain facts (hours, prices, days) runs even on purpose, so it isn't called flat.
+      var told = sents.filter(function (S) { return S.words >= 3 && !S.list && info(S); }).length;
+      flat = sd / mean < 0.45 && told * 2 < n.length;
     }
     return {sentences: sents, rhythm: flat, words: words(text).length};
   }
@@ -577,7 +579,13 @@ function djNw(s){return String(s).replace(/(^|[\s(“"'‘])([A-Za-z0-9]+-[A-Za-
     $('res').scrollIntoView({block: 'start'});
   }
   $('check').addEventListener('click', run);
-  $('sample').addEventListener('click', function () { $('words').value = SAMPLE; run(); });
+  // T-98: the sample is typed over what's in the box, so undo (Ctrl+Z, or a shake on an iPhone) brings pasted words back.
+  $('sample').addEventListener('click', function () {
+    var box = $('words'), done = false;
+    if (box.value && box.value !== SAMPLE) { box.focus({preventScroll: true}); box.select(); try { done = document.execCommand('insertText', false, SAMPLE); } catch (e) {} }
+    if (!done || box.value !== SAMPLE) box.value = SAMPLE;
+    run();
+  });
 })();
 
 </script>

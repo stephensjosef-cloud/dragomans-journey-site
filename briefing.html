@@ -236,6 +236,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
   if (want) {
     var g = document.querySelector('.chips[data-key="ask"]');
     toggle(g, 'ask', true, g.querySelector('[data-v="' + want + '"]'));
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}   // T-98: as on start.html
   }
   function fields() {
     var f = {};

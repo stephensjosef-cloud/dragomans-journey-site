@@ -684,3 +684,28 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - **Left alone:** the photo file has one light row of pixels along its top edge, on Home's copy too.
 - **Not checked:** a real iPhone.
 - **Josef, by hand, after "push it":** on your iPhone, open https://dragomansjourney.com/mainframe.html, look at the "Would you sign it?" card, then scroll to your photo.
+
+## T-98 · Small faults across the site, found by using every tool and form (HUNT-1) · DONE (build)
+
+**Why:** Josef, Dec 24, 2026: "lets just get as much stuff done as we can". The site freezes on Dec 28, so what needs no ruling is fixed first, and every page and tool is used the way a visitor would, in Chrome's engine and in Safari's.
+
+**Done when:** each fault found has a fix or a line under "Left alone", the same checks pass on the fixed pages, and only the pages named here change.
+
+**Receipt:** Dec 24, 2026 (Pacific). DONE (build), on branch `trip/T-98`, cut from origin/main `4ff9c5d`, not on main. No Worker touched or called.
+
+- **Recipe Scaler:** ounces were rounded to halves, so 1 1/4 oz read "1.5 oz". Now quarters up to 4 oz, eighths under 1 oz, sixteenths under 1/4 oz, halves above, and written as fractions ("1 1/2 oz"). Grams and milliliters under 50 are whole numbers. Big amounts have commas.
+- **COBOL Field Decoder:** "12 34" was packed as 1234 and `9(0)` was taken as a picture; both are refused now. "1 bytes" is "1 byte". A link made with the box empty opens empty. A screen reader hears the answer once, a second after the typing stops.
+- **Caption Fitter:** with "No app" picked it said "Good to go" without checking any app's buttons. The line under the phone now says the tool's own sentence for that.
+- **Voice Checker:** "We take cash and cards" and "Parking is behind the shop" were marked as slogans. "Try a sample" wiped pasted words for good; undo brings them back now. A page of plain facts isn't called flat.
+- **Busywork Receipt:** a chore with its name wiped out left a blank line, minutes had no top, big work weeks had no commas, and a screen reader couldn't hear which chores were picked.
+- **Website Checkup:** a dozen buttons that all say "Book" read `12 buttons work: "Book".` Now `12 "Book" buttons work.`
+- **Forms:** one bad character in a link to the Blueprint form lost every other answer in it. A corrected call request with a full note lost its last words at the Worker. The Briefing page cleared nothing from its address after a Survey link.
+- **Proof Machine:** typing in the two layout boxes zoomed an iPhone in (14 px letters, now 16 on phones). One heading skipped a level, "Back" was announced as "Previous", and one table had an empty heading.
+- **Footers and notes:** GitHub and Terms on Home, Local and Mainframe were 22 px tall to tap, now 44. The small note numbers on Mainframe have 24 px or more around them. No line moves.
+- **Tests:** test_holidays compares with what should show instead of a fixed 9; test_signit waits out the game's half-second guard; The first failed on main too, the second only on a fast machine. test_board's flat sample was a plain fact, which the Voice Checker no longer calls flat, so it has a new sentence.
+- **Runbook:** Gemini CLI is Antigravity CLI since June 2026.
+- **PASS:** 53 rules, 40 screens at 320 and 390 with bigger letters too, and nine random visits (175 taps), from the vault's Proving Ground. Every page drawn in both engines at 320 and 390: 0 problems. 22 jobs (each tool, each form, the menu, the game, the Proof Machine) done in both engines: the same words and the same messages. axe at 390 on the 13 changed pages: nothing new, one old finding gone.
+- **PASS:** test_queue, test_fresh, test_board, test_launch, test_holidays, test_voice_bench, test_proof and test_signit. og.py, test_site.py and run_tests.py not run.
+- **Left alone:** the one light row of pixels on the photo's top edge; three curly apostrophes on Local and Mainframe.
+- **Not checked:** a real iPhone.
+- **Josef, by hand, after "push it":** on your iPhone, open https://dragomansjourney.com/scaler.html, type 16 in Full portions, and read the amounts.

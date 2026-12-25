@@ -234,11 +234,13 @@ a{color:#A93F17}a:hover{color:#16201C}
   }
 
   // Arriving from the quiz on the Local Route: #pile=...&run=...&yes=...&when=...&org=...
+  // T-98: a piece that won't decode (a bare %) is taken as it is, so it can't lose the others.
+  function plain(x) { try { return decodeURIComponent(x); } catch (e) { return x; } }
   try {
     location.hash.replace(/^#/, '').split('&').forEach(function (kv) {
       var i = kv.indexOf('=');
       if (i < 1) return;
-      var k = kv.slice(0, i), v = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' '));
+      var k = kv.slice(0, i), v = plain(kv.slice(i + 1).replace(/\+/g, ' '));
       if (k === 'org') document.getElementById('org').value = v;
       else if (k === 'never') document.getElementById('never').value = v;
       else preselect(k, v);
