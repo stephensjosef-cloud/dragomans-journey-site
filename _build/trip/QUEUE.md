@@ -24,7 +24,7 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - `QUEUE-archive-2.md`: T-22, T-23, T-24, T-25, T-26, T-27, T-29, T-30, T-31, T-32, T-33, T-34
 - `QUEUE-archive-3.md`: T-35, T-36, T-37, T-38, T-39, T-40, T-41, T-42, T-43, T-44, T-45, T-52, T-51
 - `QUEUE-archive-4.md`: T-50, T-49, T-48, T-47, T-46, T-53, T-54, T-55, T-56, T-57, T-58, T-59, T-60, T-61, T-62, T-63, T-64
-- `QUEUE-archive-5.md`: T-65, T-66, T-67, T-68, T-70, T-69, T-71, T-72, T-76, T-75, T-77, T-78, T-79, T-80
+- `QUEUE-archive-5.md`: T-65, T-66, T-67, T-68, T-70, T-69, T-71, T-72, T-76, T-75, T-77, T-78, T-79, T-80, T-81
 
 ---
 
@@ -592,73 +592,6 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-81 · The Voice Checker, measured (VOICE-BENCH-1) · DONE (build)
-
-**Why:** Josef, Dec 17, 2026, after ChatGPT's stress test: "There is so much to learn here, let's learn all of it correctly". The checker is tuned against a bench of real human writing and AI writing, scored on passages it was never tuned on.
-
-**Done when:** test_voice_bench.py passes the score on dev and held-out; the page shows AI marks and clarity marks apart; nothing else on the site changed except what the inventory names.
-
-**Receipt:** Dec 18, 2026 (Pacific). DONE (build), on branch `trip/T-81`, cut from `origin/main` `872e0e8` (the same commit as `trip/T-80`, the newest trip branch), not on main. Held-out passed on its one read.
-
-- **Score** (`python3 tools/test_voice_bench.py`; AI marks per sentence; clarity marks counted, never scored):
-
-  | Set | Baseline (872e0e8) | After tuning, held-out's one read | Final (after the play pass) |
-  |---|---|---|---|
-  | CLEAN dev (Josef's words; 15 passages, then 36 with the play pass) | 1 of 45 = 0.022 | 1 of 45 = 0.022 | 1 of 86 = 0.012 |
-  | CLEAN held (5) | 1 of 10 = 0.100 | 1 of 10 = 0.100 | 1 of 10 = 0.100 |
-  | AI dev (ai_dev 20 + chatgpt 4 to 9; 35 with the play pass) | 11 of 26 passages, 19 of 155 = 0.123 | 24 of 26, 117 of 155 = 0.755 | 32 of 35, 131 of 168 = 0.780 |
-  | AI held (8) | 5 of 8, 8 of 48 = 0.167 | 8 of 8, 26 of 48 = 0.542 | 8 of 8, 27 of 48 = 0.562 |
-
-  The one CLEAN held mark is the three-in-a-row rule on "each stage of song making, clearly and concisely where people" (there at the baseline too); it sits exactly on the 1-in-10 line. Must catch, all 7 now marked (none at the baseline): chatgpt-9's "committed to ... exceptional ... collaborative, client-centered approach" (i), chatgpt-2's and chatgpt-4's "isn't X. It's Y" pairs (j), chatgpt-7's "don't need X. We need Y" (j), "three priorities: accessibility, accountability, and ..." (f), "Here's what that actually means:" (e), the three "If ..." sentences (m). Must not mark, all 3 now clear (all 3 failed at the baseline): "null value", "That's the stuff I care about fixing.", the swap test on "three weeks ... eleven minutes". Sample: 6 of 7 sentences with an AI mark, 10 AI marks (was 5 of 7, 8). Report only: chatgpt-1 has no AI mark, chatgpt-2 gets j on "Either way, the objective isn't ...", chatgpt-3 gets h on "Better communication. Clearer expectations. Fewer unnecessary meetings."
-- **Rules** (all in `_build/tools/voicecheck.py`, each with a "T-81 VOICE-BENCH-1:" comment):
-  - e widened: also "Here's what that (actually) means:" and the like (chatgpt-9).
-  - i, new: stock brochure phrasing, each narrowed to the use AI reaches for ("committed/dedicated/devoted to" plus what's promised, "exceptional" before a business noun, "outstanding results", a sales adjective before "approach" or "process", "client-centered", "peace of mind", "every step of the way", "passionate about" with a business subject, the email and LinkedIn openers, and the rest in the list). The ai_dev passages that had no mark at all.
-  - j, new: "It's not X, it's Y" across two sentences: a "wasn't/isn't" sentence followed by "It's / It was / That's", or "We don't need X." then "We need Y." with the same person and verb (chatgpt-2, -4, -7).
-  - k, new: warm-up openers d doesn't read: "Whatever the ...", "No matter the ...", "From X to Y,", "Welcome to X, where", "Discover the", "Experience the".
-  - m, new: three statements in a row that open with the same word, counting the start after a colon (chatgpt-9). Questions and plain openers (I, we, the) don't count, so Josef's "What is mindless? What is repetitive?" stays clear.
-  - n, new: the frame "There's a difference between X and Y" (chatgpt-8).
-  - f (three in a row) aims at nouns too: three items right after a colon that names a count or a set, or two of three items that are one abstract noun each (chatgpt-7, ai_dev-3). "Bread, coffee and the odd pie." stays a plain list.
-  - h (three short sentences) skips a run that holds a number, a day or a measure: opening hours and "Most repairs take under an hour." are plain information (play pass).
-  - guess skips technical compounds ("null value", "market value", "air quality") and, after the first sentence, a word that points back ("That's the stuff", "this thing") (chatgpt-5, -6).
-  - swap counts a number in words or a measure as specific ("three weeks", "eleven minutes", "twice") (chatgpt-4).
-  - The new rules sit in their own list (L5), so `board_guard.py` reads rules a to e and the guess line exactly as before.
-- **Page words** (in Josef's voice, for his approval; nothing removed):
-  - Added, under the results: a second, quieter list headed "4 sentences make the reader guess" (or "1 sentence makes the reader guess"). Reader: someone whose text leans on vague words. Job: shows the clarity marks apart from the AI marks, since they aren't AI.
-  - Added heading "Nothing reads as AI." Reader: someone whose text has only clarity marks. Job: says the AI check came back clear before the clarity list.
-  - Added card lines: i '"{hit}" is stock brochure wording AI reaches for.' / "Say what you actually do, the way you'd say it to a customer."; j '"It's not this, it's that" is the most copied shape in AI writing, even split across two sentences.' / "Say the second half on its own."; m "Three sentences in a row that start the same way read like a speech." / "Say it once, in one sentence."; n '"{hit}" frames a point instead of making it.' / "Say which side you stand on." k reuses d's two lines. Reader: the visitor reading that card. Job: why the mark, and what to do.
-  - Changed, same words: the results heading ("6 of 7 sentences have marks") now counts sentences with an AI mark only; an AI card highlights its AI marks only.
-- **Files:** `_build/tools/voicecheck.py`, `_build/voicecheck.html`, `voicecheck.html` (copied from `_build/out-themed/`), new `_build/tools/voice_bench.json` and `_build/tools/test_voice_bench.py`, `_build/tools/test_board.py` (the sample check now allows T-81's added marks: every old mark is still there, in order), `_build/test_new.py` (T-35's sample marks for sentences 1 and 5; the card order, stale since T-48, now the text's order; card 1's highlights and lines; new checks for the clarity list and the page's new words), `_build/README.md` (one sentence on the bench), this file.
-- **Checks:** test_voice_bench PASSES (dev and held-out). test_board ALL AS STATED (74). test_fresh PASS. test_queue PASS. Board guard: rules a to e and guess over all 48 `shipped.json` lines, 0 newly marked. Build: RUNBOOK 3a full; `_build/out-themed/` against the root: only `voicecheck.html` and `sitemap.xml` (lastmod dates only) differ; copied `voicecheck.html` only; `og.py` not run (h1 and description unchanged). A baseline build from `872e0e8` against this one: only `voicecheck.html` differs. Browser pass with the real web fonts at 390 and 320 (fresh context each): chatgpt-9 shows 2 AI cards and 2 clarity cards, C141 shows "Nothing jumped out.", no sideways scroll, every control 48 px or taller, axe 0 violations. test_new's T-35 section stops early at the baseline (its un35 checks are stale), so its updated voice checker asserts were run from a standalone Playwright script: all pass.
-- **Looked at** (390 and 320): chatgpt-9 reads as two red-edged AI cards, then a grey-edged "2 sentences make the reader guess" list, then the closing line; nothing floats, overlaps or is cut off; each highlight sits on the words its line names. C141 reads as the plain "Nothing jumped out." result. A clarity-only text reads "Nothing reads as AI." then one grey card. Screenshots: project files `voice-bench-1/shots/final-voicecheck-{chatgpt-9,C141,sample,claritonly}-{390,320}.png`.
-- **Play pass** (a fresh reviewer): beat it with 8 brochure rewords and falsely marked 4 plain passages. Fixed where the bench agreed: "devoted to", "outstanding/remarkable/first-rate results", "cooperative, customer-oriented process", "hand in hand", "your success is our success", "true partners", "never an afterthought", "the people we serve"; "Exceptional weather" and "I'm passionate about old Volvos" no longer marked; hours and a phone repair list no longer read as a slogan. Its 21 plain and 9 AI passages joined the dev sets (names swapped for plain words). Still beats it: "Great results come from working together, and that is how we do business.", and misspellings ("commited", "excepshional"). Still confusing to a skimmer: two all-clear lines, whether a "guess" counts as a mark, a run card counting as one sentence, a sentence shown in both lists.
-- **Live pages, report only:** two lines gain an AI mark: index.html's hero line (three in a row on "banking, insurance and government", a false mark) and work.html's shirt name "I'm Delightful".
-- **Completion table:**
-
-  | Row | Answer | File or reason |
-  |---|---|---|
-  | 1 voicecheck.py | TOUCH | `_build/tools/voicecheck.py` |
-  | 2 voicecheck.html x2 | TOUCH | `_build/voicecheck.html`, `voicecheck.html` (rebuilt) |
-  | 3 board_guard.py | NOT APPLICABLE | unchanged; it still parses a to e and guess; 0 newly marked lines |
-  | 4 test_board.py | TOUCH | the sample check updated; passes |
-  | 5 test_new.py | TOUCH | T-35's voice checker asserts updated and listed above |
-  | 6 README voice checker paragraph | TOUCH | `_build/README.md`, one sentence on the bench |
-  | 7 page lead and meta description | NOT APPLICABLE | still true: it marks the sentences that give it away and says what to put there |
-  | 8 work.json card, llms.txt | NOT APPLICABLE | still true |
-  | 9 work.html Nov 21 line | NOT APPLICABLE | a dated history line |
-  | 10 the sample | NOT APPLICABLE | kept as is; scored in the bench (6 of 7) |
-  | 11 og/voicecheck.png | NOT APPLICABLE | h1 and description unchanged |
-  | 12 private tells.py | LATER | Claude syncs the private harness tells.py |
-  | 13 new: voice_bench.json, test_voice_bench.py | TOUCH | `_build/tools/` |
-  | 14 new: menu and "More free tools" links (chrome.py, every page) | NOT APPLICABLE | name and address unchanged |
-  | 15 new: enhance.py, build.py, final.py, og.py, RUNBOOK lists | NOT APPLICABLE | the page's name and place unchanged |
-  | 16 new: review/H-01 voicecheck scripts | NOT APPLICABLE | dated review record |
-  | 17 new: t35_undo.json, t46_undo.json | NOT APPLICABLE | past jobs' undo data |
-  | 18 new: shipped.json lines | NOT APPLICABLE | dated history; guard shows 0 newly marked |
-  | 19 new: sitemap.xml | NOT APPLICABLE | lastmod dates only, not copied |
-- **LATER:** Claude syncs the private harness tells.py.
-- **Josef by hand:** read the page words above, then say "push it". main moves by fast-forward only.
-- **Rule 8:** this receipt took QUEUE.md past 120,000 bytes, so T-69 and T-70, the oldest finished items with no open gate, moved word for word to the end of `QUEUE-archive-5.md` and its Archive line.
-
 ## T-13 · The first drop-in date · GATED
 
 **Gate:** Josef gives Claude the date, the hours and the place.
@@ -731,3 +664,23 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - **Fresh reviewer:** one, told to force a false match. It found 16 more, seven of them made by the first round of fixes. All 16 are fixed. New words: read cold by three readers a round until all three passed.
 - **Safari's engine:** WebKitGTK on Linux runs the sample nights, a comparison of two files and both Save buttons with no errors. That isn't an iPhone.
 - **Known:** two tables that change length, one after the other, are refused when the second one's count sits behind the first. No file from a real mainframe has been read. Not checked: a real iPhone, a screen reader.
+
+## T-96 · Two pictures on Mainframe keep their shape on a phone (PHOTO-1) · DONE (build)
+
+**Why:** Josef, Dec 24, 2026, sent two iPhone screenshots of Mainframe: his photo was a strip about a screen and a half tall, with half his face cut off and an empty band beside it.
+
+**Done when:** the whole photo shows at every width in Chrome's engine and in Safari's, no other page has the same fault, no word changes, and nothing else on the site changes.
+
+**Receipt:** Dec 24, 2026 (Pacific). DONE (build), on branch `trip/T-96`, cut from origin/main `fc814f8`, not on main. No Worker touched.
+
+- **The cause:** T-66 (`cdad943`, Dec 7) gave the photo `width="960" height="1200"` to hold its place while it loads, and its style never said `height: auto`. So it was 1,200 px tall and 260 px wide at every width, computers too, in every browser. Home's and Local's photos have the line.
+- **Fixed:** `height: auto` on the photo. Under 974 px, where the words drop below it, the photo takes the page's width up to 480 px, as Home's does, so the empty band is gone.
+- **Also found, Safari's engine only:** the "Would you sign it?" card's picture covered the card's own words on phones (356 by 501 px; Chrome drew 356 by 199). `height: 100%` is now `height: auto; align-self: stretch`.
+- **Won't come back quietly:** `final.py` stops the build when a picture sets its width but not `height: auto`. On the two old lines it stops and names both.
+- **PASS:** all 25 pages measured at 390 in Chromium and WebKitGTK 2.52.6 (Safari's engine on Linux), every folded part open: no other picture out of shape, no other words under a picture, no other real difference between the two.
+- **PASS:** Mainframe at 320, 375, 390, 600, 820, 973, 974 and 1440 in both engines: the whole photo, no words covered, no sideways scroll. axe clean at 320, 390 and 1440. Screenshots looked at: 320 and 390 in WebKit, 1440 in Chromium.
+- **PASS:** against a build of origin/main only `mainframe.html` differs, in four lines; its words are the same. test_queue, test_fresh, test_board and test_launch pass. test_holidays has one failure, the same on main. og.py, test_site.py and run_tests.py not run.
+- **Moved:** T-81, word for word, to the end of `QUEUE-archive-5.md` (size cap).
+- **Left alone:** the photo file has one light row of pixels along its top edge, on Home's copy too.
+- **Not checked:** a real iPhone.
+- **Josef, by hand, after "push it":** on your iPhone, open https://dragomansjourney.com/mainframe.html, look at the "Would you sign it?" card, then scroll to your photo.

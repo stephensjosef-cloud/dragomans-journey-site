@@ -336,7 +336,7 @@ def enhance_mainframe():
     p = OUT / "mainframe.html"
     t = p.read_text(encoding="utf-8")
     t = rep_re(t, r'<div role="img" aria-label="Portrait of Josef Stephens goes here".*?\[PORTRAIT, BLACK AND WHITE\]</div>',
-               '<img src="josef-bw.jpg" alt="Josef Stephens" width="960" height="1200" style="margin-top: 8px; aspect-ratio: 4 / 5; width: 100%; object-fit: cover; border: 1px solid #12161F; display: block">' if PHOTO.exists() else PHOTO_MF)
+               '<img src="josef-bw.jpg" alt="Josef Stephens" width="960" height="1200" style="margin-top: 8px; aspect-ratio: 4 / 5; width: 100%; height: auto; object-fit: cover; border: 1px solid #12161F; display: block">' if PHOTO.exists() else PHOTO_MF)
     t = rep_re(t, r'\s*<div style="[^"]*"><dt[^>]*>CREDENTIALS</dt><dd[^>]*>\[IBM Z XPLORE BADGE, ONCE EARNED\]</dd></div>', "")
     t = rep(t, "The job is finding that answer and proving the new system honors it.</p>",
             'The job is finding that answer and proving the new system honors it. <a href="comp3.html" style="color: #F07A4E; white-space: nowrap">Decode your own bytes →</a></p>')
@@ -352,6 +352,12 @@ def enhance_mainframe():
     # are gone (T-16, Nov 12, 2026). The first sat alone in its column, so the column goes too.
     t = rep_re(t, r'<div style="flex: 1 1 200px; max-width: 260px;[^"]*">\s*<span[^>]*>§5</span>\s*</div>\s*', '')
     t = rep_re(t, r'<span[^>]*>§6</span>\s*', '')
+    # T-96: the photo's column is 260 px beside the words. Where the words drop below it (under 974 px), the photo
+    # takes the page's width up to 480 px, as Home's does, so no empty strip is left beside it on a phone.
+    col = 'style="flex: 1 1 200px; max-width: 260px; display: flex; flex-direction: column; gap: 14px">\n      <'
+    photo = 'img src="josef-bw.jpg"' if PHOTO.exists() else 'div role="img" aria-label="Josef Stephens"'
+    t = rep(t, "<div " + col + photo, '<div class="t96-photo" ' + col + photo)
+    t = rep(t, "</head>", "<style>@media (max-width:973.98px){.t96-photo{max-width:480px!important}}</style>\n</head>")
     body = re.sub(r"<script.*?</script>|<style.*?</style>", "", t, flags=re.S)
     assert not re.search(r"\[[A-Z ,.]{6,}\]", body), "bracket placeholder left in mainframe.html"
     p.write_text(t, encoding="utf-8")

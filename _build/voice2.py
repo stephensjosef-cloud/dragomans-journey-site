@@ -856,7 +856,7 @@ t48('mainframe.html', 'The COBOL ran on a free compiler, not a mainframe.',
 
 # ---------------- T-88 (SIGN-IT-1, Dec 22, 2026): the playable page's card, above the exhibits ----------------
 SIGN_IT = '''      <a href="would-you-sign-it.html" class="signit" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); max-width: 820px; background: #FBF9F4; border: 1px solid #12161F; color: #12161F; text-decoration: none">
-        <img src="images/would-you-sign-it.jpg" width="1000" height="560" alt="A bank with one lit window on a dark street" style="display: block; width: 100%; height: 100%; object-fit: cover">
+        <img src="images/would-you-sign-it.jpg" width="1000" height="560" alt="A bank with one lit window on a dark street" style="display: block; width: 100%; height: auto; align-self: stretch; object-fit: cover">
         <span style="display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; padding: 24px">
           <strong style="font-family: 'Newsreader', Georgia, serif; font-weight: 300; font-size: 32px; line-height: 1.05">Would you sign it?</strong>
           <span style="font-size: 18px">This is a short game I made. It's 2:00 AM at a made-up bank, AI translated the bank's program and it passed every test, and now it needs your signature before it goes live.</span>

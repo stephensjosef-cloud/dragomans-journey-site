@@ -649,6 +649,17 @@ def llms_txt():
     return '\n'.join(lines) + '\n'
 
 
+# T-96: a picture's width="" and height="" hold its place while it loads, but height="1200" is also its real height
+# unless the style says otherwise. Josef's photo on Mainframe was a strip 1200 px tall from Dec 7 to T-96, and
+# "height: 100%" put the game card's picture over its own words in Safari's engine only. So a picture whose style sets
+# its width must also say "height: auto" (in a grid, "align-self: stretch" fills the row).
+def picture_heights(name, t):
+    for tag in re.findall(r'<img\b[^>]*>', t):
+        css = (re.search(r'\sstyle="([^"]*)"', tag) or [None, ''])[1]
+        if re.search(r'\sheight="\d', tag) and re.search(r'(?<![\w-])width\s*:', css) and not re.search(r'(?<![\w-])height\s*:\s*auto', css):
+            problems.append('%s: a picture sets its width but not "height: auto": %s' % (name, re.search(r'src="([^"]*)"', tag)[1]))
+
+
 if __name__ == '__main__':
     t46_all()
     for name in pages:
@@ -665,6 +676,8 @@ if __name__ == '__main__':
     # T-93: the Proof Machine, the same way, and never with the visit counter (its page blocks every connection).
     import proof
     pages[proof.SLUG] = proof.page(chrome.nav_bar(proof.SLUG), T46_CSS + chrome.NAV_CSS)
+    for name in pages:
+        picture_heights(name, pages[name])
     llms = llms_txt()
 
     # ---------------- write ----------------
