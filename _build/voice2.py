@@ -611,7 +611,8 @@ def t66_note_names(page, ref):
     if len(found) != 6 or any(a != b for a, b in found):
         problems.append('%s %s: expected 6 note links, found %d' % (ref, page, len(found)))
         return
-    pages[page] = rx.sub(lambda m: '<a href="#note-%s" aria-label="Note %s" style="color: inherit">%s</a>'
+    # T-98: 10px of room around each small number (24px or more to tap); padding on inline text moves no line
+    pages[page] = rx.sub(lambda m: '<a href="#note-%s" aria-label="Note %s" style="color: inherit; padding: 8px 10px; margin: 0 -10px">%s</a>'
                          % (m.group(1), m.group(1), m.group(2)), t)
 
 

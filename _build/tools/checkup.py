@@ -210,7 +210,9 @@ var CHECKUP_URL = 'https://dj-checkup.stephens-josef.workers.dev/';   // the dj-
     if (r.title && r.description) good.push('It has a title and a description.');
     // T-42 W8: the list names each button once (a label seen twice, at two addresses, once) and fills from the next one.
     var names = working.map(function (l) { return l.unnamed ? 'the one that goes to ' + l.label : '"' + l.label + '"'; }).filter(function (x, i, all) { return all.indexOf(x) === i; });
-    if (working.length) good.push(working.length + (working.length === 1 ? ' button works: ' : ' buttons work: ') +
+    // T-98: a dozen buttons that all say "Book" are told as that, not as one name after a count.
+    if (working.length > 1 && names.length === 1 && !working[0].unnamed) good.push(working.length + ' ' + names[0] + ' buttons work.');
+    else if (working.length) good.push(working.length + (working.length === 1 ? ' button works: ' : ' buttons work: ') +
       (names.length > 4 ? names.slice(0, 4).join(', ') + ' and more' : list(names)) + '.');
     if (!r.cut && !r.incomplete && r.bytes <= 1048576) good.push('It weighs ' + Math.max(1, Math.round(r.bytes / 1024)) + ' KB before pictures.');
     render($('finds1'), f);

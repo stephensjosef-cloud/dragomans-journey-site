@@ -206,7 +206,7 @@ function sheet(){
  const at=e=>{const b=pad.getBoundingClientRect();return `${((e.clientX-b.left)/b.width*320).toFixed(1)} ${((e.clientY-b.top)/b.height*92).toFixed(1)}`};
  const draw=s=>{S.sig+=s;$('sig').setAttribute('d',S.sig);pad.classList.add('signed')};
  pad.onpointerdown=e=>{on=true;was=S.sig;y=e.clientY;box=[e.clientX,e.clientX,y,y];try{pad.setPointerCapture(e.pointerId)}catch{}draw(`M${at(e)}l.1 0`)};
- pad.onpointermove=e=>{
+ pad.onpointermove=e=>{if(!on)return;
   const b=pad.getBoundingClientRect();
   if(on&&(e.clientY<b.top-30||e.clientY>b.bottom+30)){on='scroll';S.sig=was;$('sig').setAttribute('d',was);if(!was)pad.classList.remove('signed')}
   if(on==='scroll')scrollBy({top:y-e.clientY,behavior:'instant'});else if(on)draw(`L${at(e)}`);

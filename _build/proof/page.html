@@ -27,7 +27,7 @@ html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--chart);color:var(--ink);font:18px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 .wrap,.foot>div{max-width:1240px!important;margin:auto;padding:0 clamp(16px,4vw,48px)}:where(main) :is(p,li,.wrongs span){text-wrap:pretty}
 :where(main) :is(h1,h2,h3){font-family:var(--head);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(38px,6vw,64px);line-height:.98}h1 span{display:block}h1 span+span{margin-top:.12em}h2{font-size:clamp(30px,4vw,40px)}h3{font-size:22px}
+h1{font-size:clamp(38px,6vw,64px);line-height:.98}h1 span{display:block}h1 span+span{margin-top:.12em}h2{font-size:clamp(30px,4vw,40px)}h3,h2.h3{font-size:22px}
 :where(main) p{margin:0;max-width:34em}
 :where(main) :is(button,select,input,textarea){font:600 18px/1.25 Barlow,system-ui,sans-serif;color:inherit;border:2px solid var(--ink);border-radius:0;background:var(--card);min-height:48px;padding:9px 16px}
 :where(main) button{cursor:pointer;touch-action:manipulation}:where(main) button:hover{color:var(--rust)}
@@ -71,6 +71,7 @@ th{font:600 16px/1.2 var(--head);color:var(--soft)}th:first-child,td:first-child
 @media(min-width:900px){.paper .wrap{grid-template-columns:816px 1fr}.paper h2:not(.rep h2){grid-column:1/-1}.top .sheet{align-self:start;margin-top:8px}.top{grid-template-columns:1.1fr 1fr;padding-top:52px}.look{grid-template-columns:1.25fr 1fr}.slots{grid-template-columns:1fr 1fr;gap:32px}.set .grid{grid-template-columns:1fr 1fr 1fr}}
 @media(max-width:420px){.sheet{padding:18px 15px}.controls td{font-size:13.5px}th,td{padding-left:8px}.nights button{flex:1 1 100%;text-align:left}}
 @media(max-width:420px){.controls thead{display:none}.controls tr{display:grid;border-bottom:1px solid #17212b33;padding:8px 0}.controls td{border:0;padding:0;font-size:16px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}.controls td:first-child{grid-column:1/-1;font-size:16px}.controls td:not(:first-child)::before{display:inline-block;width:2.8em;font:400 15px Barlow,sans-serif;color:var(--soft)}.controls td:nth-child(2)::before{content:'Old ';}.controls td:nth-child(3)::before{content:'New ';}}
+@media(max-width:899px){:where(main) textarea{font-size:16px}}
 @media(max-width:360px){.nights button{font-size:17px}}
 @media print{body>*:not(main),main>*:not(.paper),.paper .wrap>*:not(#report){display:none!important}.paper .wrap{display:block;max-width:none;padding:0}body,.paper{background:#fff;border:0;padding:0}section{padding:0}}
 </style>
@@ -250,7 +251,7 @@ function drawOne() {
   const f = R.findings[sel], n = R.findings.length;
   if (!f) return;
   const words = f.kind === 'missing' ? `<p class="gap">It’s in the old file and not in the new one.</p>` : f.kind === 'extra' ? `<p class="gap">It’s in the new file and has no partner in the old one.</p>` : '';
-  $('one').innerHTML = `<header><h3>${sel === 0 ? 'The first one' : num(sel + 1) + ' of ' + num(n)}</h3>${n > 1 ? `<nav><button id="prev" aria-label="Previous">Back</button><button id="nxt">Next</button></nav>` : ''}</header>
+  $('one').innerHTML = `<header><h2 class="h3">${sel === 0 ? 'The first one' : num(sel + 1) + ' of ' + num(n)}</h2>${n > 1 ? `<nav><button id="prev">Back</button><button id="nxt">Next</button></nav>` : ''}</header>
   <div><h2>${esc(who(f))}</h2><p class="small">Record ${recNo(f)} in the ${f.o >= 0 ? 'old' : 'new'} file</p></div>${words}<div class="cmp">${f.fields.slice(0, 12).map((i) => twoSides(f, i)).join('')}</div>${f.fields.length > 12 ? `<p>And ${num(f.fields.length - 12)} more fields.</p>` : ''}${others(f) ? `<p class="small">${f.fields.length ? 'Same in both: ' : ''}${esc(others(f))}</p>` : ''}`;
   if (n > 1) { $('prev').onclick = () => { choose((sel + n - 1) % n); $('prev').focus(); }; $('nxt').onclick = () => { choose((sel + 1) % n); $('nxt').focus(); }; }
 }
@@ -272,7 +273,7 @@ const recordSpan = (s) => { let lo = Infinity, hi = 0; for (let r = 0; r < s.cou
 const cut = (s) => esc(s).replace(/([_.-])/g, '$1<wbr>'); // a long file name breaks at its own marks
 function report() {
   const t = moneyFirst(), sk = R.skip, skipped = [[sk.oldFirst, 'first', 'old'], [sk.oldLast, 'last', 'old'], [sk.newFirst, 'first', 'new'], [sk.newLast, 'last', 'new']].filter((x) => x[0]);
-  const row = (c) => '<tr>' + c.map((x) => `<td${/^(<span class="m">)?[-$\d.,]{1,16}( \*)?(<|$)/.test(x) ? ' class="n"' : ''}>${x}</td>`).join('') + '</tr>', head = (c) => '<thead><tr>' + c.map((x) => `<th>${x}</th>`).join('') + '</tr></thead>';
+  const row = (c) => '<tr>' + c.map((x) => `<td${/^(<span class="m">)?[-$\d.,]{1,16}( \*)?(<|$)/.test(x) ? ' class="n"' : ''}>${x}</td>`).join('') + '</tr>', head = (c) => '<thead><tr>' + c.map((x) => x ? `<th>${x}</th>` : '<td></td>').join('') + '</tr></thead>';
   const hand = R.pairs.filter((p, i) => !R.stats[i].unused && P.plain(p.old.name) !== P.plain(p.neu.name)); // only a person pairs two different names
   let h = `<div class="rep"><h2>${esc(meta.title)}</h2><p class="v ${R.findings.length ? '' : 'ok'}">${esc(headline())}</p>${hand.length ? `<p><b>Paired by hand, so check that they go together: ${esc(hand.map((p) => p.old.name + ' with ' + p.neu.name).join(', '))}.</b></p>` : ''}<p>Compared ${esc(meta.when)}</p>
   <table>${head(['', 'Old file', 'New file'])}<tbody>${row(['Name', cut(meta.oldName), cut(meta.newName)])}${row(['Read as', esc(kindOf(R.old)), esc(kindOf(R.neu))])}${row(['Records', num(R.countOld), num(R.countNew)])}${t.slice(0, 8).map((s) => row(['Total ' + esc(s.name), amt(s, s.totalOld) + (s.unreadOld ? ' *' : ''), amt(s, s.totalNew) + (s.unreadNew ? ' *' : '')])).join('')}</tbody></table>`;

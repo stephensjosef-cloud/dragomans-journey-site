@@ -1,6 +1,6 @@
 # Gemini instructions: dragomansjourney.com
 
-This repository is the Dragoman's Journey website. Gemini CLI loads this file when it reads anything in `_build/`. It mirrors the rules the Claude sessions follow, so Gemini works the same way. All paths below are from the repository root.
+This repository is the Dragoman's Journey website. Read this file before you change anything (Google replaced Gemini CLI with Antigravity CLI in June 2026, so don't count on it loading by itself). It mirrors the rules the Claude sessions follow, so Gemini works the same way. All paths below are from the repository root.
 
 ## The rules (mirrored from the house rules in `_build/trip/QUEUE.md`)
 

@@ -239,6 +239,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
       while ((x = re.exec(part))) n += x[1] ? parseInt(x[1], 10) : 1;
       return n;
     }
+    if (/\(0+\)/.test(s)) return null;   // T-98: 9(0) holds no digit, and COBOL refuses it
     var i = count(m[2]), f = count(m[3]);
     if (i + f < 1 || i + f > 31) return null;
     return { signed: !!m[1], int: i, frac: f, digits: i + f, bytes: Math.floor((i + f) / 2) + 1, text: s };
@@ -355,7 +356,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
         '<div><dt class="label">Value</dt><dd style="font-size:28px;color:#1C5FA8">' + esc(shown) + '</dd></div>' +
         '<div><dt class="label">Digits</dt><dd>' + pic.int + ' before the point, ' + pic.frac + ' after</dd></div>' +
         '<div><dt class="label">Sign</dt><dd>' + (/[DB]/.test(sign) ? 'Minus' : (sign === 'F' ? 'None (F)' : 'Plus')) + ' · ' + sign + '</dd></div>' +
-        '<div><dt class="label">Field length</dt><dd>' + pic.bytes + ' bytes</dd></div></dl>';
+        '<div><dt class="label">Field length</dt><dd>' + pic.bytes + (pic.bytes > 1 ? ' bytes' : ' byte') + '</dd></div></dl>';
       html += (pic.frac >= 3 && pic.int <= 3 ? rateBlock(shown, pic.frac) : '') + facts;
       lastVal = shown;
     }
@@ -376,7 +377,8 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
     // T-50 H-14: a comma only ever separates thousands, so "3,5" is asked about, never read as 35.
     if (/,/.test(typed) && !/^[+-]?\$?\s*\d{1,3}(?:,\d{3})+(?:\.\d*)?$/.test(typed.replace(/\s/g, ''))) { $('out').innerHTML = '<p class="warn">Use a point for decimals, like <span class="mono">3.5</span>. A comma here only separates thousands.</p>'; return; }
     var m = raw.match(/^([+-])?(\d*)(?:\.(\d*))?$/);
-    if (!m || (!m[2] && !m[3])) { $('out').innerHTML = '<p class="warn">Type a number, like <span class="mono">-12345.67</span>.</p>'; return; }
+    if (!m || (!m[2] && !m[3]) || /\d\s+[\d.,]|[.,]\s+\d/.test(typed)) {   // T-98: "12 34" is two numbers, never 1234
+      $('out').innerHTML = '<p class="warn">Type a number, like <span class="mono">-12345.67</span>.</p>'; return; }
     var neg = m[1] === '-';
     var ip = (m[2] || '0').replace(/^0+(?=\d)/, ''), fp = m[3] || '';
     var problems = [];
@@ -397,7 +399,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
     lastBytes = bytes.join(' ');
     var html = problems.map(function (p) { return '<p class="warn">' + nw(esc(p)) + '</p>'; }).join('');
     html += '<dl class="facts"><div><dt class="label">Bytes on disk</dt><dd style="font-size:28px;color:#1C5FA8">' + bytes.join(' ') + '</dd></div>' +
-      '<div><dt class="label">Field length</dt><dd>' + pic.bytes + ' bytes</dd></div></dl>';
+      '<div><dt class="label">Field length</dt><dd>' + pic.bytes + (pic.bytes > 1 ? ' bytes' : ' byte') + '</dd></div></dl>';
     html += '<div style="display:flex;flex-direction:column;gap:10px"><span class="label">Every <span style="white-space: nowrap">half-byte</span></span>' + nibbleRow(nibs, pic) + '</div>';
     $('out').innerHTML = html;
   }
@@ -422,8 +424,14 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
 
   $('mode-dec').addEventListener('click', function () { if (mode !== 'dec') setMode('dec'); });
   $('mode-enc').addEventListener('click', function () { if (mode !== 'enc') setMode('enc'); });
-  $('in').addEventListener('input', run);
-  $('pic').addEventListener('input', run);
+  // T-98: the answer changes as you type and is read out once, a second after the typing stops (the scaler's way).
+  var hush;
+  function typed() {
+    $('out').setAttribute('aria-live', 'off'); run(); clearTimeout(hush);
+    hush = setTimeout(function () { $('out').setAttribute('aria-live', 'polite'); run(); }, 1000);
+  }
+  $('in').addEventListener('input', typed);
+  $('pic').addEventListener('input', typed);
   document.querySelectorAll('.chip').forEach(function (c) {
     c.addEventListener('click', function () {
       $('in').value = c.getAttribute('data-b');
@@ -445,7 +453,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
       var i = kv.indexOf('=');
       if (i > 0) q[kv.slice(0, i)] = safeDecode(kv.slice(i + 1));
     });
-    if (q.v) $('in').value = q.v;
+    if (q.v || (q.v === '' && q.p)) $('in').value = q.v;   // T-98: a link made with the box empty opens empty
     else if (q.m === 'enc') $('in').value = '3.5';
     if (q.p) $('pic').value = q.p;
     setMode(q.m === 'enc' ? 'enc' : 'dec', true);

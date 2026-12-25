@@ -99,6 +99,7 @@ async function play(w, h, name, steps) {
     await p.keyboard.press('Escape');
     await p.click('#again');
     if (!/^2:00\sAM$/.test(await p.textContent('#time')) || await p.textContent('h1') !== 'Would you sign it?') bad.push(`${at}: the night didn't start over`);
+    await p.waitForTimeout(500);   // T-98: the page takes two presses of "no" inside half a second as one, and a fast machine got here sooner
     for (const s of ['#c-file', '#b1', '#no', '[data-why=type]']) await p.click(s);
     if (await p.$('#add') || sent.length !== 1) bad.push(`${at}: a second night could be added`);
     await p.reload();   // coming back another day: the count shows without adding to it

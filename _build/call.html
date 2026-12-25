@@ -173,7 +173,9 @@ a{color:#A93F17}a:hover{color:#16201C}
     ['topic', 'days'].forEach(function (k) { if (picks[k]) f[k] = picks[k]; });
     f.email = clean(f.email);
     // T-84 FIX-SITE-1 F13c: a send after "Wrong email? Edit it." tells Josef's inbox it's the same person (the visitor never sees it).
-    if (edited) f.note = 'Corrected email, same request as before.' + (f.note ? '\n' + f.note : '');
+    // T-98: a note that fills the box is sent whole, without that line, since the Worker keeps 2,000 letters.
+    var again = 'Corrected email, same request as before.' + (f.note ? '\n' + f.note : '');
+    if (edited && again.length <= 2000) f.note = again;
     var missing = [];
     if (!f.name) missing.push('your name');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) missing.push('an email I can reply to');

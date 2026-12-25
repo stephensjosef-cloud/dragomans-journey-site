@@ -578,7 +578,8 @@ def terms_footer(name, t):
         raise ValueError('%s: T-70 expected at most one GitHub link in the footer' % name)
     if gh:
         indent, link, style = gh[0]
-        new = f.replace(link, link + indent + '<a href="%s" style="%s">%s</a>' % (TERMS_LINK[0], style, TERMS_LINK[1]), 1)
+        tall = style + '; display: inline-flex; align-items: center; min-height: 44px; margin: -5px 0'   # T-98: 44px to tap, as the email and phone links beside them; the margin takes the row gap back
+        new = f.replace(link, link.replace(style, tall, 1) + indent + '<a href="%s" style="%s">%s</a>' % (TERMS_LINK[0], tall, TERMS_LINK[1]), 1)
     else:
         email = re.findall(r'<a href="mailto:[^"]*" style="([^"]*)">', f)
         if len(email) != 1 or not f.endswith('\n</footer>'):

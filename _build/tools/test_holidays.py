@@ -230,8 +230,11 @@ def check_f(hol):
     lines = sum(1 for k, _ in real if k == "p")
     R = {k: v["shown"] for k, v in res["real"].items()}
     RB = {k: v["button"] for k, v in res["real"].items()}
-    line(note in R["all"] and len(R["all"]) == 9 and (note - 1) in R["all"] and real[note - 1][0] == "p",
-         f"(f) real, All: the 8 newest lines and the note under the Nov 30 line show ({len(R['all'])} items)")
+    # T-98: the nightly log pushes the note's line past the 8 newest, and the note goes with it, so what shows is worked out here.
+    newest = [i for i, (k, _) in enumerate(real) if k == "p"][:8]
+    due = newest + ([note] if note - 1 in newest else [])
+    line(real[note - 1][0] == "p" and R["all"] == sorted(due),
+         f"(f) real, All: the 8 newest lines show{', and the note under its line' if note in due else '; the note is folded away with its line'} ({len(R['all'])} items)")
     line(RB["all"] == f"See all {lines}", f'(f) real, All: the button says "See all {lines}" ({RB["all"]})')
     others = [k for k in R if k not in ("all", "open")]
     line(bool(others) and all(note not in R[k] for k in others), f"(f) real: under each project's filter the note is hidden ({', '.join(others)})")
