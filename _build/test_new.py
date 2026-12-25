@@ -2060,7 +2060,7 @@ def s_t_17():
         'V1': T34_LINE,   # T-34 (Nov 20, 2026): Josef reworded it
         'V2': T33_R2,   # T-19 W2; T-33 R2
         'V3 bold': "Nothing goes out until a person has looked at it.",
-        'V3 line': "First me, then you.",
+        'V3 line': "And nothing reaches your customers without your yes.",   # T-99: was "First me, then you."
         'V4 bold': "You never have to take my word for it.",
         'V4 line': "The checks stay with you, and you can run them again any time.",
         'V5 bold': "The first step is small and the price is agreed before it starts.",   # T-57 H3
@@ -2181,7 +2181,7 @@ def s_t_18():
                      "This picture is see-through except for your words. Lay it over your video in CapCut or the Instagram editor and the words land right where you see them here."],   # T-19 W19
         'receipt': ["Tap the chores that eat your week. See what a year of them costs you.", "Guess. Close is good enough."],
         'scaler': ["Paste a recipe and say who's eating. You get amounts you can actually measure."],
-        'checkup': ["Paste your website's address. You get a plain list of what's broken, worst first, and whether AI tools can find your business."],
+        'checkup': ["Paste your website's address. You get a plain list of what's broken, worst first, and whether AI tools can read your name, phone number and hours."],   # T-99
         'comp3': ["One stored number. Two ways to read it. On a $1,000 balance, one reading charges $2.92 of interest a month and the other charges $291.67. The code can't tell you which is right. Paste your own below.",
                   "The line in the program that says how the number is stored. Paste it however it appears: PIC S9(7)V99 COMP-3. works."],
     }

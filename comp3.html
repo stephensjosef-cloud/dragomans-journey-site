@@ -165,7 +165,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
   <div class="wrap" style="padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:clamp(28px,4vw,56px);align-items:end">
     <div style="display:flex;flex-direction:column;gap:16px">
       <h2 class="serif" style="margin:0;font-weight:300;font-size:clamp(34px,4.2vw,56px);line-height:1.05;letter-spacing:-0.02em">The picture clause tells you where the point goes. <span style="color:#1C5FA8">It never tells you what the number means.</span></h2>
-      <p style="margin:0;max-width:58ch;font-size:18px;color:#4F5A63">In Exhibit A, a <span style="white-space: nowrap">made-up</span> banking program divides a rate by twelve and never by one hundred. Both readings run and both pass a test written from the code. Only the data the business actually stored can settle it, so that is where every Survey starts.</p>
+      <p style="margin:0;max-width:58ch;font-size:18px;color:#4F5A63">In Exhibit A, a <span style="white-space: nowrap">made-up</span> banking program divides a rate by twelve and never by one hundred. Both readings run and both pass a test written from the code. Only the data the business actually stored can settle it, so the Survey reads a sample of your real records.</p>
     </div>
     <div style="display:flex;flex-direction:column;border-top:1px solid #9BAA90">
       <a href="mainframe.html#correspondence" class="quiet" style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px;padding:0 4px;border-bottom:1px solid #9BAA90;color:#17212B;text-decoration:none"><span class="serif" style="font-size:24px;text-wrap:balance">Found a field with two readings?</span><span class="mono" aria-hidden="true">→</span></a>
@@ -337,7 +337,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
     if (pic && hex.length / 2 !== pic.bytes) problems.push('This picture clause packs into ' + pic.bytes + ' byte' + (pic.bytes > 1 ? 's' : '') + '. You pasted ' + hex.length / 2 + '.');
     var badDigits = digitNibs.filter(function (n) { return !/[0-9]/.test(n); }).length;
     if (badDigits) problems.push(badDigits + ' digit position' + (badDigits > 1 ? 's hold' : ' holds') + ' a value above 9. Real hardware would raise a data exception (S0C7) on this field.');
-    if (!/[A-F]/.test(sign)) problems.push('The last half-byte should be a sign (C, D or F). This one is ' + sign + '.');
+    if (!/[A-F]/.test(sign)) problems.push('The last half-byte should be a sign: C, D or F, or sometimes A, B or E. This one is ' + sign + '.');
     // T-50 H-13: an unsigned field has no minus, so its value shows without one, and the note says why.
     if (pic && !pic.signed && /[DB]/.test(sign)) notes.push('The picture clause is unsigned, but the sign half-byte says minus (' + sign + '). An unsigned field has no minus, so the value shows without one. Check what wrote this field.');
     else if (pic && !pic.signed && /[A-E]/.test(sign)) notes.push('The picture clause is unsigned but the field carries a plus sign. Usually harmless, worth knowing.');

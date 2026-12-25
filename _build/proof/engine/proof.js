@@ -1199,29 +1199,44 @@ function* compareSteps(old, neu, opt = {}) {
     for (let i = 0; i < keyPairs.length; i++) { const p = keyPairs[i], v = side ? p.b(r) : p.a(r); if (v === BAD) return null; s += (i ? '\u0001' : '') + (v === NONE ? '\u0002' : v); }
     return s;
   };
+  // A key on more than one record: the ones that are the same all the way through go together first, then the rest in the order they come.
+  // Without that, a copy put in front of the real record took its partner, and the real one was reported as wrong (T-99).
+  const whole = (r, side) => pairs.map((p) => { const v = p.float ? '' : (side ? p.b : p.a)(r); return v === BAD ? '\u0003' : v === NONE ? '\u0002' : v; }).join('\u0001');
+  const repeats = (o, n) => {
+    const same = new Map(), left = [], used = new Set();
+    for (let i = n.length; i--;) { const w = whole(n[i], 1); if (same.has(w)) same.get(w).push(n[i]); else same.set(w, [n[i]]); }
+    for (const r of o) { const l = same.get(whole(r, 0)), at = l && l.pop(); if (at === undefined) left.push(r); else { pick[r] = at; taken[at] = 1; used.add(at); } }
+    const rest = n.filter((r) => !used.has(r));
+    left.forEach((r, i) => { if (i < rest.length) { pick[r] = rest[i]; taken[rest[i]] = 1; } });
+  };
   // Where each key lives in the new file. A repeated key keeps a list, so a record written twice shows up as extra.
   const place = new Map(), pick = new Int32Array(old.count).fill(-1), taken = new Uint8Array(neu.count);
+  const add = (m, k, r) => { const h = m.get(k); if (h === undefined) m.set(k, r); else if (Array.isArray(h)) h.push(r); else m.set(k, [h, r]); return h !== undefined; };
+  const seen = new Map(); // the same for the old file
   let repeatOld = 0, repeatNew = 0, badKeyOld = 0, badKeyNew = 0, work = 0;
   if (byPlace) for (let i = 0; o0 + i < o1 && n0 + i < n1; i++) { pick[o0 + i] = n0 + i; taken[n0 + i] = 1; }
   else {
     for (let r = n0; r < n1; r++) {
       const k = id(r, 1);
       if (k === null) badKeyNew++;
-      else { const h = place.get(k); if (h === undefined) place.set(k, r); else { repeatNew++; if (Array.isArray(h)) h.push(r); else place.set(k, [h, r]); } }
+      else repeatNew += add(place, k, r);
       if (!(++work % 5000)) yield 0.05 + 0.25 * (r - n0) / (n1 - n0);
     }
-    const seen = new Map();
     for (let r = o0; r < o1; r++) {
       const k = id(r, 0);
-      if (k === null) { badKeyOld++; continue; }
-      const c = seen.get(k) || 0; if (c) repeatOld++; seen.set(k, c + 1);
-      const h = place.get(k), at = h === undefined ? undefined : Array.isArray(h) ? h[c] : c ? undefined : h;
-      if (at !== undefined) { pick[r] = at; taken[at] = 1; }
-      if (!(++work % 5000)) yield 0.3 + 0.2 * (r - o0) / (o1 - o0);
+      if (k === null) badKeyOld++; else repeatOld += add(seen, k, r);
+      if (!(++work % 5000)) yield 0.3 + 0.15 * (r - o0) / (o1 - o0);
+    }
+    for (const [k, o] of seen) {
+      const n = place.get(k); if (n === undefined) continue;
+      if (Array.isArray(o) || Array.isArray(n)) repeats([].concat(o), [].concat(n)); else { pick[o] = n; taken[n] = 1; }
+      if (!(++work % 5000)) yield 0.47;
     }
   }
   const findings = [], K = pairs.length;
-  let paired = 0, changed = 0, missing = 0, extra = 0, unread = 0, prev = -1, sameOrder = true;
+  // One too many of a record the other file does have, so nobody says that file hasn't got it.
+  const again = (m, r, side) => { const k = byPlace ? null : id(r, side); return k !== null && m.has(k); };
+  let paired = 0, changed = 0, missing = 0, extra = 0, missingAgain = 0, extraAgain = 0, unread = 0, prev = -1, sameOrder = true;
   for (let r = o0; r < o1; r++) {
     const n = pick[r], bad = [];
     let hurt = false;
@@ -1242,7 +1257,7 @@ function* compareSteps(old, neu, opt = {}) {
         if (p.number) { const d = (b === NONE ? 0n : b) - (a === NONE ? 0n : a); if (!d) continue; if (d > 0n) { s.high += d; s.highCount++; } else { s.low -= d; s.lowCount++; } }
       }
     }
-    if (n < 0) { missing++; findings.push({ kind: 'missing', o: r, n: -1, fields: [] }); }
+    if (n < 0) { const x = again(place, r, 0); missing++; missingAgain += x; findings.push({ kind: 'missing', o: r, n: -1, fields: [], again: x }); }
     else {
       paired++;
       if (n < prev) sameOrder = false; prev = n;
@@ -1260,7 +1275,7 @@ function* compareSteps(old, neu, opt = {}) {
       if (b === NONE) continue;
       s.totalNew += b; if (!on) s.extra += b;
     }
-    if (!on) { extra++; findings.push({ kind: 'extra', o: -1, n: r, fields: [] }); }
+    if (!on) { const x = again(seen, r, 1); extra++; extraAgain += x; findings.push({ kind: 'extra', o: -1, n: r, fields: [], again: x }); }
     if (!(++work % 5000)) yield 0.95 + 0.05 * (r - n0) / (n1 - n0);
   }
   if (!paired) {
@@ -1275,7 +1290,7 @@ function* compareSteps(old, neu, opt = {}) {
   const clean = !findings.length;
   return {
     verdict: clean ? (leftOut.length ? 'match-with-gaps' : 'match') : 'differs',
-    countOld: o1 - o0, countNew: n1 - n0, skip: sk, paired, changed, missing, extra, unread, repeatOld, repeatNew, badKeyOld, badKeyNew,
+    countOld: o1 - o0, countNew: n1 - n0, skip: sk, paired, changed, missing, extra, missingAgain, extraAgain, unread, repeatOld, repeatNew, badKeyOld, badKeyNew,
     key, byPlace, sameOrder, stats, pairs, leftOut, findings, money: money.map((m) => m.name), rowOffset: { old: o0, neu: n0 }, old, neu,
   };
 }

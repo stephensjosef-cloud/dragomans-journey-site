@@ -379,7 +379,7 @@ write(sys.argv[1], "checkup.html",
       description="A free check for small businesses: paste your site's address and get a plain report of what's broken, and whether a machine can read your facts.",
       kicker="Free tool",
       h1="Website<br>Checkup",
-      lede="Paste your website's address. You get a plain list of what's broken, worst first, and whether AI tools can find your business.",
+      lede="Paste your website's address. You get a plain list of what's broken, worst first, and whether AI tools can read your name, phone number and hours.",
       css=CSS, body=BODY, script=SCRIPT,
       cta_h="Rather hand it off?", cta_p="Start with a free 15-minute call.",
       cta_href="call.html", cta_btn="Free 15-minute call")

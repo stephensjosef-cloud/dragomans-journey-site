@@ -39,7 +39,7 @@ textarea{font:14px/1.5 var(--mono);min-height:190px;white-space:pre;overflow:aut
 section{padding:36px 0}
 .top{display:grid;gap:26px 48px;padding:36px 0 26px}
 .top>div{display:grid;gap:16px;align-content:start}
-.nights{display:flex;flex-wrap:wrap;gap:8px}.nights button{min-height:52px}#samples:not([hidden]){margin:28px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.nights[hidden]{display:none}.nights [aria-pressed=true]{background:var(--ink);color:var(--card)}
+.nights{display:flex;flex-wrap:wrap;gap:8px}.nights button{min-height:52px}.mine:not([hidden]){display:grid;gap:12px;justify-items:start;padding:8px 0}.mine label{font-weight:600}.mine textarea{height:260px}#caught{font-weight:600;color:var(--rust)}#caught.ok{color:var(--blue)}#caught:empty,#took:empty{display:none}#samples:not([hidden]){margin:28px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.nights[hidden]{display:none}.nights [aria-pressed=true]{background:var(--ink);color:var(--card)}
 .sheet{background:var(--card);border:2px solid var(--ink);padding:22px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px 0 8px 14px;border-bottom:1px solid #17212b33;vertical-align:baseline}
 th{font:600 16px/1.2 var(--head);color:var(--soft)}th:first-child,td:first-child{text-align:left;padding-left:0}
@@ -69,7 +69,7 @@ th{font:600 16px/1.2 var(--head);color:var(--soft)}th:first-child,td:first-child
 .foot{background:var(--ink);color:var(--mist);border-top:1px solid #33424f;font-size:16px}.foot>div{padding-block:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px}.foot span,.foot a{display:inline-flex;align-items:center;min-height:44px}.foot a{color:var(--mist);margin-right:20px}.foot a:last-child{margin:0}.foot a:hover{color:var(--paper)}
 [hidden]{display:none!important}
 @media(min-width:900px){.paper .wrap{grid-template-columns:816px 1fr}.paper h2:not(.rep h2){grid-column:1/-1}.top .sheet{align-self:start;margin-top:8px}.top{grid-template-columns:1.1fr 1fr;padding-top:52px}.look{grid-template-columns:1.25fr 1fr}.slots{grid-template-columns:1fr 1fr;gap:32px}.set .grid{grid-template-columns:1fr 1fr 1fr}}
-@media(max-width:420px){.sheet{padding:18px 15px}.controls td{font-size:13.5px}th,td{padding-left:8px}.nights button{flex:1 1 100%;text-align:left}}
+@media(max-width:420px){.mine textarea{padding:9px 8px;letter-spacing:-.4px}.sheet{padding:18px 15px}.controls td{font-size:13.5px}th,td{padding-left:8px}.nights button{flex:1 1 100%;text-align:left}}
 @media(max-width:420px){.controls thead{display:none}.controls tr{display:grid;border-bottom:1px solid #17212b33;padding:8px 0}.controls td{border:0;padding:0;font-size:16px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}.controls td:first-child{grid-column:1/-1;font-size:16px}.controls td:not(:first-child)::before{display:inline-block;width:2.8em;font:400 15px Barlow,sans-serif;color:var(--soft)}.controls td:nth-child(2)::before{content:'Old ';}.controls td:nth-child(3)::before{content:'New ';}}
 @media(max-width:899px){:where(main) textarea{font-size:16px}}
 @media(max-width:360px){.nights button{font-size:17px}}
@@ -100,6 +100,15 @@ th{font:600 16px/1.2 var(--head);color:var(--soft)}th:first-child,td:first-child
       <h1 id="head" tabindex="-1"><span>The totals match to the penny.</span> <span>8 accounts are different.</span></h1>
       <p id="what">The Proof Machine compares the old system’s file with the new system’s, one account at a time.</p><p id="story"></p>
       <div class="nights" id="nights" role="group" aria-label="Sample nights"></div>
+      <div class="mine" id="mine" hidden>
+        <label for="text">The new file, one account on each line</label>
+        <textarea id="text" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
+        <p id="caught" role="status"></p>
+        <button id="putback">Put it back</button>
+        <p>Or save the three files and try your own tools on them. Open the new one in a plain text editor, because a spreadsheet drops the zeros at the front of the account numbers.</p>
+        <div class="acts"><button data-take="old">Save the old file</button><button data-take="cpy">Save its copybook</button><button data-take="new">Save the new file</button></div>
+        <p class="small" id="took" role="status"></p>
+      </div>
       <p class="small" id="madeup">I made up the bank, and I ran a small COBOL program to get the old file’s balances. <a href="#own">Use your own files instead</a></p>
     </div>
     <div class="sheet" id="controls"></div>
@@ -174,10 +183,11 @@ function headline() {
   if (totalsSame() && !R.missing && !R.extra) return 'The totals match to the penny. ' + few(R.changed, noun()) + (R.changed === 1 ? ' is different.' : ' are different.');
   if ((R.changed > 0) + (R.missing > 0) + (R.extra > 0) > 1) return num(R.findings.length) + ' ' + noun() + 's don’t match.';
   if (R.changed) return num(R.changed) + ' of ' + num(R.countOld) + ' ' + noun() + 's ' + (R.changed === 1 ? 'doesn’t' : 'don’t') + ' match.';
+  if (R.missingAgain || R.extraAgain) return 'The new file ' + (R.missing ? 'is missing ' + few(R.missing, 'record') : 'has ' + few(R.extra, 'extra record')) + '.'; // the account is in both files, one of them just has it more often
   if (R.missing) return few(R.missing, noun()) + (R.missing === 1 ? ' is' : ' are') + ' missing from the new file.';
   return 'The new file has ' + few(R.extra, noun()) + ' the old one doesn’t.';
 }
-const kinds = () => [[R.changed - unreadPaired(), 'with a different value'], [unreadPaired(), 'that couldn’t be read'], [R.missing, 'missing from the new file'], [R.extra, 'only in the new file']].filter(([n]) => n);
+const kinds = () => [[R.changed - unreadPaired(), 'with a different value'], [unreadPaired(), 'that couldn’t be read'], [R.missing - R.missingAgain, 'missing from the new file'], [R.missingAgain, 'in the new file fewer times than in the old one'], [R.extra - R.extraAgain, 'only in the new file'], [R.extraAgain, 'repeated in the new file']].filter(([n]) => n);
 const unreadPaired = () => (R.unreadPaired ??= R.findings.reduce((n, f) => n + (f.kind === 'unreadable'), 0));
 const recNo = (f) => (f.o >= 0 ? num(f.o + 1) : num(f.n + 1));
 function who(f) {
@@ -196,7 +206,7 @@ function gapText(f, i) {
   const d = b.value - a.value; return amt(s, d < 0n ? -d : d) + (d < 0n ? ' lower' : ' higher');
 }
 const short = (f) => f.kind === 'missing' ? 'missing' : f.kind === 'extra' ? 'extra' : f.kind === 'unreadable' ? 'can’t be read' : gapText(f, main(f)).replace(/^(The text|The number|Only|It can).*/, R.pairs[main(f)].name);
-const seen = (t) => t.replace(/^ +/, (m) => '␣'.repeat(m.length)).replace(/[\u0000-\u001f\u007f-\u009f]/g, (c) => '[' + c.charCodeAt(0).toString(16).padStart(2, '0') + ']');
+const seen = (t) => t.replace(/^ +/, (m) => '␣'.repeat(m.length)).replace(/[\u0000-\u001f\u007f-\u00a0\u00ad\u200b-\u200f\u2028-\u202f\u2060-\u2064\ufeff]/g, (c) => '[' + c.charCodeAt(0).toString(16).padStart(2, '0') + ']');
 const val = (s, x) => x.none ? '(not there)' : !x.read ? x.text + (x.hex ? '' : x.text.trim() ? '' : '(blank)') : s.money && s.scale === 2 ? amt(s, x.value) : x.text === '' ? '(blank)' : s.number || s.float ? x.text : seen(x.text);
 
 // Totals that disagree come first, so a short list never hides one.
@@ -250,7 +260,7 @@ const others = (f) => { const side = f.o >= 0 ? 0 : 1, r = side ? f.n : f.o; ret
 function drawOne() {
   const f = R.findings[sel], n = R.findings.length;
   if (!f) return;
-  const words = f.kind === 'missing' ? `<p class="gap">It’s in the old file and not in the new one.</p>` : f.kind === 'extra' ? `<p class="gap">It’s in the new file and has no partner in the old one.</p>` : '';
+  const words = f.kind === 'missing' ? `<p class="gap">${f.again ? 'The new file has it fewer times than the old one.' : 'It’s in the old file and not in the new one.'}</p>` : f.kind === 'extra' ? `<p class="gap">${f.again ? 'The new file has it more times than the old one.' : 'It’s in the new file and has no partner in the old one.'}</p>` : '';
   $('one').innerHTML = `<header><h2 class="h3">${sel === 0 ? 'The first one' : num(sel + 1) + ' of ' + num(n)}</h2>${n > 1 ? `<nav><button id="prev">Back</button><button id="nxt">Next</button></nav>` : ''}</header>
   <div><h2>${esc(who(f))}</h2><p class="small">Record ${recNo(f)} in the ${f.o >= 0 ? 'old' : 'new'} file</p></div>${words}<div class="cmp">${f.fields.slice(0, 12).map((i) => twoSides(f, i)).join('')}</div>${f.fields.length > 12 ? `<p>And ${num(f.fields.length - 12)} more fields.</p>` : ''}${others(f) ? `<p class="small">${f.fields.length ? 'Same in both: ' : ''}${esc(others(f))}</p>` : ''}`;
   if (n > 1) { $('prev').onclick = () => { choose((sel + n - 1) % n); $('prev').focus(); }; $('nxt').onclick = () => { choose((sel + 1) % n); $('nxt').focus(); }; }
@@ -321,14 +331,14 @@ function csv() {
   }
   return '\ufeff' + out.join('\r\n') + '\r\n';
 }
-async function save(filename, data, type) {
-  $('saved').textContent = '';
+async function save(filename, data, type, say = $('saved')) {
+  say.textContent = '';
   try {
     const d = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
     if (d) await d.save({ filename, data });
     else { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
-    $('saved').textContent = filename + (/html$/.test(filename) ? ' is saved. Open it to print it.' : ' is saved.');
-  } catch (e) { $('saved').textContent = 'It wasn’t saved.'; }
+    say.textContent = filename + (/html$/.test(filename) ? ' is saved. Open it to print it.' : ' is saved.');
+  } catch (e) { say.textContent = 'It wasn’t saved.'; }
 }
 $('save').onclick = () => save('proof-report.html', '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><ti' + 'tle>' + esc(meta.title) + '</ti' + 'tle><style>body{margin:24px auto;max-width:816px;padding:0 12px}@media print{body{margin:0;padding:0}}' + $('reportcss').textContent + '</style></head><body>' + $('report').innerHTML + '</body></html>', 'text/html');
 $('savecsv').onclick = () => save('proof-differences.csv', csv(), 'text/csv');
@@ -343,8 +353,10 @@ async function work(old, neu, opt, note) {
 function shown(on) { for (const x of [$('controls'), $('mapbox'), $('look'), document.querySelector('.paper')]) x.hidden = !on; }
 // A result never outlives the files it came from.
 function blank() { if (!meta || meta.sample) return; R = null; meta = null; shown(false); $('head').textContent = 'Nothing compared yet'; $('story').hidden = true; }
+// The box a person types in shows on its own night only. While it does, a screen reader hears the one line under it, not the whole result again.
+function box() { $('mine').hidden = !meta.mine; $('result').setAttribute('aria-live', meta.mine ? 'off' : 'polite'); }
 function paint() {
-  shown(true);
+  shown(true); box();
   sel = 0; $('head').innerHTML = esc(headline()).replace(/\. /g, '.</span> <span>').replace(/^/, '<span>') + '</span>'; $('story').innerHTML = esc(meta.story || '') + (meta.game ? ' <a href="would-you-sign-it.html">Play that night</a>' : ''); $('story').hidden = !meta.story; $('madeup').hidden = !meta.sample; $('samples').hidden = !!meta.sample; $('nights').hidden = !meta.sample; // next to someone's own result, a button that says "The totals match" reads like a finding
  
   const n = R.findings.length; $('look').hidden = !n; $('what').hidden = !meta.sample; $('savecsv').hidden = !n;
@@ -355,21 +367,49 @@ const NIGHTS = [
   ['slipped', 'The totals match', 'A made-up bank moved its nightly program off COBOL. The number of accounts came out the same and so did the total. But four deposits went to the next account over.'],
   ['unpaid', 'The interest never came', 'AI translated the made-up bank’s program and every test passed. Then it paid no interest to anyone.'],
   ['clean', 'A good night', 'The same made-up bank after the new system was fixed. This one you could sign.'],
+  ['mine', 'Change it yourself', 'This is the new file from the good night. Change anything you want in it and see if it gets caught.'],
 ];
 $('nights').innerHTML = NIGHTS.map(([k, w]) => `<button data-k="${k}" aria-pressed="false">${w}</button>`).join('');
-$('nights').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) night(b.dataset.k); });
+$('nights').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) night(b.dataset.k).then(() => { if (b.dataset.k === 'mine') $('putback').scrollIntoView({ block: 'nearest' }); }); }); // on a phone the box opens under the bottom edge
 $('bank').addEventListener('click', async () => { await night(NIGHTS[0][0]); $('head').focus({ preventScroll: true }); $('result').scrollIntoView(); });
+// What one change did, with the column named the way the box names it.
+function wasNow(f) {
+  if (!f.fields.length) return f.kind === 'missing' ? (f.again ? ', one too few' : ', missing') : f.again ? ', one too many' : ', which isn’t in the old file';
+  const i = main(f), was = (r, side) => val(R.stats[i], P.show(R, i, r, side));
+  return ', ' + R.pairs[i].neu.name + ': it was ' + was(f.o, 0) + ' and now it’s ' + was(f.n, 1) + (f.fields.length > 1 ? ', and ' + few(f.fields.length - 1, 'more field') : '');
+}
+let good = '', typing = 0, turn = 0; // good: the good night's new file, as text. turn: only the last thing asked for gets painted
 async function night(k) {
+  clearTimeout(typing); const now = ++turn;
   if (!rows) {
     const raw = Uint8Array.from(atob(NIGHT), (c) => c.charCodeAt(0));
     rows = S.unpackNight(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
   }
-  const a = S.oldFile(rows, P.table('037')), b = S.newFile(rows, k), n = NIGHTS.find((x) => x[0] === k);
-  R = await work(P.openFixed(a, P.parseLayout(S.LAYOUT)), P.openTable(b), {});
-  meta = { title: 'Night balances, old system against new', oldName: 'NIGHTBAL.DAT', newName: 'night_balances.csv', when: today(), story: n[2], sample: true, game: k === 'unpaid', hash: await hashes(a, b) };
+  const mine = k === 'mine', a = S.oldFile(rows, P.table('037')), n = NIGHTS.find((x) => x[0] === k);
+  if (mine && !good) $('text').value = good = new TextDecoder().decode(S.newFile(rows, 'clean'));
+  const b = mine ? new TextEncoder().encode($('text').value) : S.newFile(rows, k), changed = mine && $('text').value !== good;
+  let res = null, wrong = '';
+  try { res = await work(P.openFixed(a, P.parseLayout(S.LAYOUT)), P.openTable(b), {}); } catch (e) { if (!mine || !(e instanceof P.ProofError)) throw e; wrong = e.message.replace(/ [^.]*\bbelow\b[^.]*\.$| Tell me which ones go together\.$/, ''); } // there's nothing under this box to pick from
+  const hash = await hashes(a, b); if (now !== turn) return;
+  R = res; meta = { title: 'Night balances, old system against new', oldName: 'NIGHTBAL.DAT', newName: 'night_balances.csv' + (changed ? ', with your changes' : ''), when: today(), story: n[2], sample: true, mine, game: k === 'unpaid', hash };
   for (const x of $('nights').children) x.setAttribute('aria-pressed', x.dataset.k === k);
-  paint();
+  const at = $('text').getBoundingClientRect().top;
+  if (R) paint(); else { box(); shown(false); $('head').textContent = 'Nothing compared yet'; $('story').textContent = n[2]; $('story').hidden = false; }
+  if (!mine) return;
+  if (document.activeElement === $('text')) scrollBy(0, $('text').getBoundingClientRect().top - at); // the headline can grow a line, and the line being typed on stays put
+  const f = R && R.findings[0];
+  const clean = R && R.verdict === 'match';
+  $('caught').className = clean ? 'ok' : '';
+  $('caught').textContent = wrong || (f ? (R.missing || R.extra ? headline() : num(R.changed) + ' of ' + num(R.countOld) + ' ' + noun() + 's ' + (R.changed === 1 ? 'doesn’t' : 'don’t') + ' match.') + (R.findings.length > 1 ? ' The first is ' : ' ') + who(f) + wasNow(f) + '.' : !clean ? headline().slice(0, -1) + ': ' + R.leftOut.map((x) => x.name).join(', ') + '.' : changed ? 'You changed it, and every value is still the same. Spaces at the end don’t count, and neither does the order of the lines.' : '');
 }
+$('text').addEventListener('input', () => { turn++; clearTimeout(typing); typing = setTimeout(() => night('mine'), 400); });
+$('putback').addEventListener('click', () => { $('text').value = good; night('mine'); });
+$('mine').addEventListener('click', (e) => {
+  const k = e.target.dataset.take; if (!k) return;
+  if (k === 'old') save('NIGHTBAL.DAT', S.oldFile(rows, P.table('037')), 'application/octet-stream', $('took'));
+  else if (k === 'cpy') save('NIGHTBAL.cpy', S.LAYOUT, 'text/plain', $('took'));
+  else save('night_balances.csv', $('text').value, 'text/csv', $('took'));
+});
 
 /* ---------- your own files ---------- */
 for (const [side, box, input] of [['old', 'dropold', 'fileold'], ['neu', 'dropnew', 'filenew']]) {
@@ -453,9 +493,9 @@ $('ask').addEventListener('change', (e) => {
 });
 $('run').addEventListener('click', go);
 async function go() {
-  if (busy) return; busy = true; $('err').textContent = ''; blank(); const label = $('run').textContent; $('run').textContent = 'Reading the files';
+  if (busy) return; busy = true; turn++; clearTimeout(typing); $('err').textContent = ''; blank(); const label = $('run').textContent; $('run').textContent = 'Reading the files';
   let pair = null;
-  if (own.old && own.neu && meta && meta.sample) { meta = { }; blank(); for (const x of $('nights').children) x.setAttribute('aria-pressed', false); } // the made-up bank steps aside
+  if (own.old && own.neu && meta && meta.sample) { meta = { }; box(); blank(); for (const x of $('nights').children) x.setAttribute('aria-pressed', false); } // the made-up bank steps aside
   try {
     await new Promise((r) => setTimeout(r, 20));
     pair = await openBoth();

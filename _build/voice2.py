@@ -886,6 +886,17 @@ t48('mainframe.html', "Start with one group of related programs and decide after
     """Start with one group of related programs and decide after you've seen it work.</p>
           <p style="margin: 0; max-width: 62ch; font-size: 18px; color: #B7BDC9">I built a small demo you can play with. It's a made-up bank with old COBOL and new Java running side by side. You break the new one, and I try to catch it: <a href="move-the-bank.html" style="color: #F07A4E; white-space: nowrap">Move the Bank</a>.</p>""", ref='T97-W1')
 
+# ---------------- T-99 (COLD-FIX-1, Dec 25, 2026): lines a cold read of the whole site (R-04) showed were wrong or half said ----------------
+t48('index.html', 'you watch it work before you decide to go ahead.', 'you watch it work before you pay the rest.', ref='T99-W1')
+t48('local.html', 'You see real work before you decide anything.', 'You see real work before you pay the rest.', ref='T99-W2')
+t48('local.html', 'then On call $50/month or AI Consultant $750/month</p>', 'then On call $50/month, AI Consultant $750/month or no plan</p>', ref='T99-W3')   # final.py reads the offer's description from this line
+t48('index.html', 'First me, then you.', "And nothing reaches your customers without your yes.", ref='T99-W4')
+t48('local.html', 'It catches mistakes, including mine, before you ever see them.', 'It catches mistakes, including mine, and any that get past it become a new rule.', ref='T99-W5')
+t48('local.html', 'Everything I finish goes on a public', 'What I build goes on a public', ref='T99-W6')
+t48('mainframe.html', 'Everything is public, code and prompts included, so anyone can rerun it.', 'The code and the prompts are public, so anyone can rerun it.', ref='T99-W7')
+t48('mainframe.html', 'the best score any AI got on the same COBOL test', 'the best score any AI got on the COBOL tasks', ref='T99-W8')
+t48('comp3.html', 'so that is where every Survey starts.', 'so the Survey reads a sample of your real records.', ref='T99-W9')
+
 # ---------------- write ----------------
 if problems:
     print('VOICE: %d edit(s) missed, nothing written:' % len(problems))

@@ -57,6 +57,34 @@ async function tricks() {
   await p.close();
 }
 
+// Change it yourself (T-99): the good night's new file in a box, compared while someone types, and the three files to keep.
+async function mine() {
+  const p = await b.newPage({ viewport: { width: 390, height: 844 } }), errs = []; p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url); await p.waitForSelector('.rep');
+  const t = (s) => p.textContent(s), open = async (k) => { await p.click(`[data-k=${k}]`); await p.waitForFunction((k) => document.querySelector(`[data-k=${k}]`).getAttribute('aria-pressed') === 'true', k); };
+  await open('mine'); const good = await p.inputValue('#text'); assert.equal(good.split('\n').length, 8414); assert.equal(await t('#caught'), '');
+  const change = async (f) => { await p.evaluate(([s, f]) => { const x = document.getElementById('text'), l = s.split('\n'); new Function('l', f)(l); x.value = l.join('\n'); x.dispatchEvent(new Event('input')); }, [good, f]); await p.waitForTimeout(700); return (await t('#head')) + ' / ' + (await t('#caught')); };
+  const says = async (f, head, line) => { const s = await change(f); assert(s.startsWith(head + ' / ') && line.test(s.slice(head.length + 3)), f + ' said: ' + s); };
+  await says("l[2] = l[2].replace('219273.86', '219272.86')", '1 of 8,412 accounts doesn’t match.', /^1 of 8,412 accounts doesn’t match\. 0040010007, Balance: it was \$219,273\.86 and now it’s \$219,272\.86\.$/);
+  await says("l[4] = l[4].replace(',D,', ',S,')", 'The totals match to the penny. 1 account is different.', /^1 of 8,412 accounts doesn’t match\. 0040010021, Acct_Type: it was D and now it’s S\.$/);
+  await says('l.splice(5, 1)', '1 account is missing from the new file.', /0040010028, missing\.$/);
+  await says('l.splice(5, 0, l[5])', 'The new file has 1 extra record.', /0040010028, one too many\.$/);
+  await says("l[1] = l[1].replace('0040010000', '0040010007')", '2 accounts don’t match.', /The first is 0040010000, missing\.$/); assert(/one too many|extra/.test(await t('#list')) && !/lower|higher/.test(await t('#list')), 'blamed an account nobody touched');
+  await says("l[5] = l[5].replace(',D,', '\u200b,D,')", 'The totals match to the penny. 1 account is different.', /\[200b\]\.$/);
+  await says("l[5] = l[5].replace(',D,', '  ,D,'); [l[7], l[9]] = [l[9], l[7]]", 'Every account matches.', /^You changed it, and every value is still the same\./);
+  await says("l[0] = l[0].replace('Balance,', 'Money,')", 'Everything it checked matches. 2 fields weren’t checked.', /weren’t checked: BALANCE, Money\.$/);
+  await says("l[4] = l[4] + ','", 'Nothing compared yet', /^Record 4 of the new file has 7 columns and the first line has 6\.$/); assert(!(await p.isVisible('.paper')));
+  await says('l.length = 0', 'Nothing compared yet', /^This file is empty\.$/); await says('l.shift()', 'Nothing compared yet', /^None of the field names in the two files match\.$/);
+  // a change is still there after a look at another night, a night tapped mid-word wins, and Put it back does
+  await change("l[2] = l[2].replace('219273.86', '1.00')"); await open('unpaid'); assert(!(await p.isVisible('#mine'))); await open('mine'); assert(/^1 of 8,412/.test(await t('#head')));
+  await p.evaluate(() => { document.getElementById('text').dispatchEvent(new Event('input')); }); await open('clean'); await p.waitForTimeout(700); assert(!(await p.isVisible('#mine')) && await t('#head') === 'Every account matches.');
+  await open('mine'); await p.click('#putback'); await p.waitForFunction(() => document.getElementById('head').textContent === 'Every account matches.'); assert.equal(await p.inputValue('#text'), good);
+  // the three files, saved, changed and brought back as your own
+  const got = {}; for (const [k, n] of [['old', 'NIGHTBAL.DAT'], ['cpy', 'NIGHTBAL.cpy'], ['new', 'night_balances.csv']]) { const [d] = await Promise.all([p.waitForEvent('download'), p.click(`[data-take=${k}]`)]); assert.equal(d.suggestedFilename(), n); got[k] = D + '/' + n; await d.saveAs(got[k]); assert.equal(await t('#took'), n + ' is saved.'); }
+  fs.writeFileSync(got.new, fs.readFileSync(got.new, 'utf8').replace('219273.86', '219273.87')); await p.setInputFiles('#fileold', got.old); await p.setInputFiles('#filenew', got.new); await p.fill('#layold', fs.readFileSync(got.cpy, 'utf8')); await p.click('#run');
+  await p.waitForFunction(() => /^1 of 8,412/.test(document.getElementById('head').textContent)); assert(!(await p.isVisible('#mine')), 'the box stays beside your own result');
+  assert.deepEqual(errs, []); await p.close();
+}
+
 // The page's part of T-94: asking for a missing copybook, asking what each code means, DB2, VSAM, floating point, two-byte text.
 async function harder() {
   const p = await b.newPage({ viewport: { width: 320, height: 844 } }), errs = []; p.on('pageerror', (e) => errs.push(e.message)); await p.goto(url); await p.waitForSelector('.rep');
@@ -98,7 +126,7 @@ async function look(width) {
   const p = await b.newPage({ viewport: { width, height: width > 1000 ? 900 : 844 } });
   p.on('pageerror', (e) => bad.push(`${width}: ${e.message}`));
   await p.goto(url); await p.waitForSelector('.rep'); await p.evaluate(() => document.fonts.ready);
-  for (const night of ['slipped', 'unpaid', 'clean']) {
+  for (const night of ['slipped', 'unpaid', 'clean', 'mine']) {
     await p.click(`[data-k=${night}]`); await p.waitForFunction((k) => document.querySelector(`[data-k=${k}]`).getAttribute('aria-pressed') === 'true', night);
     const at = `${width} ${night}`;
     (await p.evaluate(() => {
@@ -114,8 +142,8 @@ async function look(width) {
   }
   await p.close();
 }
-await Promise.all([harder().catch((e) => bad.push('harder files: ' + e.message)), tricks().catch((e) => bad.push('own files: ' + e.message)), ...[320, 375, 390, 1440].map(look)]);
+await Promise.all([harder().catch((e) => bad.push('harder files: ' + e.message)), tricks().catch((e) => bad.push('own files: ' + e.message)), mine().catch((e) => bad.push('change it yourself: ' + e.message)), ...[320, 375, 390, 1440].map(look)]);
 await b.close();
 bad.forEach((s) => console.log('FAIL ' + s));
-console.log(bad.length ? `${bad.length} wrong` : 'PASS test_proof: own files, both Save buttons, three nights at 320, 375, 390 and 1440' + (axeFile ? ', axe clean' : ''));
+console.log(bad.length ? `${bad.length} wrong` : 'PASS test_proof: own files, both Save buttons, change it yourself, four nights at 320, 375, 390 and 1440' + (axeFile ? ', axe clean' : ''));
 process.exit(bad.length ? 1 : 0);

@@ -274,7 +274,7 @@ dl.facts dd{margin:4px 0 0;font:500 20px/1.3 'JetBrains Mono',monospace;word-bre
     if (pic && hex.length / 2 !== pic.bytes) problems.push('This picture clause packs into ' + pic.bytes + ' byte' + (pic.bytes > 1 ? 's' : '') + '. You pasted ' + hex.length / 2 + '.');
     var badDigits = digitNibs.filter(function (n) { return !/[0-9]/.test(n); }).length;
     if (badDigits) problems.push(badDigits + ' digit position' + (badDigits > 1 ? 's hold' : ' holds') + ' a value above 9. Real hardware would raise a data exception (S0C7) on this field.');
-    if (!/[A-F]/.test(sign)) problems.push('The last half-byte should be a sign (C, D or F). This one is ' + sign + '.');
+    if (!/[A-F]/.test(sign)) problems.push('The last half-byte should be a sign: C, D or F, or sometimes A, B or E. This one is ' + sign + '.');
     // T-50 H-13: an unsigned field has no minus, so its value shows without one, and the note says why.
     if (pic && !pic.signed && /[DB]/.test(sign)) notes.push('The picture clause is unsigned, but the sign half-byte says minus (' + sign + '). An unsigned field has no minus, so the value shows without one. Check what wrote this field.');
     else if (pic && !pic.signed && /[A-E]/.test(sign)) notes.push('The picture clause is unsigned but the field carries a plus sign. Usually harmless, worth knowing.');

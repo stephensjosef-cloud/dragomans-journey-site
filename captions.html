@@ -387,7 +387,7 @@ function render(){
   if(!cards.length){v.push(['warn','Type a caption to check it.'])}
   else{
     var orphan=cards.some(function(c){var l=c.lines;return l.length>1&&l[l.length-1].split(' ').length===1});
-    v.push(orphan?['warn','One screen ends on a single word. Add or trim a word in that sentence.']:['ok','No line is stranded on its own. Lines are balanced to even widths and kept clear of the app\'s side buttons.']);
+    v.push(orphan?['warn','One screen ends on a single word. Add or trim a word in that sentence.']:['ok','No line is stranded on its own. Lines are balanced to even widths'+(st.app==='none'||hitsAt(st.pos).length?'':' and kept clear of the app\'s side buttons')+'.']);
     hits=hitsAt(st.pos);
     /* T-50 H-45: the advice names a place that clears the buttons, checked with these same lines. */
     var big=cards.some(function(c){return c.lines.some(function(l){return measure(l)>MAXW+1})});

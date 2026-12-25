@@ -417,6 +417,10 @@ def strip_svg(rows, today):
         parts.append(f'<text class="d" x="0" y="{DATE_Y}" fill="#5A635D">{first}</text>')
     parts.append(f'<text class="d" x="{w:g}" y="{DATE_Y}" text-anchor="end" fill="#5A635D">{last}</text>')
     parts.append('</svg>')
+    # T-99: the page is only drawn when the log moves, so once that week is over the label comes off.
+    over = wk[-1][0] + datetime.timedelta(days=7)
+    parts.append("<script>if(Date.now()>=new Date(%d,%d,%d))document.querySelector('.wk-bars .now').remove()</script>"
+                 % (over.year, over.month - 1, over.day))
     sr = "".join(f'<li>{short_date(d, today)}: {n}</li>' for d, n in wk)
     return ('\n    <figure class="wk">'
             '\n      <figcaption>Finished each week</figcaption>'
