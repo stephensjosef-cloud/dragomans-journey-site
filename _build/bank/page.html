@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Move the Bank · Dragoman's Journey</title>
+<meta name="description" content="A made-up bank has two computers. The old one runs COBOL and the new one runs Java. Give them the same night's work, put a mistake in the new one, and see if I catch it.">
+<link rel="canonical" href="https://dragomansjourney.com/move-the-bank.html">
+<meta property="og:title" content="Move the Bank">
+<meta property="og:description" content="A made-up bank has two computers. The old one runs COBOL and the new one runs Java. Give them the same night's work, put a mistake in the new one, and see if I catch it.">
+<meta property="og:site_name" content="Dragoman's Journey">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dragomansjourney.com/move-the-bank.html">
+<meta property="og:image" content="https://dragomansjourney.com/og/move-the-bank.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Give a bank a new computer without losing a penny. A drawing of an old mainframe wired to a small new computer.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Barlow:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#17212b;--paper:#f7f9f3;--chart:#e4ecd8;--blue:#1c5fa8;--orange:#e8592b;--rust:#a93f17;--soft:#4f5a63;--line:#9baa90;--mist:#b9c3cc;
+--head:"Barlow Semi Condensed","Arial Narrow",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:130px}
+body{margin:0;background:var(--chart);color:var(--ink);font:18px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+:where(main) :is(h1,h2,h3){font-family:var(--head);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,64px)}h2{font-size:clamp(30px,4.4vw,42px)}h3{font-size:24px}
+:where(main,footer) p{margin:0;max-width:34em}
+:where(main) a{color:inherit;font-weight:600;text-underline-offset:4px}:where(main) a:hover{color:var(--rust)}
+:where(main) :is(button,input,select){font:600 17px/1.25 Barlow,system-ui,sans-serif;color:inherit;border-radius:0}
+:where(main) button{background:none;border:2px solid var(--ink);min-height:48px;padding:9px 18px;cursor:pointer;touch-action:manipulation}
+:where(main) button:hover{background:#17212b14}:where(main) button:disabled{opacity:.5;cursor:default}
+.go{background:var(--ink);color:var(--paper)}.go:hover{background:#2e3a47}
+:where(main) :is(input,select){font-weight:400;background:#fff;border:2px solid var(--ink);min-height:48px;padding:9px 12px;width:100%}
+:where(main,.foot) :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap,.foot>div{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,48px)}
+[hidden]{display:none!important}
+.btns[hidden]{display:none!important}.top{display:grid;gap:26px;padding-block:14px 40px}
+.lead{display:grid;gap:18px;justify-items:start;align-content:center}
+.room{width:100%;display:block;overflow:visible}
+.next{position:relative;display:inline-block;margin:8px 0 6px}.next svg{position:absolute;inset:-13px -18px;width:calc(100% + 36px);height:calc(100% + 26px);pointer-events:none;overflow:visible}
+.ring{fill:none;stroke:var(--orange);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.reel{transform-box:fill-box;transform-origin:center}.running .reel{animation:turn 1.1s linear infinite}.running .reel.b{animation-duration:.8s}
+@keyframes turn{to{transform:rotate(360deg)}}
+.lamp{fill:#8fb8e8}.running .lamp:nth-child(odd){animation:blink .5s steps(2) infinite}.running .lamp:nth-child(3n){animation:blink .7s steps(2) infinite reverse}@keyframes blink{50%{fill:#17212b}}
+.sheet{transform:translateY(-90px);opacity:0;transition:transform 1.3s cubic-bezier(.4,0,.2,1),opacity .5s}.off .sheet{transform:none;opacity:1}.gone,.come{transition:opacity .4s}.off .gone,.come{opacity:0}.off .come{opacity:1}.off .lamp{fill:#17212b}
+.bar{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--paper)}
+.bar>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 20px;padding-block:10px}
+.bar b{font:700 25px/1.05 var(--head);white-space:nowrap}.bar .btns{display:flex;gap:10px;justify-content:flex-end}
+.bar button{border-color:var(--paper);white-space:nowrap}.bar .go{background:var(--paper);color:var(--ink)}.bar button:not(.go):hover{background:#33424f}.bar :focus-visible{outline-color:#8fb8e8}
+.cal{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:3px;height:20px}.cal i{border:1px solid #6d7c89;position:relative}.cal .same{background:#8fb8e8;border-color:#8fb8e8}.cal .diff{background:#f07a4e;border-color:#f07a4e}.cal .under{background:#f3b49b;border-color:#f3b49b}.cal .at{outline:2px solid var(--paper);outline-offset:1px}
+main section{padding-block:44px}
+.field{display:grid;gap:18px;padding-top:26px!important}
+.say{display:grid;gap:6px;min-height:84px;align-content:start}.say h2{font-size:clamp(28px,4vw,38px)}
+.then{min-height:48px}.then:empty,.then.none{display:none}
+.dots{background:var(--paper);border:2px solid var(--ink);padding:0}.dots canvas{display:block;width:100%;cursor:pointer;touch-action:manipulation}
+.key{font-size:16px;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 20px;max-width:none}.key>span{display:inline-flex;gap:7px;align-items:baseline}.key i{flex:none;width:11px;height:11px}
+.off-list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}.off-list button{text-align:left;background:var(--paper);display:grid;gap:2px;width:100%}.off-list small{font:14px/1.5 var(--mono)}
+.paid #money{order:-1}.two{display:grid;gap:28px;align-items:start}#who.two{align-items:stretch}
+.card{background:var(--paper);border:2px solid var(--ink);padding:24px;display:grid;gap:16px;align-content:start}
+.soft{color:var(--soft);font-size:16px}
+.bals{display:grid;grid-template-columns:1fr 1fr;gap:0;border-block:2px solid var(--ink)}.bals>div{padding:12px 0;display:grid;gap:4px;align-content:start}.bals>div+div{border-left:1px solid var(--line);padding-left:16px}
+.bals strong{font:700 clamp(22px,5.6vw,32px)/1.05 var(--head);overflow-wrap:anywhere}.bals small{font-size:15px;color:var(--soft)}.wrong strong,.wrong .acc.bad{color:var(--rust)}.acc.bad{color:var(--rust)!important;font-weight:600}
+.moves{list-style:none;margin:0;padding:0;font-size:16px}.moves li{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:10px;padding:7px 0;border-bottom:1px solid #17212b26}#w-all{margin-top:14px}.fine{line-height:2}.fine a{padding:4px 0}.good{color:var(--blue);font-weight:600}.moves span{color:var(--soft)}.moves b{font:400 15px/1.6 var(--mono);white-space:nowrap}
+:where(main) label{display:grid;gap:5px;font-weight:600;font-size:16px}
+.send{display:grid;grid-template-columns:1fr 1fr;gap:12px}.send .go{grid-column:1/-1}
+.hits{display:grid;gap:6px}.hits button{border-width:1px;text-align:left;min-height:44px;display:flex;justify-content:space-between;gap:12px;font-size:16px}.hits span{font:14px/1.6 var(--mono);color:var(--soft)}
+.wait{list-style:none;margin:0;padding:0;display:grid;gap:6px}.wait li{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#dbe7f5;padding:4px 4px 4px 12px;font-size:16px}.wait button{border:0;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-size:16px}
+.err{color:var(--rust);font-weight:600}
+.rules{align-items:end;display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.swap{display:grid;gap:0}.swap label{grid-template-columns:28px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-top:1px solid #17212b33;cursor:pointer;font-weight:400;align-items:start}.swap input{width:24px;height:24px;min-height:0;accent-color:var(--rust);margin:1px 0 0}.swap b{font-weight:600;font-size:17px;line-height:1.4}
+.swap code{grid-column:2;font:13.5px/1.5 var(--mono);font-variant-ligatures:none;overflow-wrap:anywhere;color:var(--soft)}.swap .was{display:none}.swap .is{display:none}.swap :checked~.is{display:block;text-decoration:line-through}.swap :checked~.was{display:block;color:var(--rust)}
+[aria-invalid=true]{border-color:var(--rust);box-shadow:inset 0 0 0 1px var(--rust)}.key .ringed i{border:2px solid var(--ink);border-radius:50%;background:none}.off-list u{font-size:15px;text-underline-offset:4px;margin-top:4px}.swap.plain code{display:none!important}.field.alone{min-height:100vh;align-content:start}
+.go:disabled{opacity:1;background:#5b6670;border-color:#5b6670}
+pre{margin:0;font:13.5px/1.55 var(--mono);font-variant-ligatures:none;overflow:auto;background:linear-gradient(90deg,#fff 30%,#fff0) 0 0/40px 100% local,linear-gradient(270deg,#fff 30%,#fff0) 100% 0/40px 100% local,linear-gradient(90deg,#17212b59,#17212b00) 0 0/16px 100% scroll,linear-gradient(270deg,#17212b59,#17212b00) 100% 0/16px 100% scroll,#fff;background-repeat:no-repeat;border:2px solid var(--ink);padding:14px;tab-size:4}
+.pair{display:grid;gap:14px}.pair h3{margin-bottom:2px}.pair .soft{margin-bottom:6px}
+details>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:10px;list-style:none}details>summary::-webkit-details-marker{display:none}details>summary::before{content:"+";font:700 24px/1 var(--head);width:16px}details[open]>summary::before{content:"\2212"}
+.done{background:var(--ink);color:var(--paper)}.done .card{color:var(--ink)}.done a:hover{color:#f07a4e}.done .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;background:var(--paper);color:var(--ink);text-decoration:none}.done .btn:hover{color:var(--rust)}
+.more{padding-block:26px 34px;display:grid;gap:10px;justify-items:start}.more p{max-width:none;text-wrap:pretty;font-size:15px;color:var(--soft)}
+.foot{background:var(--ink);color:var(--mist);border-top:1px solid #33424f;font-size:16px}.foot>div{padding-block:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px}.foot>div>div{padding:0;margin:0}.foot span,.foot a{display:inline-flex;align-items:center;min-height:44px}.foot a{color:var(--mist);margin-right:20px;font-weight:400;text-underline-offset:4px}.foot a:last-child{margin:0}.foot a:hover{color:var(--paper)}
+.quiet{border:0;padding:0;min-height:44px;text-align:left;text-decoration:underline;text-underline-offset:4px;font-size:16px}.quiet:hover{background:none;color:var(--rust)}
+#change.two{align-items:stretch}#who,#change{padding-block:14px}#limits{margin-top:30px}
+.done .wrap{display:grid;gap:18px;justify-items:start}.done .words{display:grid;gap:18px}
+@media(min-width:860px){.done .words{display:block;columns:2;column-gap:56px}.words p{margin-bottom:18px}}
+@media(min-width:860px){.top{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;padding-bottom:52px;min-height:min(74vh,600px);align-items:center}.two{grid-template-columns:1fr 1fr;gap:28px}.pair .two{grid-template-columns:1fr;gap:16px}}
+@media(max-width:859px){.bar>div{grid-template-columns:minmax(0,1fr) auto}.cal{grid-column:1/-1;grid-row:2;gap:2px;height:14px}.bar b{font-size:22px}.bar button{padding-inline:12px;font-size:16px}html{scroll-padding-top:100px}}
+@media(max-width:480px){.next svg{inset:-12px -13px;width:calc(100% + 26px);height:calc(100% + 24px)}.room text{font-size:27px}.card{padding:18px 16px}main section{padding-block:34px}.bar .btns{gap:6px}.bar button{padding-inline:10px;font-size:15px}.bar .long{display:none}}
+.pair pre{white-space:pre-wrap;overflow-wrap:break-word}.line{display:block;padding-left:calc((var(--in) + 4)*1ch);text-indent:-4ch}.line span{white-space:nowrap}
+@media(max-width:859px){#try{position:sticky;bottom:0;width:100%;box-shadow:0 0 0 12px var(--paper)}}.paid .say{min-height:0}
+@media(max-width:700px){.pair pre{font-size:12px;padding:12px 10px}}
+@media(max-width:480px){.send{grid-template-columns:1fr}#report{margin-inline:calc(-1*clamp(16px,4vw,48px));border-inline:0;padding:10px 6px!important}}
+@media(max-width:359px){.bar>div{column-gap:10px}.bar b{font-size:20px}.bar .btns{gap:5px}.bar button{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.one{grid-template-columns:minmax(0,1fr)!important}
+@media(min-width:860px){#who.one .card{grid-template-columns:1fr 1fr;column-gap:48px;grid-template-rows:auto auto 1fr}#who.one .card>div:nth-child(3){grid-column:2;grid-row:1/4}.one .swap{grid-template-columns:1fr 1fr;column-gap:32px}}
+</style>
+</head>
+<body>
+<!-- the site's bar and menu: tools/bank.py -->
+<main>
+<div class="wrap top">
+  <div class="lead">
+    <h1 id="h">Give a bank a new computer without losing a penny</h1>
+    <p id="hp">I made up a bank with 8,412 customers and built it two computers. The old one runs COBOL, a language a lot of banks still use, and the new one is here to replace it. Give them both the same night’s work, and I’ll check every account to the penny.</p>
+    <div class="next" id="start"><button class="go" id="first" disabled>Starting the bank…</button><svg viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path class="ring" d="M22 14C70 1 150 2 184 16s14 44-34 49S26 68 9 50 6 20 40 9"/></svg></div>
+    <p class="err" id="dead" hidden></p>
+    <noscript><style>#start{display:none}</style><p class="err">This page needs JavaScript, and it’s turned off here. Turn it on and load the page again.</p></noscript>
+  </div>
+  <svg class="room" id="room" viewBox="0 0 600 340" role="img" aria-label="The old computer, a mainframe with two tape reels, wired to a small new one on a table">
+    <path d="M0 300H600" stroke="#17212b" stroke-width="2"/><path d="M40 300l-26 34M170 300l-14 34M300 300v34M430 300l14 34M560 300l26 34" stroke="#9baa90" stroke-width="2"/>
+    <g stroke="#17212b" stroke-width="2.5" stroke-linejoin="round">
+      <rect x="18" y="40" width="124" height="260" fill="#1c5fa8"/><rect x="142" y="40" width="124" height="260" fill="#1c5fa8"/><rect x="266" y="40" width="104" height="260" fill="#174f8c"/>
+      <rect x="30" y="54" width="100" height="196" fill="#f7f9f3"/><rect x="154" y="54" width="100" height="196" fill="#f7f9f3"/>
+      <path d="M46 117C46 180 70 176 72 214M114 100C120 170 92 180 90 214M170 117C170 180 194 176 196 214M238 100C244 170 216 180 214 214" fill="none" stroke-width="2"/>
+      <rect x="62" y="212" width="38" height="24" fill="#17212b"/><rect x="186" y="212" width="38" height="24" fill="#17212b"/>
+      <g class="reel"><circle cx="80" cy="102" r="37" fill="#b9c3cc"/><circle cx="80" cy="102" r="11" fill="#f7f9f3"/><circle cx="80" cy="79" r="8" fill="#f7f9f3"/><circle cx="60" cy="113.500" r="8" fill="#f7f9f3"/><circle cx="100" cy="113.500" r="8" fill="#f7f9f3"/></g>
+      <g class="reel b"><circle cx="204" cy="102" r="37" fill="#b9c3cc"/><circle cx="204" cy="102" r="11" fill="#f7f9f3"/><circle cx="204" cy="79" r="8" fill="#f7f9f3"/><circle cx="184" cy="113.500" r="8" fill="#f7f9f3"/><circle cx="224" cy="113.500" r="8" fill="#f7f9f3"/></g>
+      <rect x="280" y="54" width="76" height="70" fill="#17212b"/>
+      <path d="M284 148h68M284 164h68M284 180h68M284 196h68M284 212h68" stroke="#0f3a69" stroke-width="3"/>
+    </g>
+    <g id="lamps"></g>
+    <path class="gone" d="M370 268c40 26 60 26 84 4 10-10 10-22 10-30" fill="none" stroke="#17212b" stroke-width="3"/>
+    <g stroke="#17212b" stroke-width="2.5" stroke-linejoin="round"><path d="M412 232h172v10H412zM426 242v58M570 242v58" fill="#a88b5c"/>
+      <path d="M490 216h24v12h12v5h-48v-5h12z" fill="#b9c3cc"/><rect x="448" y="146" width="108" height="72" fill="#f7f9f3"/><rect x="456" y="154" width="92" height="56" fill="#17212b"/><path d="M464 166h34M464 178h52M464 190h26" stroke="#8fb8e8" stroke-width="3"/></g>
+    <path d="M464 201h10" stroke="#f7f9f3" stroke-width="3"/>
+    <g font-family="Barlow Semi Condensed" font-weight="600" font-size="19" fill="#17212b" text-anchor="middle"><text x="194" y="28" class="gone">Old, in COBOL</text><text x="502" y="134">New, in Java</text></g>
+    <text class="come" x="194" y="8" font-family="Barlow Semi Condensed" font-weight="600" font-size="19" fill="#4f5a63" text-anchor="middle">Old, and off</text>
+    <g><g class="sheet"><path d="M4 48C10 24 40 30 80 28c70-4 110 6 170 0 50-4 104-2 122 8 14 40 8 160 18 262-12 10-22-6-36 2s-28 8-42-2-30 10-48 2-30-8-46 0-34 10-50 0-32-6-46 2-32 8-46-2-30 6-44 0-26 8-40-4C2 200 0 120 4 48z" fill="#fff" stroke="#17212b" stroke-width="2.500"/><path d="M58 44c-6 80 4 170-6 246M130 40c8 90-6 160 2 250M214 42c-8 80 8 170-2 246M300 40c10 90-4 150 6 250M352 48c-4 60 8 150 4 236" fill="none" stroke="#b9c3cc" stroke-width="2.500"/></g></g>
+  </svg>
+</div>
+
+<div class="bar" id="bar" hidden><div class="wrap"><b id="date">March 1</b><div class="cal" id="cal" role="img" aria-label="No nights run yet"></div><div class="btns"><button id="rest" hidden>Run the rest<span class="long"> of March</span></button><button class="go" id="run" disabled>Run the night</button></div></div></div>
+
+<section class="wrap field" id="field" hidden>
+  <div class="say" id="say" aria-live="polite"><h2>Each square is one customer’s account</h2><p>Tap anywhere on them to pick somebody.</p></div>
+  <div class="then"><button class="go" id="step"></button></div>
+  <div class="off-list" id="offs"></div>
+  <div class="dots"><canvas id="dots" role="img" aria-label="8,412 dots, one for each account"></canvas></div>
+  <p class="key" id="key"></p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px"><button id="seen"></button></div>
+</section>
+
+<section class="wrap two" id="who" hidden aria-label="One customer">
+  <div class="card">
+    <div><h2 id="w-name"></h2><p class="soft" id="w-kind"></p></div>
+    <div class="bals" id="w-bals"></div>
+    <div><h3 id="w-title">What happened this month</h3><ul class="moves" id="w-moves"></ul><button id="w-all" hidden></button></div>
+    <button class="go" id="step2" style="justify-self:start" hidden></button>
+  </div>
+  <div class="card" id="money">
+    <h2 id="m-title">Move some money</h2>
+    <p id="m-say"></p>
+    <form class="send" id="send"><label for="m-code">What to do<select id="m-code"></select></label><label for="m-amt">How much<input id="m-amt" inputmode="decimal" autocomplete="off" value="250.00"></label><button class="go" id="m-go">Add it to tonight</button></form>
+    <p class="err" id="m-err" role="alert" hidden></p><p class="good" id="m-ok" role="status" hidden></p>
+    <p id="end" hidden>That’s the whole thing. Keep sending money, or press Start over.</p>
+    <ul class="wait" id="wait"></ul>
+    <label for="find">Find someone else<input id="find" autocomplete="off" placeholder="A name, like Walt" spellcheck="false"></label>
+    <div class="hits" id="hits"></div>
+  </div>
+</section>
+
+<section class="wrap two" id="change" hidden>
+  <div class="card">
+    <h2>Break the new one</h2>
+    <p>Pick a mistake to put in the new computer. The old one stays as it is. Then run a night and see if I catch it.</p>
+    <div class="swap" id="swaps"></div>
+    <button class="go" id="try" style="justify-self:start"></button>
+  </div>
+  <form class="card" id="rules" autocomplete="off">
+    <h2>Change the bank’s rules</h2>
+    <p>Both use these from the next night on. Each savings account gets one rate, on its whole balance.</p>
+    <div class="rules" id="r-in"></div>
+    <p class="err" id="r-err" role="alert" hidden></p>
+    <button type="button" id="r-back" hidden>Put the rules back</button>
+  </form>
+</section>
+
+
+
+<section class="done" id="limits" hidden><div class="wrap">
+  <h2>What this can’t tell you</h2>
+  <div class="words">
+  <p>The bank and everyone in it are made up. I built both computers’ programs with AI, and the tests too, so if they share a mistake, this page can’t show it. The COBOL is four programs, and a real bank runs thousands. I compiled mine with GnuCOBOL and ran it on ordinary computers, never on the IBM mainframes a lot of banks use.</p>
+  <p>Before I showed this to anyone, I made up awkward nights on purpose, with the biggest balances this bank can hold and payments that shouldn’t go through. The two computers disagreed twice. The first time, an interest amount was too big for the space I’d given it in the COBOL. The second time, an account had been overdrawn for more than 9,999 days. Both computers were mine, so I fixed the COBOL each time, and one time the new one needed fixing too. Then I ran 5,004 more nights and they all came out the same. At a real bank I couldn’t just change the old one. Its answer stands until the bank says it’s wrong.</p>
+  <p>Only the new one can send money during the day, so I had no old answer to check that part against.</p>
+  <p>If you have COBOL to replace, I’d start with one nightly job. I’d run the new version on copies of the same files and compare the two every night before anything gets switched off.</p>
+  </div>
+  <a class="btn" href="mainframe.html">See how I work</a>
+</div></section>
+<section class="wrap" id="inside" hidden style="display:grid;gap:30px">
+  <h2>The same rule in COBOL and in Java</h2>
+  <div id="pairs" style="display:grid;gap:34px"></div>
+  <details id="r-det" hidden><summary>The report the bank reads that morning</summary><p class="soft" id="r-same" style="margin-bottom:10px"></p><pre id="report" tabindex="0" style="font-size:min(13.5px,max(10.5px,2.75vw));padding:10px 7px"></pre></details>
+  <details id="all"><summary>Read all the code</summary><label for="src" style="margin-bottom:10px;max-width:420px">File<select id="src"></select></label><pre id="code" tabindex="0" style="max-height:560px"></pre></details>
+</section>
+<div class="wrap more"><button id="open" class="quiet">Know COBOL? These are real COBOL programs, running in your browser. Show me everything</button>
+  <p class="fine">Josef Stephens, Santa Rosa. This page includes GnuCOBOL 3.1.2’s runtime library and GMP 6.3.0, free software under the GNU LGPL, and TeaVM’s Java class library, under Apache 2.0. Here are <a href="move-the-bank-licenses.txt">their licenses and source</a>, and <a href="https://github.com/stephensjosef-cloud/dragomans-journey-site/tree/main/_build/bank">all my code</a>.</p>
+</div>
+</main>
+<footer class="foot"><div><span>Dragoman's Journey · Santa Rosa, California</span><div><a href="mailto:hello@dragomansjourney.com">hello@dragomansjourney.com</a><a href="tel:+17073948719">707-394-8719</a><a href="terms.html">Terms</a></div></div></footer>
+<script>/*WORLD*/</script>
+<script type="application/json" id="x-src">/*SOURCES*/</script>
+<script type="application/json" id="x-work">/*WORKER*/</script>
+<script type="text/plain" id="x-wasm">/*WASM*/</script>
+<script>
+{
+'use strict';
+const $ = (id) => document.getElementById(id), W = World, still = matchMedia('(prefers-reduced-motion:reduce)');
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const num = (n) => n.toLocaleString('en-US'), usd = (c) => (c < 0 ? '-$' : '$') + num(Math.floor(Math.abs(c) / 100)) + '.' + String(Math.abs(c) % 100).padStart(2, '0');
+const title = (s) => s.toLowerCase().replace(/(^|\s)\w/g, (c) => c.toUpperCase()), many = (n, one, more) => num(n) + ' ' + (n === 1 ? one : more || one + 's');
+const day = (d) => d > 31 ? 'April 1' : 'March ' + d;
+const NO = { 'OVER THE LIMIT': 'it’s more than the account is allowed to go over', 'ACCOUNT FROZEN': 'the account is frozen', 'ACCOUNT CLOSED': 'the account is closed', 'MORE THAN IS OWED': 'it’s more than they owe', 'TOO LARGE': 'the balance would be too big for its field', 'WRONG KIND OF ACCOUNT': 'it’s the wrong kind of account' };
+const SWAPS = [
+  ['ZERO_IS_OVERDRAWN', 'Charge a fee when the balance is exactly zero', 'return balance < 0;', 'return balance <= 0;'],
+  ['ROUND_DOWN', 'Always round interest down', 'return Money.divideRounded(value, by);', 'return value / by;'],
+  ['LOSE_THE_LEFTOVER', 'Forget the part of a cent that carries over to next month', 'return accrued - paidCents * 10_000;', 'return 0;'],
+  ['NO_FEE_LIMIT', 'Charge more fees in a day than the bank allows', 'return chargedToday < rules.overdraftFeesPerDay();', 'return true;'],
+  ['OUT_BEFORE_IN', 'Take money out before putting the day’s deposits in', 'return Comparator.comparingInt(Transaction::order);', 'return Comparator.comparing(Transaction::moneyIn).thenComparing(super.postingOrder());'],
+  ['YEAR_360', 'Pretend a year has 360 days', 'return 365;', 'return 360;'],
+];
+const FIELDS = [['fee', 'Overdraft fee', 100, 99999], ['feeMax', 'Most fees in a day', 1, 9], ['late', 'Late fee on a loan', 100, 99999], ['t0', 'Savings rate (%)', 1000, 20000], ['t1', 'At $10,000 and up (%)', 1000, 20000], ['t2', 'At $50,000 and up (%)', 1000, 20000]];
+const PAIRS = [
+  ['An overdraft fee', 'A fee only when the money going out leaves the account below zero, and only so many in a day.', ['NB020.cbl', 'IF ACCT-CURR-BAL < ZERO\n                       AND WS-FEES-TODAY', 'END-IF'], ['Bank.java', 'int charged =', '\n        }']],
+  ['One day of interest', 'Kept to a millionth of a dollar and rounded every night. Drop the fraction instead and a few customers end the month a cent off.', ['NB030.cbl', '           IF ACCT-CURR-BAL > ZERO\n               COMPUTE', '           END-IF.'], ['Bank.java', 'int rate = account.isDeposit()', 'Money.ACCRUED_DIGITS);']],
+];
+history.scrollRestoration = 'manual';
+const SRC = JSON.parse($('x-src').textContent);
+
+// ---- the two banks, in a worker
+let ask;
+{
+  const worker = new Worker(URL.createObjectURL(new Blob([JSON.parse($('x-work').textContent)], { type: 'text/javascript' }))), waiting = new Map(); let id = 0;
+  ask = (what, body, move) => new Promise((ok, no) => { waiting.set(++id, [ok, no]); worker.postMessage({ id, ask: what, body: body || {} }, move || []); });
+  worker.onmessage = ({ data }) => { const w = waiting.get(data.id); waiting.delete(data.id); if (w) data.error ? w[1](new Error(data.error)) : w[0](data); };
+  worker.onerror = (e) => dead(e.message);
+}
+let people = [], who = 2, done = 0, last = null, past = [], extras = [], busy = false, stop = false, long = false, hush = 0, over = false, rules = structuredClone(W.RULES), shown = null, allMoves = false, all = false, know = false, named = -1, breaking = false, month = false, looking = false, fixed = false;
+const swaps = Object.fromEntries(SWAPS.map(([k]) => [k, false])), broken = () => Object.values(swaps).filter(Boolean).length;
+function dead(why) { $('dead').hidden = false; $('dead').textContent = 'The bank couldn’t start in this browser. A newer Chrome, Safari, Edge or Firefox should run it. (' + why + ')'; $('first').textContent = 'Not running'; busy = true; bar(); }
+
+// ---- the dots
+const canvas = $('dots'), ink = canvas.getContext('2d'), N = W.COUNT; const PAD = 10; let cols = 1, cell = 4, mark = new Uint8Array(N), swept = -1, checked = -1;
+const COLOR = { rest: '#a3b094', moved: '#5d6b62', same: '#1c5fa8', quiet: '#9dbbdc', under: '#f3b49b', bad: '#e8592b' };
+function size() {
+  const w = canvas.clientWidth, r = Math.min(3, devicePixelRatio || 1); cols = w < 520 ? 100 : w < 900 ? 116 : 172; cell = (w - 2 * PAD) / cols;
+  const h = Math.ceil(N / cols) * cell + 2 * PAD; canvas.style.height = h + 'px'; canvas.width = Math.round(w * r); canvas.height = Math.round(h * r); ink.setTransform(r, 0, 0, r, 0, 0); draw();
+}
+const ringed = () => !people.length ? -1 : all || looking ? who : named; // whose square has a ring around it
+const spot = (i) => [PAD + (i % cols + 0.5) * cell, PAD + (Math.floor(i / cols) + 0.5) * cell];
+function draw() {
+  ink.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight); const groups = {}, s = cell * 0.74, off = [];
+  for (let i = 0; i < N; i++) { const m = mark[i]; let c = COLOR.rest; if (i <= checked) { if (m & 6) { off.push(i); continue; } c = m & 1 || !all ? COLOR.same : COLOR.quiet; } else if (i <= swept) c = m & 1 || !all ? COLOR.moved : '#87957c'; (groups[c] = groups[c] || []).push(i); }
+  for (const c in groups) { ink.fillStyle = c; ink.beginPath(); for (const i of groups[c]) { const [x, y] = spot(i); ink.rect(x - s / 2, y - s / 2, s, s); } ink.fill(); }
+  // The wrong balances go on top and big, so a few of them still show among thousands with the wrong interest.
+  ink.strokeStyle = '#17212b'; ink.lineWidth = 1.5; const dot = (i, big) => { const [x, y] = spot(i), R = Math.max(5.5, cell * 0.95); ink.beginPath(); if (big) ink.arc(x, y, R, 0, 7); else ink.rect(x - s / 2, y - s / 2, s, s); ink.fill(); if (big) ink.stroke(); };
+  for (const bit of [0, 2]) { const some = off.filter((i) => (mark[i] & 2) === bit), few = some.length < 400; ink.fillStyle = bit ? COLOR.bad : COLOR.under;
+    for (const i of some) if (i !== ringed()) dot(i, few); if (some.includes(ringed())) dot(ringed(), true); }
+  if (ringed() >= 0) { const [x, y] = spot(ringed()); ink.strokeStyle = '#17212b'; ink.lineWidth = 2.5; ink.beginPath(); ink.arc(x, y, Math.max(8, cell * 1.5), 0, 7); ink.stroke(); }
+}
+function sweep(set, ms) { return new Promise((ok) => { if (still.matches) { set(N); draw(); return ok(); } let t0; const step = (t) => { t0 = t0 ?? t; const p = Math.min(1, (t - t0) / ms); set(Math.floor(p * N)); draw(); p < 1 ? requestAnimationFrame(step) : ok(); }; requestAnimationFrame(step); }); }
+canvas.onclick = (e) => {
+  const b = canvas.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, at = (v) => Math.max(0, Math.floor((v - PAD) / cell)); let best = Math.min(N - 1, Math.min(cols - 1, at(x)) + cols * at(y)), near = 22;
+  if (checked >= 0) for (let i = 0; i < N; i++) if (mark[i] & 6) { const [a, c] = spot(i), d = Math.hypot(a - x, c - y); if (d < near) { near = d; best = i; } } // a finger lands near a different one, not on it
+  if (!busy) looking = true; bar(); pick(best); };
+
+// ---- running nights
+function say(h, ...lines) { $('say').innerHTML = `<h2>${h}</h2>` + lines.filter(Boolean).map((l) => `<p>${l}</p>`).join(''); }
+function bar() {
+  const left = 31 - done, clean = done === 31 && past.every((p) => !p.changed) && !broken();
+  $('date').textContent = (over ? 'April 1' : done === 31 ? 'March 31' : day(long ? done || 1 : done + 1)).replace(/March|April/, (m) => innerWidth < 360 ? m.slice(0, 3) : m);
+  $('run').textContent = over ? 'Start over' : done === 31 ? (clean ? 'Turn the old one off' : broken() ? 'Fix it and start over' : 'Start over') : done ? 'Run ' + day(done + 1) : 'Run the night';
+  if (long) $('run').textContent = 'Stop here'; $('run').disabled = busy && !long || !people.length; $('rest').disabled = busy; $('first').disabled = busy || !people.length; $('rest').hidden = !all || done === 0 || left < 2;
+  $('cal').innerHTML = Array.from({ length: 31 }, (_, i) => { const p = past[i]; return `<i class="${p ? (p.balances ? 'diff' : p.changed ? 'under' : 'same') : i === done && !long ? 'at' : ''}"></i>`; }).join('');
+  const bad = past.filter((p) => p.changed).length; $('cal').setAttribute('aria-label', done ? many(done, 'night') + ' run, ' + (bad ? num(bad) + ' with differences' : 'all the same') : 'No nights run yet');
+  // One thing at a time: each part of the page opens when the visitor gets to it, or all of it at once.
+  const begun = all || done > 0 || busy && people.length > 0, clear = done && !busy && !over;
+  $('start').hidden = begun && !over; $('field').classList.toggle('alone', !all && !breaking && !looking); $('field').hidden = !begun; $('bar').hidden = !(all || month); $('run').hidden = !all && !long; $('change').hidden = over || !(all || breaking); $('rules').hidden = $('money').hidden = $('limits').hidden = !all; $('inside').hidden = !know; $('swaps').classList.toggle('plain', !know); $('who').classList.toggle('one', !all); $('who').hidden = !(all || looking); $('open').hidden = know;
+  $('seen').hidden = !(all || looking); $('seen').classList.toggle('go', over);
+  const go = clear && !all && !(breaking && done < 2) && !(done === 31 && broken() && next() === 'off');
+  const wait1 = busy && !all && !long && begun; $('step').hidden = !go && !wait1; $('step').disabled = wait1; $('step').parentNode.classList.toggle('none', all || long); $('step').textContent = wait1 ? 'Checking…' : STEP[next()]; $('step2').textContent = STEP[next()]; $('step2').hidden = !go || !looking;
+  $('try').hidden = all; $('try').disabled = busy || !broken(); $('try').textContent = broken() ? 'Run ' + (done < 31 ? day(done + 1) : 'it again') : 'Pick one first'; $('run').parentNode.hidden = $('run').hidden && $('rest').hidden; $('cal').style.gridColumn = $('run').parentNode.hidden && innerWidth > 859 ? '2/-1' : ''; $('change').classList.toggle('one', !all); $('who').classList.toggle('paid', over); $('field').classList.toggle('paid', over);
+ $('m-go').disabled = busy || done === 31 && !over; for (const x of document.querySelectorAll('#swaps input, #rules input, #r-back')) x.disabled = busy; if (done === 31 && !over) $('m-say').textContent = 'March is over, so there’s no night left to put this in.';
+}
+const STEP = { fool: 'Now try to fool me', rest: 'Run the rest of March', fix: 'Fix it and run all of March', off: 'Turn the old one off' };
+function next() { return past.some((p) => p.changed) ? 'fix' : done === 31 ? 'off' : breaking || month ? 'rest' : 'fool'; }
+const took = (r) => `The COBOL took ${Math.max(1, Math.round(r.cobolMs))} ms and the Java took ${Math.max(1, Math.round(r.javaMs))}.`;
+const WRONG = (r, n, more) => (r.interest ? `The interest is wrong on ${more ? 'another ' : ''}${many(n, 'account')}.` : `${more ? 'Another ' : ''}${many(n, 'account')} ${n === 1 ? 'has' : 'have'} something else on file that’s wrong.`)
+  + (more ? '' : !r.interest ? ' No balance shows it yet.' : r.day < 31 ? ' It gets added at the end of the month, so no balance shows it yet.' : ' It’s off by less than a cent' + (n === 1 ? '' : ' on each one') + ', so no balance shows it yet.');
+const some = (n, much, way) => `${num(n)} ${n === 1 ? 'is' : 'are'} too ${way}, by ${usd(much)}${n === 1 ? '' : ' in all'}.`;
+const OFF = (r) => r.high && r.low ? some(r.highs, r.high, 'high') + ' ' + some(r.lows, r.low, 'low') : `The new computer has ${r.balances === 1 ? 'it' : 'them'} ${usd(r.high || r.low)} too ${r.high ? 'high' : 'low'}${r.balances > 1 ? ' in all' : ''}.`;
+const tell = (r, mine) => mine.map((x, k) => { const a = r.own[k], b = r.ownNew[k], why = (t) => NO[t] || t.toLowerCase(); return esc(title(people[x.i][1])) + '’s ' + usd(x.amount) + (!a && !b ? ' went through on both.' : a && b ? ' was turned away on both, because ' + why(a) + '.' : a ? ' went through on the new one only. The old one turned it away, because ' + why(a) + '.' : ' went through on the old one only. The new one turned it away, because ' + why(b) + '.'); });
+function result(r, slow) {
+  const own = r.told.join(' ');
+  if (!r.changed && !r.sameReport) say(`${day(r.day)}: the accounts match and the reports don’t`, 'The morning report from the new one has a different count on it, so this night doesn’t pass.', own);
+  else if (!r.changed) broken() ? say(`${day(r.day)}: I can’t see your mistake yet`, 'It’s in there, but it hasn’t changed anybody’s account. Give it the rest of the month.', own)
+    : say(`${day(r.day)}: every account came out the same`, `There were ${num(r.moved)} transactions to get through. I checked all ${num(r.count)} accounts and they match to the penny.`, own, !all ? 'Each square is a customer. Blue means their money came out the same on both computers.' : slow ? took(r) + (still.matches ? '' : ' I slowed the picture down so you can watch.') : '');
+  else {
+    const first = past.find((p) => p.changed).day, bal = past.find((p) => p.balances), under = r.changed - r.balances;
+    say(broken() > 1 ? `${day(r.day)}: the two don’t match` : r.balances ? broken() ? `${day(r.day)}: caught it` : `${day(r.day)}: ${many(r.balances, 'balance')} came out wrong` : `${day(r.day)}: caught it`,
+      r.balances ? (broken() ? many(r.balances, 'balance') + ' came out wrong. ' : '') + OFF(r) + (under ? ' ' + WRONG(r, under, true) : '')
+        : WRONG(r, r.changed),
+      bal && bal.day > first ? `If I only checked balances, I’d have found this on ${day(bal.day)}. It started on ${day(first)}.` : '', own,
+      !broken() ? 'You put the line back, and these accounts still carry the mistake from before.' : '');
+  }
+}
+const KEY = [['rest', 'Waiting', COLOR.rest], ['same', 'Same on both, busy today', COLOR.same], ['quiet', 'Same on both, quiet today', COLOR.quiet]];
+function key(r) {
+  if (r && !r.changed && !all) { $('key').innerHTML = ''; return ring(); }
+  const k = !r ? [] : KEY.slice(r.day === 31 ? 1 : 1, r.day === 31 ? 2 : 3).map(([, t, c]) => [r.day === 31 || !all ? 'Same on both' : t, c]).slice(all ? 0 : -1).map(([t, c]) => [t, all ? c : COLOR.same]);
+  if (r && r.balances) k.push(['Different balance', COLOR.bad]); if (r && r.changed > r.balances) k.push([r.interest ? 'Balance right, interest wrong' : 'Balance right, something else wrong', COLOR.under]);
+  $('key').innerHTML = k.map(([t, c]) => `<span><i style="background:${c}"></i>${t}</span>`).join(''); ring();
+}
+function ring() { const i = ringed(), old = $('key').querySelector('.ringed'); if (old) old.remove(); if (i >= 0 && checked >= 0) $('key').insertAdjacentHTML('beforeend', `<span class="ringed"><i></i>${esc(title(people[i][1]))}</span>`); }
+async function offs(r) {
+  $('offs').innerHTML = ''; named = -1; if (!r.changed) return; const list = []; for (const bit of [2, 4]) for (let i = 0; i < N && list.length < (all ? 6 : 1); i++) if (r.mark[i] & bit && !(bit === 4 && r.mark[i] & 2)) list.push(i);
+  named = list.length ? list[0] : -1; draw(); ring();
+  const got = await Promise.all(list.map((i) => ask('account', { i })));
+  $('offs').innerHTML = got.map((a) => { const b = a.old.balance !== a.neu.balance, m = (v) => b ? usd(v.balance) : a.old.accrued !== a.neu.accrued ? fine(v.accrued) + ' interest' : a.old.fees !== a.neu.fees ? usd(v.fees) + ' in fees this year' : a.old.ytd !== a.neu.ytd ? usd(v.ytd) + ' interest this year' : many(v.days, 'day') + ' overdrawn'; return `<button data-i="${a.i}">${esc(title(a.old.name))}<small>Old one ${m(a.old)}<br>New one ${m(a.neu)}</small><u>See the account</u></button>`; }).join('');
+}
+const fine = (v) => (v < 0 ? '-$' : '$') + num(Math.floor(Math.abs(v) / 1e6)) + '.' + String(Math.abs(v) % 1e6).padStart(6, '0');
+$('offs').onclick = (e) => { const b = e.target.closest('button'); if (b) { looking = true; pick(+b.dataset.i); glide('who'); } };
+
+async function run(count) {
+  if (busy) return; busy = true; stop = false; const many31 = long = count > 1; month = month || many31; const told = []; named = -1; bar(); size(); $('offs').innerHTML = ''; $('room').classList.add('running');
+  try {
+    for (let k = 0; k < count && done < 31 && !stop; k++) {
+      const mine = extras; extras = []; wait();
+      if (!many31) { mark = new Uint8Array(N); swept = checked = -1; draw(); key(null); say(day(done + 1) + ': both are running', 'Each square is one customer. There are ' + num(N) + ' of them.'); }
+      const r = await ask('night', { day: done + 1, rules, swaps, extras: mine.map((x) => ({ account: people[x.i][0], code: x.code, amount: x.amount, memo: x.memo })) }); told.push(...tell(r, mine)); r.told = told;
+      done++; past.push({ day: r.day, changed: r.changed || +!r.sameReport, balances: r.balances }); last = r; mark = r.mark;
+      if (many31) { swept = checked = N; draw(); say(day(done) + (past.some((p) => p.changed) ? ': something’s off' : ': same so far'), many(past.length, 'night') + ' checked.'); bar(); await new Promise((ok) => setTimeout(ok, 0)); }
+      else { await sweep((v) => { swept = v; }, 1100); say(day(done) + ': checking every account', num(N) + ' of them, the old one’s answer against the new one’s.'); await sweep((v) => { checked = v; }, 1300); }
+    }
+    key(last); result(last, !many31); await offs(last); paper(last); if (done === 31 && past.every((p) => !p.changed)) say('31 nights, and never a penny apart', fixed ? 'That’s with your mistake taken out.' : '', 'A careful bank would run both a lot longer, through the end of a year, before it switched. This one’s made up, so go ahead.', last.told.join(' '));
+    await show();
+  } catch (e) { say('The bank stopped', esc(e.message)); done = 31; past.push({ day: done, changed: 1, balances: 1 }); }
+  $('room').classList.remove('running'); busy = long = false; bar(); { const t = $('say').getBoundingClientRect(); if (many31 && !all || t.bottom > innerHeight || t.top < 0) glide('field'); } if (document.activeElement === document.body) $('run').focus({ preventScroll: true });
+}
+async function over31() {
+  over = all = true; hush = performance.now() + 1500; extras = []; wait(); if (people[who][2] !== 'D' || people[who][3] !== 'A') who = 2; draw(); $('room').classList.add('off'); mark.fill(1); swept = checked = N; $('key').innerHTML = ''; ring(); bar(); size(); say('Who gets the money?', 'Tap anywhere on the squares to pick somebody.');
+  form(); await show(); top0();
+}
+const H = $('h').textContent, HP = $('hp').textContent;
+function top0() { $('h').textContent = over ? 'The old computer is off' : H; $('hp').textContent = over ? 'The new one runs the bank now. I built the old one to do its work only at night, so a deposit had to wait. Send somebody money now and it’s there right away.' : HP; $('first').textContent = over ? 'Send somebody money' : 'Run one night'; if (over) scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' }); }
+async function again(keep) {
+  busy = true; bar(); fixed = false; if (!keep) for (const k in swaps) swaps[k] = false; ticks();
+  await ask('start'); done = 0; last = null; past = []; extras = []; over = looking = false; named = -1; top0(); mark = new Uint8Array(N); swept = checked = -1; $('room').classList.remove('off'); $('offs').innerHTML = ''; $('r-det').hidden = true; key(null); wait(); form();
+  say('It’s March 1 again', 'Same bank, same customers.'); busy = false; bar(); draw(); show(); $('field').scrollIntoView();
+}
+$('run').onclick = () => { if (performance.now() < hush) return; if (long) { stop = true; hush = performance.now() + 700; } else if (over) again(); else if (done === 31) past.some((p) => p.changed) ? again() : broken() ? again(true) : over31(); else { $('field').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' }); run(1); } };
+$('rest').onclick = () => { $('field').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' }); run(31); };
+$('first').onclick = () => { if (over) glide('field'); else if (done === 31) $('field').scrollIntoView(); else if (done) $('run').click(); else { $('first').disabled = $('run').disabled = $('open').disabled = true; $('room').classList.add('running'); setTimeout(() => { $('open').disabled = false; if (all) { $('run').disabled = false; $('run').click(); } else { $('field').hidden = false; glide('field'); run(1); } }, still.matches ? 0 : 1100); } };
+const glide = (id) => $(id).scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' });
+$('step').onclick = $('step2').onclick = async () => { if (busy || performance.now() < hush) return; const n = next(); hush = performance.now() + 600;
+  if (n === 'fool') { breaking = true; bar(); glide('change'); } else if (n === 'off') over31(); else { if (n === 'fix') { await again(); fixed = true; } if (n !== 'rest') breaking = false; month = true; bar(); glide('field'); run(31); } };
+$('try').onclick = async () => { if (busy) return; if (done === 31) { await again(true); } glide('field'); run(1); };
+$('open').onclick = () => { know = all = true; bar(); size(); if (last && !over) { key(last); draw(); } $(over ? 'inside' : 'field').scrollIntoView(); };
+
+// ---- one customer
+$('seen').onclick = () => { looking = true; bar(); draw(); ring(); glide(over ? 'money' : 'who'); };
+async function pick(i) { who = i; allMoves = false; draw(); ring(); form(); await show(); }
+async function show(given) {
+  const i = who, a = given || await ask('account', { i }); if (i !== who) return; shown = a; const [n, name, type, status] = people[i];
+  $('w-name').textContent = title(name); $('w-kind').textContent = (type === 'D' ? 'Savings' : 'Loan') + ' account ' + n + (status === 'F' ? ', frozen' : status === 'C' ? ', closed' : '');
+  const box = (label, v, other, off) => `<div class="${!off && !over && v.balance !== other.balance ? 'wrong' : ''}"><small>${label}</small><strong>${off ? 'Off' : usd(v.balance)}</strong>` + (off || over ? '' : `<small class="acc${v.accrued !== other.accrued ? ' bad' : ''}">${v.accrued ? fine(v.accrued) + ' interest, not ' + (type === 'D' ? 'paid' : 'charged') + ' yet' : 'No interest yet'}</small>`) + '</div>';
+  $('w-bals').innerHTML = box('Old one', a.old, a.old, over) + box('New one', a.neu, a.old);
+  $('seen').textContent = over ? 'Pick ' + title(name) : 'See ' + title(name) + '’s account';
+  const list = a.history.slice().reverse(), cut = allMoves ? list : list.slice(0, 7);
+  $('w-title').textContent = over ? 'Everything that happened' : a.old.balance !== a.neu.balance ? 'What the new one did this month' : 'What happened this month';
+  $('w-moves').innerHTML = cut.map((h) => `<li><span>${h.date.slice(4, 6) === '04' ? 'Apr' : 'Mar'} ${+h.date.slice(6)}</span>${esc(h.what)}<b>${h.amount < 0 ? '' : '+'}${usd(h.amount).replace('$', '')}</b></li>`).join('') || '<li style="display:block">Nothing yet.</li>';
+  $('w-all').hidden = list.length <= 7; $('w-all').textContent = allMoves ? 'Show fewer' : 'Show all ' + list.length;
+}
+$('w-all').onclick = () => { allMoves = !allMoves; show(shown); };
+function form() {
+  const type = people[who][2], first = title(people[who][1]).split(' ')[0];
+  const was = $('m-code').value; $('m-code').innerHTML = (type === 'D' ? [['DP', `Give ${first} money`], ['CP', `Spend ${first}’s money`]] : [['LP', `Pay ${first}’s loan`]]).map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join(''); if ([...$('m-code').options].some((o) => o.value === was)) $('m-code').value = was;
+  $('m-say').textContent = over ? 'It happens the second you press the button.' : 'It goes into tonight’s work on both.'; $('m-go').textContent = over ? 'Do it now' : 'Add it to tonight'; $('m-err').hidden = $('m-ok').hidden = $('end').hidden = true; bar();
+}
+const cents = (t) => { const s = t.replace(/[$,\s]/g, ''); return /^\d{1,9}(\.\d{0,2})?$|^\.\d{1,2}$/.test(s) ? Math.round(+s * 100) : NaN; };
+$('send').onsubmit = async (e) => {
+  e.preventDefault(); if (busy || over && performance.now() < hush) return; $('m-ok').hidden = true; const amount = cents($('m-amt').value), code = $('m-code').value, bad = (t) => { $('m-err').hidden = !t; $('m-err').textContent = t; };
+  if (!(amount > 0)) return bad('Type an amount from 0.01 to 999,999,999.99.');
+  const x = { i: who, code, amount, memo: code === 'DP' ? 'Money from you' : code === 'CP' ? 'Money you spent' : 'Payment you made' };
+  if (over) { hush = Infinity; const a = await ask('now', x); bad(a.no ? 'The bank said no, because ' + (NO[a.no] || a.no.toLowerCase()) + '.' : ''); $('m-ok').hidden = !!a.no; hush = performance.now() + 700; $('m-ok').textContent = 'Done. ' + title(people[who][1]) + ' has ' + usd(a.neu.balance) + ' now.'; $('end').hidden = !!a.no; return show(a); }
+  if (extras.length >= 20) return bad('That’s 20 for one night. Run it, then add more.');
+  bad(''); extras.push(x); wait();
+};
+function wait() { $('wait').innerHTML = extras.map((x, k) => `<li>${esc(title(people[x.i][1]))} ${x.code === 'DP' ? 'gets' : x.code === 'CP' ? 'spends' : 'pays'} ${usd(x.amount)} tonight<button data-k="${k}" aria-label="Take it out">Undo</button></li>`).join(''); }
+$('wait').onclick = (e) => { const b = e.target.closest('button'); if (b && !busy) { extras.splice(+b.dataset.k, 1); wait(); } };
+$('find').oninput = () => { const q = $('find').value.trim().toUpperCase(), hits = []; if (q.length > 1) for (let i = 0; i < people.length && hits.length < 6; i++) if (people[i][1].includes(q) || people[i][0].includes(q)) hits.push(i);
+  $('hits').innerHTML = q.length > 1 && !hits.length ? '<p>Nobody by that name banks here.</p>' : hits.map((i) => `<button type="button" data-i="${i}">${esc(title(people[i][1]))}<span>${people[i][0]}</span></button>`).join(''); };
+$('hits').onclick = (e) => { const b = e.target.closest('button'); if (b) { pick(+b.dataset.i); $('hits').innerHTML = ''; $('find').value = ''; $('who').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' }); } };
+
+// ---- rules and wrong lines
+const ruleOf = (r, k) => k[0] === 't' ? r.tiers[+k[1]][1] : r[k], shape = (k, v, by) => by === 1 ? String(v) : by === 100 ? (v / 100).toFixed(2) : (v / 1000).toFixed(3).replace(/0$/, '');
+function drawRules() { $('r-in').innerHTML = FIELDS.map(([k, t, by]) => `<label for="r-${k}">${t}<input id="r-${k}" data-k="${k}" inputmode="decimal" value="${shape(k, ruleOf(rules, k), by)}"></label>`).join(''); }
+$('r-in').oninput = () => {
+  const next = structuredClone(rules); let wrong = '';
+  for (const [k, t, by, top] of FIELDS) { const s = $('r-' + k).value.replace(/[$,%\s]/g, ''), v = Math.round(+s * by), no = !/^\d*\.?\d*$/.test(s) || !/\d/.test(s) || v > top || Math.abs(+s * by - v) > 1e-6; $('r-' + k).setAttribute('aria-invalid', no); if (no) { wrong = wrong || `${t.replace(' (%)', '')}: use a number from 0 to ${num(top / by)}${by === 1 ? '' : by === 100 ? ', in dollars and cents' : ', with up to 3 decimals'}.`; continue; } if (k[0] === 't') next.tiers[+k[1]][1] = v; else next[k] = v; }
+  $('r-err').hidden = !wrong; $('r-err').textContent = wrong ? wrong + ' Until then I’ll use the last rules that worked.' : ''; if (!wrong) rules = next; $('r-back').hidden = !wrong && JSON.stringify(rules) === JSON.stringify(W.RULES);
+};
+$('rules').onsubmit = (e) => e.preventDefault();
+$('r-back').onclick = () => { rules = structuredClone(W.RULES); drawRules(); $('r-err').hidden = $('r-back').hidden = true; };
+$('swaps').innerHTML = SWAPS.map(([k, t, is, was]) => `<label><input type="checkbox" autocomplete="off" data-k="${k}"><b>${t}</b><code class="is">${esc(is)}</code><code class="was">${esc(was)}</code></label>`).join('');
+const ticks = () => document.querySelectorAll('#swaps input').forEach((x) => { x.checked = swaps[x.dataset.k]; }); addEventListener('pageshow', ticks); // Back can bring old ticks with it
+$('swaps').onchange = (e) => { if (performance.now() < hush) return ticks(); swaps[e.target.dataset.k] = e.target.checked; bar(); };
+
+// ---- the code and the report
+function piece([file, from, to]) { const s = SRC[file], a = s.indexOf(from); if (a < 0) throw new Error('No ' + from); const start = s.lastIndexOf('\n', a) + 1, end = s.indexOf(to, a) + to.length, t = s.slice(start, end).split('\n'), cut = Math.min(...t.filter((l) => l.trim()).map((l) => l.search(/\S/))); return t.map((l) => { const code = l.slice(cut).trimStart(); // a long line folds under itself, and never inside a name
+  return `<span class="line" style="--in:${l.length - cut - code.length}">${esc(code).replace(/[\w.]*(-[\w.]+)+/g, '<span>$&</span>').replace(/\(/g, '(<wbr>') || ' '}</span>`; }).join(''); }
+$('pairs').innerHTML = PAIRS.map(([t, p, a, b]) => `<div class="pair"><div><h3>${t}</h3><p>${p}</p></div><div class="two"><div><p class="soft">COBOL</p><pre tabindex="0">${piece(a)}</pre></div><div><p class="soft">Java</p><pre tabindex="0">${piece(b)}</pre></div></div></div>`).join('');
+$('src').innerHTML = Object.keys(SRC).map((n) => `<option>${n}</option>`).join(''); $('src').onchange = () => { $('code').textContent = SRC[$('src').value]; $('code').scrollTop = 0; }; $('src').onchange();
+function paper(r) { $('r-det').hidden = false; $('report').textContent = r.report; $('r-same').textContent = r.sameReport ? 'The COBOL printed this for ' + day(r.day) + '. The new one printed the same one, character for character.' : 'The COBOL printed this for ' + day(r.day) + '. The new one’s came out different.'; }
+$('lamps').innerHTML = Array.from({ length: 24 }, (_, k) => `<circle class="lamp" cx="${292 + k % 6 * 10.4}" cy="${66 + Math.floor(k / 6) * 15}" r="3.2"/>`).join('');
+
+// ---- open the bank
+drawRules(); addEventListener('resize', size); size(); bar();
+(async () => {
+  try {
+    const bin = atob($('x-wasm').textContent), wasm = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) wasm[i] = bin.charCodeAt(i);
+    const s = await ask('start', { wasm: wasm.buffer, copybook: SRC['BANKMAST.cpy'] }, [wasm.buffer]); people = s.people; $('first').textContent = 'Run one night'; bar(); draw(); form(); await show();
+  } catch (e) { dead(e.message); }
+})();
+}
+</script>
+</body>
+</html>

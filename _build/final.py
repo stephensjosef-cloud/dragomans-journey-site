@@ -62,7 +62,7 @@ def business(url):
 
 
 problems = []
-pages = {f.name: f.read_text(encoding='utf-8') for f in sorted(OUT.glob('*.html')) if f.name not in ('would-you-sign-it.html', 'proof-machine.html')} if OUT else {}   # T-88, T-93: written below
+pages = {f.name: f.read_text(encoding='utf-8') for f in sorted(OUT.glob('*.html')) if f.name not in ('would-you-sign-it.html', 'proof-machine.html', 'move-the-bank.html')} if OUT else {}   # T-88, T-93, T-97: written below
 before = dict(pages)
 
 # The Web Analytics snippet, in the form Cloudflare's docs give it
@@ -676,6 +676,9 @@ if __name__ == '__main__':
     # T-93: the Proof Machine, the same way, and never with the visit counter (its page blocks every connection).
     import proof
     pages[proof.SLUG] = proof.page(chrome.nav_bar(proof.SLUG), T46_CSS + chrome.NAV_CSS)
+    # T-97: Move the bank, the same way and also without the visit counter, plus the licenses of the libraries inside it.
+    import bank
+    pages[bank.SLUG] = bank.page(chrome.nav_bar(bank.SLUG), T46_CSS + chrome.NAV_CSS)
     for name in pages:
         picture_heights(name, pages[name])
     llms = llms_txt()
@@ -690,6 +693,7 @@ if __name__ == '__main__':
         if pages[name] != before.get(name):
             (OUT / name).write_text(pages[name], encoding='utf-8')
     (OUT / 'llms.txt').write_text(llms, encoding='utf-8')
+    (OUT / bank.LICENSES).write_text(bank.licenses(), encoding='utf-8')
     # T-57: the four moved addresses (tools/moved.py), written last so no menu, sitemap or llms.txt line reaches them.
     import moved
     for old in moved.MOVED:

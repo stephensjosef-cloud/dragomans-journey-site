@@ -684,3 +684,11 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - **Left alone:** the photo file has one light row of pixels along its top edge, on Home's copy too.
 - **Not checked:** a real iPhone.
 - **Josef, by hand, after "push it":** on your iPhone, open https://dragomansjourney.com/mainframe.html, look at the "Would you sign it?" card, then scroll to your photo.
+
+## T-97 · Move the Bank, a bank anybody can move in their browser (BANK-1) · DONE (build)
+
+**Why:** Josef, Dec 23, 2026: "Lets do the most kick ass stuff with COBOL repo and dragomans journey." Mainframe says old and new get run side by side and every account gets compared. This page lets a visitor do it.
+
+**Done when:** a first-timer gets from one button to the end without help, every account is compared after every night by the Proof Machine's own engine, the page claims nothing it doesn't do, the licenses of the libraries inside it go out with it, Mainframe links it, and nothing else on the site changes. Not on the site until Josef says so.
+
+**Receipt:** 

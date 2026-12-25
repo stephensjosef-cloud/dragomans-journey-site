@@ -574,7 +574,7 @@ def main(src, dst):
     shutil.copytree(src, dst)
     bad = []
     for name in sorted(os.listdir(src)):
-        if not name.endswith('.html') or name in ('would-you-sign-it.html', 'proof-machine.html'):   # T-88, T-93: written in their own colors (tools/signit.py, tools/proof.py)
+        if not name.endswith('.html') or name in ('would-you-sign-it.html', 'proof-machine.html', 'move-the-bank.html'):   # T-88, T-93, T-97: written in their own colors (tools/signit.py, tools/proof.py, tools/bank.py)
             continue
         with open(os.path.join(src, name), encoding='utf-8', newline='') as f:
             html = f.read()

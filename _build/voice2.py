@@ -880,6 +880,11 @@ t48('mainframe.html', 'yours to keep and rerun', 'use it forever', ref='T93-W3')
 t48('mainframe.html', 'I build the tool that checks them, and you keep it.', 'I build the tool that checks them, and you can use it forever.', ref='T93-W2')
 t48('mainframe.html', 'The checker I build is yours, and it runs without me.', 'The checker I build stays mine, but you can use it forever, with or without me.', ref='T93-W4')
 
+# ---------------- T-97 (BANK-1, Dec 24, 2026): Move the Bank, linked where the four steps say you can see it work first ----------------
+t48('mainframe.html', "Start with one group of related programs and decide after you've seen it work.</p>",
+    """Start with one group of related programs and decide after you've seen it work.</p>
+          <p style="margin: 0; max-width: 62ch; font-size: 18px; color: #B7BDC9">I built a small demo you can play with. It's a made-up bank with old COBOL and new Java running side by side. You break the new one, and I try to catch it: <a href="move-the-bank.html" style="color: #F07A4E; white-space: nowrap">Move the Bank</a>.</p>""", ref='T97-W1')
+
 # ---------------- write ----------------
 if problems:
     print('VOICE: %d edit(s) missed, nothing written:' % len(problems))
