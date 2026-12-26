@@ -1,6 +1,8 @@
 {
   "_about": "The public build log. Newest first. One plain line per thing that reached people (live, on testers' phones or on the web), written for a stranger. Lines come from Claude: by hand in a site session, or by the nightly build log job, which checks each line with tools/board_guard.py and a private word list before it adds it with tools/board.py. Never name a person, a client or anything private. A line stays only if a stranger can picture what changed: no build number without what a person can now do.",
   "entries": [
+    {"date": "2026-12-25", "project": "birdleague", "line": "Bird League now opens on a weak signal, and saving a bird offline takes you off the form."},
+    {"date": "2026-12-25", "project": "birdsighted", "line": "In Birdsighted, you can now go back to a case you already solved, and two more cases have living scenes."},
     {"date": "2026-12-25", "project": "tools", "line": "Move the Bank is live: you break a made-up bank's new system, and I try to catch it."},
     {"date": "2026-12-23", "project": "tools", "line": "The Proof Machine is live: it compares an old system's file with the new system's, one account at a time."},
     {"date": "2026-12-23", "project": "deepcuts", "line": "Four more Deepcuts rooms are open, for writing, video, film and podcasts."},
