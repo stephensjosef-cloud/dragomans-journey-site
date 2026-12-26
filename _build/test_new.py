@@ -2566,7 +2566,7 @@ def s_t_19():
         ('W5', 'work', "535 tests", "535 automatic checks", '<p class="num">535 tests</p>', '<p class="num">535 automatic checks</p>'),
         ('W6', 'work', "2 AI translations", "2 AI translations of one bank program", '<p class="num">2 AI translations</p>', '<p class="num">2 AI translations of one bank program</p>'),
         ('W7', 'work', "A competitive birding app I built from zero lines of code. Its first sound screen ran on mock data. Build 49 names birds from a photo or a song, has real players, and sends sightings to eBird in one tap.",
-                       "A competitive birding app I built from zero lines of code. It names birds from a photo or a song, has real players in testing, and sends sightings to eBird in one tap.", None, None),   # T-46 4d
+                       "A competitive birding app I built from zero lines of code. It names birds from a photo or a song, is out on the App Store, and sends sightings to eBird in one tap.", None, None),   # T-102: the launch words; was 'has real players in testing' (T-46 4d)
         ('W8', 'start', "Who says yes, and when?", "Who says yes to spending money, and when?", None, None),
         ('W9', 'start', "Good days for Day 1", "Good days for my first visit", '<h2 id="s5">Good days for Day 1</h2>', '<h2 id="s5">Good days for my first visit</h2>'),
         ('W10', 'start', "Start my Blueprint →", "Send my answers →", 'id="bp-send">Start my Blueprint →<', 'id="bp-send">Send my answers →<'),
@@ -5991,7 +5991,7 @@ T33_R3 = ("Hand me the work you never get to. If someone on your team does it by
           "AI tool that does it instead, and I'll walk you through it in plain English. Nothing reaches your customers until a person "
           "has checked it.")
 T33_R4_ROWS = [('A 40-reel series for a nonprofit', '~4 min a reel'), ('A teaching app, iPhone, iPad, Android and web', 'Over 700 tests'),   # T-43: was '535 tests'
-               ('A birding league app, with real players in testing', 'In testing on iPhone and Android'),
+               ('A birding league app, with real players', 'On the App Store for iPhone'),   # T-102: the launch words; was '... in testing', 'In testing on iPhone and Android'
                ('An app that matches indie games to how you play', 'In testing on iPhone')]   # T-62 T62-2 (Dec 6, 2026): the Deepcuts row, fourth   # T-57 L1: was 'zero lines of code to start'; the COBOL row is off Local's strip   # T-46 4d: was 'A birding league with real players'
 T33_R4_OLD = ("REAL RESULT KIDS' COOKING REELS A 40-reel series for a children's nonprofit, cut by one engine. Editing each reel, before "
               "An evening Now ~4 min Reels in the series 40 Posted without their yes 0 Client: a Sonoma County children's nonprofit")

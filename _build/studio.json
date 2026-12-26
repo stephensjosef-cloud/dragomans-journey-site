@@ -15,7 +15,7 @@
      "image": "bird-league-then-now.jpg", "image_alt": "Then: the first Bird League build, naming birds by sound with mock data. Now: the Log screen, which identifies a bird by sound or photo.",
      "list": {"id": "birdleague", "button": "Get the launch email", "line": "One email when it's out. No newsletter.", "count": 0},
      "link": null, "gate": null,
-     "launched": false, "app_store": "https://apps.apple.com/app/id6778868680"},
+     "launched": true, "app_store": "https://apps.apple.com/app/id6778868680"},
     {"id": "deepcuts", "name": "Deepcuts", "status": "In testing on iPhone", "kind": "My own app",
      "what": "Indie games matched by how they actually play.",
      "proof": null, "image": null, "image_alt": null,
