@@ -396,9 +396,9 @@ function captions(role){
   if(own&&own[role])return own[role];
   var M={
    door:{hook:'This is why it\'s worth the trip',reveal:'This is '+thing+'.',call:'Come see us this Saturday'},
-   how:{hook:'How '+thing+' really gets made',process:'No shortcuts here',reveal:'Start to finish',call:'Come try it fresh'},
-   people:{hook:'Meet the people behind '+thing,people:'This is who you\'ll see',reveal:'Made by people who care',call:'Come say hi'},
-   give:{hook:'Here\'s what your support did this week',customer:'This is who it\'s for',reveal:'This is what a gift becomes',call:'Give on Giving Tuesday, '+GT}
+   how:{hook:'How '+thing+' really gets made',process:'Watch this part',reveal:'Start to finish',call:'Come try it fresh'},
+   people:{hook:'Meet the people behind '+thing,people:'This is who you\'ll see',reveal:'They made this',call:'Come say hi'},
+   give:{hook:'Here\'s what your support did this week',customer:'This is who it\'s for',reveal:'Here\'s how it turned out',call:'Give on Giving Tuesday, '+GT}
   };
   return (M[g]||{})[role]||'';
 }

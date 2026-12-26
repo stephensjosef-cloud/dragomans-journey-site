@@ -17,7 +17,7 @@
      "link": null, "gate": null,
      "launched": false, "app_store": "https://apps.apple.com/app/id6778868680"},
     {"id": "deepcuts", "name": "Deepcuts", "status": "In testing on iPhone", "kind": "My own app",
-     "what": "Indie games matched by how they actually play.",
+     "what": "Indie games matched to how you like to play.",
      "proof": null, "image": null, "image_alt": null,
      "list": {"id": "deepcuts", "button": "Join the beta", "line": "One email when a tester spot opens. No newsletter.", "count": 0},
      "link": null, "gate": null},

@@ -112,7 +112,7 @@ def report(did, held, saved, broke, nxt):
 
 # T-82 (SAMPLES-2, Dec 18, 2026): five more problems per sample, in Josef's words (vault:
 # samples-more-words-v2-2026-12-18.md, approved Dec 17, 10:31 PM). One panel with no day label, between the plan and the report.
-LEAD = "If I can take it off your plate, it goes on the list. Here's what else I'd write down on Day 1 for a business like this one. Each gets its own price before any work starts, and you pick the order."
+LEAD = "Here's what else I'd write down on Day 1 for a business like this one. Each gets its own price before any work starts, and you pick the order."
 
 def more(*lines):
     assert len(lines) == 5, "five lines per sample"

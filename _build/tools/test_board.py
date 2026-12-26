@@ -152,7 +152,7 @@ def rewording_cases():
         added = [e for e in today["entries"] if e["date"] > cutoff]
         # T-60 (Dec 1, 2026): three Free tools lines took the tools' Title Case names (Voice Checker, Website Checkup,
         # Recipe Scaler and Reel Shot List), so 11 lines differ from T-42 now. Each still passes the guard below.
-        line(len(reworded) == 11, f"guard: 11 lines reworded since T-42 found in shipped.json (8 by T-43, 3 by T-60), "
+        line(len(reworded) == 12, f"guard: 12 lines reworded since T-42 found in shipped.json (8 by T-43, 3 by T-60, 1 by T-101), "
                                   f"among lines dated on or before {cutoff} ({len(reworded)})")
 
         def passes(e):

@@ -704,3 +704,23 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - **Not checked:** a real iPhone, a file from a real mainframe.
 - **Rule 8:** T-82 and T-83, the oldest finished items with no open gate, moved word for word to the end of `QUEUE-archive-5.md`.
 - **Josef by hand:** read the removed and added words, then say "push it". main moves by fast-forward only. Then on your iPhone open https://dragomansjourney.com/proof-machine.html, tap "Change it yourself", change one number and read the line under the box.
+
+---
+
+## T-101 · The rest of the cold read: pages that agree with each other (COLD-FIX-2) · DONE (build), GATED (Josef's ten answers)
+
+**Why:** Josef, Dec 25, 2026, 5:51 PM: "Do all three", the second being to finish the cold read (R-04, `review/R-04`). T-99 fixed 13 of its 38 findings. This does the ones that were still open and needed no ruling.
+
+**Done when:** each of the 38 findings is fixed, or named here with who it waits on; no page says a line R-04 proved wrong.
+
+**Receipt:** Dec 25, 2026 (Pacific). On branch `trip/T-101`, cut from origin/main `3d84681`, not on main. No Worker touched or called.
+
+- **Fixed before this (T-99), checked again:** 1, 2, 12, 15, 16, 21, 24, 25, 27, 28, 29, 31, 32.
+- **Fixed here:** 6 (the opening says the Survey reads real records first), 7, 8, 18, 19, 22, 23, 26, 30, 33, 34, 35, 36, and 38 in part. Old and new lines: `voice2.py` T101-*, `work.json`, `studio.json`, `shipped.json`, `tools/samples.py`, `tools/shotlist.py`, `tools/voicecheck.py`, `aikey.json`.
+- **Waits on Josef:** 3, 4, 5, 9, 10, 11, 13, 14, 17, 20, and whether Terms names the LLC. "I like building for people who do good work" (38) sits in the Nonprofits section, which answers 3 and 5 rewrite.
+- **Left alone, his own words or a ruling:** 37 and, in 38, "AI, made easy." and "Yours could be next".
+- **Share cards:** Voice Checker (its description changed) and Recipe Scaler (the card still said "classrooms", the page says bakeries). The other cards were put back.
+- **Words:** tells.py HARD 0. Old against new, blind, three fresh readers and one IT reader. Five lines were reworked after they stumbled.
+- **PASS:** test_queue, test_board, test_holidays, test_fresh, test_launch 23, test_voice_bench, intake 34, checkup 157, count 25, refuses 130, samples, repeats. Full build: only the 14 files meant to change differ from main, plus `sitemap.xml` and two cards. Pins updated for asked changes: `test_new.py` (six), `test_board.py` (one more reworded log line).
+- **Not run:** `test_new.py`, the look at 390 and 1440, axe. No browser here.
+- **Josef by hand:** read the old and new lines, answer the ten questions, then say "push it".

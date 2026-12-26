@@ -309,8 +309,8 @@ def un29(s, name=None):
 T30_STUDIO = [   # (card id, the paragraph as T-29 built it, right after the card's pill)
     ('kids', "<p>The program's own recipes, in an app teachers cook from in class, with a grocery list that scales to the class "
              "and pages that print like their own cards. iPhone, iPad, Android and the web.</p>"),
-    ('cobol', '<p>Two different AIs translated the same COBOL interest program. The code, the prompts and every miss are '
-              'published for anyone to rerun.</p>'),
+    ('cobol', '<p>Two different AIs translated the same COBOL interest program. The code, the prompts and what went wrong are '
+              'published for anyone to read.</p>'),   # T-101
 ]
 T30_LOCAL = [   # (tool page, the paragraph's inner HTML as T-29 built it on local.html, right after the card's h3)
     ('shotlist.html', 'Pick what you run and what the reel should do. Get the 10 clips to film, how long each lasts, and the order '
@@ -1939,8 +1939,8 @@ def s_intent_pass_2():
             'Deepcuts got its new look, built and walked through on iPhone.']
     check('N5: the removed log lines are on no page', not any(g in text_of(s) for g in GONE for s in site.values()))
     check('N5: shipped.json no longer holds them', not any(g == e['line'] for g in GONE for e in SHIPPED_J['entries']) and len([e for e in SHIPPED_J['entries'] if e != T35_LOG]) == 12)   # T-22 K9 removed two lines; T-35's line left out
-    check('N5: the Deepcuts line reads "Deepcuts got its new look."', any(e['line'] == 'Deepcuts got its new look.' and e['date'] == '2026-11-04' for e in SHIPPED_J['entries'])
-          and 'Deepcuts got its new look.' in text_of(site['studio']))   # T-57 P2: studio-deepcuts is a stub
+    check('N5: the Deepcuts line says what the new look is (T-101)', any(e['line'] == 'Deepcuts got its new look: every screen is drawn as a walnut case with brushed metal buttons.' and e['date'] == '2026-11-04' for e in SHIPPED_J['entries'])
+          and 'Deepcuts got its new look: every screen' in text_of(site['studio']))   # T-57 P2: studio-deepcuts is a stub
     RULE = 'A line stays only if a stranger can picture what changed: no build number without what a person can now do.'
     check('N5: the stranger rule ends shipped.json\'s _about and is in the README\'s "To log a ship" line',
           SHIPPED_J['_about'].endswith(RULE) and any(l.startswith('   To log a ship:') and RULE in l for l in open(os.path.join(here, 'README.md'), encoding='utf-8')))
@@ -2570,7 +2570,7 @@ def s_t_19():
         ('W8', 'start', "Who says yes, and when?", "Who says yes to spending money, and when?", None, None),
         ('W9', 'start', "Good days for Day 1", "Good days for my first visit", '<h2 id="s5">Good days for Day 1</h2>', '<h2 id="s5">Good days for my first visit</h2>'),
         ('W10', 'start', "Start my Blueprint →", "Send my answers →", 'id="bp-send">Start my Blueprint →<', 'id="bp-send">Send my answers →<'),
-        ('W11', 'start', "You get the one-page Blueprint agreement and an invoice for $1,500.", "You get a one-page agreement and an invoice for the first half, $750.", None, None),   # T-46 2b
+        ('W11', 'start', "You get the one-page Blueprint agreement and an invoice for $1,500.", "You get an agreement and an order form to sign, and an invoice for the first half, $750.", None, None),   # T-46 2b; T-101
         ('W12', 'call', "Tell me what you run and when you're free.", "Fifteen minutes, free. Tell me what you run and when you're free.",
                         '">Tell me what you run and when you\'re free. I\'ll call you', '">Fifteen minutes, free. Tell me what you run and when you\'re free. I\'ll call you'),
         ('W13', 'shotlist', "Your 10 clips, in walking order", "Your 10 clips. Film them in this order.", None, None),
@@ -2601,8 +2601,8 @@ def s_t_19():
         ('W29', 'mainframe', "The code never divides by 100. The field definition allows two readings. Pick one:",
                              "The code never divides by 100. The field definition allows two readings. See each one:", None, None),
         ('W30', 'mainframe', "Every record tells a different story. The real data settles it.",
-                             "The code, the layouts, the job setup and the data each tell a different story. The real data settles it.",
-                             "Every record tells a different story. <em", "The code, the layouts, the job setup and the data each tell a different story. <em"),
+                             "The code, the layouts, the job setup and the data don't always agree. The real data settles it.",   # T-101
+                             "Every record tells a different story. <em", "The code, the layouts, the job setup and the data don't always agree. <em"),
         ('W31', 'mainframe', "Send one program and see what I find", "Tell me about one program and see what I'd look at first",
                              '>Send one program <em style="color: #A93F17">and see what I find</em>', '>Tell me about one program <em style="color: #A93F17">and see what I\'d look at first</em>'),
         ('W32', 'briefing', "Request a briefing", "Ask me about your system",
@@ -6001,7 +6001,7 @@ T33_R5_OLD = ['Phone videos nobody has time to edit', 'Lessons, recipes or a cur
 T33_R5 = ['Videos or photos nobody has time to edit', "Know-how stuck in binders, docs or one person's head", 'A weekly task that eats hours',
           'An app or tool you keep wishing existed', 'Not sure yet. Point me somewhere.']
 T33_R5_NEWVAL = 'An app or tool you keep wishing existed'   # what the new fourth choice sends
-T33_R6 = ('Three ready to go', "These three already run on real projects, so they're quick, and you don't pay me to start from scratch. "
+T33_R6 = ('Three things I can build for you', "These three already run on real projects, so they're quick, and you don't pay me to start from scratch. "
           "If yours is something else, that starts with a Blueprint too.")
 T33_R6_OLD = ('Three things I make', "Each one is already built and working on real projects, so you get finished work quickly and you "
               "don't pay me to start from scratch.")
@@ -6874,9 +6874,9 @@ T35_SAMPLE_MARKS = [
 # THE WORDS, character for character.
 T35_W = {
     'title': 'Voice Checker',   # T-60: Title Case name
-    'desc': 'Paste words written with AI and see which sentences give it away, and what to put there instead.',   # T-37: "Nothing you paste leaves the page." cut
+    'desc': 'Paste words written with AI and see which sentences give it away, and why.',   # T-37: "Nothing you paste leaves the page." cut
     'h1': 'Does it sound like AI?',
-    'lede': "Paste words you wrote with AI. I'll mark the sentences that give it away and tell you what to put there instead.",   # T-37: "Nothing you paste leaves this page." cut
+    'lede': "Paste words you wrote with AI. I'll mark the sentences that give it away and tell you why, with a tip for fixing each one.",   # T-37: "Nothing you paste leaves this page." cut
     # T-37: the proof line ("I built these checks testing the words on my own site...") is cut; the page has no .proof element.
     'label': 'Your words', 'check': 'Check it', 'sample': 'Try a sample',
     'none': "Nothing jumped out. Read it out loud once anyway. If you wouldn't say it, cut it.",

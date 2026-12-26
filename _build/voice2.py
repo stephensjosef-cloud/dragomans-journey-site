@@ -897,6 +897,24 @@ t48('mainframe.html', 'Everything is public, code and prompts included, so anyon
 t48('mainframe.html', 'the best score any AI got on the same COBOL test', 'the best score any AI got on the COBOL tasks', ref='T99-W8')
 t48('comp3.html', 'so that is where every Survey starts.', 'so the Survey reads a sample of your real records.', ref='T99-W9')
 
+# ---------------- T-101 (COLD-FIX-2, Dec 25, 2026): the rest of the cold read (R-04) that needed no ruling; finding numbers in the refs ----------------
+t48('mainframe.html', 'when nobody ever wrote it down. I build a tool that runs', 'when nobody ever wrote it down. So I read a sample of your real records first. Then I build a tool that runs', ref='T101-6')
+t48('mainframe.html', '>The code and every miss, public since Aug 2026.<', '>The code and the findings, public since Aug 2026.<', ref='T101-7')
+t48('mainframe.html', '>PLATFORMS<', '>TESTED ON<', ref='T101-8a')
+t48('mainframe.html', '>z/OS and distributed COBOL<', '>A free COBOL compiler, not a mainframe<', ref='T101-8b')
+t48('mainframe.html', "When people translated by hand, mistakes usually showed up right away because the code wouldn't run.", "Code that won't run gets caught right away.", ref='T101-19')
+t48('mainframe.html', 'and compares every bit of the output.', 'and compares every record and every field of the output. Anything it leaves out needs a written reason, and the report prints it.', ref='T101-26')   # what the built Checker does
+t48('mainframe.html', "in regulator fines for one bank's 2018 migration, before £330M in other costs", "in regulator fines after one bank's 2018 move. The data moved fine, but the new system failed. Other costs came to £330M.", ref='T101-30')   # fca.org.uk, note 3
+t48('mainframe.html', 'The code, the layouts, the job setup and the data each tell a different story.', "The code, the layouts, the job setup and the data don't always agree.", ref='T101-38a')
+t48('local.html', '>Three ready to go<', '>Three things I can build for you<', ref='T101-22')
+t48('local.html', 'plus the money brought in, reach $750 a month.</p>', 'plus the money brought in, reach $750 a month. The hours are on your report, so you can check them. The free month is a credit, so you get it by staying for month four.</p>', ref='T101-18')   # Terms: "is a credit"
+WHO_OWNS = ('Your content, your accounts and your data stay in your name, in writing. So do the playbooks and the memory file the tool works from: plain files in your account that any builder can pick up. '
+            'The tool itself is mine, and you can keep using it for as long as you like, with or without a plan. If something it depends on changes and it stops working, a plan or a Fix call covers the repair.')
+t48('local.html', 'Your content, your accounts and your data stay in your name, in writing. The tool underneath is mine, and you can keep using it for good, with or without a plan. The playbooks and the memory file it works from are yours too: plain files in your account that any builder can pick up. A plan pays for fixes, and for me to watch it when something it depends on changes.', WHO_OWNS, ref='T101-36')
+t48('local.html', 'and I take on only a few projects at a time, so each one gets my full attention.', 'and I take on only a few projects at a time.', ref='T101-38b')
+t48('start.html', 'then send you a one-page agreement and a date for my first visit.', 'then send you an agreement and an order form to sign, and a date for my first visit.', ref='T101-23a')   # Terms: "a written agreement and an order form we both sign"
+t48('start.html', 'You get a one-page agreement and an invoice for the first half, $750.', 'You get an agreement and an order form to sign, and an invoice for the first half, $750.', ref='T101-23b')
+
 # ---------------- write ----------------
 if problems:
     print('VOICE: %d edit(s) missed, nothing written:' % len(problems))
