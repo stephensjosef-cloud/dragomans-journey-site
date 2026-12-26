@@ -704,3 +704,35 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - **Not checked:** a real iPhone, a file from a real mainframe.
 - **Rule 8:** T-82 and T-83, the oldest finished items with no open gate, moved word for word to the end of `QUEUE-archive-5.md`.
 - **Josef by hand:** read the removed and added words, then say "push it". main moves by fast-forward only. Then on your iPhone open https://dragomansjourney.com/proof-machine.html, tap "Change it yourself", change one number and read the line under the box.
+
+---
+
+## T-102 · Bird League's launch words, ready for the day the app comes out (LAUNCH-FLIP-1) · DONE (build), GATED (the App Store says Get, then "push it")
+
+**Why:** Josef, Dec 25, 2026, "Do all three", to: "Get Bird League's launch words ready: without a change, the site will still say 'In testing' on Jan 1. You'd get a tested branch that says it's on the App Store for iPhone, with nothing about Android. It needs your 'push it' once the app is live."
+
+**Done when:** every page says Bird League is on the App Store for iPhone, no line offers it on Android, and the branch waits for the app and for Josef.
+
+**Receipt:** Dec 25, 2026 (Pacific). DONE (build), on branch `trip/T-102`, cut from origin/main `3d84681` (T-99), not on main. No Worker touched.
+
+- **Commits:** (1) `f294528` the log line, its test and a new check. (2) `dbe521f` the switch: `studio.json` `"launched": true`, three `freshness.json` items, two lines in `test_new.py`. (3) built pages. (4) this receipt. 1 and 2 are the source; 3 is never replayed, only rebuilt.
+- **Local, REAL RESULTS:** "A birding league app, with real players in testing" / "In testing on iPhone and Android" is now "A birding league app, with real players" / "On the App Store for iPhone".
+- **Work, Bird League's card:** the pill "In testing on iPhone and Android" is "On the App Store for iPhone". "has real players in testing" is "is out on the App Store". The email box and "Get the launch email" are the link "Get it on the App Store ↗".
+- **Work, the log, Nov 16:** "Bird League runs on Android now, as well as iPhone." is "The first Bird League build for Android went onto a test tablet." The old line would read as an offer. This is the only line T-63 didn't have.
+- **Searched, nothing else untrue:** every root page, titles, descriptions, alt text, structured data, `llms.txt`, the FAQ, the log and `freshness.json`.
+- **New check:** `test_launch.py` fails if the root's Local and Work don't both say what the switch says. This covers what T-63's left-out `board.py` guard was for; `board.py` is unchanged, and `board.py build` on this branch gives the same bytes as the full build.
+- **PASS, switch on:** test_launch 34, test_fresh, test_board (12 reworded lines now, was 11), test_holidays, test_queue, test_voice_bench, test_intake 34, test_checkup 157. Built again as if on Dec 31, Jan 1 and Jan 2: test_fresh, test_launch and test_holidays pass each time. **Switch off:** test_launch 33, and only the Nov 16 line differs from main.
+- **run_tests.py:** 2190 of 2808 on this branch and 2190 of 2808 on main, the same 618 failures on both, none new. They are the older sections the runbook (3c) describes. Chromium 158.
+- **Looked at:** Local's card, Work's card and the log at 320, 390 and 1440, beside main's. No sideways scroll, no script error, axe finds nothing main doesn't have.
+- **Left alone:** the Dec 6 log line, "Bird League's Android version opened a closed test on Google Play." It is dated and says closed.
+- **Not checked:** the store link on a real iPhone. On Dec 25, 5:59 PM, the US store page said it can't be found, as expected before release.
+
+**Replay (T-100 and T-101 go live first):** `git fetch origin`, `git checkout -B trip/T-102 origin/main`, `git cherry-pick f294528 dbe521f`, then this item. Rehearsed on trip/T-101 at `e445160`: one conflict, the count in `test_board.py`'s rewording check, which becomes 13 (T-101 reworded one line, this job one); built and all quick checks passed. Not tried on T-100, which wasn't pushed yet. Run the full build (RUNBOOK 3a), copy `local.html`, `work.html`, `sitemap.xml` and `_build/work.html`, run the quick checks (3c), look at 390 and 1440, push with `--force-with-lease`. This file will pass 120,000 bytes then: move the oldest finished item first (rule 8).
+
+**Launch day, in order:**
+1. **Is it out?** Open https://apps.apple.com/us/app/id6778868680 and https://apps.apple.com/ca/app/id6778868680 in a private window. Both must offer the app with no "Expected" date. With a pre-order the page loads days early, so a page that loads proves nothing. Then Josef installs it on an iPhone. With a pre-order this can be the evening of Thu Dec 31.
+2. Claude replays this branch onto that day's main (above). The full build that day also moves the dates and counts.
+3. Claude shows Josef any word that changed since he read these.
+4. Josef says "push it". Main moves by fast-forward only.
+5. Claude opens local.html and work.html live and follows the store link. Josef taps it on his iPhone.
+6. **If Apple pulls the app:** revert `dbe521f`'s replay, full build, "push it".
