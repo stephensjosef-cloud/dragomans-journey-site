@@ -156,6 +156,7 @@ th{font:600 16px/1.2 var(--head);color:var(--soft)}th:first-child,td:first-child
     <li>Open a VSAM file or a DB2 table itself. A web page can’t reach them, so someone has to copy the data out first.</li>
     <li>Read a REDEFINES with a table in it that changes length, or a SYNC field after a table like that. It stops and tells you.</li>
     <li>Read a picture with a P in it. It skips that field and lists it on the report.</li>
+    <li>Tell which is which when two fields have the same name and nothing but their order sets them apart. It lists them, and you pair them.</li>
   </ul></div>
 </div></section>
 <section class="close"><div class="wrap"><h2>Your files are probably messier than this</h2><p>I’m Josef Stephens, in Santa Rosa, California. Chances are I can build one that fits them, for a price we agree on before I start. It runs on your own computers, and you can use it forever.</p><a href="mainframe.html">How that works, and what it costs</a></div></section>
@@ -194,6 +195,12 @@ function who(f) {
   const side = f.o >= 0 ? 0 : 1, r = side ? f.n : f.o;
   if (R.byPlace) return 'Record ' + recNo(f);
   return R.key.map((k) => P.show(R, R.pairs.findIndex((p) => p.name === k), r, side).text.trim()).join(' ').trim() || 'Record ' + recNo(f);
+}
+// Both sides of one field. Two floating point numbers can differ past the digits people read, and then every digit shows.
+function sides(i, o, n) {
+  const a = P.show(R, i, o, 0), b = P.show(R, i, n, 1);
+  if (R.stats[i].float && a.read && b.read && !a.none && !b.none && a.text === b.text) { const p = R.pairs[i], long = (v) => String(+v.toPrecision(17)); a.text = long(p.a(o)); b.text = long(p.b(n)); }
+  return [a, b];
 }
 const main = (f) => { const m = f.fields.find((i) => R.stats[i].money); return m === undefined ? f.fields[0] : m; };
 function gapText(f, i) {
@@ -252,7 +259,7 @@ new ResizeObserver(() => drawMap()).observe($('mapbox'));
 
 /* ---------- one record, close up ---------- */
 function twoSides(f, i) {
-  const a = P.show(R, i, f.o, 0), b = P.show(R, i, f.n, 1), s = R.stats[i], p = R.pairs[i];
+  const [a, b] = sides(i, f.o, f.n), s = R.stats[i], p = R.pairs[i];
   const w = (c, r) => { const x = c.where(r); return x.byte < 0 ? '' : x.hex !== undefined ? 'byte ' + num(x.byte + 1) + ': ' + (x.hex.length > 60 ? x.hex.slice(0, 60) + '…' : x.hex) : 'column ' + x.column; };
   return `<div><h3>${esc(p.name)}</h3><div class="two"><div><span>Old</span><b>${esc(val(s, a))}</b><small>${esc(w(p.old, f.o))}</small></div><div><span>New</span><b>${esc(val(s, b))}</b><small>${esc(w(p.neu, f.n))}</small></div></div><p class="gap">${esc(gapText(f, i))}</p></div>`;
 }
@@ -295,7 +302,7 @@ function report() {
     const gone = off.some((s) => s.missing || s.extra);
     if (off.length) h += `<table>${head(['Money', 'New is lower', 'New is higher'].concat(gone ? ['Missing records add up to', 'Extra records add up to'] : []))}<tbody>${off.map((s) => row([esc(s.name), amt(s, s.low) + ' <small>in ' + num(s.lowCount) + '</small>', amt(s, s.high) + ' <small>in ' + num(s.highCount) + '</small>'].concat(gone ? [amt(s, s.missing), amt(s, s.extra)] : []))).join('')}</tbody></table>`;
     const list = R.findings.slice(0, 8);
-    h += `<h3>${R.findings.length > 8 ? 'The first 8' : 'Each one'}, in file order</h3><table class="each">${head(['Record', esc(R.byPlace ? 'Field' : R.key.join(' + ') + ', field'), 'Old', 'New'])}<tbody>${list.map((x) => { const i = x.fields.length ? main(x) : -1; return row([recNo(x) + (x.o < 0 ? ' (new)' : ''), `<span class="w">${R.byPlace ? '' : esc(who(x)) + ' '}</span>` + (i < 0 ? '' : '<small>' + esc(R.pairs[i].name) + (x.fields.length > 1 ? ' and ' + (x.fields.length - 1) + ' more' : '') + '</small>'), i < 0 ? (x.o >= 0 ? 'present' : 'missing') : `<span class="m">${esc(val(R.stats[i], P.show(R, i, x.o, 0)))}</span>`, i < 0 ? (x.o >= 0 ? 'missing' : 'present') : `<span class="m">${esc(val(R.stats[i], P.show(R, i, x.n, 1)))}</span>`]); }).join('')}</tbody></table>`;
+    h += `<h3>${R.findings.length > 8 ? 'The first 8' : 'Each one'}, in file order</h3><table class="each">${head(['Record', esc(R.byPlace ? 'Field' : R.key.join(' + ') + ', field'), 'Old', 'New'])}<tbody>${list.map((x) => { const i = x.fields.length ? main(x) : -1; return row([recNo(x) + (x.o < 0 ? ' (new)' : ''), `<span class="w">${R.byPlace ? '' : esc(who(x)) + ' '}</span>` + (i < 0 ? '' : '<small>' + esc(R.pairs[i].name) + (x.fields.length > 1 ? ' and ' + (x.fields.length - 1) + ' more' : '') + '</small>'), i < 0 ? (x.o >= 0 ? 'present' : 'missing') : `<span class="m">${esc(val(R.stats[i], sides(i, x.o, x.n)[0]))}</span>`, i < 0 ? (x.o >= 0 ? 'missing' : 'present') : `<span class="m">${esc(val(R.stats[i], sides(i, x.o, x.n)[1]))}</span>`]); }).join('')}</tbody></table>`;
   }
   const notes = [R.byPlace ? 'Records were matched by their order in the files.' : 'Records were matched on ' + R.key.join(' + ') + (R.sameOrder ? ', and they’re in the same order in both files.' : '. They are in a different order in the new file.'),
     'Spaces at the end of text were ignored. Plus signs, unsigned numbers and minus zero were compared by their value.'];
@@ -306,7 +313,9 @@ function report() {
   }
   for (const x of told) notes.push('In ' + x.w + ', ' + x.line + '.');
   if (both.some(([s]) => s.layout.moves)) notes.push('Some tables change length, and each record’s own counts said how many rows it has.');
-  if (R.pairs.some((p) => p.float)) notes.push('Floating point numbers were compared one at a time, to about ' + (R.pairs.some((p) => p.float && (p.old.single || p.neu.single)) ? '6 digits for the short kind and 15 for the long kind' : '15 digits') + ', and never added up. ' + both.filter(([s]) => s.float).map(([s, w]) => 'The ' + w + ' file’s were read as ' + P.FLOATS[s.float] + '.').join(' '));
+  const floats = R.pairs.filter((p) => p.float), alike = (p) => [p.old, p.neu].every((c) => c.kind === 'float' && !c.blankNone) && p.old.form === p.neu.form && p.old.field.len === p.neu.field.len;
+  if (floats.length) notes.push('Floating point numbers were compared one at a time and never added up. ' + (floats.some(alike) ? 'Stored the same way in both files, they have to be the same to the last digit. ' : '') + (floats.every(alike) ? '' : 'Stored or written two ways, they count as the same when they’re as close as the field can hold or show, and never more than half a cent apart. ') + both.filter(([s]) => s.float).map(([s, w]) => 'The ' + w + ' file’s were read as ' + P.FLOATS[s.float] + '.').join(' '));
+  for (const [s, w] of both) if (s.little) notes.push('COMP-5 numbers in the ' + w + ' file were read low byte first, the way a PC stores them.');
   if (R.neu.type === 'table' && R.pairs.some((p) => p.old.gaps)) notes.push('A blank in the new file counts as a value that isn’t there.');
   if (R.pairs.some((p) => p.dates)) notes.push('Dates written like 2026-08-31 were read as 20260831.');
   if (R.repeatOld || R.repeatNew) notes.push('Repeated ' + R.key.join(' + ') + ' values: ' + num(R.repeatOld) + ' in the old file, ' + num(R.repeatNew) + ' in the new one.');
@@ -327,7 +336,7 @@ function csv() {
     const id = R.byPlace ? [recNo(f)] : R.key.map((k) => P.show(R, R.pairs.findIndex((p) => p.name === k), f.o >= 0 ? f.o : f.n, f.o >= 0 ? 0 : 1).text);
     const base = [f.kind === 'unreadable' ? 'can’t be read' : f.kind, f.o >= 0 ? f.o + 1 : '', f.n >= 0 ? f.n + 1 : '', ...id];
     if (!f.fields.length) out.push([...base, '', '', '', ''].map(cell).join(','));
-    for (const i of f.fields) { const a = P.show(R, i, f.o, 0), b = P.show(R, i, f.n, 1); out.push([...base, R.pairs[i].name, raw(i, f.o, 0), raw(i, f.n, 1), R.stats[i].number && a.read && b.read && !a.none && !b.none ? P.fixedPoint(b.value - a.value, R.stats[i].scale) : ''].map(cell).join(',')); }
+    for (const i of f.fields) { const [a, b] = sides(i, f.o, f.n), fl = R.stats[i].float; out.push([...base, R.pairs[i].name, fl ? a.text : raw(i, f.o, 0), fl ? b.text : raw(i, f.n, 1), R.stats[i].number && a.read && b.read && !a.none && !b.none ? P.fixedPoint(b.value - a.value, R.stats[i].scale) : ''].map(cell).join(',')); }
   }
   return '\ufeff' + out.join('\r\n') + '\r\n';
 }
@@ -428,7 +437,7 @@ const table = () => $('k1').checked;
 async function openBoth() {
   if (!own.old || !own.neu) throw new P.ProofError(!own.old ? 'Pick the old system’s file first.' : 'Pick the new system’s file first.');
   if (!$('layold').value.trim()) throw new P.ProofError('Paste the old file’s record layout. Without it the numbers can’t be read.');
-  if (!cfg) cfg = { enc: ['auto', 'auto'], float: ['auto', 'auto'], views: [{}, {}], map: {}, key: null, money: null, skip: {} };
+  if (!cfg) cfg = { enc: ['auto', 'auto'], float: ['auto', 'auto'], ends: ['auto', 'auto'], views: [{}, {}], map: {}, key: null, money: null, skip: {}, letters: [] };
   // Read the files again every time, in case they changed since the last run.
   try { cfg.bytes = [new Uint8Array(await own.old.arrayBuffer()), new Uint8Array(await own.neu.arrayBuffer())]; } catch (e) { throw new P.ProofError('One of the files changed after you picked it. Pick both files again.'); }
   const wrap = (f, what) => { try { return f(); } catch (e) { if (e instanceof P.ProofError) e.message = what + ' ' + e.message; throw e; } };
@@ -444,8 +453,11 @@ async function openBoth() {
   // A space with several meanings gets an answer before anything is compared. "Skip it" is one.
   const open = asked.filter(([, a, k]) => a.view === -1 && !cfg.views[k][a.id]);
   if (open.length) throw new P.ProofError(open.some(([, a]) => a.root) ? 'This layout holds ' + open[0][1].views.length + ' kinds of record. Say above which is which and compare again.' : open.map(([, a]) => a.name).join(', ') + (open.length === 1 ? ' has' : ' have') + ' more than one meaning in this layout. Say above which one to use and compare again.');
-  const opt = (k) => ({ encoding: cfg.enc[k], float: cfg.float[k], views: ruled(k) });
-  const pair = [wrap(() => P.openFixed(cfg.bytes[0], lay[0], opt(0)), 'Old file:'), wrap(() => table() ? P.openTable(cfg.bytes[1]) : P.openFixed(cfg.bytes[1], lay[1], opt(1)), 'New file:')];
+  cfg.twins = same && cfg.bytes[0].length === cfg.bytes[1].length && cfg.bytes[0].every((x, i) => x === cfg.bytes[1][i]); // the same bytes read the same way match, whatever their letters are
+  const opt = (k) => ({ encoding: cfg.enc[k], float: cfg.float[k], views: ruled(k), leave: (n) => cfg.map[n] === null, everyByte: cfg.twins, little: { low: true, high: false }[cfg.ends[k]] });
+  // When a file won't open and its letters are the reason, or somebody picked them, the pick has to be somewhere a person can reach.
+  const read = (k) => wrap(() => { try { return P.openFixed(cfg.bytes[k], lay[k], opt(k)); } catch (e) { if (e instanceof P.ProofError && !e.needs && (e.about === 'letters' || cfg.enc[k] !== 'auto')) { cfg.letters[k] = true; drawAsk(lay, []); } throw e; } }, k ? 'New file:' : 'Old file:');
+  const pair = [read(0), table() ? wrap(() => P.openTable(cfg.bytes[1]), 'New file:') : read(1)];
   const form = P.oneFloat(...pair); if (form) pair.forEach((s, k) => { if (s.float !== form) pair[k] = P.openFixed(cfg.bytes[k], lay[k], { ...opt(k), float: form }); });
   return pair;
 }
@@ -463,6 +475,7 @@ const ruled = (k) => { const v = cfg.views[k && shares() ? 0 : k], out = {}; for
 function drawAsk(lay, need) {
   const names = need.length ? need : [...new Set((lay || []).flatMap((l) => (l && l.books) || []))];
   let h = names.length ? '<h3>' + (names.length === 1 ? 'The copybook it pulls in' : 'The copybooks it pulls in') + '</h3>' + names.map((x, i) => `<div class="book"><label for="b-${i}">${esc(x)}</label><textarea id="b-${i}" data-book="${esc(x)}" spellcheck="false" autocomplete="off">${esc(books[x])}</textarea></div>`).join('') : '';
+  if (lay && cfg) h += [0, 1].filter((k) => cfg.letters[k]).map((k) => `<label for="e-${k}"><span>${k ? 'New' : 'Old'} file’s characters</span><select id="e-${k}" data-letters="${k}">${[['auto', 'Work it out'], ...SETS].map(([v, w]) => `<option value="${v}"${v === cfg.enc[k] ? ' selected' : ''}>${esc(w)}</option>`).join('')}</select></label>`).join('');
   const list = [];
   (lay || []).forEach((l, k) => { if (l && !(k && shares())) for (const a of l.areas) if (!(a.view && a.view.hex)) list.push([l, a, k]); });
   if (list.length) h += '<h3>' + (list.every(([, a]) => a.root) ? 'More than one kind of record' : 'Spaces with more than one meaning') + '</h3>' + list.map(([l, a, k], i) => {
@@ -477,17 +490,18 @@ function drawAsk(lay, need) {
 let asked = [];
 $('ask').addEventListener('input', (e) => { const b = e.target.dataset.book; if (b !== undefined) { books[b] = e.target.value; blank(); $('err').textContent = ''; $('set').hidden = true; } });
 $('ask').addEventListener('change', (e) => {
+  const set = e.target.dataset.letters; if (set !== undefined && cfg) { cfg.enc[+set] = e.target.value; blank(); $('err').textContent = ''; $('set').hidden = true; return; }
   const box = e.target.closest('[data-rule]'); if (!box || !cfg) return;
   const [l, a, k] = asked[+box.dataset.rule], views = cfg.views[k], id = e.target.id; blank(); $('err').textContent = ''; $('set').hidden = true; cfg.key = cfg.money = null; cfg.map = {};
   if (e.target.dataset.code !== undefined) { if (e.target.value === '') delete views[a.id].map[e.target.dataset.code]; else views[a.id].map[e.target.dataset.code] = +e.target.value; }
   else if (/^by /.test(e.target.value)) {
-    const on = e.target.value.slice(3), seen = new Map(), before = views[a.id];
+    const on = e.target.value.slice(3), seen = new Map(), before = views[a.id]; let at = k;
     try {
       delete views[a.id];
-      for (const n of shares() ? [0, 1] : [k]) for (const c of P.codes(cfg.bytes[n], l, a.id, on, { encoding: cfg.enc[n], float: cfg.float[n], views: ruled(n) })) { const x = seen.get(c.code); if (x) { x.count += c.count; x.fits = x.fits.filter((f) => c.fits.includes(f)); if (x.best !== c.best) x.best = -1; } else seen.set(c.code, { ...c }); }
+      for (const n of shares() ? [0, 1] : [k]) { at = n; for (const c of P.codes(cfg.bytes[n], l, a.id, on, { encoding: cfg.enc[n], float: cfg.float[n], views: ruled(n), everyByte: cfg.twins, little: { low: true, high: false }[cfg.ends[n]] })) { const x = seen.get(c.code); if (x) { x.count += c.count; x.fits = x.fits.filter((f) => c.fits.includes(f)); if (x.best !== c.best) x.best = -1; } else seen.set(c.code, { ...c }); } }
       const codes = [...seen.values()], map = {}; for (const c of codes) if (c.best >= 0) map[c.code] = c.best;
       views[a.id] = { on, codes, map };
-    } catch (x) { if (before) views[a.id] = before; $('err').textContent = x instanceof P.ProofError ? x.message : 'Something broke on my side: ' + x.message; }
+    } catch (x) { if (before) views[a.id] = before; if (x.about === 'letters') cfg.letters[at] = true; $('err').textContent = x instanceof P.ProofError ? x.message : 'Something broke on my side: ' + x.message; }
   } else views[a.id] = { pick: +e.target.value };
   drawAsk(layouts, []); const back = $(id); if (back) back.focus();
 });
@@ -532,6 +546,7 @@ function settings([a, b]) {
   h += sel('s-enc0', 'Old file’s characters' + (cfg.enc[0] === 'auto' ? ' (looks like ' + ENC[a.encoding] + ')' : ''), opts(enc, cfg.enc[0]));
   if (b.type === 'fixed') h += sel('s-enc1', 'New file’s characters' + (cfg.enc[1] === 'auto' ? ' (looks like ' + ENC[b.encoding] + ')' : ''), opts(enc, cfg.enc[1]));
   [a, b].forEach((s, k) => { if (s.float) h += sel('s-float' + k, 'Floating point in the ' + (k ? 'new' : 'old') + ' file' + (cfg.float[k] === 'auto' ? ' (looks like ' + P.FLOATS[s.float] + ')' : ''), opts([['auto', 'Work it out'], ...Object.entries(P.FLOATS)], cfg.float[k])); });
+  [a, b].forEach((s, k) => { if (s.native) h += sel('s-ends' + k, 'COMP-5 numbers in the ' + (k ? 'new' : 'old') + ' file' + (cfg.ends[k] === 'auto' ? ' (look like ' + (s.little ? 'low' : 'high') + ' byte first)' : ''), opts([['auto', 'Work it out'], ['low', 'Low byte first, like a PC'], ['high', 'High byte first, like a mainframe']], cfg.ends[k])); });
   for (const [id, w] of [['oldFirst', 'Skip at the start of the old file'], ['oldLast', 'Skip at the end of the old file'], ['newFirst', 'Skip at the start of the new file'], ['newLast', 'Skip at the end of the new file']]) h += `<label for="s-${id}"><span>${w}</span><input id="s-${id}" type="number" min="0" inputmode="numeric" value="${cfg.skip[id] || 0}"></label>`;
   h += `</div>`;
   const nums = pairs.filter((p) => p.number);
@@ -544,6 +559,7 @@ function settings([a, b]) {
     const k = $('s-key').value, k2 = $('s-key2').value; cfg.key = k === 'position' ? k : k ? (k2 && k2 !== k ? [k, k2] : [k]) : null;
     cfg.enc = [$('s-enc0').value, $('s-enc1') ? $('s-enc1').value : 'auto'];
     cfg.float = [0, 1].map((k) => $('s-float' + k) ? $('s-float' + k).value : cfg.float[k]);
+    cfg.ends = [0, 1].map((k) => $('s-ends' + k) ? $('s-ends' + k).value : cfg.ends[k]);
     for (const id of ['oldFirst', 'oldLast', 'newFirst', 'newLast']) cfg.skip[id] = Math.max(0, Math.floor(+$('s-' + id).value || 0));
     cfg.money = nums.length ? [...$('set').querySelectorAll('[data-money]')].filter((x) => x.checked).map((x) => x.dataset.money) : null;
     a.columns.forEach((c, i) => { const v = $('s-f' + i).value; if (v !== shownMap[i]) cfg.map[c.name] = v === '' ? null : v; });  // only what the person changed: a field it couldn’t read before may be readable now

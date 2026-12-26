@@ -704,3 +704,22 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - **Not checked:** a real iPhone, a file from a real mainframe.
 - **Rule 8:** T-82 and T-83, the oldest finished items with no open gate, moved word for word to the end of `QUEUE-archive-5.md`.
 - **Josef by hand:** read the removed and added words, then say "push it". main moves by fast-forward only. Then on your iPhone open https://dragomansjourney.com/proof-machine.html, tap "Change it yourself", change one number and read the line under the box.
+
+## T-100 · The Proof Machine catches swapped debits and credits, and what two hunts found (PROOF-4) · DONE (build)
+
+**Why:** Josef, Dec 25, 2026: "Do all three", to an offer whose first item was fixing the live Proof Machine. Its engine is shared with the Mainframe Checker in the vault, where two hunts found faults that the live page still had. The worst one: two fields called AMT, one under DEBIT and one under CREDIT, were paired by their order, so every debit and credit could be swapped and the page said "Every account matches."
+
+**Done when:** every ENGINE fault in hunt-1 and hunt-2's reports is fixed here or listed below with a reason, T-99's work is still in, and each fix has a test that fails on the engine it replaces.
+
+**Receipt:** Dec 25, 2026 (Pacific). DONE (build), on branch `trip/T-100`, cut from origin/main `3d84681`, not on main. No Worker touched or called.
+
+- **Engine:** a three-way merge of the live file (T-99) and the checker's (`duet/checker-1`, last engine commit `444d797`) over T-95's, which both started from. All 8 ENGINE items of hunt 1 and all 13 of hunt 2 are in. Left out: `any_order`, which only the checker can turn on.
+- **After a fresh reviewer,** also fixed: a branch code 1E3 no longer counts as 1,000; a blank isn't a DB2 null; 12C isn't 123 where the layout also calls the bytes letters; year-to-date and month-to-date interest traded between groups is listed; 133.42 in IBM's floating point and in the other kind match; COMP-5 is read whichever way round makes sense, with a setting; a copied record never moves the blame when only a float differs; raw DB2 bytes are compared as letters.
+- **Page:** a picker for a file's characters when its letters could be read two ways, a setting for COMP-5's byte order, and floats that look alike show the digit that differs. New words: the floating point line and the COMP-5 line on the report, and one line under "What it can't do".
+- **Move the Bank** has the same engine, so it is rebuilt. Its words didn't change.
+- **PASS:** hunts 128 (71 wrong on the live engine), refuses 130 (one expectation changed: COMP-1 1234567.375 against 1234567.4 is 2.5 cents off and now differs), samples, repeats, planted 60 pairs with 685 differences, cobol_oracle 60 layouts, shapes 40, exports, test_proof with axe, test_bank with axe, test_fresh, test_queue. About 80,000 random pairs against the live engine: no false match.
+- **Looked at:** both pages at 390 and 1440, and the own-files part at 320. No sideways scroll.
+- **Not run:** test_new.py, test_site.py, run_tests.py, og.py, Safari's engine, JRecord's 525 layouts.
+- **Left alone:** one AMT whose only group was renamed from DEBIT to CREDIT still pairs up; the checker's own copy in the vault doesn't have the reviewer's fixes.
+- **Not checked:** a real iPhone, a file from a real mainframe, and the reviewer's fixes by anyone new.
+- **Josef by hand:** say "push it". main moves by fast-forward only. T-101 and T-102 add to this file too, so whichever goes second needs a small merge here.

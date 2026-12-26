@@ -4,7 +4,7 @@
 'use strict';
 
 class ProofError extends Error {}
-const fail = (msg) => { throw new ProofError(msg); };
+const fail = (msg, about) => { const e = new ProofError(msg); if (about) e.about = about; throw e; }; // about: 'letters' when picking the character set is the way out
 
 /* ---------- character sets ---------- */
 // Code page 037, one 4-digit Unicode value per byte. The other pages are listed as differences from it.
@@ -155,7 +155,8 @@ function picture(pic, name) {
     const len = s.replace(/V/g, '').length, pt = Math.max(s.lastIndexOf('.'), s.indexOf('V'));
     const scale = pt < 0 ? 0 : (s.slice(pt + 1).replace(/(CR|DB|[+\-])$/, '').match(/[Z9*$+\-]/g) || []).length;
     if (s.includes('V') || /[B0\/]/.test(s)) return { kind: 'left', len, why: 'an edited picture I can’t read (' + pic + ')' };
-    return { kind: 'edited', len, scale };
+    const float = ['$', '+', '-'].find((c) => s.split(c).length > 2); // a mark that moves takes up one place itself
+    return { kind: 'edited', len, scale, digits: (s.match(/[Z9*]/g) || []).length + (float ? s.split(float).length - 2 : 0) };
   }
   fail(name + ': I can’t read the picture ' + pic + '.');
 }
@@ -164,7 +165,8 @@ const USAGE = [
   [/\b(?:COMP|COMPUTATIONAL)-3\b|\bPACKED-DECIMAL\b/, 'packed'],
   [/\b(?:COMP|COMPUTATIONAL)-1\b/, 'float4'], [/\b(?:COMP|COMPUTATIONAL)-2\b/, 'float8'],
   [/\b(?:COMP|COMPUTATIONAL)-(?:6|X|N)\b/, 'refuse'],
-  [/\b(?:COMP|COMPUTATIONAL)(?:-[45])?(?![-\w])|\bBINARY(?![-\w])/, 'binary'],
+  [/\b(?:COMP|COMPUTATIONAL)-5(?![-\w])/, 'native'],
+  [/\b(?:COMP|COMPUTATIONAL)(?:-4)?(?![-\w])|\bBINARY(?![-\w])/, 'binary'],
   [/\b(?:POINTER|INDEX|OBJECT|PROCEDURE-POINTER|FUNCTION-POINTER)(?![-\w])/, 'refuse'],
   [/\bDISPLAY-1(?![-\w])/, 'pair'], [/\bNATIONAL(?![-\w])/, 'national'], [/\bUTF-8(?![-\w])/, 'refuse'], [/\bDISPLAY(?![-\w])/, 'display'],
 ];
@@ -191,7 +193,7 @@ function parseLayout(text, opt = {}) {
     const runs = () => fail('The line for ' + (/^\S+/.exec(s) || ['a field'])[0].toUpperCase() + ' has no period at the end, so it runs into the next field.');
     s = s.slice(m[0].length);
     if ((' ' + s.replace(/"[^"]*"|'[^']*'/g, ' ') + ' ').toUpperCase().split(/ PIC(?:TURE)? /).length > (level === 88 || level === 66 ? 1 : 2)) runs();
-    if (level === 88 || level === 66) continue;
+    const said = s.toUpperCase(); if (level === 88 || level === 66) { if (items.length) items[items.length - 1].said += ' / ' + said; continue; } // said: all of what the layout says about a line, so two layouts can be held to the same words
     if (!((level >= 1 && level <= 49) || level === 77)) fail('Level ' + m[1] + ' isn’t a COBOL level number.');
     const vi = s.search(/(?<![-\w:])VALUES?(?![-\w:])/i); // the starting value never changes the shape of the record
     let rest = s;
@@ -203,7 +205,7 @@ function parseLayout(text, opt = {}) {
     m = /^([:A-Z0-9][:\w-]*)/i.exec(rest);
     if (m && !/^(PIC|PICTURE|REDEFINES|OCCURS|USAGE|COMP(UTATIONAL)?(-[1-6X])?|BINARY|PACKED-DECIMAL|DISPLAY(-1)?|NATIONAL|GROUP-USAGE|SIGN|SYNC(HRONIZED)?|JUST(IFIED)?|BLANK)$/i.test(m[1])) { name = m[1].toUpperCase(); rest = rest.slice(m[0].length); }
     const U = ' ' + rest.toUpperCase() + ' ';
-    const it = { level, name, children: [], sync: / SYNC(HRONIZED)? /.test(U) };
+    const it = { level, name, said, children: [], sync: / SYNC(HRONIZED)? /.test(U) };
     if ((m = / REDEFINES ([:\w-]+)/.exec(U))) it.redefines = m[1];
     if ((m = / OCCURS (?:(\d+) TO )?(\d+|UNBOUNDED)(?: TIMES)?(?: DEPENDING(?: ON)? ([:\w-]+))?/.exec(U))) {
       if (m[2] === 'UNBOUNDED') fail(name + ': OCCURS UNBOUNDED has no upper limit, so I can’t read it.');
@@ -243,7 +245,7 @@ function parseLayout(text, opt = {}) {
   const need = (it) => { if (it.children.length) return need(it.children[0]); return it.align; };
   const most = (it) => it.children.length ? Math.max(...it.children.map(most)) : it.align;
   function types(it, usage, sign, sync) {
-    it.u = it.usage || usage; it.s = it.sign || sign; it.y = it.sync || sync; it.align = 1;
+    it.u = it.usage || usage; if (it.u === 'native') { it.u = 'binary'; it.native = true; } else if (!it.usage && it.up && it.up.native) it.native = true; it.s = it.sign || sign; it.y = it.sync || sync; it.align = 1;
     if (it.children.length && !it.pic) { it.children.forEach((c) => types(c, it.u, it.s, it.y)); return; }
     if (it.pic) {
       const p = picture(it.pic, it.name); it.p = p;
@@ -251,7 +253,7 @@ function parseLayout(text, opt = {}) {
         const d = p.digits;
         if (d > 31) fail(it.name + ': more than 31 digits.');
         if (it.u === 'packed') { p.len = (d >> 1) + 1; p.store = 'packed'; }
-        else if (it.u === 'binary') { if (d > 18) fail(it.name + ': a binary number with more than 18 digits.'); p.len = d < 5 ? 2 : d < 10 ? 4 : 8; p.store = 'binary'; if (it.y) it.align = d < 5 ? 2 : 4; }
+        else if (it.u === 'binary') { if (d > 18) fail(it.name + ': a binary number with more than 18 digits.'); p.len = d < 5 ? 2 : d < 10 ? 4 : 8; p.store = 'binary'; p.native = !!it.native; if (it.y) it.align = d < 5 ? 2 : 4; }
         else if (it.u === 'float4' || it.u === 'float8') fail(it.name + ': COMP-1 and COMP-2 don’t take a picture.');
         else if (it.u === 'national') { it.p = { kind: 'left', len: 2 * (d + (/sep$/.test(it.s || '') && p.signed ? 1 : 0)), why: 'a number written in two-byte characters' }; }
         else { p.sign = p.signed ? it.s || 'trail' : 'none'; p.len = d + (/sep$/.test(p.sign) ? 1 : 0); p.store = 'zoned'; }
@@ -296,6 +298,14 @@ function parseLayout(text, opt = {}) {
   const fields = [], areas = [], hidden = [];
   const hard = (it) => it.children.length ? it.children.some(hard) : !(it.p.kind === 'text' && !it.p.chars || it.p.store === 'zoned' || it.p.kind === 'edited');
   if (tops.length > 1) areas.push({ id: 0, item: null, root: true, name: 'The record', views: tops.map((x, i) => x.name === 'FILLER' ? 'Record ' + (i + 1) : x.name), view: -1 });
+  // A shared space is known by the name of its first reading. When that's FILLER, a reason given for the spare room would cover it, so it gets a name of its own.
+  const spaceName = (c) => { if (c.name !== 'FILLER') return c.name; const first = (it) => { for (const x of it.children) { const n = x.name !== 'FILLER' ? x.name : first(x); if (n) return n; } return null; }, v = c.views.find((x) => x.name !== 'FILLER'); return 'FILLER with ' + (v ? v.name : c.views.map(first).find(Boolean) || 'no names in it'); };
+  // Which bytes of one reading a field with a name holds, and which ones only FILLER does.
+  function unnamed(c, views) {
+    const paint = (it, at, map) => { for (let k = 0; k < (it.occurs || 1); k++) { const from = at + k * it.one; if (it.children.length) { for (const x of it.children) paint(x, from + x.rel, map); } else for (let i = 0; i < it.one; i++) if (it.name !== 'FILLER') map[from + i] = 2; else if (!map[from + i]) map[from + i] = 1; } return map; };
+    const [first, ...rest] = views.map((v) => paint(v, 0, new Uint8Array(Math.max(...views.map((x) => x.total)))));
+    return first.some((x, i) => x === 1 && rest.some((m) => m[i] === 2));
+  }
   function walk(it, base, idx, view, place, steps, top) {
     // steps: how to work the place out again when tables change length
     for (let k = 0; k < (it.occurs || 1); k++) {
@@ -309,10 +319,11 @@ function parseLayout(text, opt = {}) {
           if (c.views) {
             let a = areas.find((x) => x.item === c);
             if (!a) {
-              a = { id: areas.length, item: c, name: c.name, sizes: c.views.map((x) => x.total), views: c.views.map((x) => x.name), depth: ix.length, top };
+              a = { id: areas.length, item: c, name: spaceName(c), sizes: c.views.map((x) => x.total), views: c.views.map((x) => x.name), depth: ix.length, top };
               a.len = Math.max(...a.sizes);
               // If any reading holds packed or binary numbers, the right one can depend on the record. Don't guess.
-              a.view = c.views.some(hard) ? -1 : 0;
+              // The same goes when the first reading calls some of the space FILLER and another one has a name for it: that isn't spare room.
+              a.view = c.views.some(hard) || unnamed(c, c.views) ? -1 : 0;
               areas.push(a);
             }
             v = view.concat([[a.id, 0, ix]]);
@@ -333,6 +344,7 @@ function parseLayout(text, opt = {}) {
     fields.push(f);
   }
   tops.forEach((r, n) => { types(r); size(r, 0, false); walk(r, 0, [], tops.length > 1 ? [[0, n, []]] : [], null, null, n); });
+  for (const a of areas.filter((x) => x.item && x.name)) { const l = areas.filter((x) => x.item && x.name === a.name); if (l.length > 1) { const q = apartBy(l.map((x) => { const p = []; for (let u = x.item.up; u; u = u.up) p.push(u.name); return p; }), 'the record'), name = a.name; l.forEach((x, i) => { x.name = name + q[i]; }); } }
   if (tops.length > 1) { areas[0].sizes = tops.map((r) => r.total); areas[0].len = Math.max(...areas[0].sizes); }
 
   // Tables that change length: find the field that holds each count. IBM needs it ahead of the table, in one fixed place.
@@ -391,17 +403,34 @@ function parseLayout(text, opt = {}) {
   const out = { name: tops[0].name, length: Math.max(...tops.map((r) => r.total)), fields, areas: areas.map(({ id, item, name, len, sizes, views, view, root, depth, top }) => ({ id, item, name, len, sizes, views, view, root, depth: depth || 0, top })) };
   out.moves = loose.some(Boolean); out.lens = tops.map((r) => r.total);
   if (out.moves) { out.shape = shape; out.counts = counts; out.limits = counts.map((l, n) => l.map((f) => { let lo = 0, hi = Infinity; const v = (it) => { if (it.count === f) { lo = Math.max(lo, 0); hi = Math.min(hi, it.occurs); } it.children.forEach(v); }; v(tops[n]); return [lo, hi]; })); }
-  out.books = used; out.sync = items.some((i) => i.align > 1);
+  out.books = used; out.sync = items.some((i) => i.align > 1);   // The layout's lines in order: how deep each one stands and everything it says, named values too.
+  const deep = (i) => { let d = 0; for (let u = i.up; u; u = u.up) if (!tops.includes(u)) d++; return d; }; out.order = items.map((i) => tops.includes(i) ? tops.length > 1 ? '|' : '' : deep(i) + ' ' + i.said).filter(Boolean).join('. ');
   return out;
 }
+// What to put after a name so that no two are the same. paths: the groups each one is in, from the inside out. A number comes last, and only for two in one group.
+function apartBy(paths, none) {
+  const most = Math.max(...paths.map((p) => p.length)); for (let d = 1; d <= most; d++) { const l = paths.map((p) => ' of ' + (p.slice(0, d).join(' of ') || none)); if (new Set(l).size === l.length) return l; }
+  const n = {}; return paths.map((p) => { const g = p.length ? ' of ' + p.join(' of ') : most ? ' of ' + none : ''; n[g] = (n[g] || 0) + 1; return g + ' #' + n[g]; });
+}
 // The name each field goes by. In a file with several kinds of record, a field two kinds share keeps one name.
+// Two fields with one name go by the groups they're in, the way COBOL tells them apart: AMT of DEBIT. Their order in the layout can't tell them apart, since two layouts can have the groups the other way round.
 function labels(fields, tops) {
-  const by = (f) => f.top + ' ' + f.name, seen = {}, n = {};
-  for (const f of fields) if (!f.filler) seen[by(f)] = (seen[by(f)] || 0) + 1;
-  for (const f of fields) if (seen[by(f)] > 1) { n[by(f)] = (n[by(f)] || 0) + 1; f.label = f.name + ' #' + n[by(f)]; } else f.label = f.name;
+  const same = new Map(), one = (f) => f.item || f; // one line of the layout, however many times it occurs
+  for (const f of fields) { f.label = f.name; if (!f.filler) { const k = f.top + ' ' + f.base; if (!same.has(k)) same.set(k, new Map()); same.get(k).set(one(f), ''); } }
+  // The 01 on top isn't part of the name. A layout can leave it out, and then the 05s are still groups. A group called FILLER goes by something in it.
+  const inside = (u, not) => { for (const x of u.children) { const n = x.name !== 'FILLER' && !not(x.name) ? x.name : inside(x, not); if (n) return n; } return null; }, holdsName = (u, n) => u.children.some((x) => x.name === n || holdsName(x, n)), within = (a, b) => { for (let u = a; u; u = u.up) if (u === b) return true; return false; };
+  // The name has to be in that one alone. When two of them have a DATE in front, it says nothing about which is which.
+  const called = (u, not, all) => { if (u.name !== 'FILLER') return u.name; const rest = all.filter((g) => !within(g, u) && !within(u, g)), n = inside(u, (x) => x === not || rest.some((g) => holdsName(g, x))); return 'FILLER' + (n ? ' with ' + n : ''); };
+  const guessed = new Set(); // the ones that no name tells apart: "the record" and "FILLER" aren't names somebody gave
+  for (const m of same.values()) if (m.size > 1) {
+    const l = [...m.keys()], ups = l.map((x) => { const p = []; for (let u = x.up; u; u = u.up) if (!tops.includes(u)) p.push(u); return p; }), all = [...new Set(ups.flat())].filter((u) => u.name === 'FILLER'), paths = ups.map((p, i) => p.map((u) => called(u, l[i].name, all))), q = apartBy(paths, 'the record'), real = paths.map((p) => p.filter((n) => n !== 'FILLER').join(' of '));
+    l.forEach((x, i) => { x.groups = paths[i].filter((n) => n !== 'FILLER'); m.set(x, q[i]); if (real.indexOf(real[i]) !== real.lastIndexOf(real[i])) guessed.add(x); });
+  }
+  for (const f of fields) if (!f.filler) f.label += same.get(f.top + ' ' + f.base).get(one(f));
   const like = (f) => (f.kind === 'text' || f.kind === 'left' || f.kind === 'float' ? f.kind : 'number') + (f.scale || 0), kinds = {};
   for (const f of fields) if (!f.filler) (kinds[f.label] = kinds[f.label] || new Set()).add(like(f));
-  for (const f of fields) if (!f.filler && kinds[f.label].size > 1) f.label += ' in ' + (tops[f.top].name || 'record ' + (f.top + 1));
+  const top = (n) => tops[n].name && tops[n].name !== 'FILLER' && tops.filter((t) => t.name === tops[n].name).length === 1 ? tops[n].name : 'record ' + (n + 1);
+  for (const f of fields) if (!f.filler) { f.byPlace = guessed.has(one(f)); if (kinds[f.label].size > 1) { const t = top(f.top); f.label += ' in ' + t; if (/^record \d+$/.test(t)) f.byPlace = true; } } // byPlace: nothing but its place tells it from another one
 }
 
 /* ---------- a DB2 unload's own description of itself ---------- */
@@ -435,12 +464,13 @@ function parseLoad(body) {
     const start = fields.length; let prev = null;
     for (const raw of s.slice(i + 1, j).split(/,(?![^(]*\))/)) {
       const c = raw.trim(); if (!c) continue;
-      const m = /^("[^"]+"|[^\s(]+)\s*(.*)$/.exec(c), col = m[1].replace(/"/g, '').toUpperCase(); let r = m[2];
+      const m = /^("[^"]+"|[^\s(]+)\s*(.*)$/.exec(c); if (!m) fail('I can’t read this column in the LOAD statement: "' + c.slice(0, 40) + '"');
+      const col = m[1].replace(/"/g, '').toUpperCase(); let r = m[2];
       const p = /POSITION\s*\(\s*(\*|\d+)\s*(?:\+\s*(\d+)\s*)?(?::\s*(\d+)\s*)?\)/i.exec(r), nul = /NULLIF\s*\(?\s*\(?\s*"?([\w$#@]+)"?\s*(?::\s*\d+\s*)?\)?\s*=\s*(X'([0-9A-F]+)'|'([^']*)')/i.exec(r);
       r = r.replace(/POSITION\s*\([^)]*\)/i, ' ').replace(/(NULLIF|DEFAULTIF)\b.*$/i, ' ').trim().toUpperCase();
       const f = { i: fields.length, ix: [], top: n, view: [], base: col, name: col, pic: r, off: -1, len: 0, scale: 0, signed: true, filler: false };
       const T = (types[name] || (at.length === 1 && Object.keys(types).length === 1 ? Object.values(types)[0] : {}))[col] || {}, size = /\(\s*(\d+)\s*(?:,\s*(\d+)\s*)?\)/.exec(r), a = size ? +size[1] : 0, b = size && size[2] !== undefined ? +size[2] : null;
-      const left = (why, len) => { f.kind = 'left'; f.why = why; f.len = len || 0; };
+      const left = (why, len) => { f.kind = 'left'; f.why = why; f.len = len || 0; f.raw = /raw bytes|large object|row number/.test(why); };
       const span = p && p[3] ? +p[3] - (p[1] === '*' ? 0 : +p[1]) + 1 : 0;
       const kind = r.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
       if (/\b(CLOBF|BLOBF|DBCLOBF|CLOB|BLOB|DBCLOB|XML)\b/.test(kind)) { left('a large object, and DB2 keeps those in files of their own', span || a || 0); if (/^VAR/.test(kind)) { f.counted = true; f.len = (a || 0) + 2; f.open = !a; } }
@@ -474,7 +504,7 @@ function parseLoad(body) {
       fields.push(f); prev = f;
     }
     // a VARCHAR whose length nobody gave runs up to whatever comes next
-    const mine = fields.slice(start);
+    const mine = fields.slice(start); if (!mine.length) fail('This LOAD statement has no list of columns.');
     mine.forEach((f, k) => {
       if (f.nul) { if (/^\d+$/.test(f.nul.ref)) f.nul.off = +f.nul.ref - 1; else { f.nul.field = mine.find((x) => x.base === f.nul.ref); if (!f.nul.field) fail(f.base + ': its NULLIF names ' + f.nul.ref + ', which isn’t in the list.'); } }
       if (f.open && f.off >= 0) { const nx = mine.slice(k + 1).find((x) => !x.follows), lim = [nx && nx.off, f.nul && f.nul.off > f.off ? f.nul.off : null].filter((x) => x > f.off); if (lim.length) { f.len = Math.min(...lim) - f.off; f.open = false; } }
@@ -484,11 +514,13 @@ function parseLoad(body) {
   const areas = tops.length > 1 ? [{ id: 0, root: true, name: 'The record', views: tops.map((x) => x.name), view: { hex: when }, depth: 0 }] : [];
   if (areas.length) for (const f of fields) f.view = [[0, f.top, []]];
   labels(fields, tops);
+  // DB2 puts a byte beside each column that can be null. When no column says it reads that byte, what it holds is news.
+  const idle = fields.filter((f) => f.filler && !fields.some((x) => x.top === f.top && x.nul && (x.nul.field === f || x.nul.off >= f.off && x.nul.off < f.off + f.len && f.off >= 0))).map((f) => f.name);
   // a file whose VARCHARs aren't padded: every place after the first one moves
   const moves = fields.some((f) => (f.follows && f.off < 0) || f.open || f.counted);
   const span = tops.map((_, n) => Math.max(...fields.filter((f) => f.top === n).map((f) => Math.max(f.off + f.len, f.nul && f.nul.off !== undefined ? f.nul.off + 1 : 0))));
   const open = tops.map((_, n) => fields.some((f) => f.top === n && (f.open || (f.follows && f.off < 0))));
-  const out = { name: tops[0].name, length: Math.max(...span), lens: span, fields, areas, db2: true, encoding, moves: false, openEnd: open.some(Boolean), when, books: [] };
+  const out = { name: tops[0].name, length: Math.max(...span), lens: span, fields, areas, db2: true, idle, encoding, order: load.slice(at[0]).trim().toUpperCase(), moves: false, openEnd: open.some(Boolean), when, books: [] };
   out.float = /\bFLOAT\s*\(\s*IEEE\s*\)/i.test(head) ? 'be' : 'hfp'; // LOAD takes IBM's own unless it says otherwise
   if (ccsid && !encoding) out.ccsid = ccsid[1];
   // bytes between the columns that no column names
@@ -520,7 +552,7 @@ const isRule = (v) => v !== null && typeof v === 'object';
 const activeFields = (layout) => layout.fields.filter((f) => f.view.every(([a, v]) => isRule(layout.areas[a].view) || layout.areas[a].view === v));
 
 /* ---------- finding the records in a file ---------- */
-const LINES = [[13, 10], [10], [0x15], [0x25]];
+const LINES = [[13, 10], [10], [0x15], [0x25], [13, 0x25], [13, 0x15], [13]];
 const comma = (n) => n.toLocaleString('en-US');
 // measure(p, z) says how long the record starting at p is: {len}, {len: -1} when nobody can know, or {err} when it can't be a record.
 function frame(bytes, layout, measure, varied) {
@@ -556,7 +588,7 @@ function frame(bytes, layout, measure, varied) {
   if (varied) {
     why = null;
     // One after another, each as long as its own counts say, with or without a line end between them.
-    for (const nl of [[], ...LINES]) {
+    for (const nl of words ? [...LINES, []] : [[], ...LINES]) { // text with line ends is lines, even when it could also be cut up without them
       let at = 0, bad = false; const starts = [], ends = [];
       while (at < size) {
         const m = measure(at, size);
@@ -683,7 +715,7 @@ function readZoned(b, p, f, ebcdic) {
     if (ebcdic) {
       d = c & 15; const z = c >> 4;
       if (d > 9) return BAD;
-      if (i === at) { if (z < 10) return BAD; neg = z === 13 || z === 11; } else if (z !== 15) return BAD;
+      if (i === at) { if (z < 10) return BAD; neg = z === 13 || z === 11; } else if (z !== 15 && !(z === 12 && f.sign === 'none' && i === n - 1 && !f.view.length)) return BAD; // an unsigned number can still end with IBM’s plus sign. Not where the layout also has other names for the bytes: there 12C can be letters
     } else if (c >= 0x30 && c <= 0x39) d = c - 48;
     else if (i === at) { // signs punched over the last digit, as they look after a text conversion
       if (c === 0x7b) d = 0; else if (c >= 0x41 && c <= 0x49) d = c - 0x40;
@@ -695,12 +727,20 @@ function readZoned(b, p, f, ebcdic) {
   const v = BigInt(s); return neg ? -v : v;
 }
 // A number written out for people: 1,234.56  -12.00  (12.00)  12.00-  12.00CR  $5.00
-function parseWritten(t) {
-  let s = t.trim().toUpperCase(), neg = false, m;
-  if ((m = /^\((.*)\)$/.exec(s))) { neg = true; s = m[1].trim(); }
-  else if ((m = /^(.*?)\s*(CR|DB|-|\+)$/.exec(s))) { neg = m[2] !== '+'; s = m[1].trim(); }
-  else if ((m = /^\$?\s*([-+])\s*(.*)$/.exec(s))) { neg = m[1] === '-'; s = (s[0] === '$' ? '$' : '') + m[2]; }
-  s = s.replace(/^\$\s*/, '').replace(/^\*+/, '');
+function unsigned(t) { // takes the sign and the dollar mark off
+  const bare = (x) => x.replace(/^ +| +$/g, ''); let s = bare(t).toUpperCase(), neg = false, m; // spaces only: a tab or a line break is something else that's in there
+  if ((m = /^\((.*)\)$/.exec(s))) { neg = true; s = bare(m[1]); }
+  else if ((m = /^(.*?) *(CR|DB|-|\+)$/.exec(s))) { neg = m[2] !== '+'; s = bare(m[1]); }
+  else if ((m = /^\$? *([-+]) *(.*)$/.exec(s))) { neg = m[1] === '-'; s = (s[0] === '$' ? '$' : '') + m[2]; }
+  return { neg, s: s.replace(/^\$ */, '').replace(/^\*+/, '') };
+}
+// powers: only where a program wrote the number out, beside a real number field. In a letters field 1E3 is a branch or a product code, not a thousand.
+function parseWritten(t, powers) {
+  let { neg, s } = unsigned(t), m;
+  if (powers && (m = /^(\d+)(?:\.(\d*))?E([-+]?\d{1,2})$/.exec(s))) { // 0E-7 and 1.5E3, the way Java writes some decimals
+    let d = m[1] + (m[2] || ''), k = (m[2] || '').length - +m[3]; if (k < 0) { d += '0'.repeat(-k); k = 0; } while (k && d.endsWith('0')) { d = d.slice(0, -1); k--; }
+    const v = BigInt(d || '0'); if (v && k > 30) return BAD; return { v: neg ? -v : v, scale: v ? k : 0 };
+  }
   if (!/^(\d{1,3}(,\d{3})+|\d+)?(\.\d*)?$/.test(s) || !/\d/.test(s)) return BAD;
   s = s.replace(/,/g, '');
   const dot = s.indexOf('.');
@@ -713,7 +753,29 @@ function parseWritten(t) {
 const FLOATS = { hfp: 'IBM’s own floating point', be: 'IEEE floating point', le: 'IEEE floating point, PC byte order' };
 // How finely each kind can tell two numbers apart: as a share of the number at worst, and the exact step at one number.
 const grain = (len, form) => len === 4 ? (form === 'hfp' ? 2 ** -20 : 2 ** -23) : 2 ** -52;
-const step = (v, len, form) => { const a = Math.abs(v); if (!a) return 0; return form === 'hfp' ? 16 ** (Math.floor(Math.log2(a) / 4) + 1 - (len - 1) * 2) : 2 ** (Math.floor(Math.log2(a)) - (len === 4 ? 23 : 52)); };
+// Everything below is worked out exactly, in whole numbers: a value is n times 2 to the b, over 10 to the d.
+// A floating point field's own number, and the next number that field could hold in the direction of another one.
+function held(hex, len, form) {
+  const pairs = hex.match(/[0-9A-F]{2}/gi) || ['0']; if (form === 'le') pairs.reverse(); const w = BigInt('0x' + pairs.join('')), bits = BigInt(len * 8), sign = (w >> (bits - 1n)) & 1n;
+  if (form === 'hfp') { const digits = (len - 1) * 2; let m = w & ((1n << BigInt(digits * 4)) - 1n), e = Number((w >> BigInt(digits * 4)) & 127n) - 64 - digits; while (m && m < 1n << BigInt(digits * 4 - 4)) { m <<= 4n; e--; } return { m, b: e * 4, neg: !!sign, low: 1n << BigInt(digits * 4 - 4), down: 4, cuts: true }; }
+  const p = len === 4 ? 23 : 52, E = Number((w >> BigInt(p)) & BigInt(len === 4 ? 255 : 2047)), f = w & ((1n << BigInt(p)) - 1n), bias = (len === 4 ? 127 : 1023) + p;
+  return { m: E ? f | (1n << BigInt(p)) : f, b: (E || 1) - bias, neg: !!sign, low: E > 1 ? 1n << BigInt(p) : -1n, down: 1 };
+}
+const together = (...l) => { const b = Math.min(...l.map((x) => x.b)), d = Math.max(...l.map((x) => x.d || 0)); return l.map((x) => (x.n << BigInt(x.b - b)) * 10n ** BigInt(d - (x.d || 0))).concat([[b, d]]); }; // the same yardstick for all of them
+const gap = (x) => (x < 0n ? -x : x);
+// Is h what a field ends up holding when the number w is stored in it? digits: how many digits it takes to write w.
+// It has to be the nearest number the field could hold. IBM's own kind can also just cut off what doesn't fit, as long as w is no longer than what the field is good for.
+function holds(h, len, w, digits) {
+  const n = h.neg ? -h.m : h.m; if (!h.m) return w.n === 0n;
+  const [a, b] = together({ n, b: h.b }, w); if (a === b) return true; if ((a < 0n) !== (b < 0n) || !b) return false;
+  const away = gap(b) > gap(a), next = away ? { n: (h.m + 1n) * (h.neg ? -1n : 1n), b: h.b } : h.m === h.low ? { n: ((h.m << BigInt(h.down)) - 1n) * (h.neg ? -1n : 1n), b: h.b - h.down } : { n: (h.m - 1n) * (h.neg ? -1n : 1n), b: h.b };
+  const [x, y, z, unit] = together({ n, b: h.b }, w, next), off = gap(x - y);
+  if (tooFar(off, unit)) return false; const half = gap(z - y); // halfway between two, IBM goes up and the others go to the even one
+  return off < half || off === half && (h.cuts ? !away : !(h.m & 1n)) || !!h.cuts && away && digits <= (len === 4 ? 7 : 16) && off < gap(z - x);
+}
+// Whatever a field can't hold, half a cent is the most that's passed over.
+const tooFar = (off, [b, d]) => b < 0 ? off * 200n > 10n ** BigInt(d) << BigInt(-b) : (off << BigInt(b)) * 200n > 10n ** BigInt(d);
+const digitsOf = (n) => gap(n).toString().replace(/0+$/, '').length;
 const cell = new DataView(new ArrayBuffer(8));
 function readFloat(b, p, len, form) {
   if (form === 'hfp') {
@@ -745,16 +807,18 @@ function guessFloat(bytes, spots, eb) {
   // Too close to call: the numbers look as good read another way.
   return { form: best[0][1], sure: best[0][2] === 0 || best[1][0] - best[0][0] > 1.5, score: Object.fromEntries(best.map(([s, f, n]) => [f, s * n])) };
 }
-const parseReal = (t) => { const s = t.trim().replace(/,(?=\d{3})/g, ''); return /^[-+]?(\d+\.?\d*|\.\d+)(E[-+]?\d+)?$/i.test(s) ? Number(s) : BAD; };
+// A number beside a floating point one, written any way parseWritten takes, or with a power of ten. Commas count only where they split thousands: 1,2345 isn't 12345.
+const plainReal = (t) => { const { neg, s } = unsigned(t); return s.length < 1000 && /^(\d{1,3}(,\d{3})+|\d+)?(\.\d*)?(E[-+]?\d{1,9})?$/.test(s) && /^[\d,.]*\d/.test(s) ? (neg ? '-' : '') + s.replace(/,/g, '') : null; };
+const parseReal = (t) => { const s = plainReal(t), e = s && /E[-+]?(\d+)$/.exec(s); return s === null || e && +e[1] > 400 ? BAD : Number(s); };
 
 /* ---------- the two kinds of file ---------- */
 const PC_SETS = Object.values(PC_TWO);
 const isEbcdic = (enc) => !(enc === 'ascii' || enc === 'utf8' || PC_SETS.includes(enc));
 const DECODERS = {};
-const decode = (enc, b) => (DECODERS[enc] = DECODERS[enc] || new TextDecoder(enc === 'utf8' ? 'utf-8' : enc)).decode(b);
+const decode = (enc, b) => (DECODERS[enc] = DECODERS[enc] || new TextDecoder(enc === 'utf8' ? 'utf-8' : enc, { ignoreBOM: true })).decode(b); // a byte order mark inside a field is three bytes that somebody put there
 
 // Everything it takes to read a file with a layout, for one character set.
-function reader(bytes, layout, enc, form) {
+function reader(bytes, layout, enc, form, little) { // little: COMP-5 with its small end first, the way a PC stores it
   const T = table(PC_SETS.includes(enc) ? 'ascii' : enc), eb = isEbcdic(enc), lang = TWO[enc], pad = eb ? 0x40 : 0x20;
   const strange = (h, l) => '\ufffd(' + ((h << 8) | l).toString(16).toUpperCase().padStart(4, '0') + ')'; // keeps two different unknown characters different
   const one = (b) => T[b] === '\ufffd' ? '\ufffd(' + b.toString(16).toUpperCase() + ')' : T[b];
@@ -781,11 +845,12 @@ function reader(bytes, layout, enc, form) {
     if (f.kind === 'zoned' && f.blankIsZero) { let i = p; const e = Math.min(p + f.len, z); while (i < e && bytes[i] === pad) i++; if (i >= e) return 0n; }
     if (p + f.len > z && f.kind !== 'edited') return BAD;
     if (f.kind === 'packed') return readPacked(bytes, p, f.len);
-    if (f.kind === 'binary') return readBinary(bytes, p, f.len, f.signed);
+    if (f.kind === 'binary') { if (!f.native || !little) return readBinary(bytes, p, f.len, f.signed); return readBinary(Uint8Array.from(bytes.subarray(p, p + f.len)).reverse(), 0, f.len, f.signed); } // COMP-5 off a PC has its bytes the other way round
     if (f.kind === 'zoned') return readZoned(bytes, p, f, eb);
     if (f.kind === 'float') return readFloat(bytes, p, f.len, form);
+    if (lang) for (let i = p; i < Math.min(p + f.len, z); i++) if (bytes[i] === 0x0e || bytes[i] === 0x0f) return BAD; // a shift to two-byte letters has no place in a number
     const t = words(f, p, Math.min(p + f.len, z));
-    if (f.blankIsZero && !t.trim()) return 0n;
+    if (f.blankIsZero && /^ *$/.test(t)) return 0n;
     const w = parseWritten(t);
     if (w === BAD || w.scale > f.scale) return BAD;
     if (f.implied && !t.includes('.')) return w.v; // DB2 puts the point in by itself when the data has none
@@ -814,7 +879,7 @@ function deciders(layout, area) {
 
 // Where every field of every record is.
 function locate(bytes, layout, enc, form, given, opt) {
-  const R = reader(bytes, layout, enc, form), F = layout.fields, root = layout.areas[0] && layout.areas[0].root ? layout.areas[0] : null;
+  const R = reader(bytes, layout, enc, form, opt.little), F = layout.fields, root = layout.areas[0] && layout.areas[0].root ? layout.areas[0] : null;
   const rule = root && isRule(root.view) ? root.view : null;
   if (root && root.view === -1) { const e = new ProofError('This layout holds ' + root.views.length + ' kinds of record. Pick the field that says which is which, and compare again.'); e.choose = 0; throw e; }
   const decide = rule && !rule.hex ? F.find((f) => f.label === rule.on) : null;
@@ -916,13 +981,35 @@ function guessEncoding(bytes, layout, W) {
   return e > a || (e === a && layout.db2) ? '037' : 'ascii';
 }
 
+// Ordinary text with accents in it is UTF-8 when all of its text fields read as UTF-8. When some do and some don't, a wrong guess could hide a garbled name, so it asks.
+function inUtf8(bytes, layout, W, leave, sure) {
+  const F = activeFields(layout).filter((f) => f.kind === 'text' && !f.chars && !f.filler && !(leave && (leave(f.label) || leave(f.base)))), t = new TextDecoder('utf-8', { fatal: true }); let good = 0, bad = 0, half = 0;
+  if (!F.length) return false;
+  for (let r = 0; r < W.fr.starts.length; r++) for (const f of F) {
+    let p = W.pos(r, f), z = Math.min(p + f.len, W.end(r)); if (p < 0) continue;
+    if (f.counted) { z = Math.min(z, p + 2 + ((bytes[p] << 8) | bytes[p + 1])); p += 2; }
+    let high = false; for (let i = p; i < z; i++) if (bytes[i] > 127 && bytes[i] !== 255) { high = true; break; } // X'FF' is HIGH-VALUES, not a letter
+    if (high) { try { t.decode(bytes.subarray(p, z)); good++; } catch (e) { try { new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(p, z), { stream: true }); half++; } catch (e2) { bad++; } } }
+  }
+  if (good && !bad) return true; if (bad && !good || !half && !good) return false;
+  if (sure) return good > bad; // every byte gets compared anyway
+  fail((good ? 'Some of the accented letters in this file read as UTF-8 and some don’t' : 'The only accented letters in this file are at the very end of a field, and they could be UTF-8 letters cut in half') + ', so I can’t tell which character set it’s in. Above, pick UTF-8, or ASCII if every letter takes one byte, and compare again.', 'letters');
+}
 // opt: encoding, float ('hfp', 'be', 'le'), views ({area id: a number, or {on: field, map: {code: number}}})
 function openFixed(bytes, layout, opt = {}) {
   const size = bytes.length, want = opt.encoding && opt.encoding !== 'auto' ? opt.encoding : layout.encoding || null;
   if (opt.views) layout = Object.assign({}, layout, { areas: layout.areas.map((a) => opt.views[a.id] === undefined ? a : Object.assign({}, a, { view: opt.views[a.id] })) });
   if (layout.delimited) return openDelimited(bytes, layout, want);
   const listing = unprint(bytes); if (listing) bytes = listing.bytes;
-  const build = (enc) => locate(bytes, layout, enc, opt.float || 'hfp', listing, opt);
+  const native = activeFields(layout).filter((f) => f.native && !f.filler), nativeCount = layout.fields.some((f) => f.native), one = (enc, little) => { const w = locate(bytes, layout, enc, opt.float || 'hfp', listing, Object.assign({}, opt, { little })); w.little = little; return w; };
+  const build = (enc) => {
+    if (isEbcdic(enc) || !nativeCount) return one(enc, false);
+    if (opt.little !== undefined) return one(enc, opt.little); // somebody said which way
+    // COMP-5 is stored the way the computer it's on does it, and a file doesn't say which way that is. The right way round gives the smaller numbers.
+    let err; const [a, b] = [true, false].map((l) => { try { return one(enc, l); } catch (e) { if (!(e instanceof ProofError)) throw e; err = err || e; return null; } }); if (!a && !b) throw err; if (!a || !b) return a || b;
+    const size = (w) => { const R = reader(bytes, layout, enc, 'hfp', w.little), S = w.fr.starts, step = Math.max(1, Math.floor(S.length / 400)), all = []; let n = 0; for (let r = 0; r < S.length; r += step) for (const f of native) { const p = w.pos(r, f); if (p < 0 || p + f.len > w.end(r)) continue; const v = R.value(f, p, w.end(r)); all.push(v); n += (v < 0n ? -v : v).toString(2).length + ((v < 0n ? -v : v) >= TEN[f.digits] ? 10 : 0); } return [n, all]; };
+    const [x, av] = size(a), [y, bv] = size(b), w = y < x ? b : a; w.unsureEnds = av.some((v, i) => v !== bv[i]) && Math.min(x, y) >= 0.85 * Math.max(x, y); return w;
+  };
   let enc = want, W;
   if (want) W = build(want);
   else {
@@ -932,25 +1019,26 @@ function openFixed(bytes, layout, opt = {}) {
     if (x.w && x.is === '037') { W = x.w; enc = '037'; }
     else { const y = go('ascii'); if (y.w && (y.is === 'ascii' || !x.w)) { W = y.w; enc = 'ascii'; } else if (x.w) { W = x.w; enc = '037'; } else { let hi = 0; for (let i = 0; i < Math.min(size, 20000); i++) hi += bytes[i] >= 0xc1 && bytes[i] <= 0xf9 ? 1 : 0; throw hi * 4 > Math.min(size, 20000) ? x.err : y.err; } }
   }
+  if (!want && enc === 'ascii' && inUtf8(bytes, layout, W, opt.leave, opt.everyByte)) { enc = 'utf8'; W = build(enc); }
   const { fr, pos, end } = W, S = fr.starts, eb = isEbcdic(enc);
   const live = activeFields(layout).filter((f) => !f.filler), floats = live.filter((f) => f.kind === 'float');
   let form = opt.float && opt.float !== 'auto' ? opt.float : layout.float || null, guess = null;
   if (floats.length) {
     if (!form) { const spots = [], step = Math.max(1, Math.floor(S.length / 400)); for (let r = 0; r < S.length; r += step) for (const f of floats) { const p = pos(r, f); if (p >= 0 && p + f.len <= end(r)) spots.push([p, f.len]); } guess = guessFloat(bytes, spots, eb); form = guess.form; }
   }
-  const R = reader(bytes, layout, enc, form || 'hfp');
-  const src = { type: 'fixed', bytes, layout, encoding: enc, how: fr.how, size, starts: S, ends: fr.ends, count: S.length, float: floats.length ? form : null, floatGuess: guess, listing: !!listing, rules: [] };
+  const R = reader(bytes, layout, enc, form || 'hfp', W.little);
+  const src = { type: 'fixed', bytes, layout, encoding: enc, how: fr.how, size, starts: S, ends: fr.ends, count: S.length, float: floats.length ? form : null, floatGuess: guess, little: !!W.little, native: nativeCount && !isEbcdic(enc), listing: !!listing, rules: [], at: pos, spot: W.spot, codeAt: W.codeAt };
   const by = new Map(); for (const f of live) { if (!by.has(f.label)) by.set(f.label, []); by.get(f.label).push(f); }
   const lost = (f) => f.kind === 'left' ? f.why : f.chars === 'pair' && enc !== 'utf8' && !TWO[enc] && !PC_SETS.includes(enc) ? 'two-byte characters, and I don’t know the language. Pick the character set above' : undefined;
   src.columns = [...by.values()].map((list) => {
     const f = list[0], at = list.length === 1 ? (r) => f : (r) => list.find((x) => pos(r, x) >= 0) || f, why = list.map(lost).find(Boolean);
     const text = (r) => { const g = at(r), p = pos(r, g); if (p < 0) return NONE; return R.words(g, p, g.open ? end(r) : Math.min(p + g.len, end(r))); };
-    const written = !!f.asNumber;
+    const written = !!f.asNumber, where = (r) => { const g = at(r), p = pos(r, g); return p < 0 ? { byte: -1, len: 0, hex: '' } : { byte: p, len: g.len, hex: hexOf(bytes, p, Math.min(p + g.len, end(r))) }; };
     return {
-      name: f.label, field: f, fieldAt: at, kind: why ? 'left' : written ? 'written' : f.kind === 'text' ? 'text' : f.kind === 'float' ? 'float' : 'number', numberish: written, scale: f.scale || 0, why,
+      name: f.label, field: f, fieldAt: at, byPlace: list.some((x) => x.byPlace), strange: written && TWO[enc] ? (r) => { const w = where(r); return / 0[EF]/.test(' ' + w.hex) ? SHIFTS : ''; } : undefined, kind: why ? 'left' : written ? 'written' : f.kind === 'text' ? 'text' : f.kind === 'float' ? 'float' : 'number', numberish: written, scale: f.scale || 0, why,
       gaps: !W.plainSpot, form, single: f.kind === 'float' && list.some((x) => x.len === 4), len: (r) => at(r).len, text,
       read: f.kind === 'text' ? text : (r) => { const g = at(r), p = pos(r, g); return p < 0 ? NONE : R.value(g, p, fr.ends ? end(r) : Infinity); },
-      where: (r) => { const g = at(r), p = pos(r, g); return p < 0 ? { byte: -1, len: 0, hex: '' } : { byte: p, len: g.len, hex: hexOf(bytes, p, Math.min(p + g.len, end(r))) }; },
+      where,
     };
   });
   const out = src.leftOut = [];
@@ -968,8 +1056,10 @@ function openFixed(bytes, layout, opt = {}) {
   }
   const spare = activeFields(layout).filter((f) => f.filler && f.kind).reduce((n, f) => n + f.len, 0);
   if (spare && !layout.db2) out.push({ name: 'FILLER', why: spare + (spare === 1 ? ' byte' : ' bytes') + ' the layout doesn’t name' });
+  for (const n of layout.idle || []) out.push({ name: n, why: 'DB2 says here whether a column is null, and the LOAD statement has no NULLIF that reads it' });
   if (layout.holes) out.push({ name: 'Unnamed bytes', why: comma(layout.holes) + (layout.holes === 1 ? ' byte' : ' bytes') + ' in each record that no column in the LOAD statement covers' });
   if (layout.ccsid && !(opt.encoding && opt.encoding !== 'auto')) out.push({ name: 'Letters', why: 'the LOAD statement says CCSID ' + layout.ccsid + ', which I don’t have, so some letters may read wrong' });
+  if (W.unsureEnds) out.push({ name: 'COMP-5', why: 'the numbers make sense with their bytes either way round, and I took them ' + (W.little ? 'low byte first, the way a PC stores them' : 'high byte first') + '. Pick the right one in the settings' });
   if (guess && !guess.sure) out.push({ name: 'Floating point', why: 'the numbers make sense read more than one way, and I took them as ' + FLOATS[form] + '. Pick the right one in the settings' });
   if (layout.sync) { let hid = 0; const rules = layout.areas.filter((a) => isRule(a.view) && !a.root), tries = [new Map()]; for (const a of rules) a.views.forEach((_, v) => tries.push(new Map([[a.id, v]])));
     layout.lens.forEach((L, n) => { if (layout.areas[0] && layout.areas[0].root && layout.areas[0].view === -1) return; hid += Math.max(...tries.map((pick) => {
@@ -981,7 +1071,7 @@ function openFixed(bytes, layout, opt = {}) {
       for (const [off, a] of starts.values()) { const w = layout.areas[a], v = isRule(w.view) ? pick.get(a) || 0 : w.view; if (v < 0) used.fill(1, off, off + w.len); else used.fill(1, off + w.sizes[v], off + w.len); }
       return used.reduce((s, x) => s + !x, 0);
     })); }); if (hid) out.push({ name: 'SYNC', why: hid + (hid === 1 ? ' hidden byte' : ' hidden bytes') + ' the layout adds to line numbers up' }); }
-  if (fr.ends) { let long = 0; for (let r = 0; r < S.length; r++) { const l = W.spot(r).len; if (l < 0) continue; for (let p = S[r] + l; p < end(r); p++) if (bytes[p] && bytes[p] !== 0x40 && bytes[p] !== 0x20) { long++; break; } } if (long) out.push({ name: 'Record ends', why: comma(long) + (long === 1 ? ' record holds' : ' records hold') + ' more after the last field in the layout' }); }
+  if (fr.ends) { let long = 0; for (let r = 0; r < S.length; r++) { const l = W.spot(r).len; if (l < 0) continue; for (let p = S[r] + l; p < end(r); p++) if (bytes[p] && bytes[p] !== (eb ? 0x40 : 0x20)) { long++; break; } } if (long) out.push({ name: 'Record ends', why: comma(long) + (long === 1 ? ' record holds' : ' records hold') + ' more after the last field in the layout' }); }
   if (!layout.fields.some((f) => !f.filler)) fail('Every field in this layout is FILLER.');
   return src;
 }
@@ -990,9 +1080,9 @@ function openFixed(bytes, layout, opt = {}) {
 function codes(bytes, layout, areaId, on, opt = {}) {
   const area = layout.areas[areaId], views = {}; for (const a of layout.areas) views[a.id] = (opt.views || {})[a.id] !== undefined ? opt.views[a.id] : a.view;
   views[areaId] = { on, map: {} };
-  const src = openFixed(bytes, layout, Object.assign({}, opt, { views, probe: true })), F = layout.fields, R = reader(src.bytes, layout, src.encoding, src.float || 'hfp'), seen = new Map();
+  const src = openFixed(bytes, layout, Object.assign({}, opt, { views, probe: true })), F = layout.fields, R = reader(src.bytes, layout, src.encoding, src.float || 'hfp', src.little), seen = new Map();
   const inside = area.views.map((_, v) => F.filter((f) => !f.filler && /^(packed|zoned|binary|edited|text)$/.test(f.kind) && !f.chars && f.view.some(([a, w]) => a === areaId && w === v) && f.view.every(([a, w]) => a === areaId || area.root || isRule(layout.areas[a].view) || layout.areas[a].view === w)));
-  const W = locate(src.bytes, src.layout, src.encoding, src.float || 'hfp', src.listing ? src : null, { probe: true });
+  const W = locate(src.bytes, src.layout, src.encoding, src.float || 'hfp', src.listing ? src : null, { probe: true, little: src.little });
   const key = area.root ? F.find((f) => f.label === on) : null;
   const okText = (f, p, z) => { for (; p < z; p++) { const b = src.bytes[p]; if (b < (isEbcdic(src.encoding) ? 0x40 : 0x20)) return f.len > 0 && src.encoding in TWO && (b === 14 || b === 15); } return true; };
   for (let r = 0; r < src.count; r++) {
@@ -1011,55 +1101,77 @@ function codes(bytes, layout, areaId, on, opt = {}) {
   });
 }
 
+// The same text with every two-byte letter as its two bytes, and the shifts around it. Two codes can stand for one letter, so the letters alone don't show that the bytes differ.
+const POINT = ' (with a point)', SHIFTS = ' (with shift codes)', OUTSIDE = '\udfff'; // OUTSIDE stands for a space between a closing quote mark and the end of the cell. It's no letter, so it can't be mistaken for one
+const inside = (t) => t.replace(/[ \udfff]+$/, '');
+function twoByteText(bytes, enc) {
+  const T = table(PC_SETS.includes(enc) ? 'ascii' : enc), wide = (b) => String.fromCharCode(0xe000 + b), out = []; let s = '', p = 0; const z = bytes.length;
+  while (p < z) {
+    if (s.length > 65536) { out.push(s); s = ''; }
+    if (!isEbcdic(enc)) { if (bytes[p] < 0x80) s += String.fromCharCode(bytes[p++]); else { s += wide(bytes[p++]); if (p < z && bytes[p - 1] !== 0x80 && !(enc === 'shift_jis' && bytes[p - 1] >= 0xa0 && bytes[p - 1] < 0xe0)) s += wide(bytes[p++]); } continue; }
+    if (bytes[p] !== 0x0e) { const b = bytes[p++]; s += T[b] === '\ufffd' ? wide(b) : T[b]; continue; }
+    s += wide(0x0e); let e = ++p; while (e < z && bytes[e] !== 0x0f) e += 2; for (; p < Math.min(e, z); p++) s += wide(bytes[p]); if (e < z) s += wide(0x0f); p = e + 1;
+  }
+  return out.join('') + s;
+}
 function openDelimited(bytes, layout, want) {
   let zero = 0, hi = 0; for (let i = 0; i < Math.min(bytes.length, 5000); i++) { zero += bytes[i] >= 0x20 && bytes[i] < 0x7f; hi += bytes[i] >= 0x81 && bytes[i] <= 0xf9; }
-  const enc = want || (hi > zero ? '037' : 'utf8'), T = table(PC_SETS.includes(enc) ? 'ascii' : enc), eb = isEbcdic(enc);
+  let enc = want || (hi > zero ? '037' : 'utf8'); const T = table(PC_SETS.includes(enc) ? 'ascii' : enc), eb = isEbcdic(enc), utf8 = () => { try { return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes); } catch (e) { return null; } };
   if (!bytes.length) fail('This file is empty.');
-  const text = eb ? reader(bytes, layout, enc).words({ len: bytes.length }, 0, bytes.length) : decode(enc === 'ascii' ? 'utf8' : enc, bytes);
+  // Two letters that can't be read must never come out as the same one.
+  let text; if (eb) { const b = new Uint8Array(bytes.length + 1); b.set(bytes); b[bytes.length] = 0x4b; text = reader(b, layout, enc).words({ len: b.length }, 0, b.length); if (text.endsWith('.')) text = text.slice(0, -1); } // a dot after the end, so the spaces there aren't taken off
+  else if (PC_SETS.includes(enc)) { text = decode(enc, bytes); if (text.includes('\ufffd')) fail('Some of the letters in this file don’t belong to its character set (' + enc + '). Pick the right one above and compare again.', 'letters'); }
+  else { text = enc === 'ascii' ? null : utf8(); if (text === null) { if (want === 'utf8') fail('This file isn’t UTF-8 all through. Pick ASCII above if every letter takes one byte, and compare again.', 'letters'); enc = 'ascii'; text = new TextDecoder('windows-1252').decode(bytes); } }
+  const bom = text[0] === '\ufeff'; if (bom) text = text.slice(1);
   const mark = (m) => m.hex === undefined ? m.ch : T[m.hex], cols = layout.fields.filter((f) => !f.filler);
-  const { rows } = splitTable(text, mark(layout.delimited.sep), mark(layout.delimited.quote));
+  // X'15' ends a line in EBCDIC. In ordinary text that character ends one only in a file that has no other line ends, and beside those it's part of a cell.
+  const nel = eb || !/[\n\r]/.test(text), one = cols.length === 1, split = (t) => splitTable(t, mark(layout.delimited.sep), mark(layout.delimited.quote), { nel, one }).rows, rows = split(text), kept = TWO[enc] || PC_SETS.includes(enc) ? split(twoByteText(bytes, enc)) : null;
   rows.forEach((x, i) => { if (x.length !== cols.length) fail('Record ' + comma(i + 1) + ' has ' + x.length + ' columns and the LOAD statement lists ' + cols.length + '.'); });
-  const src = { type: 'fixed', layout, encoding: enc, how: 'a delimited unload', size: bytes.length, count: rows.length, bytes, leftOut: [], rules: [], rows, delimited: true };
+  const tail = !!kept && kept.length !== rows.length; // shift codes on a line of their own, which hold no letter
+  const src = { type: 'fixed', layout, encoding: enc, how: 'a delimited unload', size: bytes.length, count: rows.length, bytes, leftOut: tail ? [{ name: 'The end of the file', why: 'shift codes with no letters between them' }] : [], rules: [], rows, delimited: true, nel, one, text, bom, sep: mark(layout.delimited.sep), quote: mark(layout.delimited.quote), point: mark(layout.delimited.point) };
+  if (bom && enc !== 'utf8') enc = src.encoding = 'utf8';
   src.columns = cols.map((f, c) => {
-    const num = f.kind !== 'text' || !!f.asNumber, point = mark(layout.delimited.point), text = (r) => rows[r][c] === null ? NONE : num && point !== '.' ? rows[r][c].trim().replace(point, '.') : rows[r][c].replace(/ +$/, '');
-    return { name: f.label, field: undefined, kind: f.kind === 'float' ? 'float' : 'written', numberish: num && f.kind !== 'float', blankNone: true, gaps: true, single: f.len === 4, text, raw: (r) => rows[r][c] === null ? NONE : rows[r][c], read: (r) => { const s = text(r); return s === NONE || !s.trim() ? NONE : parseReal(s); }, where: () => ({ column: c + 1 }) };
+    // Where the LOAD statement says DECPT ',' a point in a number isn't a decimal point, and 1.234 isn't 1,234.
+    const num = f.kind !== 'text' && !f.raw || !!f.asNumber, point = src.point, strange = (r) => !num || rows[r][c] === null ? '' : point !== '.' && rows[r][c].includes('.') ? POINT : kept && kept[r] && /[\ue00e\ue00f]/.test(kept[r][c]) ? SHIFTS : '', text = (r) => rows[r][c] === null ? NONE : num && point !== '.' && !strange(r) ? inside(rows[r][c]).replace(point, '.') : inside(rows[r][c]);
+    return { name: f.label, field: undefined, kind: f.kind === 'float' ? 'float' : 'written', numberish: num && f.kind !== 'float', blankNone: true, gaps: true, single: f.len === 4, strange, text, raw: (r) => rows[r][c] === null ? NONE : rows[r][c], stored: (r) => { const x = kept && kept[r] ? kept[r][c] : rows[r][c]; return x === null || x === undefined ? NONE : x; }, read: (r) => { const s = text(r); return s === NONE || !s ? NONE : strange(r) ? BAD : parseReal(s); }, where: () => ({ column: c + 1 }) };
   });
   return src;
 }
 
-function splitTable(text, given, mark = '"') {
+function splitTable(text, given, mark = '"', { nel = false, one = false } = {}) { // one: the file has a single column, so an empty line is a record with nothing in it
   const head = text.slice(0, 5000).split(/\r\n|\n|\r/)[0];
   const sep = [',', '\t', '|', ';'].map((c) => [c, head.split(c).length]).sort((a, b) => b[1] - a[1])[0];
   if (!given && sep[1] < 2) fail('The first line of this file should be the column names, with a comma, tab, | or ; between them. I found one column.');
-  const d = given || sep[0], rows = []; let row = [], cell = '', q = false, was = false;
+  const d = given || sep[0], rows = []; let row = [], cell = '', q = false, was = false, from = 0, odd = false; // odd: something stands between the closing mark and the end of the cell, so the marks aren't around the value and the cell is kept as it's written
   for (let i = 0; i <= text.length; i++) {
     const c = text[i];
     if (q) { if (c === undefined) fail('A quote mark in this file is never closed.'); if (c === mark) { if (text[i + 1] === mark) { cell += mark; i++; } else q = false; } else cell += c; continue; }
-    if (c === mark && cell === '' && !was) { q = was = true; continue; }
+    if (c === mark && cell === '' && !was) { q = was = true; from = i; odd = false; continue; }
+    if (was && odd && (c === d || c === '\n' || c === '\r' || c === undefined || (nel && c === '\u0085'))) { cell = text.slice(from, i); odd = false; }
     if (c === d) { row.push(given && !was && cell === '' ? null : cell); cell = ''; was = false; continue; }
-    if (c === '\n' || c === '\r' || c === undefined || (given && c === '\u0085')) {
-      if (c === '\r' && text[i + 1] === '\n') i++;
+    if (c === '\n' || c === '\r' || c === undefined || (nel && c === '\u0085')) {
+      if (c === '\r' && (text[i + 1] === '\n' || nel && text[i + 1] === '\u0085')) i++;
       row.push(given && !was && cell === '' ? null : cell); cell = '';
-      if (row.length > 1 || row[0] || was) rows.push(row);
+      if (row.length > 1 || row[0] || was || (one && c !== undefined)) rows.push(row);
       row = []; was = false; continue;
     }
-    cell += c;
+    if (was && c === ' ' && !odd) { cell += OUTSIDE; continue; } if (was) odd = true; cell += c;
   }
   return { sep: d, rows };
 }
 function openTable(bytes) {
   let text;
   const at = bytes[0] === 0xff && bytes[1] === 0xfe ? 'utf-16le' : bytes[0] === 0xfe && bytes[1] === 0xff ? 'utf-16be' : null;
-  if (at) text = new TextDecoder(at).decode(bytes);
+  if (at) try { text = new TextDecoder(at, { fatal: true }).decode(bytes); } catch (e) { fail('This table is in UTF-16 and part of it is damaged, so I can’t read all of its letters.'); }
   else { try { text = new TextDecoder('utf-8', { fatal: true }).decode(bytes); } catch (e) { text = new TextDecoder('windows-1252').decode(bytes); } }
   if (!text.trim()) fail('This file is empty.');
-  const { sep, rows } = splitTable(text), names = rows.shift().map((x) => x.trim());
+  const { sep, rows } = splitTable(text), heads = rows.shift(), names = heads.map((x) => inside(x).trim());
   if (!rows.length) fail('This file has column names and no records.');
   const dup = names.find((x, i) => names.findIndex((y) => y.toUpperCase() === x.toUpperCase()) !== i);
   if (dup !== undefined) fail('Two columns are both called "' + dup + '".');
   const src = { type: 'table', sep, size: bytes.length, count: rows.length, rows, how: 'columns', leftOut: [] };
   src.columns = names.map((name, c) => ({
-    name, kind: 'written', text: (r) => (rows[r][c] || '').replace(/ +$/, ''), raw: (r) => rows[r][c] || '', where: () => ({ column: c + 1 }),
+    name, head: heads[c], kind: 'written', text: (r) => inside(rows[r][c] || ''), raw: (r) => rows[r][c] || '', where: () => ({ column: c + 1 }),
   }));
   return src;
 }
@@ -1084,15 +1196,24 @@ function pairColumns(old, neu, map = {}, soft = false) { // soft: skip a pick th
   for (const x of neu.leftOut) if (!leftOut.some((y) => y.name === x.name && y.why === x.why)) leftOut.push({ ...x, side: 'new' });
   // A field can be absent because it sits in a redefined space whose meaning nobody picked.
   const hidden = (src, name) => { const f = src.layout && src.layout.fields.find((x) => plain(x.label) === plain(name) && x.view.length); return f ? 'it’s one of the meanings of ' + src.layout.areas[f.view[0][0]].name + ', and that one isn’t picked' : null; };
-  const same = sameNames(old.columns.map((c) => c.name), neu.columns.map((c) => c.name), map), given = new Set();
+  const given = new Set(), wide = Object.assign(Object.create(null), map); for (const k in wide) if (wide[k] === null) delete wide[k]; // a field somebody left out still has a partner, and the reason covers the two of them
+  const same = sameNames(old.columns.map((c) => c.name), neu.columns.map((c) => c.name), wide);
+  // The reason was given for one name. RATE-PCT and RATE_PCT are one name. RATE and RATE % aren't, and neither are FEE$ and FEE%.
+  const marks = (s) => s.replace(/\(\s*\d+(\s*,\s*\d+)*\s*\)/g, '').replace(/[A-Z0-9\s\-_.]/gi, ''), alike = (o, n) => marks(o) === marks(n);
+  // Two fields that only their place in the layout tells apart go together when the two layouts have the same names in the same order. Otherwise the first one here can be the second one there.
+  const loose = new Set(), loosed = new Set(), unsure = 'the layout has another field by this name, and only their order tells them apart. Pair them on the web page, under “Which fields go together”, and compare again'; if (old.layout && neu.layout && old.layout.order !== neu.layout.order) same.forEach((j, i) => { if (j >= 0 && [old.columns[i], neu.columns[j]].some((c) => c.byPlace)) { same[i] = -1; loose.add(i); loosed.add(j); } });
+  // AMT of INT can sit in YTD in one layout and in MTD in the other. When a group around it belongs to another field by the same name over there, nobody can say it's the same field.
+  const moved = new Set(), movedTo = new Set(), crossed = 'the two layouts put it in different groups, so it may not be the same field. Pair them on the web page, under “Which fields go together”, and compare again', groups = (c) => c.field && c.field.item && c.field.item.groups || [], others = (src, c) => src.columns.filter((x) => x.field && x.field.top === c.field.top && x.field.base === c.field.base && x.field.item !== c.field.item);
+  if (old.layout && neu.layout) same.forEach((j, i) => { if (j < 0) return; const o = old.columns[i], n = neu.columns[j], a = groups(o), b = groups(n); if (!a.length || !b.length) return; if (b.some((g) => !a.includes(g) && others(old, o).some((x) => groups(x).includes(g))) || a.some((g) => !b.includes(g) && others(neu, n).some((x) => groups(x).includes(g)))) { same[i] = -1; moved.add(i); movedTo.add(j); } });
   for (const o of old.columns) if (map[o.name]) given.add(map[o.name]); // what a person picked goes before what was worked out
   const twice = (o) => { const l = neu.columns.filter((n) => plain(o.name) && plain(n.name) === plain(o.name) && !given.has(n.name)); return l.length > 1 ? 'the new file has ' + (l.length === 2 ? 'two' : l.length) + ' fields it could be, ' + (l.length > 2 ? 'such as ' : '') + l.slice(0, 2).map((n) => '"' + n.name + '"').join(' and ') + '. Pick the right one on the web page, under “Which fields go together”, and compare again' : null; };
   old.columns.forEach((o, i) => {
     let j;
-    if (map[o.name] !== undefined) j = map[o.name] === null ? -1 : neu.columns.findIndex((n) => n.name === map[o.name]);
+    if (map[o.name] === null) { j = -1; const k = same[i]; if (k >= 0 && !given.has(neu.columns[k].name) && alike(o.name, neu.columns[k].name)) used.add(k); }
+    else if (map[o.name] !== undefined) j = neu.columns.findIndex((n) => n.name === map[o.name]);
     else { j = same[i]; if (j >= 0 && given.has(neu.columns[j].name)) { leftOut.push({ name: o.name, side: 'old', why: 'it’s in the old file, and nothing was paired with it' }); return; } }
     if (o.kind === 'left') { leftOut.push({ name: o.name, side: 'old', why: o.why }); if (j >= 0) used.add(j); return; }
-    if (j < 0) { leftOut.push({ name: o.name, side: 'old', why: map[o.name] === null ? 'you left it out' : hidden(neu, o.name) || twice(o) || 'it isn’t in the new file' }); return; }
+    if (j < 0) { leftOut.push({ name: o.name, side: 'old', why: map[o.name] === null ? 'you left it out' : loose.has(i) ? unsure : moved.has(i) ? crossed : hidden(neu, o.name) || twice(o) || 'it isn’t in the new file' }); return; }
     if (used.has(j) && soft) return;
     if (used.has(j)) fail('The new file’s column "' + neu.columns[j].name + '" is matched to two fields.');
     used.add(j);
@@ -1101,8 +1222,11 @@ function pairColumns(old, neu, map = {}, soft = false) { // soft: skip a pick th
     pairs.push({ name: o.name, old: o, neu: n, float: o.kind === 'float' || n.kind === 'float', number: false });
     const p = pairs[pairs.length - 1]; p.number = !p.float && (o.kind === 'number' || n.kind === 'number' || !!o.numberish || !!n.numberish);
   });
-  const elsewhere = (n) => plain(n.name) && pairs.some((x) => plain(x.old.name) === plain(n.name)) ? 'it’s in the new file, and nothing was paired with it' : null; // its old field was given to another column
-  neu.columns.forEach((n, j) => { if (!used.has(j) && !leftOut.some((x) => (plain(x.name) || x.name) === (plain(n.name) || n.name))) leftOut.push({ name: n.name, side: 'new', why: hidden(old, n.name) || elsewhere(n) || 'it isn’t in the old file' }); });
+  const elsewhere = (n) => plain(n.name) && old.columns.some((x) => plain(x.name) === plain(n.name)) ? 'it’s in the new file, and nothing was paired with it' : null; // its old field was given to another column, or could be one of two
+  // Whatever the new file has and nothing took is said by name. Where something else already goes by that name, it says it's the new file's.
+  // A shared space nobody picked a meaning for is on the list by its own name, and a column by that name is the same thing.
+  const listed = (n) => !!old.layout && old.layout.areas.some((a) => a.view === -1 && !a.root && a.name.toUpperCase() === n.name.toUpperCase());
+  neu.columns.forEach((n, j) => { if (!used.has(j) && !listed(n) && !((loosed.has(j) || movedTo.has(j)) && leftOut.some((x) => x.side === 'old' && x.name === n.name))) leftOut.push({ name: leftOut.some((x) => x.name.toUpperCase() === n.name.toUpperCase()) ? n.name + ' in the new file' : n.name, side: 'new', why: loosed.has(j) ? unsure : movedTo.has(j) ? crossed : hidden(old, n.name) || elsewhere(n) || 'it isn’t in the old file' }); });
   return { pairs, leftOut };
 }
 
@@ -1110,48 +1234,61 @@ function pairColumns(old, neu, map = {}, soft = false) { // soft: skip a pick th
 function numeric(pair, old, neu) {
   const side = (c, src) => {
     if (c.kind === 'number') return { scale: c.scale, get: c.read };
-    const like = pair.old.field, ymd = like && like.kind === 'zoned' && like.digits === 8 && !like.scale;
-    const other = c === pair.old ? pair.neu : pair.old;
+    const other = c === pair.old ? pair.neu : pair.old, powers = other.kind === 'number' && !c.field && (src.type === 'table' || !!c.numberish), like = other.field, ymd = like && /^(zoned|packed|binary)$/.test(like.kind) && like.digits === 8 && !like.scale;
     const get = (r) => {
-      const t = c.text(r); if (t === NONE || (t === '' && (other.gaps || c.blankNone))) return NONE;
-      if (!t.trim() && other.field && other.field.blankIsZero) return { v: 0n, scale: 0 };
-      const m = ymd && /^(\d{4})-(\d\d)-(\d\d)(?:[T ]00:00(:00(\.0+)?)?)?$/.exec(t.trim());
+      const t = c.text(r); if (t === NONE || (t === '' && (other.gaps || c.blankNone))) return NONE; // a blank that stands for zero is put right in compareSteps, where both sides are known
+      if (c.strange && c.strange(r)) return BAD;
+      if (/^ *$/.test(t) && other.field && other.field.blankIsZero) return { v: 0n, scale: 0 };
+      const m = ymd && /^ *(\d{4})-(\d\d)-(\d\d)(?:[T ]00:00(:00(\.0+)?)?)? *$/.exec(t);
       if (m) { pair.dates = true; return { v: BigInt(m[1] + m[2] + m[3]), scale: 0 }; }
-      return parseWritten(t);
+      return parseWritten(t, powers);
     };
     let scale = 0;
-    for (let r = 0; r < src.count; r++) { const w = get(r); if (w !== BAD && w !== NONE && w.scale > scale) scale = w.scale; }
+    for (let r = 0; r < src.count; r++) { if (c.places) { const q = c.places(r); if (q >= 0) { if (q > scale) scale = q; continue; } } const w = get(r); if (w !== BAD && w !== NONE && w.scale > scale) scale = w.scale; }
     if (scale > 30) fail(c.name + ' has a number with more than 30 decimal places.');
-    return { scale, written: get };
+    return { scale, written: get, quick: c.quick }; // quick: a reader that knows the plain ones and leaves the rest
   };
   const a = side(pair.old, old), b = side(pair.neu, neu), S = Math.max(a.scale, b.scale);
   pair.scale = S;
-  const at = (x) => x.written ? (r) => { const w = x.written(r); return typeof w === 'symbol' ? w : w.v * TEN[S - w.scale]; }
+  const at = (x) => x.written ? (r) => { if (x.quick) { const v = x.quick(r, S); if (v !== undefined) return v; } const w = x.written(r); return typeof w === 'symbol' ? w : w.v * TEN[S - w.scale]; }
     : x.scale === S ? x.get : (r) => { const v = x.get(r); return typeof v === 'symbol' ? v : v * TEN[S - x.scale]; };
   pair.a = at(a); pair.b = at(b);
+  // BLANK WHEN ZERO: spaces in the field and an empty cell in the table are the same zero.
+  // An unload can tell an empty cell from a zero, so there it doesn't count.
+  if ([pair.old, pair.neu].some((c) => c.field && c.field.blankIsZero) && [pair.old, pair.neu].some((c) => c.kind === 'written' && !c.blankNone)) pair.zero = (c, r) => !!(c.field && c.field.blankIsZero) && !String(c.where(r).hex).replace(/ /g, '').replace(/40|20/g, '');
 }
 
 // Floating point is compared one by one, to the precision the field holds, and never added up.
 function real(pair) {
   const side = (c, other) => c.kind === 'float' && !c.blankNone ? c.read : c.kind === 'number' ? (r) => { const v = c.read(r); return typeof v === 'symbol' ? v : Number(fixedPoint(v, c.scale)); }
-    : (r) => { const t = c.text(r); return t === NONE || (t === '' && other.gaps) ? NONE : parseReal(t); };
+    : (r) => { const t = c.text(r); return t === NONE || (t === '' && other.gaps) ? NONE : c.strange && c.strange(r) ? BAD : parseReal(t); };
   pair.a = side(pair.old, pair.neu); pair.b = side(pair.neu, pair.old);
-  // The same storage on both sides has to hold the same number. Between two kinds, one step of the coarser one is allowed,
-  // and a number written out to 15 digits (7 for COMP-1) stands for everything that rounds to it. Seven digits can still lose
-  // money, so there it never covers more than half a cent: 0.3333333 is a third, and 1234567 isn't 1234567.38.
-  const isF = (c) => c.kind === 'float' && !c.blankNone, isN = (c) => c.kind === 'number';
-  const loose = (c, r, v, short) => {
-    if (isF(c)) return step(v, c.len(r), c.form);
-    if (isN(c)) return 0;
-    const m = /^[-+]?(\d*)\.?(\d*)(?:E([-+]?\d+))?/i.exec(c.text(r).trim().replace(/,/g, '')), n = (m[1] + m[2]).replace(/^0+/, '').length;
-    const half = 0.5 * 10 ** (+(m[3] || 0) - m[2].length);
-    return n >= 15 ? half : short && n >= 7 ? Math.min(half, 0.005) : 0;
+  // The same storage on both sides has to hold the same number. Between two kinds, one side has to be what the other one turns into when it's stored
+  // or written out there, worked out exactly. Half a cent is the most that's ever passed over.
+  const isF = (c) => c.kind === 'float' && !c.blankNone, side2 = (c, r, v) => { // the number exactly, and how it was written
+    if (isF(c)) { const len = c.len(r), h = held(c.where(r).hex, len, c.form); return { h, len, n: h.neg ? -h.m : h.m, b: h.b, digits: shortest(v, grain(len, c.form)) }; }
+    if (c.kind === 'number') { const n = c.read(r); return { n, b: 0, d: c.scale, digits: digitsOf(n) }; }
+    return spelled(plainReal(c.text(r)));
+  }, spelled = (t) => {
+    const m = /^([-+]?)(\d*)\.?(\d*)(?:E([-+]?\d+))?$/i.exec(t), n = BigInt(m[2] + m[3]), e = +(m[4] || 0) - m[3].length;
+    return { n: (m[1] === '-' ? -n : n) * (e > 0 ? 10n ** BigInt(e) : 1n), b: 0, d: e < 0 ? -e : 0, digits: digitsOf(n), shown: (m[2] + m[3]).replace(/^0+/, '').length, unit: e, short: m[4] !== undefined };
+  };
+  // Written out, a number can also be the field's own, rounded to the digits it shows, once that's as many as the field is good for: 7 for COMP-1, 15 for COMP-2.
+  const written = (f, w, least = f.len === 4 ? 7 : 15) => {
+    if (w.shown === undefined) return false;
+    const [a, b, unit] = together(f, w), off = gap(a - b), [x, y] = together({ n: off, b: unit[0], d: unit[1] }, w.unit < 0 ? { n: 1n, b: 0, d: -w.unit } : { n: 10n ** BigInt(w.unit), b: 0 });
+    return w.shown >= least && x * 2n <= y && !tooFar(off, unit);
   };
   pair.same = (a, b, r, n) => {
-    if (a === b) return true;
-    const o = pair.old, w = pair.neu; if (isF(o) ? isF(w) && o.form === w.form && o.len(r) === w.len(n) : !isF(w)) return false;
-    const short = (isF(o) && o.len(r) === 4) || (isF(w) && w.len(n) === 4);
-    return Math.abs(a - b) <= Math.max(loose(o, r, a, short), loose(w, n, b, short));
+    if (typeof a !== 'number' || typeof b !== 'number') return a === b;
+    const o = pair.old, w = pair.neu; if (Math.abs(a - b) > 1e-30 && Math.abs(a - b) > 2e-6 * Math.max(Math.abs(a), Math.abs(b))) return false; // further apart than any rounding
+    if (!isF(o) && !isF(w)) { const x = side2(o, r, a), y = side2(w, n, b), [p, q, unit] = together(x, y); return p === q || a === b && !tooFar(gap(p - q), unit); } // both written out, so one number unless they only look alike past what a field could hold
+    if (a === b && Math.abs(a) < 1e13 && !(isF(o) && o.form === 'hfp' && o.len(r) === 8) && !(isF(w) && w.form === 'hfp' && w.len(n) === 8)) return true; // these fit this machine's own numbers
+    const x = side2(o, r, a), y = side2(w, n, b); x.value = a; y.value = b;
+    const [p, q, unit] = together(x, y); if (p === q) return true; if (isF(o) && isF(w) && o.form === w.form && x.len === y.len) return false;
+    // IBM's own kind on one side and the other kind on the other: each one can be the nearest it has to 133.42, and then neither is the nearest to the other. So look for the number they both stand for.
+    if (x.h && y.h && !!x.h.cuts !== !!y.h.cuts && !tooFar(gap(p - q), unit)) { const k = x.len === 4 || y.len === 4 ? 7 : 15; for (const v of [a, b]) { const d = spelled(v.toPrecision(k)); if ([x, y].every((f) => holds(f.h, f.len, d, d.digits) || written(f, d, k))) return true; } }
+    return !!(x.h && holds(x.h, x.len, y, y.digits) || y.h && holds(y.h, y.len, x, x.digits) || x.h && written(x, y) || y.h && written(y, x));
   };
 }
 
@@ -1185,27 +1322,35 @@ function* compareSteps(old, neu, opt = {}) {
   const sk = Object.assign({ oldFirst: 0, oldLast: 0, newFirst: 0, newLast: 0 }, opt.skip);
   const o0 = sk.oldFirst, o1 = old.count - sk.oldLast, n0 = sk.newFirst, n1 = neu.count - sk.newLast;
   if (o1 <= o0 || n1 <= n0) fail('There are no records left after skipping the first and last ones.');
-  if (neu.rows && neu.type === 'table') for (let r = n0; r < n1; r++) if (neu.rows[r].length !== neu.columns.length) fail('Record ' + (r + 1) + ' of the new file has ' + neu.rows[r].length + (neu.rows[r].length === 1 ? ' column' : ' columns') + ' and the first line has ' + neu.columns.length + '. If it’s a heading or a total, skip it below and compare again.');
+  for (const [src, from, to, word] of [[old, o0, o1, 'old'], [neu, n0, n1, 'new']]) if (src.rows && src.type === 'table') for (let r = from; r < to; r++) if (src.rows[r].length !== src.columns.length) fail('Record ' + (r + 1) + ' of the ' + word + ' file has ' + src.rows[r].length + (src.rows[r].length === 1 ? ' column' : ' columns') + ' and the first line has ' + src.columns.length + '. If it’s a heading or a total, skip it below and compare again.');
   const byPlace = opt.key === 'position';
   let key = byPlace ? [] : (opt.key && opt.key.length ? opt.key : guessKey(pairs, old, o0, o1));
   if (!byPlace && !key.length) fail('I couldn’t find a field that’s different on every record. Pick what to match on below and compare again.');
   const keyPairs = key.map((k) => pairs.find((p) => p.name === k) || fail(k + ' has to be in both files to match records on it.'));
   for (const p of keyPairs) if (p.float) fail(p.name + ' is floating point, so records can’t be matched on it.');
   const money = pairs.filter((p) => p.number && !key.includes(p.name) && (opt.money ? opt.money.includes(p.name) : looksMoney(p)));
-  const stats = pairs.map((p) => ({ name: p.name, number: p.number, float: p.float, gone: 0, seen: 0, scale: p.scale || 0, key: key.includes(p.name), money: money.includes(p), changed: 0, unreadOld: 0, unreadNew: 0, totalOld: 0n, totalNew: 0n, high: 0n, highCount: 0, low: 0n, lowCount: 0, missing: 0n, extra: 0n, sameBytes: 0 }));
+  const stats = pairs.map((p) => ({ name: p.name, number: p.number, float: p.float, gone: 0, seen: 0, scale: p.scale || 0, key: key.includes(p.name), money: money.includes(p), changed: 0, unreadOld: 0, unreadNew: 0, totalOld: 0n, totalNew: 0n, high: 0n, highCount: 0, low: 0n, lowCount: 0, missing: 0n, extra: 0n, sameBytes: 0, none: 0 }));
 
+  // A key that can't be read, like the spaces in a trailer, is known by its bytes when both files hold it the same way.
+  const cellwise = !!old.delimited && !!neu.delimited && old.point === neu.point, oneSet = old.encoding === neu.encoding; // two unloads written out the same way, where a cell nobody can read as a number is still the same cell
+  const cell = (c, src, r) => String((oneSet ? c.stored : c.raw)(r)); // the bytes in it, or the letters when the two files are in different character sets
+  const charset = (s) => isEbcdic(s.encoding || '') ? s.encoding : 'pc', kin = (p) => cellwise || !!(p.old.field && p.neu.field && p.old.fieldAt && p.neu.fieldAt) && charset(old) === charset(neu) && p.old.field.kind === p.neu.field.kind && p.old.field.pic === p.neu.field.pic;
   const id = (r, side) => {
-    let s = '';
-    for (let i = 0; i < keyPairs.length; i++) { const p = keyPairs[i], v = side ? p.b(r) : p.a(r); if (v === BAD) return null; s += (i ? '\u0001' : '') + (v === NONE ? '\u0002' : v); }
+    let s = '', v0;
+    for (let i = 0; i < keyPairs.length; i++) { const p = keyPairs[i], v = side ? p.b(r) : p.a(r); if (v === BAD && !kin(p)) return null; v0 = v === BAD ? '\u0003' + (cellwise ? cell(side ? p.neu : p.old, side ? neu : old, r) : (side ? p.neu : p.old).where(r).hex) : v === NONE ? '\u0002' : String(v); s += keyPairs.length > 1 ? v0.length + ':' + v0 : v0; }
     return s;
   };
   // A key on more than one record: the ones that are the same all the way through go together first, then the rest in the order they come.
   // Without that, a copy put in front of the real record took its partner, and the real one was reported as wrong (T-99).
-  const whole = (r, side) => pairs.map((p) => { const v = p.float ? '' : (side ? p.b : p.a)(r); return v === BAD ? '\u0003' : v === NONE ? '\u0002' : v; }).join('\u0001');
+  const whole = (r, side) => pairs.map((p) => { const c = side ? p.neu : p.old, v = (side ? p.b : p.a)(r); return v === BAD ? '\u0003' + (c.raw ? String(c.raw(r)) : c.where(r).hex) : v === NONE ? '\u0002' : v; }).join('\u0001');
+  // Two values that count as the same though they aren't written the same: floating point of two kinds, and a blank that stands for zero.
+  const equal = (p, a, b, r, n) => a === BAD || b === BAD ? false : a === b ? !p.float || a === NONE || p.same(a, b, r, n) : p.float && a !== NONE && b !== NONE ? p.same(a, b, r, n) : !!p.zero && (b === NONE ? a === 0n && p.zero(p.old, r) : a === NONE && b === 0n && p.zero(p.neu, n));
+  const rounded = pairs.some((p) => p.float || p.zero);
   const repeats = (o, n) => {
-    const same = new Map(), left = [], used = new Set();
+    const same = new Map(), used = new Set(), join = (r, at) => { pick[r] = at; taken[at] = 1; used.add(at); }; let left = [];
     for (let i = n.length; i--;) { const w = whole(n[i], 1); if (same.has(w)) same.get(w).push(n[i]); else same.set(w, [n[i]]); }
-    for (const r of o) { const l = same.get(whole(r, 0)), at = l && l.pop(); if (at === undefined) left.push(r); else { pick[r] = at; taken[at] = 1; used.add(at); } }
+    for (const r of o) { const l = same.get(whole(r, 0)), at = l && l.pop(); if (at === undefined) left.push(r); else join(r, at); }
+    if (rounded && left.length * (n.length - used.size) <= 1e5) left = left.filter((r) => { const at = n.find((x) => !used.has(x) && pairs.every((p) => equal(p, p.a(r), p.b(x), r, x))); if (at === undefined) return true; join(r, at); return false; });
     const rest = n.filter((r) => !used.has(r));
     left.forEach((r, i) => { if (i < rest.length) { pick[r] = rest[i]; taken[rest[i]] = 1; } });
   };
@@ -1248,11 +1393,14 @@ function* compareSteps(old, neu, opt = {}) {
       if (b === BAD) s.unreadNew++;
       if (a === BAD || b === BAD) {
         // Not a number in either file, but the very same bytes: nothing changed, and nothing was proved either.
-        if (a === b && old.encoding === neu.encoding && p.old.field && p.neu.field && p.old.fieldAt(r).pic === p.neu.fieldAt(n).pic && p.old.field.kind === p.neu.field.kind && p.old.where(r).hex === p.neu.where(n).hex) s.sameBytes++;
+        if (cellwise && a === b && p.old.kind === p.neu.kind && cell(p.old, old, r) === cell(p.neu, neu, n)) s.sameBytes++;
+        else if (a === b && (old.encoding === neu.encoding || (!isEbcdic(old.encoding || '') && !isEbcdic(neu.encoding || ''))) && p.old.field && p.neu.field && p.old.fieldAt(r).pic === p.neu.fieldAt(n).pic && p.old.field.kind === p.neu.field.kind && p.old.where(r).hex === p.neu.where(n).hex) s.sameBytes++;
         else { bad.push(i); hurt = true; }
         continue;
       }
-      if (a !== b && !(p.float && a !== NONE && b !== NONE && p.same(a, b, r, n))) {
+      if (a === NONE && b === NONE || (a === '' && b === '' && p.old.gaps && p.neu.kind === 'written' && p.old.text(r) === NONE)) { s.none++; continue; }
+      if (p.zero && (b === NONE ? a === 0n && p.zero(p.old, r) : a === NONE && b === 0n && p.zero(p.neu, n))) continue;
+      if (a !== b ? !(p.float && a !== NONE && b !== NONE && p.same(a, b, r, n)) : p.float && a !== NONE && !p.same(a, b, r, n)) {
         bad.push(i); s.changed++; if (a === NONE || b === NONE) s.gone++;
         if (p.number) { const d = (b === NONE ? 0n : b) - (a === NONE ? 0n : a); if (!d) continue; if (d > 0n) { s.high += d; s.highCount++; } else { s.low -= d; s.lowCount++; } }
       }
@@ -1279,10 +1427,10 @@ function* compareSteps(old, neu, opt = {}) {
     if (!(++work % 5000)) yield 0.95 + 0.05 * (r - n0) / (n1 - n0);
   }
   if (!paired) {
-    const a = keyPairs.map((p) => p.old.text(o0)).join(' '), b = keyPairs.map((p) => p.neu.text(n0)).join(' ');
-    fail('Not one record in the old file has a partner in the new one. The first ' + (key[0] || 'record') + ' is "' + a + '" in the old file and "' + b + '" in the new one.' + (/^0/.test(a) && a.replace(/^0+/, '') === b.trim() ? ' The new file lost the zeros at the front.' : ''));
+    const said = (t) => typeof t === 'string' ? t : '', a = keyPairs.map((p) => said(p.old.text(o0))).join(' '), b = keyPairs.map((p) => said(p.neu.text(n0))).join(' ');
+    fail('Not one record in the old file has a partner in the new one. The first ' + (key[0] || 'record') + ' is "' + a + '" in the old file and "' + b + '" in the new one.' + (b.trim() && /^0/.test(a) && a.replace(/^0+/, '') === b.trim() ? ' The new file lost the zeros at the front.' : ''));
   }
-  for (const s of stats) if (s.sameBytes) leftOut.push({ name: s.name, side: 'both', why: 'in ' + s.sameBytes.toLocaleString('en-US') + (s.sameBytes === 1 ? ' record it isn’t' : ' records it isn’t') + ' a number, and the bytes are the same in both files' });
+  for (const s of stats) if (s.sameBytes) leftOut.push({ name: s.name, side: 'both', why: 'in ' + s.sameBytes.toLocaleString('en-US') + (s.sameBytes === 1 ? ' record it isn’t' : ' records it isn’t') + (cellwise && !oneSet ? ' a number, and it reads the same in both files' : ' a number, and the bytes are the same in both files') });
   // A field nobody's record had was never compared, whatever the layout says.
   const root = (src) => src.layout && src.layout.areas.some((a) => isRule(a.view));
   stats.forEach((s, i) => { if (s.seen) return; s.unused = true; const f = pairs[i].old.field; if (f && f.view.length && root(old)) leftOut.push({ name: s.name, side: 'both', why: 'no record was read as having it' }); });
@@ -1306,13 +1454,13 @@ function fixedPoint(v, scale, commas) {
 function show(res, i, r, side) {
   const p = res.pairs[i], c = side ? p.neu : p.old;
   if (!p.number && !p.float) {
-    const v = (c.raw || c.text)(r); if (v !== BAD) return v === NONE ? { text: '', none: true, read: true } : { text: v, read: true };
+    const v = (c.raw || c.text)(r); if (v !== BAD) return v === NONE ? { text: '', none: true, read: true } : { text: v.replace(/\udfff/g, ' '), read: true };
     return { text: c.where(r).hex, read: false, hex: true };
   }
   const v = (side ? p.b : p.a)(r);
   if (v === NONE) return { text: '', none: true, read: true };
   if (p.float && v !== BAD) return { text: c.kind === 'float' && !c.blankNone ? String(+v.toPrecision(Math.min(shortest(v, grain(c.len(r), c.form)), c.len(r) === 4 ? 7 : 16))) : c.kind === 'number' ? fixedPoint(c.read(r), c.scale) : c.text(r), read: true };
-  if (v === BAD) { const w = c.where(r); return { text: w.hex !== undefined ? w.hex : c.raw(r), read: false, hex: w.hex !== undefined }; }
+  if (v === BAD) { const w = c.where(r); return { text: w.hex !== undefined ? w.hex : String(c.raw(r)).replace(/\udfff/g, ' ') + (c.strange && c.strange(r) || ''), read: false, hex: w.hex !== undefined }; }
   // An account number keeps the zeros in front that its layout gives it.
   const f = p.old.field;
   if (res.stats[i].key && !p.scale && f && f.digits && v >= 0n) return { text: String(v).padStart(f.digits, '0'), value: v, read: true };
@@ -1331,12 +1479,12 @@ function textTransferHint(res) {
 
 // Two files written the same way hold their floating point the same way, so decide it once for both.
 function oneFloat(a, b) {
-  if (!a.floatGuess || !b.floatGuess || a.float === b.float || a.encoding !== b.encoding) return null;
+  if (!a.floatGuess || !b.floatGuess || a.float === b.float || isEbcdic(a.encoding) !== isEbcdic(b.encoding)) return null;
   return Object.keys(FLOATS).map((f) => [a.floatGuess.score[f] + b.floatGuess.score[f], f]).sort((x, y) => x[0] - y[0])[0][1];
 }
 
 const needsTwoByte = (enc) => TWO[enc] && !DOUBLE[TWO[enc]] ? TWO[enc] : null; // the table to unpack before reading this character set
 
-const api = { looksMoney, plain, ProofError, parseLayout, activeFields, openFixed, openTable, pairColumns, compare, compareSteps, fixedPoint, show, textTransferHint, BAD, NONE, parseWritten, table, setTwoByte, deciders, codes, needsTwoByte, oneFloat, FLOATS };
+const api = { OUTSIDE, looksMoney, plain, isEbcdic, ProofError, parseLayout, activeFields, openFixed, openTable, pairColumns, compare, compareSteps, fixedPoint, show, textTransferHint, BAD, NONE, parseWritten, table, setTwoByte, deciders, codes, needsTwoByte, oneFloat, FLOATS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Proof = api;
 })(typeof self !== 'undefined' ? self : globalThis);

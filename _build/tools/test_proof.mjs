@@ -119,6 +119,30 @@ async function harder() {
   assert(/don’t know the language/.test(await t('.rep')), await t('#err')); await p.selectOption('#s-enc0', '939'); await go('#again');
   const seen = await t('.rep'); assert(/IBM’s own floating point/.test(seen) && /IDCAMS listing/.test(seen), seen + await t('#err')); assert(/^Everything it checked matches/.test(await t('#head')) && /Fields compared: ID, RATE, CITY/.test(seen), seen);
   await fits('settings'); await axe('settings'); await snap('settings');
+  // T-100. Debits and credits swapped: two layouts with the groups the other way round, and the same bytes
+  const groups = (x, y) => '01 R.\n05 ACCT-NO PIC 9(4).\n' + [x, y].map((g) => '05 ' + g + '.\n10 AMT PIC 9(3)V99.').join('\n'), day = '00010500000700' + '00020010009900';
+  await pick(w('g1.txt', day), w('g2.txt', day), groups('DEBIT', 'CREDIT')); await p.check('#k3'); await p.fill('#laynew', groups('CREDIT', 'DEBIT')); await go();
+  assert(/^2 /.test(await t('#head')) && /don’t match/.test(await t('#head')), await t('#err') + await t('#head')); assert(/AMT of DEBIT/.test(await t('.rep')) && /AMT of CREDIT/.test(await t('.rep')), await t('.rep')); await snap('swapped'); await fits('swapped');
+  // two names only their order tells apart are listed, and a person can pair them
+  await p.fill('#layold', '01 R.\n05 ACCT-NO PIC 9(4).\n05 FILLER.\n10 AMT PIC 9(3)V99.\n05 AMT PIC 9(3)V99.'); await p.fill('#laynew', '01 R.\n05 ACCT-NO PIC 9(4).\n05 AMT PIC 9(3)V99.\n05 FILLER.\n10 AMT PIC 9(3)V99.'); await go();
+  assert(/2 fields weren’t|4 fields weren’t/.test(await t('#head')) && /Pair them on the web page, under “Which fields go together”/.test(await t('.rep')), await t('#head') + await t('.rep')); const names = await p.$$eval('[data-map]', (x) => x.map((e) => e.id)); await p.click('#set summary');
+  const line = async (i, k) => { await p.focus('#' + names[i]); const o = await p.$$eval('#' + names[i] + ' option', (x) => x.map((e) => e.value)); await p.selectOption('#' + names[i], o.filter((v) => /^AMT/.test(v))[k]); }; await line(1, 0); await line(2, 1); await go('#again'); assert(/^Every account matches\.$/.test(await t('#head')), await t('#err') + await t('#head') + await t('.rep'));
+  // a file whose letters could be read two ways asks, right above the button, and the answer can be changed
+  const nm = '01 R.\n05 ID PIC 9(3).\n05 NM PIC X(6).'; await pick(w('l1.txt', '001Jos\u00c3\u00a9 002Ren\u00e9  '), w('l1.csv', Buffer.from('ID,NM\n1,JosÃ©\n2,René\n').toString('latin1')), nm); await go();
+  assert(/Old file: Some of the accented letters .* Above, pick UTF-8, or ASCII/.test(await t('#err')) && await p.isVisible('#e-0'), await t('#err') + await t('#head')); await fits('letters'); await axe('letters'); await snap('letters');
+  await p.selectOption('#e-0', '930'); await go(); assert(await t('#err') && await p.isVisible('#e-0'), 'a wrong pick can be changed'); await p.selectOption('#e-0', 'ascii'); assert.equal(await t('#err'), ''); await go(); assert.equal(await t('#head'), 'Every record matches.', await t('#err') + await t('.rep'));
+  // the same question, met while saying what a shared space means
+  const RD = '01 R.\n05 ID PIC 9(3).\n05 NM PIC X(6).\n05 T PIC X.\n05 A PIC X(4).\n05 B REDEFINES A PIC S9(7) COMP-3.', two = (x) => '001Jos\u00c3\u00a9 TABCD002Ren\u00e9  N' + hx('0000123C') + x; await pick(w('m1.dat', two('')), w('m2.dat', two('').replace('ABCD', 'ABCE')), RD); await p.check('#k2'); await go();
+  assert(/A has more than one meaning/.test(await t('#err')), await t('#err')); await p.selectOption('#r-0', 'by T'); assert(/Above, pick UTF-8, or ASCII/.test(await t('#err')) && await p.isVisible('#e-0'), await t('#err')); await p.selectOption('#e-0', 'ascii'); await p.selectOption('#r-0', 'by T');
+  if (await t('#err')) { assert(await p.isVisible('#e-1'), await t('#err')); await p.selectOption('#e-1', 'ascii'); await p.selectOption('#r-0', 'by T'); } assert.equal(await t('#err'), ''); await go(); assert(/1 of 2|1 record is different/.test(await t('#head')), await t('#err') + await t('#head'));
+  // two copies of one file never have to answer it
+  await pick(w('t1.dat', '001Jos\u00c3\u00a9 002Ren\u00e9  '), w('t2.dat', '001Jos\u00c3\u00a9 002Ren\u00e9  '), nm); await p.check('#k2'); await go(); assert.equal(await t('#head'), 'Every record matches.', await t('#err')); await p.check('#k1');
+  // two floating point numbers that look the same show the digit that differs
+  await pick(w('d1.dat', '001' + hx('3FD3333333333334')), w('d2.dat', '001' + hx('3FD3333333333333')), '01 R.\n05 ID PIC 9(3).\n05 BAL COMP-2.'); await p.check('#k2'); await go(); assert(/doesn’t match/.test(await t('#head')) && /0\.30000000000000004/.test(await t('.rep')), await t('#err') + await t('.rep')); await p.check('#k1');
+  // COMP-5 is stored low byte first on a PC. It works out which, says so, and a wrong guess can be put right
+  await pick(w('e1.dat', '001' + hx('0003')), w('e1.csv', 'ID,N\n1,768\n'), '01 R.\n05 ID PIC 9(3).\n05 N PIC S9(4) COMP-5.'); await go(); assert(/doesn’t match/.test(await t('#head')), await t('#err') + await t('#head')); await p.selectOption('#s-ends0', 'low'); await go('#again'); assert.equal(await t('#head'), 'Every record matches.', await t('#err')); assert(/COMP-5 numbers in the old file were read low byte first/.test(await t('.rep')));
+  // what the report says about floating point
+  await pick(w('f1.dat', hx('F0F0F1 4775BCCB')), w('f1.csv', 'ID,BAL\n001,1.234567E8\n'), '01 R.\n05 ID PIC X(3).\n05 BAL COMP-1.'); await go(); assert(/^1 of 1 records? doesn’t match\./.test(await t('#head')), await t('#err') + await t('#head')); assert(/never more than half a cent apart/.test(await t('.rep')) && !/6 digits/.test(await t('.rep')), await t('.rep'));
   assert.deepEqual(errs, []); await p.close();
 }
 
