@@ -107,6 +107,31 @@ try:
 except SystemExit:
     check("launch() stops on a bad flag", True)
 
+# T-102 (Dec 25, 2026): the built pages in the repo root say what the switch says, all of them together. A switch set
+# without the full build (tools/board.py rebuilds Work and Local's count line only) or pages copied from the other
+# state fail here. With the switch on, no line of a page offers Bird League on Android.
+root = studio.HERE.parent
+pages = {f: (root / f).read_text(encoding="utf-8") for f in ("local.html", "work.html")}
+bl_block = pages["work.html"].split('id="birdleague"', 1)[1].split("</article>", 1)[0]
+TESTING = [("local.html", pages["local.html"], "A birding league app, with real players in testing"),
+           ("local.html", pages["local.html"], ">In testing on iPhone and Android<"),
+           ("work.html's card", bl_block, ">In testing on iPhone and Android<"),
+           ("work.html's card", bl_block, "has real players in testing"),
+           ("work.html's card", bl_block, "Get the launch email")]
+STORE = [("local.html", pages["local.html"], "A birding league app, with real players<"),
+         ("local.html", pages["local.html"], ">On the App Store for iPhone<"),
+         ("work.html's card", bl_block, ">On the App Store for iPhone<"),
+         ("work.html's card", bl_block, "is out on the App Store"),
+         ("work.html's card", bl_block, 'href="https://apps.apple.com/app/id6778868680"')]
+is_on = studio.launch(data)
+want, gone = (STORE, TESTING) if is_on else (TESTING, STORE)
+for where, text, words in want:
+    check(f'root, switch {"on" if is_on else "off"}: {where} has "{words}" once', text.count(words) == 1)
+for where, text, words in gone:
+    check(f'root, switch {"on" if is_on else "off"}: {where} doesn\'t have "{words}"', words not in text)
+if is_on:
+    check("root, switch on: Bird League's card doesn't name Android", "Android" not in bl_block)
+
 print(f"{ok} ok, {bad} failed")
 print("ALL AS STATED" if not bad else "FAILURES")
 sys.exit(1 if bad else 0)
