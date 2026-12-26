@@ -124,6 +124,7 @@ a{color:#A93F17}a:hover{color:#16201C}
 </footer>
 </div>
 <script>
+/* BOTCHECK: tools/botcheck.py */
 (function () {
   var ENDPOINT = 'https://dj-intake.stephens-josef.workers.dev/';
   var EMAIL = 'hello@dragomansjourney.com';
@@ -154,7 +155,7 @@ a{color:#A93F17}a:hover{color:#16201C}
       body.ms = Date.now() - loaded;
       var late = new Promise(function (go) { timer = setTimeout(function () { if (ctl) ctl.abort(); go({ ok: false, error: 'timeout' }); }, LIMIT); });
       var answer = fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
-        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok, error: j.error }; }); })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok, error: j.error, sitekey: j.sitekey }; }); })
         .catch(function () { return { ok: false, error: 'network' }; });
       return Promise.race([answer, late]).then(function (res) { clearTimeout(timer); return res; });
     });
@@ -191,7 +192,7 @@ a{color:#A93F17}a:hover{color:#16201C}
     }
     if (tooLong(ev.target)) { failed(); return; }
     btn.disabled = true; btn.textContent = 'Sending…';
-    function send(form, fields) { return post({ form: form, fields: fields, website: document.getElementById('website').value }); }
+    function send(form, fields) { return djHuman(post, { form: form, fields: fields, website: document.getElementById('website').value }, btn.parentNode); }
     // If the intake script doesn't know the 'call' form yet, send it through the Blueprint channel, clearly labeled.
     send('call', f).then(function (res) {
       if (res.ok || res.error !== 'form') return res;

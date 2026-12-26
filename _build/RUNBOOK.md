@@ -97,6 +97,7 @@ python3 tools/test_board.py        # build log guard (needs a full clone)
 python3 tools/test_holidays.py     # holiday notes in the build log
 node worker/test_intake.mjs        # the form Worker, both copies, no network
 node worker/test_checkup.mjs       # the Checkup Worker, no network
+python3 tools/test_sec.py          # the forms' bot check and the security headers, in a browser (after a build, 3 minutes)
 python3 tools/test_fresh.py        # every date, count and time word is listed (after the copy to the root; section 11)
 ```
 
@@ -195,8 +196,9 @@ These are dashboard or account steps no helper can do from the repo. Each one's 
 | --- | --- |
 | T-12 | Paste the Cloudflare Web Analytics snippet so the visit counter can go on. |
 | T-10 | Paste `worker/intake.deployed.js` into the `dj-intake` Worker in Cloudflare (Workers & Pages, dj-intake, Edit code, paste, Deploy). Until then join boxes fall back to email. |
+| T-103 | Set up the forms' bot check and rate limit in Cloudflare: section 9f. |
 | T-04 | Deploy the `dj-checkup` Worker changes the same way, if any are pending. |
-| T-15 | Switch hosting from GitHub Pages to Cloudflare. |
+| T-15 | Switch hosting from GitHub Pages to Cloudflare. The security headers (T-103) go live with it: GitHub Pages can't send them. |
 | T-03, T-05, T-06, T-07, T-13, T-14, T-28 | Decisions or content only Josef can give. |
 | Any job | Say "push it" to put a finished branch on `main`. |
 
@@ -244,6 +246,7 @@ When a house rule changes in `QUEUE.md`, change it in all three places in the sa
 - The code is `_build/worker/intake.js` (readable) and `_build/worker/intake.deployed.js` (the one-line copy that gets pasted). Both behave the same: `node _build/worker/test_intake.mjs` runs them side by side and fails if they differ.
 - The call, briefing, start (Blueprint) and drop-in forms and every join box on the Work page post JSON to it: `form` (which form), `fields`, `website` (a hidden box only bots fill) and `ms` (how long the form was open).
 - It accepts posts only from the site's own addresses (the `ORIGINS` list at the top of `intake.js`), checks the fields, and emails them through a **Send email binding named `SEB`**. The email goes to Josef's inbox (the `TO` line), from `intake@dragomansjourney.com` (the `FROM` line), with Reply-To set to the visitor.
+- Since T-103 it can ask for a bot check (Cloudflare Turnstile) and always limits how many forms get through. Both are set up in Cloudflare: section 9f.
 - What it needs to work, all in the Cloudflare dashboard, none in this repository:
   1. **Email Routing turned on for dragomansjourney.com** (Cloudflare holds the domain).
   2. **Josef's inbox verified as an Email Routing destination address.** A Send email binding can only send to a verified destination.
@@ -253,7 +256,7 @@ When a house rule changes in `QUEUE.md`, change it in all three places in the sa
 
 ### 9b. Check that it is running
 
-1. Open `https://dj-intake.stephens-josef.workers.dev/` in a browser. It should say `dj-intake is running`. That proves the Worker is deployed, not that email works.
+1. Open `https://dj-intake.stephens-josef.workers.dev/` in a browser. It should say `dj-intake is running`, then whether the bot check and the rate limit are on (section 9f). That proves the Worker is deployed, not that email works.
 2. To prove email works, use the live site, not a preview or the `workers.dev` address (those are refused on purpose): on `https://dragomansjourney.com/work.html`, type your own email in a join box and press its button. It should say "You're on the list", and Josef's inbox should get "List: <list> · <your email>" within a minute or two.
 
 Every test send is a real email to Josef. Use the join box, so it reads as a test and not as a client.
@@ -294,6 +297,9 @@ Look at what the Worker answers. In the browser, open the site's form page, pres
 | --- | --- | --- |
 | No answer, or the address does not load | The Worker is gone or renamed. | 9c, "Rebuild it from nothing". |
 | `403` `{"error":"origin"}` | The form was sent from an address not in `ORIGINS`: a preview, the `workers.dev` address, or a new domain. | Expected on previews. For a new real domain, add it to `ORIGINS` in both files (9c). |
+| `403` `{"error":"check"}` once, then `200` | The bot check doing its job: the page asks Turnstile and sends again. | Nothing. |
+| `403` `{"error":"check"}` and the form says it didn't go through | Turnstile couldn't pass: an ad blocker, a very old browser, a bot, or the site's address missing from the Turnstile widget. | If it happens to you on a normal browser, check the widget's hostname (section 9f, step 4). To switch the check off, 9f says how. |
+| `429` `{"error":"wait"}` | Over the limit: 20 an hour or 40 a day from one address, 150 a day from everyone. | Wait, or raise `ONE_HOUR`, `ONE_DAY` or `ALL_DAY` in both files (9c). |
 | `400` `{"error":"form"}`, `"json"`, `"missing <field>"`, `"email"` or `"list"` | The page sent something the Worker does not expect. Usually a page and the Worker are out of step after a change. | Compare the page's form with `FORMS` and `LISTS` in `intake.js`. A new join list must be added to `LISTS` and redeployed. |
 | `502` `{"error":"send"}` | The Worker ran but the email could not go out. | Check, in this order: the `SEB` binding still exists with that exact name; Email Routing is still on for the domain; Josef's inbox is still verified as a destination. Then **Workers & Pages**, **dj-intake**, **Logs** (turn on the live log and send the form again) for Cloudflare's own error. |
 | `200` `{"ok":true}` but no email | Either it was treated as a bot (the hidden box was filled, or the form was sent within 2.5 seconds of opening, which the Worker answers with ok on purpose and never sends), or the email was delivered and filtered. | Wait 3 seconds before sending a test. Check Gmail's Spam and All Mail for the subject. |
@@ -313,6 +319,25 @@ It counts how first nights end in "Would you sign it?". It keeps a day, a word a
 **Read it:** open the same address. It shows the totals, then each day. The count can be padded by somebody with time on their hands, so look for a day that jumps before publishing a number.
 
 **Start over at zero:** Cloudflare, D1, `dj-count`, **Console**, run `DELETE FROM nights;`.
+
+### 9f. The bot check and the rate limit (T-103)
+
+**What a visitor sees:** nothing new, almost always. The first press of a send button asks Cloudflare Turnstile whether this is a person, and the form goes. Now and then Turnstile wants one click, and its box shows by the button. If it can't pass, the form says "That didn't go through, but your answers are still here. Try again, or send them by email", so nobody is locked out. Nothing loads from Cloudflare before that press.
+
+**What Josef sees:** open https://dj-intake.stephens-josef.workers.dev/. It says if each one is on.
+
+**Set it up** (Josef only, about 10 minutes, in this order; the forms keep working after every step):
+
+1. The pages with T-103 in them must be live first. An older page can't answer the check, so its form would only offer email.
+2. Deploy `intake.deployed.js` the usual way (9c, step 5). The Worker's address should now show a **Bot check** line and a **Rate limit** line.
+3. The rate limit's memory: open https://dash.cloudflare.com/?to=/:account/workers/d1, select **Create Database**, name it `dj-intake`, select **Create**. Then **Workers & Pages**, **dj-intake**, **Bindings**, **Add binding**, **D1 database**, **Add binding**. Type `DB` as the variable name, choose `dj-intake`, select **Add binding**. The address should say `Rate limit: on`.
+4. The bot check's two keys: open https://dash.cloudflare.com/?to=/:account/turnstile and select **Add widget**. Name it `Site forms`, add the hostname `dragomansjourney.com`, choose **Managed**, leave pre-clearance off, select **Create**. Keep that page open: it shows a sitekey and a secret key.
+5. **Workers & Pages**, **dj-intake**, **Settings**, **Variables and Secrets**, **Add**. Type **Text**, name `TURNSTILE_SITEKEY`, value the sitekey. Select **Add variable**: type **Secret**, name `TURNSTILE_SECRET`, value the secret key. Select **Deploy**. The secret goes nowhere else: not in this repository, not in a chat.
+6. The address should say `Bot check: on`. Then send yourself one call request from https://dragomansjourney.com/call.html and look for "Call request" in the inbox.
+
+**Switch the bot check off:** delete `TURNSTILE_SITEKEY` in the same place and select **Deploy**. The forms go back to working without it, and no page changes.
+
+**What is kept:** counts by hour and day, under a scrambled code made from the sender's address, never the address itself. The first send after a day ends clears that day. If Cloudflare's check or the database is down, forms still go through; the email then says the check couldn't run.
 
 ---
 

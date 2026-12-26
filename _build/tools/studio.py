@@ -86,6 +86,7 @@ import pathlib
 import sys
 from urllib.parse import quote
 
+import botcheck                      # T-103: the bot check the forms share
 import zoom                          # T-44: the picture viewer, shared with enhance.py (work.html)
 
 HERE = pathlib.Path(__file__).resolve().parent.parent      # _build/
@@ -603,9 +604,8 @@ CSS = r"""
 # answer in 20 s counts as failed (H2-03), spaces and one pair of < > come off the email (H2-05),
 # and a refused email (by the page's check or the Worker's) stays in the box with REFUSED under
 # it, no mailto (H2-02). T-84 (FIX-SITE-1 F12): any other failure no longer opens the mailto on its own; the box's
-# line shows call.html's failure sentence with the email link.
-JOIN_SCRIPT = r"""
-(function(){
+# line shows call.html's failure sentence with the email link. T-103: the send goes through djHuman() (botcheck.py).
+JOIN_SCRIPT = "\n" + botcheck.SCRIPT + "\n" + r"""(function(){
 var ENDPOINT='%s';
 var loaded=Date.now();
 var GAP=2500,LIMIT=20000;
@@ -624,18 +624,20 @@ document.querySelectorAll('form.jf').forEach(function(f){
     var label=btn.textContent;
     btn.disabled=true;
     btn.textContent='Sending…';
-    ready().then(function(){
+    function post(body){return ready().then(function(){
       var ctl=window.AbortController?new AbortController():null,timer;
+      body.ms=Date.now()-loaded;
       var late=new Promise(function(go){timer=setTimeout(function(){if(ctl)ctl.abort();go({ok:false});},LIMIT);});
       var answer=fetch(ENDPOINT,{
         method:'POST',
         headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({form:'list',fields:{email:e,list:f.getAttribute('data-list')},website:f.querySelector('input[name="website"]').value,ms:Date.now()-loaded}),
+        body:JSON.stringify(body),
         signal:ctl?ctl.signal:undefined
-      }).then(function(r){return r.json().then(function(j){return{ok:r.ok&&j.ok,error:j.error};});})
+      }).then(function(r){return r.json().then(function(j){return{ok:r.ok&&j.ok,error:j.error,sitekey:j.sitekey};});})
         .catch(function(){return{ok:false};});
       return Promise.race([answer,late]).then(function(res){clearTimeout(timer);return res;});
-    }).then(function(res){
+    });}
+    djHuman(post,{form:'list',fields:{email:e,list:f.getAttribute('data-list')},website:f.querySelector('input[name="website"]').value},ok).then(function(res){
         btn.disabled=false;
         btn.textContent=label;
         if(res.ok){f.classList.add('done');ok.textContent=%s;return;}

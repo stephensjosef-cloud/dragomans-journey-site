@@ -27,6 +27,7 @@ CLIENT_SHORT = "a Sonoma County children's nonprofit"
 sys.path.insert(0, str(HERE / "tools"))
 import studio as STUDIO   # the Studio page and its build log (T-08)
 import chrome as CHROME   # the tools' shared page parts; the checkup switch (T-20 F2)
+import botcheck as BOTCHECK   # T-103: the forms' bot check
 import zoom as ZOOM       # the picture viewer (T-44), the same one the Studio pages use
 # The pages tools/studio.py writes whole: since T-64 (Dec 7, 2026) work.html alone, the work and the build log on one
 # page (studio.html is a stub that forwards to it, tools/moved.py); product_pages() is empty since T-57.
@@ -416,7 +417,10 @@ def add_pages():
         assert mark and mark.group(2) == STUDIO.fingerprint(), \
             f"{f} is older than studio.json or shipped.json: run  cd tools && python3 studio.py ..  first"
     for f in ("comp3.html", "start.html", "briefing.html", "call.html", "shotlist.html", "captions.html", "receipt.html", "scaler.html", "checkup.html", "voicecheck.html", "ai-key.html", "sample-blueprint.html", "sample-blueprint-plumbing.html", "sample-blueprint-insurance.html", "sample-blueprint-bookkeeping.html", "sample-blueprint-winery.html", "sample-blueprint-rentals.html", "terms.html") + STUDIO_PAGES:   # T-47: the two samples   # T-67: the AI Key   # T-70: the Terms page   # T-75: the Sonoma County page   # T-77: it went (a stub now)
-        (OUT / f).write_text(client((HERE / f).read_text(encoding="utf-8")), encoding="utf-8")
+        text = client((HERE / f).read_text(encoding="utf-8"))
+        if f in ("start.html", "briefing.html", "call.html"):
+            text = rep(text, BOTCHECK.MARK, BOTCHECK.SCRIPT)   # T-103
+        (OUT / f).write_text(text, encoding="utf-8")
     balance_closing_call()
     shutil.copy(PHOTO_OUTDOORS, OUT / "josef-outdoors.jpg")   # T-64: Local's photo
     if PHOTO.exists():

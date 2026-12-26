@@ -6174,8 +6174,10 @@ def _t33_checks(TB):
                  *T33_GROUP, T33_R21[0], T33_R23]:
         check(f'T-33: no em dash in the line "{line[:40]}"', '—' not in line)
     check('T-33 R21: scaler.html is still in the sitemap', '<loc>https://dragomansjourney.com/scaler.html</loc>' in t32_read(T32_DIR, 'sitemap.xml'))
+    def _t33_forms(src):   # T-103: the forms and their fields; the rest of the Worker gained a bot check and a rate limit
+        return src.replace('\r\n', '\n').split('const FORMS')[1].split('\n};')[0]
     check('T-33 R5: the intake Worker takes the pile as free text, with no list of values (unchanged)',
-          '["pile", "Their pile"]' in wk and t33_main('_build/worker/intake.js').decode('utf-8').replace('\r\n', '\n') == wk.replace('\r\n', '\n'))
+          '["pile", "Their pile"]' in wk and _t33_forms(t33_main('_build/worker/intake.js').decode('utf-8')) == _t33_forms(wk))
 
     # ---- Every page's visible text, title, description and structured data: origin/main's with only the listed lines changed.
     D = {}

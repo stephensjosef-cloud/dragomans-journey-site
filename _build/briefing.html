@@ -152,6 +152,7 @@ a{color:#A93F17}a:hover{color:#12161F}
 </div>
 
 <script>
+/* BOTCHECK: tools/botcheck.py */
 (function () {
   var ENDPOINT = 'https://dj-intake.stephens-josef.workers.dev/';
   var EMAIL = 'hello@dragomansjourney.com';
@@ -194,7 +195,7 @@ a{color:#A93F17}a:hover{color:#12161F}
       body.ms = Date.now() - loaded;
       var late = new Promise(function (go) { timer = setTimeout(function () { if (ctl) ctl.abort(); go({ ok: false, error: 'timeout' }); }, LIMIT); });
       var answer = fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
-        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok, error: j.error }; }); })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok, error: j.error, sitekey: j.sitekey }; }); })
         .catch(function () { return { ok: false, error: 'network' }; });
       return Promise.race([answer, late]).then(function (res) { clearTimeout(timer); return res; });
     });
@@ -221,7 +222,7 @@ a{color:#A93F17}a:hover{color:#12161F}
     }
     if (tooLong(ev.target)) { failed(); return; }
     btn.disabled = true; btn.textContent = 'Sending…';
-    post({ form: 'briefing', fields: f, website: document.getElementById('website').value })
+    djHuman(post, { form: 'briefing', fields: f, website: document.getElementById('website').value }, btn.parentNode)
       .then(function (res) {
         if (res.ok) {
           document.getElementById('br').hidden = true;

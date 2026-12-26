@@ -215,6 +215,54 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
 </div>
 
 <script>
+// T-103: the bot check, asked for by the intake Worker. Written by tools/botcheck.py.
+function djHuman(send, body, by) {
+  var API = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  function load() {
+    return djHuman.api || (djHuman.api = new Promise(function (go, stop) {
+      var s = document.createElement('script');
+      s.src = API;
+      s.onload = function () { if (window.turnstile) go(); else stop(); };
+      s.onerror = function () { djHuman.api = null; s.remove(); stop(); };
+      document.head.appendChild(s);
+    }));
+  }
+  function ask(sitekey) {
+    return new Promise(function (go) {
+      var box = document.createElement('div'), id, over = false, timer;
+      function end(token) {
+        if (over) return;
+        over = true; clearTimeout(timer);
+        try { if (id) window.turnstile.remove(id); } catch (e) {}
+        box.remove();
+        go(token || '');
+      }
+      function wait(ms) { clearTimeout(timer); timer = setTimeout(function () { end(); }, ms); }
+      wait(20000);
+      load().then(function () {
+        if (over) return;
+        box.style.cssText = 'position:absolute;flex:1 1 100%';   // takes no room until it has something to show
+        by.parentNode.insertBefore(box, by);
+        id = window.turnstile.render(box, {
+          sitekey: sitekey, appearance: 'interaction-only', 'response-field': false, 'retry-interval': 2000,
+          theme: 'light', size: by.parentNode.clientWidth < 300 ? 'compact' : 'normal',
+          callback: end,
+          'before-interactive-callback': function () { box.style.position = 'static'; box.scrollIntoView({ block: 'center' }); wait(120000); },
+          'unsupported-callback': function () { end(); },
+          'error-callback': function (code) { if (/^110/.test(code)) end(); return true; }   // 110: a wrong sitekey or address; Turnstile retries the rest
+        });
+      }).catch(function () { end(); });
+    });
+  }
+  return send(body).then(function (res) {
+    if (res.ok || res.error !== 'check' || !res.sitekey) return res;
+    return ask(res.sitekey).then(function (token) {
+      if (!token) return res;
+      body.check = token;
+      return send(body);
+    });
+  });
+}
 (function () {
   var ENDPOINT = 'https://dj-intake.stephens-josef.workers.dev/';
   var EMAIL = 'hello@dragomansjourney.com';
@@ -257,7 +305,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
       body.ms = Date.now() - loaded;
       var late = new Promise(function (go) { timer = setTimeout(function () { if (ctl) ctl.abort(); go({ ok: false, error: 'timeout' }); }, LIMIT); });
       var answer = fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
-        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok, error: j.error }; }); })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok, error: j.error, sitekey: j.sitekey }; }); })
         .catch(function () { return { ok: false, error: 'network' }; });
       return Promise.race([answer, late]).then(function (res) { clearTimeout(timer); return res; });
     });
@@ -284,7 +332,7 @@ html.dj-lock,html.dj-lock body{overflow:hidden}
     }
     if (tooLong(ev.target)) { failed(); return; }
     btn.disabled = true; btn.textContent = 'Sending…';
-    post({ form: 'briefing', fields: f, website: document.getElementById('website').value })
+    djHuman(post, { form: 'briefing', fields: f, website: document.getElementById('website').value }, btn.parentNode)
       .then(function (res) {
         if (res.ok) {
           document.getElementById('br').hidden = true;

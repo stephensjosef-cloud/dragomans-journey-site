@@ -20,6 +20,8 @@
 # the same. T-64 (MERGE-1, Dec 7, 2026): Studio folded into Work, so
 # studio.html and the two old product pages go to work.html.
 # T-77 (MERGE-2, Dec 14, 2026): sonoma-county.html folded into Local, so it goes to local.html.
+# T-103 (SEC-1, Dec 25, 2026): _build/tools/headers.mjs then writes dist/_headers, the security headers. Cloudflare
+# reads that file too and never serves it. It needs Node, which wrangler needs anyway.
 # Fails loudly if dist/ would be empty or if anything from _build/ lands in it.
 set -eu
 
@@ -78,5 +80,7 @@ while IFS= read -r f; do
 done <<EOF
 $root_pages
 EOF
+
+node _build/tools/headers.mjs dist      # T-103: dist/_headers, the security headers, made from the pages
 
 echo "publish.sh: $n files in dist/, plus dist/_redirects ($pages short addresses)"
