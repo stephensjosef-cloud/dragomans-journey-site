@@ -71,7 +71,7 @@ CTA = dict(cta_h="Want a plan like this of your own?",
            cta_href="start.html", cta_btn="Start a Blueprint →")
 
 PRICE = [("The Build, fixed", "$5,000"), ("Less the Blueprint", "−$1,500"),
-         ("Left to pay for the build", "$3,500"), ("Optional: On call, I fix it when it breaks", "$50 a month"), ("Or AI Consultant, with the monthly report", "$750 a month")]   # T-70 W5 (PLANS-1, Dec 11, 2026)
+         ("Left to pay for the build, half to start and half when you sign off", "$3,500"), ("Optional: On call, I fix it when it breaks", "$50 a month"), ("Or AI Consultant, with the monthly report", "$750 a month")]   # T-70 W5 (PLANS-1, Dec 11, 2026)
 
 # T-79 (SAMPLES-1, Dec 15, 2026): the picker, the same on all six pages, under the lede and above the first card.
 # Plain links between the pages, the current one marked aria-current="page"; the last asks for theirs.
@@ -274,7 +274,7 @@ SAMPLES = {
              "It changes nothing in your club system. Your team decides every refund, reship and call, and it never touches a card number."),
             "Your club system and fulfillment house work the way they do now.",
             [("The Build, fixed", "$4,500"), ("Less the Blueprint", "−$1,500"),
-             ("Left to pay for the build", "$3,000"), ("Optional: On call, I fix it when it breaks", "$50 a month"), ("Or AI Consultant, with the monthly report", "$750 a month")],
+             ("Left to pay for the build, half to start and half when you sign off", "$3,000"), ("Optional: On call, I fix it when it breaks", "$50 a month"), ("Or AI Consultant, with the monthly report", "$750 a month")],
             LAUNCH,
             "The refunds, reships and lost members from runs that went wrong quietly. The replay of your last four runs will show the real number.",
             "With fewer than 200 members, I'd tell you a checklist after each run would do the job."),

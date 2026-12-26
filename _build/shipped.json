@@ -1,6 +1,8 @@
 {
   "_about": "The public build log. Newest first. One plain line per thing that reached people (live, on testers' phones or on the web), written for a stranger. Lines come from Claude: by hand in a site session, or by the nightly build log job, which checks each line with tools/board_guard.py and a private word list before it adds it with tools/board.py. Never name a person, a client or anything private. A line stays only if a stranger can picture what changed: no build number without what a person can now do.",
   "entries": [
+    {"date": "2026-12-25", "project": "birdleague", "line": "Bird League now opens on a weak signal, and saving a bird offline takes you off the form."},
+    {"date": "2026-12-25", "project": "birdsighted", "line": "In Birdsighted, you can now go back to a case you already solved, and two more cases have living scenes."},
     {"date": "2026-12-25", "project": "tools", "line": "Move the Bank is live: you break a made-up bank's new system, and I try to catch it."},
     {"date": "2026-12-23", "project": "tools", "line": "The Proof Machine is live: it compares an old system's file with the new system's, one account at a time."},
     {"date": "2026-12-23", "project": "deepcuts", "line": "Four more Deepcuts rooms are open, for writing, video, film and podcasts."},
@@ -48,7 +50,7 @@
     {"date": "2026-11-09", "project": "birdleague", "line": "Open Leagues went live in Bird League: anyone can join a league and play."},
     {"date": "2026-11-09", "project": "kids", "line": "The kids' cooking app got the nonprofit's logo on every screen and a font that's easier to read."},
     {"date": "2026-11-07", "project": "kids", "line": "The nonprofit's leaders started testing the kids' cooking app on their own phones."},
-    {"date": "2026-11-04", "project": "deepcuts", "line": "Deepcuts got its new look: every screen is drawn as a walnut case with brushed metal buttons."},
+    {"date": "2026-11-04", "project": "deepcuts", "line": "Deepcuts got its new look: every screen is drawn in walnut wood with brushed metal buttons."},
     {"date": "2026-11-03", "project": "album", "line": "All 15 songs on the album are written. Production started."},
     {"date": "2026-11-02", "project": "birdleague", "line": "Bird League's bird map stopped crashing when you zoom in, and its bird pages got new stats cards."},
     {"date": "2026-11-02", "project": "deepcuts", "line": "The first Deepcuts build went up to TestFlight, Apple's testing app."},

@@ -325,5 +325,5 @@ write(sys.argv[1], "shotlist.html",
       h1="What to film for your reel",
       lede="Tell me what you run. You get 10 clips to film, in the order you walk through your business.",
       css=CSS, body=BODY, script=SCRIPT, folds=True,
-      cta_h="Rather hand it off?", cta_p="Send me the clips and I'll cut the reel. Or start with a free 15-minute call.",
+      cta_h="Rather hand it off?", cta_p="I make reels by the month, from $800 for 8. Start with a free 15-minute call.",
       cta_href="call.html", cta_btn="Free 15-minute call")

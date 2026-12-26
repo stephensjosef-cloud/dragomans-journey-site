@@ -898,7 +898,10 @@ t48('mainframe.html', 'the best score any AI got on the same COBOL test', 'the b
 t48('comp3.html', 'so that is where every Survey starts.', 'so the Survey reads a sample of your real records.', ref='T99-W9')
 
 # ---------------- T-101 (COLD-FIX-2, Dec 25, 2026): the rest of the cold read (R-04) that needed no ruling; finding numbers in the refs ----------------
-t48('mainframe.html', 'when nobody ever wrote it down. I build a tool that runs', 'when nobody ever wrote it down. So I read a sample of your real records first. Then I build a tool that runs', ref='T101-6')
+t48('mainframe.html', '>The code was translated correctly. <', '>Every test passed. <', ref='T101-6a')   # the accepted headline swap: a tool that compares old with new passes the old headline's mistake
+t48('mainframe.html', '>The interest came out 100 times too high.</span>', '>The interest was still wrong.</span>', ref='T101-6b')
+t48('mainframe.html', "AI can translate COBOL in an afternoon now. What it can't do is tell you what a number means when nobody ever wrote it down. I build a tool that runs your old system and your new one on the same real data and flags every difference.",
+    'AI can translate a COBOL program in an afternoon now. One translation got all 10,000 of my test accounts right. Then I gave it the same accounts the way a mainframe stores them, and it paid no interest to anyone and showed no error. So I read a sample of your real records first. Then I build a tool that runs your old system and your new one on the same data and flags every difference.', ref='T101-6c')   # Exhibit C
 t48('mainframe.html', '>The code and every miss, public since Aug 2026.<', '>The code and the findings, public since Aug 2026.<', ref='T101-7')
 t48('mainframe.html', '>PLATFORMS<', '>TESTED ON<', ref='T101-8a')
 t48('mainframe.html', '>z/OS and distributed COBOL<', '>A free COBOL compiler, not a mainframe<', ref='T101-8b')
@@ -914,6 +917,19 @@ t48('local.html', 'Your content, your accounts and your data stay in your name, 
 t48('local.html', 'and I take on only a few projects at a time, so each one gets my full attention.', 'and I take on only a few projects at a time.', ref='T101-38b')
 t48('start.html', 'then send you a one-page agreement and a date for my first visit.', 'then send you an agreement and an order form to sign, and a date for my first visit.', ref='T101-23a')   # Terms: "a written agreement and an order form we both sign"
 t48('start.html', 'You get a one-page agreement and an invoice for the first half, $750.', 'You get an agreement and an order form to sign, and an invoice for the first half, $750.', ref='T101-23b')
+
+# T-101, Josef, Dec 26, 2026: "all recomendations accepted", on R-04's questions
+t48('local.html', '<strong>From $800/month</strong>', '<strong>From $800/month</strong> for 8 reels', ref='T101-17')
+t48('local.html', 'A fixed price, agreed before any work starts. You get', 'A fixed price, agreed before any work starts: half to start and half when you sign off. You get', ref='T101-4a')
+t48('local.html', 'on one page, before you pay for the build.', 'on one page, before you make the last payment.', ref='T101-4b')
+t48('local.html', 'at a steep discount. I like building', 'at a steep discount, the Blueprint included. I like building', ref='T101-5a')   # no number on the site: his Nov 24 ruling
+t48('local.html', 'Most of these jobs come by word of mouth, so if someone sent you, tell me on the call.', 'If someone sent you, tell me on the call.', ref='T101-10')
+t48('start.html', "and the plan is yours to keep if you don't.", "and the plan is yours to keep if you don't. Nonprofits pay less, and you'll see your price before you sign anything.", ref='T101-5b')
+t48('mainframe.html', "I'm not a thirty-year mainframe veteran. I check", "I'm not a thirty-year mainframe veteran, and nothing here has run on a real mainframe yet. I made up every program and file on this page. I check", ref='T101-9')
+t48('mainframe.html', '>Ongoing checks from $5,000/month<', '>Translation by quote, if I do it · ongoing checks from $5,000/month<', ref='T101-20')
+t48('mainframe.html', "I'll reply myself with what I'd look at first.", "It's free, and I'll reply myself by the next weekday afternoon with what I'd look at first.", ref='T101-13a')
+t48('briefing.html', "I'll reply personally with what I'd look at first, and if", "It's free, and I'll reply myself by the next weekday afternoon with what I'd look at first. If", ref='T101-13b')
+t48('briefing.html', "I'll read this myself and reply with what I'd look at first in your system.", "I'll read this myself and reply by the next weekday afternoon with what I'd look at first in your system.", ref='T101-13c')
 
 # ---------------- write ----------------
 if problems:

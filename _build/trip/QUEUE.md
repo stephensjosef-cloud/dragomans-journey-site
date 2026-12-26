@@ -707,20 +707,21 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 
 ---
 
-## T-101 · The rest of the cold read: pages that agree with each other (COLD-FIX-2) · DONE (build), GATED (Josef's ten answers)
+## T-101 · The rest of the cold read: pages that agree with each other (COLD-FIX-2) · DONE (build)
 
-**Why:** Josef, Dec 25, 2026, 5:51 PM: "Do all three", the second being to finish the cold read (R-04, `review/R-04`). T-99 fixed 13 of its 38 findings. This does the ones that were still open and needed no ruling.
+**Why:** Josef, Dec 25, 2026, 5:51 PM: "Do all three", the second being to finish the cold read (R-04, `review/R-04`). T-99 fixed 13 of its 38 findings. Dec 26, 9:51 AM, on its questions: "all recomendations accepted".
 
-**Done when:** each of the 38 findings is fixed, or named here with who it waits on; no page says a line R-04 proved wrong.
+**Done when:** each of the 38 findings is fixed, or named here with why not; no page says a line R-04 proved wrong.
 
-**Receipt:** Dec 25, 2026 (Pacific). On branch `trip/T-101`, cut from origin/main `3d84681`, not on main. No Worker touched or called.
+**Receipt:** Dec 26, 2026 (Pacific). On branch `trip/T-101`, cut from `3d84681`, origin/main `a8ec263` merged in, not on main. No Worker touched or called.
 
-- **Fixed before this (T-99), checked again:** 1, 2, 12, 15, 16, 21, 24, 25, 27, 28, 29, 31, 32.
-- **Fixed here:** 6 (the opening says the Survey reads real records first), 7, 8, 18, 19, 22, 23, 26, 30, 33, 34, 35, 36, and 38 in part. Old and new lines: `voice2.py` T101-*, `work.json`, `studio.json`, `shipped.json`, `tools/samples.py`, `tools/shotlist.py`, `tools/voicecheck.py`, `aikey.json`.
-- **Waits on Josef:** 3, 4, 5, 9, 10, 11, 13, 14, 17, 20, and whether Terms names the LLC. "I like building for people who do good work" (38) sits in the Nonprofits section, which answers 3 and 5 rewrite.
-- **Left alone, his own words or a ruling:** 37 and, in 38, "AI, made easy." and "Yours could be next".
-- **Share cards:** Voice Checker (its description changed) and Recipe Scaler (the card still said "classrooms", the page says bakeries). The other cards were put back.
-- **Words:** tells.py HARD 0. Old against new, blind, three fresh readers and one IT reader. Five lines were reworked after they stumbled.
-- **PASS:** test_queue, test_board, test_holidays, test_fresh, test_launch 23, test_voice_bench, intake 34, checkup 157, count 25, refuses 130, samples, repeats. Full build: only the 14 files meant to change differ from main, plus `sitemap.xml` and two cards. Pins updated for asked changes: `test_new.py` (six), `test_board.py` (one more reworded log line).
+- **Fixed before this (T-99):** 1, 2, 12, 15, 16, 21, 24, 25, 27, 28, 29, 31, 32.
+- **Fixed here, no ruling needed:** 7, 8, 18, 19, 22, 23, 26, 30, 33, 34, 35, 36, 38 in part.
+- **Fixed here, on his accepted answers:** 3 (a plan can stop at month three), 4 (a build is half to start, half at sign-off), 5 (the discount covers the Blueprint; no number, his Nov 24 ruling), 6 (new Mainframe headline and opening), 11 (Terms), 13 (the Briefing is free, reply by the next weekday afternoon), 14, 17, 20.
+- **Worded to be true either way, waiting on a fact from him:** 9 (has anyone paid for Mainframe work) and 10 (more than one nonprofit). Also open: the Briefing's length, and whether Terms names the LLC.
+- **Left alone:** 37 and, in 38, "AI, made easy.", "Yours could be next" and "I like building for people who do good work": his words or approved by him, and readers liked the last one.
+- **Words:** `voice2.py` T101-*, `terms.json` (date and sha256 moved), `work.json`, `studio.json`, `shipped.json`, `tools/samples.py`, `tools/shotlist.py`, `tools/voicecheck.py`, `aikey.json`. tells.py HARD 0. Old against new, blind, two rounds of three fresh readers and one IT reader.
+- **Share cards:** Mainframe (new headline), Voice Checker (new description), Recipe Scaler (it still said "classrooms"). The others were put back.
+- **PASS:** test_queue, test_board, test_holidays, test_fresh (128 items, two new), test_launch 23, test_voice_bench, intake 34, checkup 157, count 25, refuses 130, samples, repeats. Pins updated for asked changes: `test_new.py` (seven), `test_board.py` (one more reworded log line).
 - **Not run:** `test_new.py`, the look at 390 and 1440, axe. No browser here.
-- **Josef by hand:** read the old and new lines, answer the ten questions, then say "push it".
+- **Josef by hand:** read the words, then say "push it". The MSA draft's section 10 needs the same month-three rule, and Terms should go to the attorney with it.

@@ -310,7 +310,7 @@ T30_STUDIO = [   # (card id, the paragraph as T-29 built it, right after the car
     ('kids', "<p>The program's own recipes, in an app teachers cook from in class, with a grocery list that scales to the class "
              "and pages that print like their own cards. iPhone, iPad, Android and the web.</p>"),
     ('cobol', '<p>Two different AIs translated the same COBOL interest program. The code, the prompts and what went wrong are '
-              'published for anyone to read.</p>'),   # T-101
+              'published for anyone to check.</p>'),   # T-101
 ]
 T30_LOCAL = [   # (tool page, the paragraph's inner HTML as T-29 built it on local.html, right after the card's h3)
     ('shotlist.html', 'Pick what you run and what the reel should do. Get the 10 clips to film, how long each lasts, and the order '
@@ -1939,7 +1939,7 @@ def s_intent_pass_2():
             'Deepcuts got its new look, built and walked through on iPhone.']
     check('N5: the removed log lines are on no page', not any(g in text_of(s) for g in GONE for s in site.values()))
     check('N5: shipped.json no longer holds them', not any(g == e['line'] for g in GONE for e in SHIPPED_J['entries']) and len([e for e in SHIPPED_J['entries'] if e != T35_LOG]) == 12)   # T-22 K9 removed two lines; T-35's line left out
-    check('N5: the Deepcuts line says what the new look is (T-101)', any(e['line'] == 'Deepcuts got its new look: every screen is drawn as a walnut case with brushed metal buttons.' and e['date'] == '2026-11-04' for e in SHIPPED_J['entries'])
+    check('N5: the Deepcuts line says what the new look is (T-101)', any(e['line'] == 'Deepcuts got its new look: every screen is drawn in walnut wood with brushed metal buttons.' and e['date'] == '2026-11-04' for e in SHIPPED_J['entries'])
           and 'Deepcuts got its new look: every screen' in text_of(site['studio']))   # T-57 P2: studio-deepcuts is a stub
     RULE = 'A line stays only if a stranger can picture what changed: no build number without what a person can now do.'
     check('N5: the stranger rule ends shipped.json\'s _about and is in the README\'s "To log a ship" line',
@@ -6508,7 +6508,7 @@ T34_MARKS = [
     ('briefing.html', "I'll take it from here.", None, None),
     ('comp3.html', 'decoder', None, '1C5FA8'),
     ('comp3.html', 'It never tells you what the number means.', None, None),
-    ('mainframe.html', 'The interest came out 100 times too high.', None, None),
+    ('mainframe.html', 'The interest was still wrong.', None, None),   # T-101
     ('mainframe.html', 'Only the real data your business stores can tell you which one is right.', None, None),
     ('mainframe.html', 'The real data settles it.', None, None),
     ('mainframe.html', "and see what I'd look at first", None, None),
