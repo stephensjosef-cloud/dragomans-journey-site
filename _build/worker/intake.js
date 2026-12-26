@@ -36,7 +36,7 @@ const LISTS = ["birdleague", "deepcuts", "album", "spots-feb"];
 // T-103: emails sent, by clock hour and by day (UTC). A room of people on one Wi-Fi shares an address, so one address
 // gets enough for a workshop. ALL_DAY is the most the site can put in Josef's inbox in a day, whoever sends it.
 const HOUR = 3600000, DAY = 24 * HOUR;
-const ONE_HOUR = 20, ONE_DAY = 40, ALL_DAY = 150;
+const ONE_HOUR = 20, ONE_DAY = 40, NETWORK_DAY = 60, ALL_DAY = 150;   // NETWORK_DAY: one whole IPv6 network, which can hold thousands of addresses
 const BIGGEST = 200000;   // letters in one request; every box full is well under it
 const TABLE = "CREATE TABLE IF NOT EXISTS sends (who TEXT NOT NULL, span TEXT NOT NULL, n INTEGER NOT NULL, ends INTEGER NOT NULL, PRIMARY KEY (who, span))";
 const CLEAR = "DELETE FROM sends WHERE ends < ?";
@@ -59,18 +59,19 @@ function b64(s) {
   return btoa(bin);
 }
 const checkOn = (env) => Boolean(env.TURNSTILE_SITEKEY && env.TURNSTILE_SECRET);
-async function siteverify(env, token) {
+async function siteverify(env, token, once) {
   const r = await fetch(VERIFY, { method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(6000),
-    body: JSON.stringify({ secret: env.TURNSTILE_SECRET, response: token }) });
-  return r.json();
+    body: JSON.stringify({ secret: env.TURNSTILE_SECRET, response: token, idempotency_key: once }) });
+  return (await r.json()) || {};
 }
 // "yes", "no", or "down" when Cloudflare can't say: no answer after two tries, or a secret it doesn't know. A visitor
 // can't cause "down", so that send goes through, inside the rate limit, with a line that tells Josef.
 async function person(env, token) {
   if (typeof token !== "string" || !/^[\w.-]{1,2048}$/.test(token)) return "no";
+  const once = crypto.randomUUID();   // the same on both tries, so an answer lost on the way back isn't a used-up token
   for (let tries = 0; tries < 2; tries++) {
     let a;
-    try { a = await siteverify(env, token); } catch (e) { continue; }
+    try { a = await siteverify(env, token, once); } catch (e) { continue; }
     if (a.success) return HOSTS.includes(a.hostname) ? "yes" : "no";
     const why = a["error-codes"] || [];
     if (why.includes("invalid-input-secret") || why.includes("missing-input-secret")) return "down";
@@ -79,17 +80,20 @@ async function person(env, token) {
   return "down";
 }
 
-// Who is sending: the address, or the first half of an IPv6 one (a home gets the whole second half), kept only as a
-// scrambled code and cleared by the first send after its day is over.
+// Who is sending: the address, or the first half of an IPv6 one (a home gets the whole second half) and, for that kind,
+// the network it is in. Kept only as scrambled codes and cleared by the first send after the day is over.
 async function sender(request, env) {
-  let ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  let ip = request.headers.get("CF-Connecting-IP") || "unknown", network = "";
   if (ip.includes(":")) {
     const [front, back] = ip.split("::"), a = front.split(":"), b = back ? back.split(":") : [];
     if (ip.includes("::")) while (a.length + b.length < 8) a.push("0");
-    ip = a.concat(b).slice(0, 4).map((x) => (x || "0").replace(/^0+(?=.)/, "").toLowerCase()).join(":");
+    const all = a.concat(b).map((x) => (x || "0").replace(/^0+(?=.)/, "").toLowerCase());
+    ip = all.slice(0, 4).join(":");
+    network = "network " + all.slice(0, 3).join(":");
   }
-  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode((env.TURNSTILE_SECRET || "dj-intake") + " " + ip));
-  return [...new Uint8Array(hash)].slice(0, 12).map((x) => x.toString(16).padStart(2, "0")).join("");
+  const code = async (x) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode((env.TURNSTILE_SECRET || "dj-intake") + " " + x)))]
+    .slice(0, 12).map((y) => y.toString(16).padStart(2, "0")).join("");
+  return [await code(ip), network && await code(network)];
 }
 const memory = new Map();   // the counts when there is no database: "who span" -> { n, ends }
 // Adds one to each [who, span, ends] and answers with the new counts.
@@ -109,14 +113,15 @@ async function add(env, now, rows) {
   });
 }
 async function tooMany(request, env) {
-  const now = Date.now(), who = await sender(request, env), at = new Date(now).toISOString();
+  const now = Date.now(), [who, network] = await sender(request, env), at = new Date(now).toISOString();
   const day = at.slice(0, 10), dayEnds = (Math.floor(now / DAY) + 1) * DAY;
   const [hour, own] = await add(env, now, [[who, at.slice(0, 13), (Math.floor(now / HOUR) + 1) * HOUR], [who, day, dayEnds]]);
   if (hour > ONE_HOUR || own > ONE_DAY) return true;   // stopped here, so one sender can't use up everyone's
+  if (network && (await add(env, now, [[network, day, dayEnds]]))[0] > NETWORK_DAY) return true;
   const [all] = await add(env, now, [["everyone", day, dayEnds]]);
   return all > ALL_DAY;
 }
-// What the Worker's own address says, for Josef.
+// What the Worker's own address says, for Josef. Anyone can read it; it says on or off, never a key.
 async function status(env) {
   let check = "off", limit = "on, but only in memory: there is no database named DB";
   if (checkOn(env)) {
@@ -145,13 +150,13 @@ export default {
       if (text.length > BIGGEST) return reply(origin, 413, { ok: false, error: "size" });
       data = JSON.parse(text);
     } catch (e) { return reply(origin, 400, { ok: false, error: "json" }); }
-    const form = data && Object.hasOwn(FORMS, data.form) && FORMS[data.form];
+    const form = data && typeof data.form === "string" && Object.hasOwn(FORMS, data.form) && FORMS[data.form];
     if (!form) return reply(origin, 400, { ok: false, error: "form" });
     // Bots: honeypot filled, or the form sent faster than a person could type.
-    if (data.website || Number(data.ms) < 2500) return reply(origin, 200, { ok: true });
+    if (data.website || (typeof data.ms !== "object" && Number(data.ms) < 2500)) return reply(origin, 200, { ok: true });
 
     const f = data.fields || {};
-    const val = (k) => String(f[k] || "").slice(0, 2000).trim();
+    const val = (k) => (typeof f[k] === "string" || typeof f[k] === "number" ? String(f[k]) : "").slice(0, 2000).trim();
     for (const k of form.need) if (!val(k)) return reply(origin, 400, { ok: false, error: "missing " + k });
     const email = oneLine(val("email"));
     if (!/^[^\s@<>\x22]+@[^\s@<>\x22]+\.[^\s@<>\x22]+$/.test(email)) return reply(origin, 400, { ok: false, error: "email" });

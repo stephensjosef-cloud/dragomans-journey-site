@@ -668,8 +668,8 @@ function djHuman(send, body, by) {
     return djHuman.api || (djHuman.api = new Promise(function (go, stop) {
       var s = document.createElement('script');
       s.src = API;
-      s.onload = function () { if (window.turnstile) go(); else stop(); };
-      s.onerror = function () { djHuman.api = null; s.remove(); stop(); };
+      s.onload = function () { if (window.turnstile) go(); else s.onerror(); };
+      s.onerror = function () { djHuman.api = null; s.remove(); stop(); };   // so the next press tries again
       document.head.appendChild(s);
     }));
   }
@@ -695,7 +695,7 @@ function djHuman(send, body, by) {
           callback: end,
           'before-interactive-callback': function () { box.style.position = 'static'; box.scrollIntoView({ block: 'center' }); wait(120000); },
           'unsupported-callback': function () { end(); },
-          'error-callback': function (code) { if (/^110/.test(code)) end(); return true; }   // 110: a wrong sitekey or address; Turnstile retries the rest
+          'error-callback': function (code) { if (/^(110[125]|4000[27])/.test(code)) end(); return true; }   // a wrong sitekey or address, or a browser it can't use; Turnstile retries the rest
         });
       }).catch(function () { end(); });
     });

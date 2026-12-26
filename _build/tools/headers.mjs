@@ -2,8 +2,8 @@
 //   node _build/tools/headers.mjs dist        publish.sh runs it last, after dist/_redirects
 // GitHub Pages can't send headers, so this does nothing until the hosting move (T-15). It is made from the finished
 // pages at publish time, so nobody keeps it up to date by hand: each page may run exactly the scripts it holds (by
-// their SHA-256) and may talk only to the outside addresses its own source names. A page that names none can't send
-// anything anywhere, which is what the free tools promise.
+// their SHA-256) and may talk only to the outside addresses its own source names. A page that names none can't
+// send anything in the background, which is what the free tools promise.
 // Cloudflare's limits: 100 rules, 2,000 characters a line. This stops the build past either.
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -28,11 +28,13 @@ const EVERY = [
   'Cross-Origin-Opener-Policy: same-origin',
 ];
 
+// 'self' is there for Cloudflare: its Email Address Obfuscation, on by default, hides the addresses on a page and puts
+// them back with a script from this same site (/cdn-cgi/). Blocked, every email link on the site would be dead.
 function policy(name, html) {
   const scripts = [], hosts = new Set();
   for (const [, attrs, code] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
     const src = /\bsrc\s*=\s*["']?([^"'\s>]+)/i.exec(attrs), type = (/\btype\s*=\s*["']?([^"'\s>]+)/i.exec(attrs) || [])[1];
-    if (src) { if (/^https?:/.test(src[1])) hosts.add(new URL(src[1]).origin); else hosts.add("'self'"); continue; }
+    if (src) { if (/^https?:/.test(src[1])) hosts.add(new URL(src[1]).origin); continue; }
     if (type && !/^(module|text\/javascript|application\/javascript)$/i.test(type)) continue;   // data, never run
     scripts.push("'sha256-" + createHash('sha256').update(code.replace(/\r\n?/g, '\n'), 'utf8').digest('base64') + "'");
   }
@@ -45,7 +47,7 @@ function policy(name, html) {
   if (hosts.has(COUNTER)) to.add('https://cloudflareinsights.com');
   const none = (list) => [...list].join(' ') || "'none'";
   return "Content-Security-Policy: default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com"
-    + "; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; script-src " + none([...new Set(scripts), ...hosts])
+    + "; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; script-src " + ["'self'", ...new Set(scripts), ...hosts].join(' ')
     + '; connect-src ' + none(to) + '; frame-src ' + (asks ? TURNSTILE : "'none'")
     + '; worker-src ' + (/new Worker\(/.test(html) ? 'blob:' : "'none'");
 }

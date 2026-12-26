@@ -704,3 +704,21 @@ Start a Claude Code session on the web on repo `stephensjosef-cloud/dragomans-jo
 - **Not checked:** a real iPhone, a file from a real mainframe.
 - **Rule 8:** T-82 and T-83, the oldest finished items with no open gate, moved word for word to the end of `QUEUE-archive-5.md`.
 - **Josef by hand:** read the removed and added words, then say "push it". main moves by fast-forward only. Then on your iPhone open https://dragomansjourney.com/proof-machine.html, tap "Change it yourself", change one number and read the line under the box.
+
+---
+
+## T-103 · A bot check and a rate limit on the forms, and security headers (SEC-1) · DONE (build), GATED (Josef's Cloudflare steps)
+
+**Why:** Josef, Dec 25, 2026, picked it from a list of security jobs. The forms trusted a timer on the page and an address any script can fake, with no limit, so one script could fill the inbox. The site sent no security headers. Strangers arrive Jan 5.
+
+**Done when:** a script can't send a form without passing Cloudflare Turnstile; no one sender can fill the inbox; a real person always gets through or is offered email; the headers are ready and break no page.
+
+**Receipt:** Dec 25, 2026 (Pacific). On branch `claude/intake-form-and-headers-mk2f1w`, cut from origin/main `3d84681`, not on main. The live Workers were only opened, never sent a form.
+
+- **Forms:** `worker/intake.js` and its paste-in twin ask for a Turnstile pass once Josef adds two keys in Cloudflare, and count what is sent: 20 an hour and 40 a day from one address, 60 from one IPv6 network, 150 a day in all. `tools/botcheck.py` is the pages' half. No new words: a send that can't pass shows the line every failed send shows, with the email link. Nothing loads from Cloudflare before a press.
+- **The live Worker is the old one:** in this repository's code the call form is known; the copy in Cloudflare on Dec 2 wasn't, so calls arrived as "Blueprint request". Deploying this one ends that.
+- **Headers:** `tools/headers.mjs` writes `dist/_headers` from the finished pages. **Not live, and can't be on GitHub Pages:** they start with T-15's hosting switch, Josef's call.
+- **PASS:** test_intake 136 (both copies, D1's SQL on SQLite); `test_sec.py` 262 in a browser (every page under its policy, each form 26 ways); the pasted file in Cloudflare's local runtime with its own D1 (20 sent, then 429); Move the Bank, the Proof Machine, "Would you sign it?" and the Checkup played on wrangler's local server with the headers on; queue, board, holidays, fresh, launch, checkup, count. `run_tests.py`: no new failure against main (RECEIPT_COUNTS). A fresh reviewer found no way past the check; its eight smaller findings are fixed.
+- **Looked at:** 320, 390 and 1440, with a stand-in for Turnstile's box.
+- **Not checked:** real Turnstile, a real phone, the live site.
+- **Josef by hand:** say "push it", then `RUNBOOK.md` section 9f, steps 2 to 6, in one sitting.

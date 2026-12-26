@@ -198,7 +198,7 @@ These are dashboard or account steps no helper can do from the repo. Each one's 
 | T-10 | Paste `worker/intake.deployed.js` into the `dj-intake` Worker in Cloudflare (Workers & Pages, dj-intake, Edit code, paste, Deploy). Until then join boxes fall back to email. |
 | T-103 | Set up the forms' bot check and rate limit in Cloudflare: section 9f. |
 | T-04 | Deploy the `dj-checkup` Worker changes the same way, if any are pending. |
-| T-15 | Switch hosting from GitHub Pages to Cloudflare. The security headers (T-103) go live with it: GitHub Pages can't send them. |
+| T-15 | Switch hosting from GitHub Pages to Cloudflare. The security headers (T-103) go live with it: GitHub Pages can't send them. After it, open a page and check that hello@dragomansjourney.com shows and opens an email. |
 | T-03, T-05, T-06, T-07, T-13, T-14, T-28 | Decisions or content only Josef can give. |
 | Any job | Say "push it" to put a finished branch on `main`. |
 
@@ -299,7 +299,7 @@ Look at what the Worker answers. In the browser, open the site's form page, pres
 | `403` `{"error":"origin"}` | The form was sent from an address not in `ORIGINS`: a preview, the `workers.dev` address, or a new domain. | Expected on previews. For a new real domain, add it to `ORIGINS` in both files (9c). |
 | `403` `{"error":"check"}` once, then `200` | The bot check doing its job: the page asks Turnstile and sends again. | Nothing. |
 | `403` `{"error":"check"}` and the form says it didn't go through | Turnstile couldn't pass: an ad blocker, a very old browser, a bot, or the site's address missing from the Turnstile widget. | If it happens to you on a normal browser, check the widget's hostname (section 9f, step 4). To switch the check off, 9f says how. |
-| `429` `{"error":"wait"}` | Over the limit: 20 an hour or 40 a day from one address, 150 a day from everyone. | Wait, or raise `ONE_HOUR`, `ONE_DAY` or `ALL_DAY` in both files (9c). |
+| `429` `{"error":"wait"}` | Over the limit: 20 an hour or 40 a day from one address, 60 a day from one IPv6 network, 150 a day from everyone. | Wait, or raise `ONE_HOUR`, `ONE_DAY`, `NETWORK_DAY` or `ALL_DAY` in both files (9c). |
 | `400` `{"error":"form"}`, `"json"`, `"missing <field>"`, `"email"` or `"list"` | The page sent something the Worker does not expect. Usually a page and the Worker are out of step after a change. | Compare the page's form with `FORMS` and `LISTS` in `intake.js`. A new join list must be added to `LISTS` and redeployed. |
 | `502` `{"error":"send"}` | The Worker ran but the email could not go out. | Check, in this order: the `SEB` binding still exists with that exact name; Email Routing is still on for the domain; Josef's inbox is still verified as a destination. Then **Workers & Pages**, **dj-intake**, **Logs** (turn on the live log and send the form again) for Cloudflare's own error. |
 | `200` `{"ok":true}` but no email | Either it was treated as a bot (the hidden box was filled, or the form was sent within 2.5 seconds of opening, which the Worker answers with ok on purpose and never sends), or the email was delivered and filtered. | Wait 3 seconds before sending a test. Check Gmail's Spam and All Mail for the subject. |
@@ -326,7 +326,7 @@ It counts how first nights end in "Would you sign it?". It keeps a day, a word a
 
 **What Josef sees:** open https://dj-intake.stephens-josef.workers.dev/. It says if each one is on.
 
-**Set it up** (Josef only, about 10 minutes, in this order; the forms keep working after every step):
+**Set it up** (Josef only, about 10 minutes, in this order; the forms keep working after every step, but do them all in one sitting, since a bot can use up the day's 150 until the check is on):
 
 1. The pages with T-103 in them must be live first. An older page can't answer the check, so its form would only offer email.
 2. Deploy `intake.deployed.js` the usual way (9c, step 5). The Worker's address should now show a **Bot check** line and a **Rate limit** line.
@@ -337,7 +337,7 @@ It counts how first nights end in "Would you sign it?". It keeps a day, a word a
 
 **Switch the bot check off:** delete `TURNSTILE_SITEKEY` in the same place and select **Deploy**. The forms go back to working without it, and no page changes.
 
-**What is kept:** counts by hour and day, under a scrambled code made from the sender's address, never the address itself. The first send after a day ends clears that day. If Cloudflare's check or the database is down, forms still go through; the email then says the check couldn't run.
+**What is kept:** counts by hour and day, under a scrambled code made from the sender's address. Once `TURNSTILE_SECRET` is set, nobody can turn the code back into an address. The first send after a day ends clears that day. If Cloudflare's check or the database is down, forms still go through; the email then says the check couldn't run.
 
 ---
 

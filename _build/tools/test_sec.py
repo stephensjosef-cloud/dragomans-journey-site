@@ -69,7 +69,8 @@ ALLOW = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Co
 TS = """window.turnstile={render:function(el,o){__t.push(o.sitekey+' '+o.appearance);var mode='%s';__box=el;
  if(mode==='pass')setTimeout(function(){o.callback('tok'+__t.length)},50);
  if(mode==='click'){setTimeout(function(){o['before-interactive-callback']();var b=document.createElement('button');b.type='button';b.id='human';b.style.cssText=o.size==='compact'?'width:150px;height:140px':'width:300px;height:65px';b.textContent='stand-in';b.onclick=function(){o.callback('tok'+__t.length)};el.appendChild(b)},50)}
- if(mode==='badkey')setTimeout(function(){o['error-callback']('110200')},50);
+ if(+mode)setTimeout(function(){o['error-callback'](mode)},50);
+ if(mode==='110600'||mode==='110620'||mode==='300030')setTimeout(function(){o.callback('tok'+__t.length)},900);
  if(mode==='old')setTimeout(function(){o['unsupported-callback']()},50);
  return 'w'+__t.length},remove:function(){__gone++}};"""
 WATCH += 'window.__t=[];window.__gone=0;'
@@ -82,7 +83,7 @@ FORMS = {   # page: (fill, button, the line that says it failed, what shows when
 }
 
 
-def visit(b, page, worker, mode='pass', width=390):
+def visit(b, page, worker, mode='pass', width=390, clock=False):
     """One visitor fills a form and presses send. Returns the page, what the Worker got and what was fetched from Turnstile."""
     pg = b.new_page(viewport={'width': width, 'height': 844}, reduced_motion='reduce')
     got, api = [], []
@@ -98,11 +99,13 @@ def visit(b, page, worker, mode='pass', width=390):
         api.append(route.request.url)
         if mode == 'blocked':
             return route.abort()
-        route.fulfill(status=200, content_type='application/javascript', body=TS % mode)
+        route.fulfill(status=200, content_type='application/javascript', body='' if mode == 'empty' else TS % mode)
     pg.route('**/fonts.g*/**', lambda r: r.abort())
     pg.route(WORKER, intake)
     pg.route('https://challenges.cloudflare.com/**', turnstile)
     pg.add_init_script(WATCH)
+    if clock:
+        pg.clock.install()
     pg.goto(f'{BASE}/{page}')
     fill, btn, err, done = FORMS[page]
     if page == 'start.html':
@@ -165,6 +168,7 @@ with sync_playwright() as p:
         h = res.headers
         check(f'{at}: the headers are there', at == '/no-such-page' or all(k in h for k in ('content-security-policy', 'strict-transport-security', 'x-content-type-options', 'x-frame-options', 'referrer-policy', 'permissions-policy')), h)
         csp = [x for x in pg.evaluate('window.__csp')]
+        check(f'{at}: it has a policy of its own', at == '/no-such-page' or "default-src 'none'" in h.get('content-security-policy', ''))
         check(f'{at}: the policy blocks nothing the page does', not csp and not errs, csp + errs)
         pg.close()
 
@@ -211,11 +215,38 @@ with sync_playwright() as p:
             check(f'{page} at {width}: a click asked for: the box is on screen and fits, and the form goes after it', fits and waits and sent(pg, page) and len(got) == 2 and pg.locator('#human').count() == 0, [box, got])
             pg.close()
 
-        for mode, what in (('blocked', 'an ad blocker stops Turnstile'), ('badkey', 'the sitekey is wrong'), ('old', 'the browser is too old')):
+        for mode, what in (('blocked', 'an ad blocker stops Turnstile'), ('110200', 'the address is not on the widget'), ('400020', 'the sitekey is wrong'), ('old', 'the browser is too old')):
             pg, got, api, early = visit(b, page, strict, mode)
             check(f'{page}: {what}: the form says so, keeps the words and offers email', told(pg, page) and len(got) == 1, got)
             kept = pg.input_value(list(FORMS[page][0])[-1]) == 'pat@example.com'
             check(f'{page}: {what}: the words are still in the boxes', kept)
+            pg.close()
+
+        for mode in ('110600', '110620', '300030'):
+            pg, got, api, early = visit(b, page, strict, mode)
+            check(f'{page}: Turnstile error {mode}, which it tries again by itself: the form still goes', sent(pg, page) and len(got) == 2, got)
+            pg.close()
+
+        pg, got, api, early = visit(b, page, strict, 'empty')
+        first = told(pg, page)
+        pg.unroute('https://challenges.cloudflare.com/**')
+        pg.route('https://challenges.cloudflare.com/**', lambda r: r.fulfill(status=200, content_type='application/javascript', body=TS % 'pass'))
+        pg.click(FORMS[page][1])
+        check(f"{page}: Turnstile's script comes back empty: the form says so, and the next press loads it again", first and sent(pg, page), got)
+        pg.close()
+
+        for mode, secs, what in (('silent', 21, 'no answer in 20 seconds'), ('click', 121, 'nobody clicks for two minutes')):
+            pg, got, api, early = visit(b, page, strict, mode, clock=True)
+            pg.clock.run_for(3000)
+            pg.wait_for_timeout(300)
+            pg.clock.run_for(16000)
+            pg.wait_for_timeout(200)
+            still = pg.locator(FORMS[page][1]).first.is_disabled()
+            if mode == 'click':
+                pg.clock.run_for(60000)
+                still = still and pg.locator('#human').is_visible()
+            pg.clock.run_for(secs * 1000)
+            check(f'{page}: {what}: it waits that long, then the form says so', still and told(pg, page), got)
             pg.close()
 
         pg, got, api, early = visit(b, page, lambda g: NEEDS)

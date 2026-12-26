@@ -108,6 +108,8 @@ for (const [file, w] of [['intake.js', await load('intake.js')], ['intake.deploy
   r = await post(e, { check: 'tok.en-1_' });
   say('a token Cloudflare passes: sent, asked once with the secret, no note', r.status === 200 && r.ok && e.sent.length === 1 && asked.length === 1
     && asked[0].secret === 'sec-ret' && asked[0].response === 'tok.en-1_' && !e.sent[0].body.includes('bot check'), [r, asked]);
+  answer = { ...GOOD, hostname: 'www.dragomansjourney.com' }; r = await post(e, { check: 'x' });
+  say('a pass earned at www counts', r.status === 200 && e.sent.pop() && e.sent.length === 1, r);
   answer = { ...GOOD, hostname: 'elsewhere.example' }; r = await post(e, { check: 'x' });
   say('a pass earned on another site is refused', r.status === 403 && r.error === 'check' && e.sent.length === 1, r);
   for (const code of ['invalid-input-response', 'timeout-or-duplicate', 'bad-request']) {
@@ -121,6 +123,9 @@ for (const [file, w] of [['intake.js', await load('intake.js')], ['intake.deploy
   }
   answer = (n) => (n === 1 ? new Error('network') : GOOD); r = await post(e, { check: 'x' });
   say('one network slip is tried again', r.status === 200 && asked.length === 2 && e.sent.length === 2 && !e.sent[1].body.includes('bot check'), r);
+  const used = new Set();   // as Cloudflare does it: a used token is refused, unless the retry carries the same key
+  answer = (n) => { const { response, idempotency_key } = asked[n - 1]; if (n === 1) { used.add(response + idempotency_key); return new Error('lost on the way back'); } return used.has(response + idempotency_key) ? GOOD : no('timeout-or-duplicate'); };
+  { const f = env(KEYS); r = await post(f, { check: 'x' }); say('an answer lost on the way back is asked for again, and the person gets through', r.status === 200 && f.sent.length === 1 && asked[0].idempotency_key, r); }
   for (const [what, a] of [['Cloudflare is down', new Error('network')], ['Cloudflare has a fault', no('internal-error')], ['the secret is wrong', no('invalid-input-secret')]]) {
     const f = env(KEYS); answer = a; r = await post(f, { check: 'x' });
     say(`${what}: a person still gets through, and the email says the check couldn't run`, r.status === 200 && f.sent.length === 1 && f.sent[0].body.includes("The bot check couldn't run on this one."), r);
@@ -159,6 +164,16 @@ for (const [file, w] of [['intake.js', await load('intake.js')], ['intake.deploy
   e = env({ DB: d1() }); codes = [];
   for (let i = 0; i < 152; i++) codes.push((await post(e, {}, '10.0.0.' + i)).status);
   say('the whole site: 150 emails in a day, then 429', codes.filter((c) => c === 200).length === 150 && codes.slice(150).every((c) => c === 429) && e.sent.length === 150, codes.length);
+  e = env({ DB: d1() });
+  for (let i = 0; i < 90; i++) await post(e, {}, '192.0.2.60');
+  say("a sender who is stopped doesn't count toward everyone's 150", e.DB.db.prepare("SELECT n FROM sends WHERE who = 'everyone'").get().n === 20);
+  e = env({ DB: d1() }); codes = [];
+  for (let i = 0; i < 160; i++) codes.push((await post(e, {}, `2001:db8:5:${i.toString(16)}::1`)).status);
+  r = await post(e, {}, '2001:db8:6:1::1');
+  say("one IPv6 network stops at 60, so it can't use up everyone's day", codes.filter((c) => c === 200).length === 60 && r.status === 200, [codes.length, r]);
+  e = env(); codes = []; now = (Math.floor(now / 86400000) + 1) * 86400000 + 600000;   // ten past midnight, so three hours fit in the day
+  for (let h = 0; h < 3; h++) { for (let i = 0; i < 15; i++) codes.push((await post(e, {}, '192.0.2.70')).status); now += 3600000; }
+  say('with no database, 40 in a day still holds in memory', codes.filter((c) => c === 200).length === 40, codes.length);
   e = env({ DB: { prepare: () => { throw new Error('down'); }, batch: async () => { throw new Error('down'); } } }); codes = [];
   for (let i = 0; i < 21; i++) codes.push((await post(e, {}, '192.0.2.44')).status);
   say('the database is down: forms still send, counted in memory', codes.slice(0, 20).every((c) => c === 200) && codes[20] === 429, codes);
@@ -168,6 +183,11 @@ for (const [file, w] of [['intake.js', await load('intake.js')], ['intake.deploy
   say('refused checks use up nobody\'s limit', r.status === 200, r);
 
   // Requests made to break it
+  for (const [what, extra, status] of [['a form that is an object', { form: { toString: 1, valueOf: 1 } }, 400], ['a form that is a list', { form: ['list'], fields: { email: 'a@example.com', list: 'x' } }, 400],
+    ['an odd ms', { ms: { toString: 1, valueOf: 1 } }, 200], ['a name that is an object', { fields: { name: { toString: 1 }, email: 'a@example.com' } }, 400], ['fields that are a word', { fields: 'x' }, 400]]) {
+    r = await post(env(), extra, '192.0.2.80');
+    say(`${what}: ${status}, no crash`, r.status === status, r);
+  }
   for (const [what, body, status] of [['null', 'null', 400], ['a number', '7', 400], ['not JSON', '{', 400], ['a form named constructor', '{"form":"constructor","ms":3000}', 400],
     ['a form named __proto__', '{"form":"__proto__","ms":3000}', 400], ['a huge one', JSON.stringify({ form: 'call', x: 'x'.repeat(200001) }), 413]]) {
     const f = env(); r = await post(f, body);
@@ -180,6 +200,8 @@ for (const [file, w] of [['intake.js', await load('intake.js')], ['intake.deploy
   say('the address: still opens with "dj-intake is running", both off', t.startsWith('dj-intake is running\nBot check: off\n') && t.includes('Rate limit: on, but only in memory'), t);
   t = await open(env({ ...KEYS, DB: d1() }));
   say('the address: both on', t === 'dj-intake is running\nBot check: on\nRate limit: on\n', t);
+  answer = new Error('down'); t = await open(env({ ...KEYS, DB: { prepare: () => { throw new Error('down'); } } }));
+  say('the address: opens and says so when Cloudflare and the database are down', t.includes("check didn't answer just now") && t.includes("the database didn't answer"), t);
   answer = no('invalid-input-secret'); t = await open(env({ ...KEYS, DB: d1() }));
   say('the address: a wrong secret is named', t.includes('Bot check: NOT WORKING') && !t.includes('sec-ret'), t);
   t = await open(env({ TURNSTILE_SECRET: 's' }));
